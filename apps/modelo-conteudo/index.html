@@ -92,7 +92,7 @@ dentista:{
  regrasCmd:["Não prometer resultado nem usar \"garantido\", \"100%\", \"sem dor\", \"o melhor\", \"o único\".","Não falar de preço, desconto, parcelamento, promoção, sorteio ou brinde.","Texto informativo e educativo, sem pressão de venda.","Dizer que cada caso é avaliado individualmente."],
  fecho:"Agende sua avaliação.",convite:/avalia/i,convMsg:"Falta o convite para a avaliação"},
 mentora:{
- conselho:"boas práticas de publicidade",sub:"Ideias, legendas e a conferência de boas práticas, em poucos toques.",label:"mentora de imagem e marca pessoal",areas:"imagem pessoal, cores da essência, marca pessoal, presença digital e conteúdo",
+ conselho:"boas práticas de publicidade",sub:"Ideias, legendas e a conferência de boas práticas, em poucos toques.",label:"mentora de imagem, marca pessoal e apps",areas:"imagem pessoal, cores da essência, marca pessoal, presença digital, conteúdo e criação de apps",
  temas:["Imagem profissional","Cores da sua essência","Guarda-roupa e looks","Marca pessoal","Presença digital","Conteúdo sem surtar","Bastidores dos apps"],
  ideias:{
  "Imagem profissional":["Sua roupa comunica antes de você falar","3 erros de imagem que passam a mensagem errada","Como se vestir para uma reunião importante","Imagem não é vaidade, é clareza"],
@@ -166,7 +166,7 @@ $("copiarFinal").onclick=function(){var t=$("resp").value;if(!t)return;if(naviga
 var DIAS=["Terça: um post que ensina (carrossel)","Quinta: um vídeo curto falando para a câmera (Reels)","Sábado: Stories com perguntas e respostas"],ck={};try{ck=JSON.parse(S("wk")||"{}")}catch(e){}
 DIAS.forEach(function(d,i){var w=document.createElement("label");w.className="wk";var c=document.createElement("input");c.type="checkbox";c.checked=!!ck[i];c.onchange=function(){ck[i]=c.checked;S("wk",JSON.stringify(ck))};var s=document.createElement("span");s.textContent=d;w.appendChild(c);w.appendChild(s);$("wk").appendChild(w)});
 
-var anuOk=false,PA={dentista:"Dentista",psicologa:"Psicóloga",mentora:"Mentora de imagem"};
+var anuOk=false,PA={dentista:"Dentista",psicologa:"Psicóloga",mentora:"Mentora de imagem, marca pessoal e apps"};
 function anuIniciar(){if(anuOk)return;anuOk=true;var b=$("anuBox"),fr=[];
  function mk(src,min){var f=document.createElement("iframe");f.src=src;f.setAttribute("scrolling","no");f.style.cssText="width:100%;border:0;display:block;margin-bottom:14px;min-height:"+min+"px";b.appendChild(f);fr.push(f);return f}
  if(CFG.numeros){mk("../conteudo/numeros.html"+(CFG.conta?"?conta="+encodeURIComponent(CFG.conta):""),420)}

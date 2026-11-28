@@ -26,11 +26,11 @@ h3{font:600 19px Georgia,serif;color:var(--gold);margin:18px 0 6px}
 <div class="bar" id="bar"></div><div id="tela"></div></div>
 <script>
 var PROF={
-"Dentista":{reg:"CFO",nota:"Sem preço, promoção, sorteio, brinde ou promessa de resultado. Antes e depois só com autorização escrita do paciente.",idade:"30 a 65",ex:"implante dentário"},
-"Psicóloga":{reg:"CFP",nota:"Sem promessa de cura, sem depoimento de paciente e sem exposição de casos.",idade:"25 a 55",ex:"terapia"},
-"Nutricionista":{reg:"CFN",nota:"Sem promessa de emagrecimento, sem antes e depois de peso e sem preço de consulta como isca.",idade:"25 a 55",ex:"acompanhamento nutricional"},
-"Esteticista":{reg:"",nota:"Sem promessa de resultado e sem antes e depois que induza a erro.",idade:"25 a 55",ex:"tratamento estético"},
-"Mentora de imagem":{reg:"",nota:"Fale do que a pessoa ganha em clareza, sem prometer resultado financeiro.",idade:"25 a 55",ex:"consultoria de imagem"}};
+"Dentista":{reg:"CFO",nota:"Sem preço, promoção, sorteio, brinde ou promessa de resultado. Antes e depois só com autorização escrita do paciente.",idade:"30 a 65",ex:"implante dentário",exAnuncio:"avaliação para implante"},
+"Psicóloga":{reg:"CFP",nota:"Sem promessa de cura, sem depoimento de paciente e sem exposição de casos.",idade:"25 a 55",ex:"terapia",exAnuncio:"primeira conversa sobre terapia"},
+"Nutricionista":{reg:"CFN",nota:"Sem promessa de emagrecimento, sem antes e depois de peso e sem preço de consulta como isca.",idade:"25 a 55",ex:"acompanhamento nutricional",exAnuncio:"consulta de acompanhamento"},
+"Esteticista":{reg:"",nota:"Sem promessa de resultado e sem antes e depois que induza a erro.",idade:"25 a 55",ex:"tratamento estético",exAnuncio:"avaliação de pele"},
+"Mentora de imagem, marca pessoal e apps":{reg:"",nota:"Fale do que a pessoa ganha em clareza, sem prometer resultado financeiro.",idade:"25 a 55",ex:"consultoria de imagem",exAnuncio:"mentoria de imagem e marca pessoal"}};
 var OBJ={
 "Receber mensagens no WhatsApp":["Engajamento","Local de conversão: Mensagens, aplicativo WhatsApp"],
 "Mais visitas no perfil do Instagram":["Tráfego","Destino: Perfil do Instagram"],
@@ -39,7 +39,7 @@ var PROIB=["garantid","100%","sem dor","indolor","o melhor","a melhor","único",
 var Q=new URLSearchParams(location.search),KEY="assist_s"+(Q.get("k")?"_"+Q.get("k").replace(/[^a-z0-9]/gi,""):"");
 var passo=0,S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 if(Q.get("prof")&&PROF[Q.get("prof")]&&!S.prof)S.prof=Q.get("prof");if(Q.get("cro")&&!S.cro)S.cro=Q.get("cro");if(Q.get("cidade")&&!S.cidade)S.cidade=Q.get("cidade");
-S.obj=S.obj||Object.keys(OBJ)[0];S.prof=S.prof||"Dentista";S.cidade=S.cidade||"";S.raio=S.raio||"10";S.orc=S.orc||"15";S.dias=S.dias||"7";S.cro=S.cro||"";S.tema=S.tema||"";S.resp=S.resp||"";
+S.obj=S.obj||Object.keys(OBJ)[0];if(!PROF[S.prof])S.prof="Dentista";S.cidade=S.cidade||"";S.raio=S.raio||"10";S.orc=S.orc||"15";S.dias=S.dias||"7";S.cro=S.cro||"";S.tema=S.tema||"";S.resp=S.resp||"";
 function salvar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function opts(l,v){return l.map(function(x){return'<option'+(String(x)===String(v)?" selected":"")+'>'+esc(x)+'</option>'}).join("")}
@@ -48,7 +48,7 @@ function bar(){var h="";for(var i=0;i<N;i++)h+='<i class="'+(i<=passo?"on":"")+'
 function nav(ult){return'<div class="row">'+(passo>0?'<button class="btn sec" id="vol">Voltar</button>':"")+(ult?"":'<button class="btn" id="prox">Continuar</button>')+'</div>'}
 function desenhar(){bar();var t=document.getElementById("tela"),h="";
 if(passo===0){h='<h3>1. O que você quer?</h3><label for="a1">Objetivo do anúncio</label><select id="a1">'+opts(Object.keys(OBJ),S.obj)+'</select>'+nav()}
-else if(passo===1){h='<h3>2. Qual é a sua profissão?</h3><label for="a2">Profissão</label><select id="a2">'+opts(Object.keys(PROF),S.prof)+'</select><p class="note" id="n2"></p>'+(S.prof==="Dentista"?'<label for="a2b">Nome e CRO (vai no texto)</label><input id="a2b" value="'+esc(S.cro)+'" placeholder="Ex.: Dra. Nome, CRO/SP 000000">':"")+'<label for="a2c">Sobre o que é o anúncio?</label><input id="a2c" value="'+esc(S.tema)+'" placeholder="Ex.: avaliação para implante">'+nav()}
+else if(passo===1){h='<h3>2. Qual é a sua profissão?</h3><label for="a2">Profissão</label><select id="a2">'+opts(Object.keys(PROF),S.prof)+'</select><p class="note" id="n2"></p>'+(S.prof==="Dentista"?'<label for="a2b">Nome e CRO (vai no texto)</label><input id="a2b" value="'+esc(S.cro)+'" placeholder="Ex.: Dra. Nome, CRO/SP 000000">':"")+'<label for="a2c">Sobre o que é o anúncio?</label><input id="a2c" value="'+esc(S.tema)+'" placeholder="Ex.: '+esc(PROF[S.prof].exAnuncio||PROF[S.prof].ex)+'">'+nav()}
 else if(passo===2){h='<h3>3. Onde estão as pessoas?</h3><label for="a3">Cidade ou região</label><input id="a3" value="'+esc(S.cidade)+'" placeholder="Ex.: Santo André e região"><label for="a3b">Raio ao redor</label><select id="a3b">'+opts(["5","10","20","40"],S.raio)+'</select><p class="note">Em km. Perto da clínica costuma funcionar melhor.</p>'+nav()}
 else if(passo===3){h='<h3>4. Quanto investir?</h3><label for="a4">Por dia</label><select id="a4">'+opts(["10","15","20","30","50"],S.orc)+'</select><label for="a4b">Por quantos dias</label><select id="a4b">'+opts(["7","14","21"],S.dias)+'</select><p class="note" id="tot"></p><p class="note">Comece pequeno e deixe rodar sem mexer. A Meta precisa de uns dias para aprender.</p>'+nav()}
 else{var P=PROF[S.prof],O=OBJ[S.obj],tot=Number(S.orc)*Number(S.dias);
