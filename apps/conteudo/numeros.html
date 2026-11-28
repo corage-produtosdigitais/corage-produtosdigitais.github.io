@@ -1,18 +1,19 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus números</title>
 <style>
-:root{--bg:#F6EFE6;--card:#FFFBF5;--ink:#3E2A20;--soft:#7A6556;--mar:#7A2E3B;--gold:#C9A24B;--line:#E4D5C0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:18px;max-width:720px;margin:0 auto}
-h2{font:600 22px/1.2 Georgia,serif;color:var(--mar);margin:0 0 4px}.sub{color:var(--soft);margin:0 0 14px;font-size:16px}
-.per{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.per button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,162,75,.75);background:rgba(255,255,255,.55);color:var(--mar);font:600 15px system-ui;cursor:pointer}
-.per button.on{background:var(--mar);color:#fff;border-color:var(--mar)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.n{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+:root{--ink:#3B2530;--soft:#7D6270;--mar:#8E3B52;--rose:#D9788F;--blush:#FBEAEC;--gold:#C9A24B;--line:#F0D9DD}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#FDF3F1,#F8E4E8);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:16px}
+.card{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:24px;padding:20px;max-width:720px;margin:0 auto;box-shadow:0 10px 30px rgba(142,59,82,.10);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold),var(--rose))}
+h2{font:600 24px/1.2 Georgia,serif;color:var(--mar);margin:6px 0 4px}.sub{color:var(--soft);margin:0 0 16px;font-size:16px}
+.per{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.per button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rose);background:rgba(255,255,255,.7);color:var(--mar);font:600 15px system-ui;cursor:pointer}
+.per button.on{background:linear-gradient(135deg,var(--mar),var(--rose));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(217,120,143,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.n{background:linear-gradient(180deg,#fff,var(--blush));border:1px solid var(--line);border-radius:20px;padding:14px}
 .n b{display:block;font:600 28px/1.1 Georgia,serif;color:var(--mar)}.n span{font-size:15px;color:var(--soft)}
-.camp{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
-.camp div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.msg{margin:12px 0 0;color:var(--soft);font-size:16px}
+.camp{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.camp div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.msg{margin:14px 0 0;color:var(--soft);font-size:16px}
 </style></head><body>
 <div class="card"><h2>Meus números</h2><p class="sub">O que seus anúncios fizeram, direto da Meta.</p>
 <div class="per" id="per"><button data-p="hoje">Hoje</button><button data-p="7d" class="on">7 dias</button><button data-p="30d">30 dias</button><button data-p="mes">Este mês</button></div>
