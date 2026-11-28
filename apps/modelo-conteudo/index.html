@@ -38,7 +38,7 @@ details ul{padding-left:20px;margin:6px 0}
 </style></head><body><div class="wrap">
 <h1><small id="topo"></small><span id="h1"></span></h1>
 <p class="sub" id="sub"></p>
-<div class="tabs" id="tabs"><button data-t="ide" class="on">Ideias</button><button data-t="leg">Legenda</button><button data-t="sem">Minha semana</button><button data-t="reg">Regras</button></div>
+<div class="tabs" id="tabs"><button data-t="ide" class="on">Ideias</button><button data-t="leg">Legenda</button><button data-t="sem">Minha semana</button><button data-t="anu">Anúncios</button><button data-t="reg">Regras</button></div>
 
 <section id="ide"><div class="card"><h2>Do que vamos falar?</h2>
 <label for="trat">Assunto</label><select id="trat"></select>
@@ -58,6 +58,8 @@ details ul{padding-left:20px;margin:6px 0}
 <button class="btn sec" id="copiarFinal">Copiar texto para o Instagram</button><p class="note">Fica salvo neste aparelho.</p></div></section>
 
 <section id="sem" class="hide"><div class="card"><h2>Minha semana</h2><p class="note" style="margin-top:0">Três posts por semana bastam. Marque o que já publicou.</p><div id="wk"></div></div></section>
+
+<section id="anu" class="hide"><div id="anuBox"></div></section>
 
 <section id="reg" class="hide"><div class="card"><h2 id="regTit"></h2><p class="note" id="regNota" style="margin-top:0"></p><div id="regs"></div></div></section>
 <p class="foot">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
@@ -143,7 +145,7 @@ $("regTit").textContent=P.regsTit;$("regNota").textContent=P.regsNota;
 function S(k,v){try{if(v===undefined)return localStorage.getItem(CFG.chave+"_"+k)||"";localStorage.setItem(CFG.chave+"_"+k,v)}catch(e){return ""}}
 P.temas.forEach(function(t){var o=document.createElement("option");o.textContent=t;$("trat").appendChild(o)});
 $("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;mostrar(b.dataset.t)};
-function mostrar(t){["ide","leg","sem","reg"].forEach(function(x){$(x).classList.toggle("hide",x!==t)});[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo(0,0)}
+function mostrar(t){if(t==="anu")anuIniciar();["ide","leg","sem","anu","reg"].forEach(function(x){$(x).classList.toggle("hide",x!==t)});[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo(0,0)}
 $("verIdeias").onclick=function(){var l=P.ideias[$("trat").value]||[],h=$("ideias");h.innerHTML="";l.forEach(function(t){var d=document.createElement("div");d.className="idea";var b=document.createElement("b");b.textContent=t;var s=document.createElement("span");s.textContent=$("fmt").value;var bt=document.createElement("button");bt.textContent="Usar esta ideia";bt.onclick=function(){$("tema").value=t;mostrar("leg")};d.appendChild(b);d.appendChild(s);d.appendChild(document.createElement("br"));d.appendChild(bt);h.appendChild(d)})};
 $("montar").onclick=function(){var tema=$("tema").value.trim();if(!tema){$("tema").focus();return}
 var c="Você é social media de uma "+P.label+" no Instagram. Escreva em português do Brasil, tom acolhedor, simples e profissional, sem termos técnicos difíceis.\n\nProfissional: "+[CFG.nome,CFG.registro,CFG.clinica,CFG.cidade].filter(Boolean).join(", ")+". Áreas: "+P.areas+".\n\nTarefa: "+$("tipo").value+" sobre: "+tema+".\n\nRegras obrigatórias ("+P.conselho+"):\n- "+P.regrasCmd.join("\n- ")+"\n- Terminar com: "+P.fecho+" "+CFG.nome+(CFG.registro?", "+CFG.registro:"")+".\n- Incluir 5 hashtags, cada uma com o símbolo # na frente.\n- Entregar apenas o texto pedido, sem explicações.";
@@ -163,5 +165,14 @@ var c=$("conf");c.innerHTML="";h.forEach(function(x){var p=document.createElemen
 $("copiarFinal").onclick=function(){var t=$("resp").value;if(!t)return;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="Copiado! Agora é só colar no Instagram";var s=this;setTimeout(function(){s.textContent="Copiar texto para o Instagram"},2500)};
 var DIAS=["Terça: um post que ensina (carrossel)","Quinta: um vídeo curto falando para a câmera (Reels)","Sábado: Stories com perguntas e respostas"],ck={};try{ck=JSON.parse(S("wk")||"{}")}catch(e){}
 DIAS.forEach(function(d,i){var w=document.createElement("label");w.className="wk";var c=document.createElement("input");c.type="checkbox";c.checked=!!ck[i];c.onchange=function(){ck[i]=c.checked;S("wk",JSON.stringify(ck))};var s=document.createElement("span");s.textContent=d;w.appendChild(c);w.appendChild(s);$("wk").appendChild(w)});
+
+var anuOk=false,PA={dentista:"Dentista",psicologa:"Psicóloga",mentora:"Mentora de imagem"};
+function anuIniciar(){if(anuOk)return;anuOk=true;var b=$("anuBox"),fr=[];
+ function mk(src,min){var f=document.createElement("iframe");f.src=src;f.setAttribute("scrolling","no");f.style.cssText="width:100%;border:0;display:block;margin-bottom:14px;min-height:"+min+"px";b.appendChild(f);fr.push(f);return f}
+ if(CFG.numeros){mk("../conteudo/numeros.html"+(CFG.conta?"?conta="+encodeURIComponent(CFG.conta):""),420)}
+ else{var c=document.createElement("div");c.className="card";c.innerHTML="<h2>Meus números</h2><p class='note' style='margin-top:0'>Aqui vão aparecer o gasto, o alcance e os cliques dos seus anúncios, direto da Meta. Falta só conectar a conta de anúncios.</p>";b.appendChild(c)}
+ mk("../conteudo/assistente.html?k="+encodeURIComponent(CFG.chave)+"&prof="+encodeURIComponent(PA[CFG.profissao]||"")+"&cro="+encodeURIComponent(CFG.registro||"")+"&cidade="+encodeURIComponent((CFG.cidade||"").replace(/ \(.*\)/,"")),520);
+ function fit(){fr.forEach(function(f){try{var d=f.contentDocument;if(d&&d.body)f.style.height=Math.max(200,d.documentElement.scrollHeight)+"px"}catch(e){}})}
+ fr.forEach(function(f){f.addEventListener("load",function(){fit();setInterval(fit,700)})})}
 P.regs.forEach(function(r){var d=document.createElement("details");var s=document.createElement("summary");s.textContent=r[0];var v=document.createElement("div");v.innerHTML=r[1].split("{{REG}}").join(CFG.registro);d.appendChild(s);d.appendChild(v);d.addEventListener("toggle",function(){if(d.open)[].forEach.call($("regs").children,function(o){if(o!==d)o.open=false})});$("regs").appendChild(d)});
 </script></body></html>

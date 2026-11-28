@@ -36,9 +36,11 @@ var OBJ={
 "Mais visitas no perfil do Instagram":["Tráfego","Destino: Perfil do Instagram"],
 "Mais gente conhecendo a marca":["Reconhecimento","Deixe o padrão e escolha só alcance"]};
 var PROIB=["garantid","100%","sem dor","indolor","o melhor","a melhor","único","milagr","grátis","gratuit","promoção","promocao","desconto","sorteio","brinde","parcel","r$","a partir de","imperdível","imperdivel","cura"];
-var passo=0,S={};try{S=JSON.parse(localStorage.getItem("assist_s")||"{}")}catch(e){}
+var Q=new URLSearchParams(location.search),KEY="assist_s"+(Q.get("k")?"_"+Q.get("k").replace(/[^a-z0-9]/gi,""):"");
+var passo=0,S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+if(Q.get("prof")&&PROF[Q.get("prof")]&&!S.prof)S.prof=Q.get("prof");if(Q.get("cro")&&!S.cro)S.cro=Q.get("cro");if(Q.get("cidade")&&!S.cidade)S.cidade=Q.get("cidade");
 S.obj=S.obj||Object.keys(OBJ)[0];S.prof=S.prof||"Dentista";S.cidade=S.cidade||"";S.raio=S.raio||"10";S.orc=S.orc||"15";S.dias=S.dias||"7";S.cro=S.cro||"";S.tema=S.tema||"";S.resp=S.resp||"";
-function salvar(){try{localStorage.setItem("assist_s",JSON.stringify(S))}catch(e){}}
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function opts(l,v){return l.map(function(x){return'<option'+(String(x)===String(v)?" selected":"")+'>'+esc(x)+'</option>'}).join("")}
 var N=5;
