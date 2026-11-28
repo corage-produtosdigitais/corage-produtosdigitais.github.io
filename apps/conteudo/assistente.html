@@ -16,7 +16,7 @@ select option{color:#000}textarea{min-height:130px}
 .btn.sec{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--ink);flex:0 0 100px}
 .ficha{border:1px solid var(--line);border-radius:16px;padding:6px 14px;background:rgba(255,255,255,.04)}
 .ficha div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.ficha div:last-child{border:0}
-.ficha span{color:var(--soft)}.ficha b{text-align:right;color:var(--gold);font-family:ui-monospace,Menlo,monospace;font-size:16px}
+.ficha input,.ficha select{width:56%;padding:8px 10px;font-size:16px;border-radius:10px}.ficha .two{display:flex;gap:6px;width:56%}.ficha .two input{width:50%}.ficha span{color:var(--soft)}.ficha b{text-align:right;color:var(--gold);font-family:ui-monospace,Menlo,monospace;font-size:16px}
 ol{padding-left:22px;margin:8px 0}li{margin:7px 0}
 .note{color:var(--soft);font-size:15px;margin-top:10px}.bad{color:#FF8A7A}.ok{color:#6BE3A8}
 .chk p{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:16px}
@@ -46,25 +46,47 @@ function opts(l,v){return l.map(function(x){return'<option'+(String(x)===String(
 var N=5;
 function bar(){var h="";for(var i=0;i<N;i++)h+='<i class="'+(i<=passo?"on":"")+'"></i>';document.getElementById("bar").innerHTML=h}
 function nav(ult){return'<div class="row">'+(passo>0?'<button class="btn sec" id="vol">Voltar</button>':"")+(ult?"":'<button class="btn" id="prox">Continuar</button>')+'</div>'}
+function ini(){var m=(PROF[S.prof].idade||"30 a 65").match(/(\d+)\D+(\d+)/);if(!S.idMin)S.idMin=m?m[1]:"30";if(!S.idMax)S.idMax=m?m[2]:"65";if(!S.genero)S.genero="Todos";if(S.interesses===undefined)S.interesses=""}
+function clamp(v){v=parseInt(v,10);if(isNaN(v))v=30;return Math.max(18,Math.min(65,v))}
+function pas(){var o=OBJ[S.obj],el=document.getElementById("pas");if(!el)return;var tot=document.getElementById("tot");if(tot)tot.textContent="R$ "+(Number(S.orc)*Number(S.dias));
+ el.innerHTML="";[["Abra o Gerenciador e toque em <b>Criar</b>."],["Objetivo: <b>"+esc(o[0])+"</b>. "+esc(o[1])+"."],["Orçamento: <b>R$ "+esc(S.orc)+" por dia</b>, por <b>"+esc(S.dias)+" dias</b>."],["Local: <b>"+esc(S.cidade||"sua cidade")+"</b>, raio de <b>"+esc(S.raio)+" km</b>. Idade <b>"+esc(S.idMin)+" a "+esc(S.idMax)+"</b>. Gênero: <b>"+esc(S.genero)+"</b>."+(S.interesses?" Interesses: <b>"+esc(S.interesses)+"</b>.":" Sem interesses: deixe a Meta encontrar.")],["Cole o texto conferido e escolha a imagem ou o vídeo."],["Deixe <b>pausado</b>, revise tudo e só então ative."]].forEach(function(x){var li=document.createElement("li");li.innerHTML=x[0];el.appendChild(li)})}
+function copiarAbrir(c){var go=function(){window.open("https://gemini.google.com/app","_blank")};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(go,go)}else go()}
 function desenhar(){bar();var t=document.getElementById("tela"),h="";
 if(passo===0){h='<h3>1. O que você quer?</h3><label for="a1">Objetivo do anúncio</label><select id="a1">'+opts(Object.keys(OBJ),S.obj)+'</select>'+nav()}
 else if(passo===1){h='<h3>2. Qual é a sua profissão?</h3><label for="a2">Profissão</label><select id="a2">'+opts(Object.keys(PROF),S.prof)+'</select><p class="note" id="n2"></p>'+(S.prof==="Dentista"?'<label for="a2b">Nome e CRO (vai no texto)</label><input id="a2b" value="'+esc(S.cro)+'" placeholder="Ex.: Dra. Nome, CRO/SP 000000">':"")+'<label for="a2c">Sobre o que é o anúncio?</label><input id="a2c" value="'+esc(S.tema)+'" placeholder="Ex.: '+esc(PROF[S.prof].exAnuncio||PROF[S.prof].ex)+'">'+nav()}
 else if(passo===2){h='<h3>3. Onde estão as pessoas?</h3><label for="a3">Cidade ou região</label><input id="a3" value="'+esc(S.cidade)+'" placeholder="Ex.: Santo André e região"><label for="a3b">Raio ao redor</label><select id="a3b">'+opts(["5","10","20","40"],S.raio)+'</select><p class="note">Em km. Perto da clínica costuma funcionar melhor.</p>'+nav()}
 else if(passo===3){h='<h3>4. Quanto investir?</h3><label for="a4">Por dia</label><select id="a4">'+opts(["10","15","20","30","50"],S.orc)+'</select><label for="a4b">Por quantos dias</label><select id="a4b">'+opts(["7","14","21"],S.dias)+'</select><p class="note" id="tot"></p><p class="note">Comece pequeno e deixe rodar sem mexer. A Meta precisa de uns dias para aprender.</p>'+nav()}
-else{var P=PROF[S.prof],O=OBJ[S.obj],tot=Number(S.orc)*Number(S.dias);
-h='<h3>Ficha da campanha</h3><div class="ficha"><div><span>Objetivo</span><b>'+esc(O[0])+'</b></div><div><span>Onde</span><b>'+esc(S.cidade||"defina a cidade")+' +'+esc(S.raio)+' km</b></div><div><span>Idade (ponto de partida)</span><b>'+P.idade+' anos</b></div><div><span>Gênero e interesses</span><b>Todos, sem filtro</b></div><div><span>Orçamento</span><b>R$ '+S.orc+'/dia · '+S.dias+' dias</b></div><div><span>Total</span><b>R$ '+tot+'</b></div></div>'+
-'<p class="note">Público amplo é o início mais simples: deixe a Meta encontrar quem responde melhor. Depois dos primeiros dias, os números aqui em cima mostram o que ajustar.</p>'+
+else{var P=PROF[S.prof],O=OBJ[S.obj];ini();
+h='<h3>Ficha da campanha</h3><p class="note" style="margin-top:0">Tudo aqui pode ser editado.</p><div class="ficha"><div><span>Objetivo</span><b>'+esc(O[0])+'</b></div>'+
+'<div><span>Cidade</span><input id="f1" value="'+esc(S.cidade)+'" placeholder="Ex.: Santo André"></div>'+
+'<div><span>Raio (km)</span><select id="f2">'+opts(["5","10","20","40"],S.raio)+'</select></div>'+
+'<div><span>Idade</span><div class="two"><input id="f3" type="number" min="18" max="65" value="'+S.idMin+'"><input id="f4" type="number" min="18" max="65" value="'+S.idMax+'"></div></div>'+
+'<div><span>Gênero</span><select id="f5">'+opts(["Todos","Mulheres","Homens"],S.genero)+'</select></div>'+
+'<div><span>Interesses</span><input id="f6" value="'+esc(S.interesses)+'" placeholder="Opcional"></div>'+
+'<div><span>Por dia (R$)</span><select id="f7">'+opts(["10","15","20","30","50"],S.orc)+'</select></div>'+
+'<div><span>Dias</span><select id="f8">'+opts(["7","14","21"],S.dias)+'</select></div>'+
+'<div><span>Total</span><b id="tot"></b></div></div>'+
+'<h3>Melhor público (com ajuda do Gemini)</h3><p class="note" style="margin-top:0">Peça uma sugestão de idade, gênero e interesses e aplique na ficha. Você pode mudar depois.</p><button class="btn" id="sugCmd" style="width:100%;flex:none">1. Copiar comando e abrir o Gemini</button><label for="sug">2. Cole aqui a resposta</label><textarea id="sug" style="min-height:100px"></textarea><button class="btn" id="sugAplicar" style="width:100%;flex:none;margin-top:10px">3. Aplicar na ficha</button><p class="note" id="sugMsg"></p>'+
 '<h3>Texto do anúncio</h3><button class="btn" id="cmd" style="width:100%;flex:none">1. Copiar comando e abrir o Gemini</button><label for="resp">2. Cole aqui a resposta</label><textarea id="resp"></textarea><button class="btn" id="conf" style="width:100%;flex:none;margin-top:10px">3. Conferir as regras</button><div class="chk" id="cf"></div>'+
-'<h3>Criar no Gerenciador de Anúncios</h3><ol><li>Abra o Gerenciador e toque em <b>Criar</b>.</li><li>Objetivo: <b>'+esc(O[0])+'</b>. '+esc(O[1])+'.</li><li>Orçamento: <b>R$ '+S.orc+' por dia</b>, por <b>'+S.dias+' dias</b>.</li><li>Local: <b>'+esc(S.cidade||"sua cidade")+'</b>, raio de <b>'+esc(S.raio)+' km</b>. Idade '+P.idade+'.</li><li>Cole o texto conferido e escolha a imagem ou o vídeo.</li><li>Deixe <b>pausado</b>, revise tudo e só então ative.</li></ol><p class="note">Os nomes dos botões da Meta mudam de vez em quando. Se algo estiver diferente, siga o objetivo e o orçamento acima.</p><p class="note"><b>Regra da sua área:</b> '+esc(P.nota)+' Em dúvida, confirme com o conselho da profissão.</p><div class="row"><button class="btn sec" id="vol">Voltar</button></div>'}
+'<h3>Criar no Gerenciador de Anúncios</h3><ol id="pas"></ol><p class="note">Os nomes dos botões da Meta mudam de vez em quando. Se algo estiver diferente, siga o objetivo e o orçamento acima.</p><p class="note"><b>Regra da sua área:</b> '+esc(P.nota)+' Em dúvida, confirme com o conselho da profissão.</p><div class="row"><button class="btn sec" id="vol">Voltar</button></div>'}
 t.innerHTML=h;ligar()}
 function ligar(){var $=function(i){return document.getElementById(i)};
 if($("vol"))$("vol").onclick=function(){passo--;desenhar()};
 if($("prox"))$("prox").onclick=function(){
  if(passo===0)S.obj=$("a1").value;
- if(passo===1){S.prof=$("a2").value;S.tema=$("a2c").value;if($("a2b"))S.cro=$("a2b").value}
+ if(passo===1){if($("a2").value!==S.prof){delete S.idMin;delete S.idMax}S.prof=$("a2").value;S.tema=$("a2c").value;if($("a2b"))S.cro=$("a2b").value}
  if(passo===2){S.cidade=$("a3").value.trim();S.raio=$("a3b").value}
  if(passo===3){S.orc=$("a4").value;S.dias=$("a4b").value}
  salvar();passo++;desenhar()};
+if($("f1")){var up=function(){S.cidade=$("f1").value.trim();S.raio=$("f2").value;S.idMin=String(clamp($("f3").value));S.idMax=String(clamp($("f4").value));if(Number(S.idMin)>Number(S.idMax))S.idMax=S.idMin;S.genero=$("f5").value;S.interesses=$("f6").value.trim();S.orc=$("f7").value;S.dias=$("f8").value;salvar();pas()};
+ ["f1","f2","f3","f4","f5","f6","f7","f8"].forEach(function(i){$(i).addEventListener("input",up);$(i).addEventListener("change",up)});pas()}
+if($("sugCmd"))$("sugCmd").onclick=function(){var P=PROF[S.prof];copiarAbrir("Você é especialista em anúncios no Instagram e Facebook (Meta Ads).\n\nProfissional: "+S.prof+". Assunto do anúncio: "+(S.tema||P.ex)+". Objetivo: "+S.obj+". Local: "+(S.cidade||"minha cidade")+", raio de "+S.raio+" km.\n\nSugira o público inicial com mais chance de responder. Responda SOMENTE neste formato, sem mais nada:\nIDADE: 30-60\nGENERO: Todos\nINTERESSES: interesse 1, interesse 2, interesse 3\nMOTIVO: uma frase simples.\n\nRegras: GENERO deve ser Todos, Mulheres ou Homens. Prefira faixas de idade amplas (entre 18 e 65). No máximo 5 interesses, genéricos. Não segmentar por saúde, condição pessoal, religião, raça ou orientação.")};
+if($("sugAplicar"))$("sugAplicar").onclick=function(){var t=$("sug").value,m=$("sugMsg"),a=t.match(/IDADE:\s*(\d{2})\s*(?:-|–|a|até)\s*(\d{2})/i),g=t.match(/G[ÊE]NERO:\s*(Todos|Mulheres|Homens)/i),i=t.match(/INTERESSES:\s*(.+)/i),r=t.match(/MOTIVO:\s*(.+)/i);
+ if(!a&&!g&&!i){m.className="note bad";m.textContent="Não entendi a resposta. Peça ao Gemini para seguir o formato pedido.";return}
+ if(a){S.idMin=String(clamp(a[1]));S.idMax=String(clamp(a[2]));if(Number(S.idMin)>Number(S.idMax))S.idMax=S.idMin}
+ if(g)S.genero=g[1][0].toUpperCase()+g[1].slice(1).toLowerCase();
+ if(i)S.interesses=i[1].trim().replace(/\*+/g,"").slice(0,120);
+ salvar();desenhar();var mm=document.getElementById("sugMsg");mm.className="note ok";mm.textContent="Aplicado na ficha."+(r?" Motivo: "+r[1].replace(/\*+/g,""):"")}
 if($("a2")){var n=function(){$("n2").textContent="Regra: "+PROF[$("a2").value].nota};n();$("a2").onchange=function(){S.prof=this.value;salvar();desenhar()}}
 if($("a4")){var f=function(){$("tot").textContent="Total: R$ "+(Number($("a4").value)*Number($("a4b").value))};f();$("a4").onchange=f;$("a4b").onchange=f}
 if($("resp")){$("resp").value=S.resp;$("resp").oninput=function(){S.resp=this.value;salvar()}}
