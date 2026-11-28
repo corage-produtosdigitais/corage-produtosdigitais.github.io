@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus números</title>
+<style>
+:root{--bg:#F6EFE6;--card:#FFFBF5;--ink:#3E2A20;--soft:#7A6556;--mar:#7A2E3B;--gold:#C9A24B;--line:#E4D5C0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:18px;max-width:720px;margin:0 auto}
+h2{font:600 22px/1.2 Georgia,serif;color:var(--mar);margin:0 0 4px}.sub{color:var(--soft);margin:0 0 14px;font-size:16px}
+.per{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.per button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(201,162,75,.75);background:rgba(255,255,255,.55);color:var(--mar);font:600 15px system-ui;cursor:pointer}
+.per button.on{background:var(--mar);color:#fff;border-color:var(--mar)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.n{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.n b{display:block;font:600 28px/1.1 Georgia,serif;color:var(--mar)}.n span{font-size:15px;color:var(--soft)}
+.camp{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.camp div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.msg{margin:12px 0 0;color:var(--soft);font-size:16px}
+</style></head><body>
+<div class="card"><h2>Meus números</h2><p class="sub">O que seus anúncios fizeram, direto da Meta.</p>
+<div class="per" id="per"><button data-p="hoje">Hoje</button><button data-p="7d" class="on">7 dias</button><button data-p="30d">30 dias</button><button data-p="mes">Este mês</button></div>
+<div class="grid"><div class="n"><b id="g">–</b><span>Gasto</span></div><div class="n"><b id="a">–</b><span>Pessoas alcançadas</span></div><div class="n"><b id="i">–</b><span>Vezes que apareceu</span></div><div class="n"><b id="c">–</b><span>Cliques</span></div></div>
+<div class="camp" id="camp" hidden></div><p class="msg" id="msg">Carregando…</p></div>
+<script>
+var API="https://corage-anuncios-api.netlify.app/api/insights";
+function f(n){return Number(n).toLocaleString("pt-BR")}
+function load(p){
+ var m=document.getElementById("msg"),cp=document.getElementById("camp");m.textContent="Carregando…";cp.hidden=true;
+ fetch(API+"?periodo="+p).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(function(j){
+  document.getElementById("g").textContent="R$ "+Number(j.total.gasto).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById("a").textContent=f(j.total.alcance);
+  document.getElementById("i").textContent=f(j.total.impressoes);
+  document.getElementById("c").textContent=f(j.total.cliques);
+  if(j.campanhas.length){cp.hidden=false;cp.innerHTML=j.campanhas.map(function(c){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=c.nome;b.textContent="R$ "+c.gasto.toFixed(2).replace(".",",");d.appendChild(a);d.appendChild(b);return d.outerHTML}).join("");m.textContent=""}
+  else m.textContent="Ainda sem anúncios nesse período. Quando você publicar o primeiro, os números aparecem aqui.";
+ }).catch(function(){m.textContent="Não consegui buscar os números agora. Tente de novo em instantes."});
+}
+document.getElementById("per").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");load(b.dataset.p)};
+load("7d");
+</script></body></html>
