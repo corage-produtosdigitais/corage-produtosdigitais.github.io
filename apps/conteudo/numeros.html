@@ -32,11 +32,11 @@ h2{font:600 26px/1.2 Georgia,serif;margin:8px 0 4px;color:#fff;text-shadow:0 0 1
 <div class="grid"><div class="n"><b id="g">–</b><span>Gasto</span></div><div class="n"><b id="a">–</b><span>Pessoas alcançadas</span></div><div class="n"><b id="i">–</b><span>Vezes que apareceu</span></div><div class="n"><b id="c">–</b><span>Cliques</span></div></div>
 <div class="camp" id="camp" hidden></div><p class="msg" id="msg">Carregando…</p></div>
 <script>
-var API="https://corage-anuncios-api.netlify.app/api/insights";
+var API="https://corage-anuncios-api.netlify.app/api/insights";var CONTA="";try{var q=new URLSearchParams(location.search).get("conta");if(q&&/^act_\d+$/.test(q))CONTA="&conta="+q}catch(e){}
 function f(n){return Number(n).toLocaleString("pt-BR")}
 function load(p){
  var m=document.getElementById("msg"),cp=document.getElementById("camp");m.textContent="Carregando…";cp.hidden=true;
- fetch(API+"?periodo="+p).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(function(j){
+ fetch(API+"?periodo="+p+CONTA).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})}).then(function(j){
   document.getElementById("g").textContent="R$ "+Number(j.total.gasto).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
   document.getElementById("a").textContent=f(j.total.alcance);
   document.getElementById("i").textContent=f(j.total.impressoes);
