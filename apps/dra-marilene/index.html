@@ -3,29 +3,28 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dra. Marilene">
 <style>
-:root{--bg:#FBF1EC;--card:#FFFDFB;--ink:#4A2B1A;--soft:#7B6355;--brown:#6B3F26;--peach:#EE8B72;--peach2:#F7B8A5;--sage:#8FBFAE;--sage2:#E3F0EB;--line:#EBD6CC}
+:root{--bg:#FBF1EC;--card:#FFFDFB;--ink:#4A2B1A;--soft:#7B6355;--brown:#6B3F26;--peach:#EE8B72;--peach-d:#E37A62;--peach2:#F7B8A5;--sage:#8FBFAE;--sage2:#E3F0EB;--line:#EBD6CC}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:linear-gradient(170deg,#FDF4EF,#F6E3DA);color:var(--ink);font:18px/1.55 system-ui,-apple-system,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top) + 16px) 16px 40px}
 .wrap{max-width:640px;margin:0 auto}
 h1{font:italic 600 30px/1.15 Georgia,serif;color:var(--brown);margin:0}
-h1 small{display:block;font:600 13px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-style:normal;margin-bottom:6px;filter:brightness(.8)}
+h1 small{display:block;font:600 13px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);opacity:.75;font-style:normal;margin-bottom:6px}
 .sub{color:var(--soft);margin:6px 0 16px;font-size:17px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
 .tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.65);color:var(--brown);font:600 16px system-ui}
-.tabs button.on{background:linear-gradient(135deg,var(--peach),#E37A62);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(238,139,114,.4)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;position:relative;box-shadow:0 8px 22px rgba(107,63,38,.07)}
+.tabs button.on{background:linear-gradient(135deg,var(--peach),var(--peach-d));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.06)}
 .card:before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--peach),var(--sage))}
 h2{font:italic 600 23px/1.2 Georgia,serif;color:var(--brown);margin:4px 0 10px}
 label{display:block;font-weight:600;margin:12px 0 6px}
 select,textarea,input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 textarea{min-height:140px;resize:vertical}
-.btn{display:block;width:100%;min-height:52px;margin-top:14px;border-radius:999px;border:0;font:600 17px system-ui;color:#fff;background:linear-gradient(135deg,var(--peach),#E37A62);box-shadow:0 6px 16px rgba(238,139,114,.35)}
+.btn{display:block;width:100%;min-height:52px;margin-top:14px;border-radius:999px;border:0;font:600 17px system-ui;color:#fff;background:linear-gradient(135deg,var(--peach),var(--peach-d));box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .btn.sec{background:rgba(255,255,255,.8);color:var(--brown);border:1px solid var(--peach2);box-shadow:none}
 .idea{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;background:linear-gradient(180deg,#fff,var(--sage2))}
 .idea b{display:block;font-size:18px;margin-bottom:4px;color:var(--brown)}.idea span{color:var(--soft);font-size:16px}
 .idea button{margin-top:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--peach);background:#fff;color:var(--brown);font:600 15px system-ui}
-.hide{display:none}
-.ok{color:#2F7A5E}.bad{color:#B3402A}
+.hide{display:none}.ok{color:#2F7A5E}.bad{color:#B3402A}
 .chk p{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:16px}
 details{border:1px solid var(--line);border-radius:16px;margin-top:10px;background:#fff}
 summary{padding:14px 16px;font-weight:600;font-size:17px;color:var(--brown);cursor:pointer;list-style:none}
@@ -37,18 +36,18 @@ details ul{padding-left:20px;margin:6px 0}
 .wk input{width:26px;height:26px;margin-top:2px;flex:none}
 .foot{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
 </style></head><body><div class="wrap">
-<h1><small>Clínica Oliviere · CRO/SP 114543</small>Conteúdo da Dra. Marilene</h1>
-<p class="sub">Ideias, legendas e a conferência das regras do CFO, em poucos toques.</p>
+<h1><small id="topo"></small><span id="h1"></span></h1>
+<p class="sub" id="sub"></p>
 <div class="tabs" id="tabs"><button data-t="ide" class="on">Ideias</button><button data-t="leg">Legenda</button><button data-t="sem">Minha semana</button><button data-t="reg">Regras</button></div>
 
 <section id="ide"><div class="card"><h2>Do que vamos falar?</h2>
-<label for="trat">Tratamento</label><select id="trat"></select>
+<label for="trat">Assunto</label><select id="trat"></select>
 <label for="fmt">Formato</label><select id="fmt"><option>Reels</option><option>Carrossel</option><option>Stories</option></select>
 <button class="btn" id="verIdeias">Ver ideias</button><div id="ideias"></div></div></section>
 
 <section id="leg" class="hide"><div class="card"><h2>Geradora de legenda</h2>
 <p class="note" style="margin-top:0">Passo 1: escreva o tema. Passo 2: toque em montar o comando. Passo 3: cole no Gemini. Passo 4: cole a resposta aqui.</p>
-<label for="tema">Tema do post</label><input id="tema" placeholder="Ex.: clareamento x faceta">
+<label for="tema">Tema do post</label><input id="tema" placeholder="Ex.: o que esperar da primeira consulta">
 <label for="tipo">Para qual formato?</label><select id="tipo"><option>Legenda de Reels</option><option>Legenda de foto</option><option>Texto de carrossel (slide a slide)</option></select>
 <button class="btn" id="montar">1. Montar o comando</button>
 <div id="cmdBox" class="hide"><label>Comando pronto</label><textarea id="cmd" readonly></textarea>
@@ -60,48 +59,87 @@ details ul{padding-left:20px;margin:6px 0}
 
 <section id="sem" class="hide"><div class="card"><h2>Minha semana</h2><p class="note" style="margin-top:0">Três posts por semana bastam. Marque o que já publicou.</p><div id="wk"></div></div></section>
 
-<section id="reg" class="hide"><div class="card"><h2>Regras do CFO</h2><p class="note" style="margin-top:0">Resumo das Resoluções CFO-118/2012 e 196/2019. Regras podem mudar: em dúvida, confirme com o CRO-SP.</p><div id="regs"></div></div></section>
+<section id="reg" class="hide"><div class="card"><h2 id="regTit"></h2><p class="note" id="regNota" style="margin-top:0"></p><div id="regs"></div></div></section>
 <p class="foot">Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</p>
 </div>
 <script>
-var TR=["Implante dentário","Carga imediata","Clareamento dental","Reabilitação oral","Estética do sorriso","Coroa sobre implante","Cuidados em casa"];
-var ID={
-"Implante dentário":["Implante dói? O que acontece na cirurgia, passo a passo","3 sinais de que você pode precisar de um implante","Implante x prótese: qual a diferença?","Quanto tempo leva da cirurgia ao dente definitivo?"],
-"Carga imediata":["O que é carga imediata e para quem ela é indicada","Dente fixo no mesmo dia: quando é possível e quando não é","Mitos sobre carga imediata","Cuidados nos primeiros dias depois da cirurgia"],
-"Clareamento dental":["Clareamento x faceta: qual é a diferença?","Quem não deve clarear os dentes","Por que os dentes escurecem com o tempo","Clareamento sensível? Como a avaliação ajuda"],
-"Reabilitação oral":["O que é reabilitação oral, em linguagem simples","Perdi vários dentes: quais são os caminhos?","Mastigar bem muda a sua saúde","Como é feito o planejamento do seu caso"],
-"Estética do sorriso":["O que dá harmonia ao sorriso","Lente de contato dental: perguntas que as pessoas fazem","Gengiva e sorriso: o que avaliamos","Sorriso natural não é sorriso igual ao do vizinho"],
-"Coroa sobre implante":["Coroa pós-implante: o que é e para que serve","Como cuidar da coroa sobre o implante","Quando trocar uma coroa","Por que o acompanhamento depois importa"],
-"Cuidados em casa":["Escovação: 3 erros comuns","Fio dental, jato ou escova interdental?","Quando procurar o dentista sem esperar doer","Como cuidar do implante em casa"]};
-var REG=[
-["Antes e depois","<ul><li>A Res. 196/2019 permite mostrar <b>diagnóstico e resultado final</b>.</li><li>Só com <b>autorização escrita</b> do paciente.</li><li>Imagens <b>durante</b> o tratamento são proibidas.</li><li>Sempre diga que o resultado varia de pessoa para pessoa.</li></ul>"],
-["Preço, promoção e brinde","<ul><li>O Código de Ética proíbe divulgar <b>preços, parcelamento, promoções, sorteios e serviço grátis</b>.</li><li>Há discussão recente sobre isso (CADE), então confirme a regra atual com o CRO-SP antes de mudar.</li></ul>"],
-["Promessas","<ul><li>Nada de “garantido”, “100%”, “sem dor”, “o melhor”, “o único”.</li><li>Fale de <b>informação e cuidado</b>, não de vender.</li></ul>"],
-["Imagem do paciente","<ul><li>Peça autorização escrita para usar foto ou vídeo.</li><li>Cuidado com dados que identifiquem a pessoa (LGPD).</li></ul>"],
-["O que sempre colocar","<ul><li>Nome da Dra. e <b>CRO/SP 114543</b>.</li><li>Só divulgue especialidades que ela tenha registro no CRO.</li><li>Convite simples para avaliação: “Agende sua avaliação”.</li></ul>"]];
-var PROIB=["garantid","100%","sem dor","indolor","o melhor","a melhor","único","milagr","grátis","gratuit","promoção","promocao","desconto","sorteio","brinde","parcel","r$","a partir de","imperdível","imperdivel","resultado garantido"];
-var $=function(i){return document.getElementById(i)};
-function S(k,v){try{if(v===undefined)return localStorage.getItem("mari_"+k)||"";localStorage.setItem("mari_"+k,v)}catch(e){return ""}}
-TR.forEach(function(t){var o=document.createElement("option");o.textContent=t;$("trat").appendChild(o)});
+/*CFG_INICIO*/
+var CFG={"profissao": "dentista", "titulo": "Conteúdo da Dra. Marilene", "topo": "Clínica Oliviere · CRO/SP 114543", "chave": "mari", "nome": "Dra. Marilene Oliveira", "registro": "CRO/SP 114543", "registroNum": "114543", "clinica": "Clínica Oliviere", "cidade": "Santo André (SP)", "curto": "Dra. Marilene", "inicial": "M", "cores": {"peach": "#EE8B72", "peachD": "#E37A62", "sage": "#8FBFAE", "brown": "#6B3F26", "bg": "#FBF1EC"}};
+/*CFG_FIM*/
+var PROFS={
+dentista:{
+ conselho:"CFO",label:"dentista",areas:"implante dentário, carga imediata, clareamento dental, reabilitação oral e estética",
+ temas:["Implante dentário","Carga imediata","Clareamento dental","Reabilitação oral","Estética do sorriso","Coroa sobre implante","Cuidados em casa"],
+ ideias:{
+ "Implante dentário":["Implante dói? O que acontece na cirurgia, passo a passo","3 sinais de que você pode precisar de um implante","Implante x prótese: qual a diferença?","Quanto tempo leva da cirurgia ao dente definitivo?"],
+ "Carga imediata":["O que é carga imediata e para quem ela é indicada","Dente fixo no mesmo dia: quando é possível e quando não é","Mitos sobre carga imediata","Cuidados nos primeiros dias depois da cirurgia"],
+ "Clareamento dental":["Clareamento x faceta: qual é a diferença?","Quem não deve clarear os dentes","Por que os dentes escurecem com o tempo","Clareamento sensível? Como a avaliação ajuda"],
+ "Reabilitação oral":["O que é reabilitação oral, em linguagem simples","Perdi vários dentes: quais são os caminhos?","Mastigar bem muda a sua saúde","Como é feito o planejamento do seu caso"],
+ "Estética do sorriso":["O que dá harmonia ao sorriso","Lente de contato dental: perguntas que as pessoas fazem","Gengiva e sorriso: o que avaliamos","Sorriso natural não é sorriso igual ao do vizinho"],
+ "Coroa sobre implante":["Coroa pós-implante: o que é e para que serve","Como cuidar da coroa sobre o implante","Quando trocar uma coroa","Por que o acompanhamento depois importa"],
+ "Cuidados em casa":["Escovação: 3 erros comuns","Fio dental, jato ou escova interdental?","Quando procurar o dentista sem esperar doer","Como cuidar do implante em casa"]},
+ regsTit:"Regras do CFO",regsNota:"Resumo das Resoluções CFO-118/2012 e 196/2019. Regras podem mudar: em dúvida, confirme com o CRO.",
+ regs:[
+ ["Antes e depois","<ul><li>A Res. 196/2019 permite mostrar <b>diagnóstico e resultado final</b>.</li><li>Só com <b>autorização escrita</b> do paciente.</li><li>Imagens <b>durante</b> o tratamento são proibidas.</li><li>Sempre diga que o resultado varia de pessoa para pessoa.</li></ul>"],
+ ["Preço, promoção e brinde","<ul><li>O Código de Ética proíbe divulgar <b>preços, parcelamento, promoções, sorteios e serviço grátis</b>.</li><li>Há discussão recente sobre isso (CADE), então confirme a regra atual com o CRO antes de mudar.</li></ul>"],
+ ["Promessas","<ul><li>Nada de “garantido”, “100%”, “sem dor”, “o melhor”, “o único”.</li><li>Fale de <b>informação e cuidado</b>, não de vender.</li></ul>"],
+ ["Imagem do paciente","<ul><li>Peça autorização escrita para usar foto ou vídeo.</li><li>Cuidado com dados que identifiquem a pessoa (LGPD).</li></ul>"],
+ ["O que sempre colocar","<ul><li>Nome e <b>{{REG}}</b>.</li><li>Só divulgue especialidades que tenha registro no conselho.</li><li>Convite simples: “Agende sua avaliação”.</li></ul>"]],
+ proib:["garantid","100%","sem dor","indolor","o melhor","a melhor","único","milagr","grátis","gratuit","promoção","promocao","desconto","sorteio","brinde","parcel","r$","a partir de","imperdível","imperdivel"],
+ proibPalavra:[],
+ regrasCmd:["Não prometer resultado nem usar \"garantido\", \"100%\", \"sem dor\", \"o melhor\", \"o único\".","Não falar de preço, desconto, parcelamento, promoção, sorteio ou brinde.","Texto informativo e educativo, sem pressão de venda.","Dizer que cada caso é avaliado individualmente."],
+ fecho:"Agende sua avaliação.",convite:/avalia/i,convMsg:"Falta o convite para a avaliação"},
+psicologa:{
+ conselho:"CFP",label:"psicóloga",areas:"atendimento psicológico",
+ temas:["Ansiedade e estresse","Autoconhecimento","Relacionamentos e família","Adolescentes e pais","Luto e perdas","Primeira sessão","Autocuidado e rotina"],
+ ideias:{
+ "Ansiedade e estresse":["Ansiedade todo mundo sente: quando vale buscar ajuda","3 sinais de que a rotina está pesada demais","Respirar ajuda? O que a psicologia diz, em linguagem simples","Estresse x ansiedade: qual a diferença?"],
+ "Autoconhecimento":["Autoconhecimento não é se cobrar mais","Perguntas para se conhecer melhor hoje","Por que repetimos os mesmos padrões?","O que acontece quando a gente se escuta"],
+ "Relacionamentos e família":["Como conversar sem brigar: 3 ideias","Limites também são cuidado","Família difícil: o que dá para fazer","Por que é tão difícil dizer não?"],
+ "Adolescentes e pais":["Como saber se o adolescente precisa de apoio","Conversar com adolescente sem virar briga","O que é normal e o que merece atenção na adolescência","Como os pais podem cuidar de si também"],
+ "Luto e perdas":["Luto não tem prazo","O que dizer (e o que evitar) para quem está de luto","Perdas que ninguém vê: quando é luto também","Como se cuidar em datas difíceis"],
+ "Primeira sessão":["O que acontece na primeira sessão de terapia","Terapia online funciona? Como é na prática","Mitos sobre terapia","Como escolher uma psicóloga: o que observar"],
+ "Autocuidado e rotina":["Pequenas pausas que ajudam no dia","Sono e saúde mental: o que a gente sabe","Como organizar a semana sem se esgotar","Autocuidado não é luxo"]},
+ regsTit:"Regras do CFP",regsNota:"Resumo do Código de Ética do Psicólogo e da Nota Técnica CFP 01/2022. Regras podem mudar: em dúvida, confirme com o CRP.",
+ regs:[
+ ["Identificação","<ul><li>Coloque <b>nome completo</b>, a palavra <b>psicóloga</b> e o <b>{{REG}}</b> nas páginas profissionais.</li><li>Cite só títulos e qualificações que você tem.</li></ul>"],
+ ["Promessas e sensacionalismo","<ul><li>Nada de prometer resultado, cura ou prazo (\"em 5 sessões\").</li><li>Evite linguagem de impacto exagerado.</li></ul>"],
+ ["Preço e ofertas","<ul><li>Não use preço, desconto ou promoção como propaganda.</li><li>Informações práticas (como agendar) podem.</li></ul>"],
+ ["Depoimentos, fotos e casos","<ul><li>Não publique depoimentos de pacientes nem exponha casos.</li><li>A Nota Técnica 01/2022 trata de depoimentos e fotos: leia antes de usar.</li></ul>"],
+ ["Conteúdo","<ul><li>Informe e eduque, sem diagnosticar ninguém pelo Instagram.</li><li>Divulgue só técnicas e práticas reconhecidas pela psicologia.</li></ul>"]],
+ proib:["garantid","100%","milagr","grátis","gratuit","promoção","promocao","desconto","sorteio","r$","imperdível","imperdivel","o melhor","a melhor","único","depoimento","em 5 sessões","resolve seu","resolver seu"],
+ proibPalavra:["cura","curar","curado"],
+ regrasCmd:["Não prometer resultado, cura nem prazo (ex.: \"em 5 sessões\").","Não falar de preço, desconto ou promoção.","Não diagnosticar nem dar conselho clínico; só informar e acolher.","Não usar depoimento de paciente nem contar caso."],
+ fecho:"Se fizer sentido para você, entre em contato para saber mais sobre o atendimento.",convite:/contato|agende|atendimento|conversar/i,convMsg:"Falta um convite suave para o contato"}
+};
+var P=PROFS[CFG.profissao],$=function(i){return document.getElementById(i)};
+var rs=document.documentElement.style,C=CFG.cores;
+rs.setProperty("--peach",C.peach);rs.setProperty("--peach-d",C.peachD);rs.setProperty("--sage",C.sage);rs.setProperty("--brown",C.brown);rs.setProperty("--bg",C.bg);
+$("topo").textContent=CFG.topo;$("h1").textContent=CFG.titulo;
+$("sub").textContent="Ideias, legendas e a conferência das regras do "+P.conselho+", em poucos toques.";
+$("regTit").textContent=P.regsTit;$("regNota").textContent=P.regsNota;
+function S(k,v){try{if(v===undefined)return localStorage.getItem(CFG.chave+"_"+k)||"";localStorage.setItem(CFG.chave+"_"+k,v)}catch(e){return ""}}
+P.temas.forEach(function(t){var o=document.createElement("option");o.textContent=t;$("trat").appendChild(o)});
 $("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;mostrar(b.dataset.t)};
 function mostrar(t){["ide","leg","sem","reg"].forEach(function(x){$(x).classList.toggle("hide",x!==t)});[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo(0,0)}
-$("verIdeias").onclick=function(){var l=ID[$("trat").value]||[],h=$("ideias");h.innerHTML="";l.forEach(function(t){var d=document.createElement("div");d.className="idea";var b=document.createElement("b");b.textContent=t;var s=document.createElement("span");s.textContent=$("fmt").value;var bt=document.createElement("button");bt.textContent="Usar esta ideia";bt.onclick=function(){$("tema").value=t;mostrar("leg")};d.appendChild(b);d.appendChild(s);d.appendChild(document.createElement("br"));d.appendChild(bt);h.appendChild(d)})};
+$("verIdeias").onclick=function(){var l=P.ideias[$("trat").value]||[],h=$("ideias");h.innerHTML="";l.forEach(function(t){var d=document.createElement("div");d.className="idea";var b=document.createElement("b");b.textContent=t;var s=document.createElement("span");s.textContent=$("fmt").value;var bt=document.createElement("button");bt.textContent="Usar esta ideia";bt.onclick=function(){$("tema").value=t;mostrar("leg")};d.appendChild(b);d.appendChild(s);d.appendChild(document.createElement("br"));d.appendChild(bt);h.appendChild(d)})};
 $("montar").onclick=function(){var tema=$("tema").value.trim();if(!tema){$("tema").focus();return}
-var c="Você é social media de uma dentista no Instagram. Escreva em português do Brasil, tom acolhedor, simples e profissional, sem termos técnicos difíceis.\n\nDentista: Dra. Marilene Oliveira, CRO/SP 114543, Clínica Oliviere, Santo André (SP). Áreas: implante dentário, carga imediata, clareamento dental, reabilitação oral e estética.\n\nTarefa: "+$("tipo").value+" sobre: "+tema+".\n\nRegras obrigatórias (Conselho Federal de Odontologia):\n- Não prometer resultado nem usar \"garantido\", \"100%\", \"sem dor\", \"o melhor\", \"o único\".\n- Não falar de preço, desconto, parcelamento, promoção, sorteio ou brinde.\n- Texto informativo e educativo, sem pressão de venda.\n- Dizer que cada caso é avaliado individualmente.\n- Terminar com: Agende sua avaliação. Dra. Marilene Oliveira, CRO/SP 114543.\n- Incluir 5 hashtags, cada uma com o símbolo # na frente.\n- Entregar apenas o texto pedido, sem explicações.";
+var c="Você é social media de uma "+P.label+" no Instagram. Escreva em português do Brasil, tom acolhedor, simples e profissional, sem termos técnicos difíceis.\n\nProfissional: "+CFG.nome+", "+CFG.registro+(CFG.clinica?", "+CFG.clinica:"")+", "+CFG.cidade+". Áreas: "+P.areas+".\n\nTarefa: "+$("tipo").value+" sobre: "+tema+".\n\nRegras obrigatórias ("+P.conselho+"):\n- "+P.regrasCmd.join("\n- ")+"\n- Terminar com: "+P.fecho+" "+CFG.nome+", "+CFG.registro+".\n- Incluir 5 hashtags, cada uma com o símbolo # na frente.\n- Entregar apenas o texto pedido, sem explicações.";
 $("cmd").value=c;$("cmdBox").classList.remove("hide");$("cmd").scrollIntoView({behavior:"smooth",block:"center"})};
 $("copiarAbrir").onclick=function(){var t=$("cmd").value;function ir(){window.open("https://gemini.google.com/app","_blank")}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ir,function(){$("cmd").select();ir()})}else{$("cmd").select();try{document.execCommand("copy")}catch(e){}ir()}};
 $("resp").value=S("resp");$("resp").oninput=function(){S("resp",$("resp").value)};
 $("conferir").onclick=function(){var t=$("resp").value,b=t.toLowerCase(),h=[];
 if(!t.trim()){$("conf").innerHTML="";return}
-PROIB.forEach(function(p){if(b.indexOf(p)>-1)h.push(["bad","Tire ou troque: \""+p+"\""])});
-if(t.indexOf("114543")<0)h.push(["bad","Falta o CRO/SP 114543"]);
+P.proib.forEach(function(p){if(b.indexOf(p)>-1)h.push(["bad","Tire ou troque: \""+p+"\""])});
+P.proibPalavra.forEach(function(p){if(new RegExp("(^|[^a-zà-ú])"+p+"([^a-zà-ú]|$)","i").test(t))h.push(["bad","Tire ou troque: \""+p+"\""])});
+if(t.indexOf(CFG.registroNum)<0)h.push(["bad","Falta o "+CFG.registro+" no texto"]);
 if(!/#\w/.test(t))h.push(["bad","Faltam hashtags com #"]);
-if(!/avalia/i.test(t))h.push(["bad","Falta o convite para a avaliação"]);
+if(!P.convite.test(t))h.push(["bad",P.convMsg]);
 if(!h.length)h.push(["ok","Tudo certo pelas regras que conferimos. Leia uma vez antes de postar."]);
 var c=$("conf");c.innerHTML="";h.forEach(function(x){var p=document.createElement("p");p.className=x[0];p.textContent=(x[0]==="ok"?"✓ ":"! ")+x[1];c.appendChild(p)})};
 $("copiarFinal").onclick=function(){var t=$("resp").value;if(!t)return;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="Copiado! Agora é só colar no Instagram";var s=this;setTimeout(function(){s.textContent="Copiar texto para o Instagram"},2500)};
 var DIAS=["Terça: um post que ensina (carrossel)","Quinta: um vídeo curto falando para a câmera (Reels)","Sábado: Stories com perguntas e respostas"],ck={};try{ck=JSON.parse(S("wk")||"{}")}catch(e){}
 DIAS.forEach(function(d,i){var w=document.createElement("label");w.className="wk";var c=document.createElement("input");c.type="checkbox";c.checked=!!ck[i];c.onchange=function(){ck[i]=c.checked;S("wk",JSON.stringify(ck))};var s=document.createElement("span");s.textContent=d;w.appendChild(c);w.appendChild(s);$("wk").appendChild(w)});
-REG.forEach(function(r){var d=document.createElement("details");var s=document.createElement("summary");s.textContent=r[0];var v=document.createElement("div");v.innerHTML=r[1];d.appendChild(s);d.appendChild(v);d.addEventListener("toggle",function(){if(d.open)[].forEach.call($("regs").children,function(o){if(o!==d)o.open=false})});$("regs").appendChild(d)});
+P.regs.forEach(function(r){var d=document.createElement("details");var s=document.createElement("summary");s.textContent=r[0];var v=document.createElement("div");v.innerHTML=r[1].split("{{REG}}").join(CFG.registro);d.appendChild(s);d.appendChild(v);d.addEventListener("toggle",function(){if(d.open)[].forEach.call($("regs").children,function(o){if(o!==d)o.open=false})});$("regs").appendChild(d)});
 </script></body></html>
