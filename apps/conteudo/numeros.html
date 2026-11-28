@@ -1,21 +1,33 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meus números</title>
 <style>
-:root{--ink:#3B2530;--soft:#7D6270;--mar:#8E3B52;--rose:#D9788F;--blush:#FBEAEC;--gold:#C9A24B;--line:#F0D9DD}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#FDF3F1,#F8E4E8);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:16px}
-.card{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:24px;padding:20px;max-width:720px;margin:0 auto;box-shadow:0 10px 30px rgba(142,59,82,.10);position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold),var(--rose))}
-h2{font:600 24px/1.2 Georgia,serif;color:var(--mar);margin:6px 0 4px}.sub{color:var(--soft);margin:0 0 16px;font-size:16px}
+:root{--bg:#120A10;--panel:#1C1018;--ink:#FDEFF3;--soft:#C9AEB9;--neo:#FF5C9A;--gold:#E3BC5C;--line:rgba(255,92,154,.35)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:14px}
+.hud{position:relative;max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;overflow:hidden;
+box-shadow:0 0 0 1px rgba(227,188,92,.15),0 0 32px rgba(255,92,154,.18);
+background-image:linear-gradient(rgba(255,92,154,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,92,154,.06) 1px,transparent 1px);background-size:26px 26px}
+canvas{position:absolute;left:0;top:0;width:100%;height:130px;opacity:.35;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.hud>*:not(canvas){position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.tag i{width:9px;height:9px;border-radius:50%;background:#4DFFA6;box-shadow:0 0 10px #4DFFA6;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+h2{font:600 26px/1.2 Georgia,serif;margin:8px 0 4px;color:#fff;text-shadow:0 0 16px rgba(255,92,154,.55)}
+.sub{color:var(--soft);margin:0 0 16px;font-size:16px}
 .per{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.per button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rose);background:rgba(255,255,255,.7);color:var(--mar);font:600 15px system-ui;cursor:pointer}
-.per button.on{background:linear-gradient(135deg,var(--mar),var(--rose));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(217,120,143,.4)}
+.per button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px ui-monospace,Menlo,monospace;cursor:pointer}
+.per button.on{background:linear-gradient(135deg,#B8326B,var(--neo));border-color:transparent;color:#fff;box-shadow:0 0 18px rgba(255,92,154,.55)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.n{background:linear-gradient(180deg,#fff,var(--blush));border:1px solid var(--line);border-radius:20px;padding:14px}
-.n b{display:block;font:600 28px/1.1 Georgia,serif;color:var(--mar)}.n span{font-size:15px;color:var(--soft)}
+.n{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.n:before{content:"";position:absolute;left:12px;top:-1px;width:34px;height:2px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.n b{display:block;font:700 28px/1.15 ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 14px rgba(255,92,154,.7)}
+.n span{font-size:15px;color:var(--soft)}
 .camp{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
 .camp div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.camp b{color:var(--gold);font-family:ui-monospace,Menlo,monospace}
 .msg{margin:14px 0 0;color:var(--soft);font-size:16px}
 </style></head><body>
-<div class="card"><h2>Meus números</h2><p class="sub">O que seus anúncios fizeram, direto da Meta.</p>
+<div class="hud"><canvas id="mx"></canvas>
+<div class="tag"><i></i>Painel ao vivo</div>
+<h2>Meus números</h2><p class="sub">O que seus anúncios fizeram, direto da Meta.</p>
 <div class="per" id="per"><button data-p="hoje">Hoje</button><button data-p="7d" class="on">7 dias</button><button data-p="30d">30 dias</button><button data-p="mes">Este mês</button></div>
 <div class="grid"><div class="n"><b id="g">–</b><span>Gasto</span></div><div class="n"><b id="a">–</b><span>Pessoas alcançadas</span></div><div class="n"><b id="i">–</b><span>Vezes que apareceu</span></div><div class="n"><b id="c">–</b><span>Cliques</span></div></div>
 <div class="camp" id="camp" hidden></div><p class="msg" id="msg">Carregando…</p></div>
@@ -29,10 +41,17 @@ function load(p){
   document.getElementById("a").textContent=f(j.total.alcance);
   document.getElementById("i").textContent=f(j.total.impressoes);
   document.getElementById("c").textContent=f(j.total.cliques);
-  if(j.campanhas.length){cp.hidden=false;cp.innerHTML=j.campanhas.map(function(c){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=c.nome;b.textContent="R$ "+c.gasto.toFixed(2).replace(".",",");d.appendChild(a);d.appendChild(b);return d.outerHTML}).join("");m.textContent=""}
+  if(j.campanhas.length){cp.hidden=false;cp.innerHTML="";j.campanhas.forEach(function(c){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=c.nome;b.textContent="R$ "+Number(c.gasto).toFixed(2).replace(".",",");d.appendChild(a);d.appendChild(b);cp.appendChild(d)});m.textContent=""}
   else m.textContent="Ainda sem anúncios nesse período. Quando você publicar o primeiro, os números aparecem aqui.";
  }).catch(function(){m.textContent="Não consegui buscar os números agora. Tente de novo em instantes."});
 }
 document.getElementById("per").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");load(b.dataset.p)};
 load("7d");
+(function(){var c=document.getElementById("mx");if(!c||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var x=c.getContext("2d"),W,H,cols,y,fs=14;
+function sz(){W=c.width=c.offsetWidth;H=c.height=130;cols=Math.floor(W/fs);y=[];for(var i=0;i<cols;i++)y[i]=Math.random()*-20}
+sz();addEventListener("resize",sz);
+setInterval(function(){x.fillStyle="rgba(28,16,24,.18)";x.fillRect(0,0,W,H);x.font=fs+"px monospace";
+for(var i=0;i<cols;i++){x.fillStyle=Math.random()<.12?"#E3BC5C":"#FF5C9A";x.fillText(Math.random()<.5?"0":"1",i*fs,y[i]*fs);
+if(y[i]*fs>H&&Math.random()>.96)y[i]=0;y[i]+=1}},90)})();
 </script></body></html>
