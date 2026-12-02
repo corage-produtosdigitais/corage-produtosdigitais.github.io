@@ -2045,7 +2045,7 @@ function vConheca(){
 }
 function vPresente(){
   var G=[
-   ["Organizar","#6e2539",[["biz","coin","Gestão do negócio"],["checklist","check","Checklist"],["kanban","puzzle","Quadro de tarefas"],["pros","compass","Prospecção"],["rotina","briefcase","Rotina comercial"],["semana","calendar","Agenda da semana"],["crm","heart","Clientes e metas"],["comercial","calendar","Calendário comercial"]]],
+   ["Organizar","#6e2539",[["biz","coin","Gestão do negócio"],["checklist","check","Checklist"],["kanban","puzzle","Quadro de tarefas"],["pros","compass","Prospecção"],["rotina","briefcase","Rotina comercial"],["semana","calendar","Agenda da semana"],["crm","heart","Clientes e metas"],["comercial","calendar","Calendário comercial"],["vendas","compass","Check-up das vendas"]]],
    ["Legalizar e crescer","#1f4e52",[["mei","file","MEI"],["apoio","briefcase","Onde buscar ajuda"],["rede","users","Rede de empreendedoras"],["eventos","calendar","Eventos"]]],
    ["Marca","#8a6630",[["google","search","Google para o negócio"],["lab","chat","Mensagens com assistente"],["wheel","wheel","Roda do conteúdo"],["mind","sparkle","Mentalidade"]]],
    ["Para se divertir","#5a1d2e",[["games","game","Jogos com recompensas"]]]
@@ -2177,15 +2177,111 @@ function vTutorial(){var t=TUS[TUT];
    '<div style="display:flex;gap:10px;margin-top:14px">'+(TUT>0?'<button class="ckl" style="--c:#6e2539;margin:0;flex:1" onclick="tutGo('+(TUT-1)+')">Voltar</button>':'')+(TUT<2?'<button class="primary" style="flex:2" onclick="tutGo('+(TUT+1)+')">Próximo</button>':'<button class="primary" style="flex:2" onclick="TUT=0;go(\'presente\')">Abrir meu presente</button>')+'</div>'+foot();
 }
 var BZD={b_social:["Social media de bolso","Uma assistente que cria ideias de post todo dia.","sparkle"],b_clientes:["Clientes e agenda","Clientes, lembretes e agenda no seu app.","heart"],b_seo:["Aparecer no Google","Ajustes para quem procura você te encontrar.","search"],b_app:["App com a sua marca","Um app só seu, com as suas cores e o seu jeito.","phone"]};
-var PTD={biz:"Calcula o preço de venda, o valor da hora e organiza o financeiro do mês.",checklist:"Uma lista de tudo o que o negócio precisa, com progresso e comemoração.",kanban:"Tira tudo da cabeça e organiza em A fazer, Fazendo, Aguardando e Feito.",pros:"Metas semanais, lista de possíveis clientes e o passo a passo até o fechamento.",rotina:"O que fazer todo dia, toda semana e todo mês para vender mais.",semana:"A agenda da semana por horário, para cada coisa ter o seu lugar.",crm:"Clientes e metas num lugar só, com lembrete de quem chamar.",comercial:"As datas que mais vendem no ano, direto na agenda do celular.",mei:"Como abrir e pagar o MEI, com lembrete mensal.",apoio:"Onde buscar ajuda, crédito e apoio para quem empreende.",rede:"Uma rede de empreendedoras para trocar e crescer junto.",eventos:"Eventos gratuitos para aprender e fazer contatos.",google:"As ferramentas do Google para o negócio, com passo a passo.",lab:"Comandos prontos para criar mensagens e anúncios com um assistente.",wheel:"Gire e ganhe uma ideia de post na hora.",mind:"Mentalidade para empreender com mais leveza.",games:"Jogos com pontos e conquistas para fidelizar a sua cliente."};
+var PTD={vendas:"Descubra onde as vendas travam, dê notas ao negócio, preencha o seu mapa de evolução comercial e acompanhe o funil da semana.",biz:"Calcula o preço de venda, o valor da hora e organiza o financeiro do mês.",checklist:"Uma lista de tudo o que o negócio precisa, com progresso e comemoração.",kanban:"Tira tudo da cabeça e organiza em A fazer, Fazendo, Aguardando e Feito.",pros:"Metas semanais, lista de possíveis clientes e o passo a passo até o fechamento.",rotina:"O que fazer todo dia, toda semana e todo mês para vender mais.",semana:"A agenda da semana por horário, para cada coisa ter o seu lugar.",crm:"Clientes e metas num lugar só, com lembrete de quem chamar.",comercial:"As datas que mais vendem no ano, direto na agenda do celular.",mei:"Como abrir e pagar o MEI, com lembrete mensal.",apoio:"Onde buscar ajuda, crédito e apoio para quem empreende.",rede:"Uma rede de empreendedoras para trocar e crescer junto.",eventos:"Eventos gratuitos para aprender e fazer contatos.",google:"As ferramentas do Google para o negócio, com passo a passo.",lab:"Comandos prontos para criar mensagens e anúncios com um assistente.",wheel:"Gire e ganhe uma ideia de post na hora.",mind:"Mentalidade para empreender com mais leveza.",games:"Jogos com pontos e conquistas para fidelizar a sua cliente."};
 function plGo(id){go(id);}
 function vPlock(){var id=state.pl,nm=id,ic="sparkle";
   if(BZD[id]){var z=BZD[id];app.innerHTML=back(z[0],"presente")+'<div class="tut"><div class="tutic"><i></i>'+ico("lock",48)+'</div><h2 style="margin:0 0 8px">'+z[0]+'</h2><p>'+z[1]+'</p></div><div class="card" style="margin-top:6px"><b style="color:#6e2539">Para o seu negócio</b><p class="small" style="margin:6px 0 10px">Para saber mais, agende uma conversa comigo.</p>'+contactBtn("Agendar uma conversa","Oi, Eve! Quero saber mais sobre "+z[0]+" para o meu negócio e agendar uma conversa.")+'</div>'+foot();return;}
-  [["biz","coin"],["checklist","check"],["kanban","puzzle"],["pros","compass"],["rotina","briefcase"],["semana","calendar"],["crm","heart"],["comercial","calendar"],["mei","file"],["apoio","briefcase"],["rede","users"],["eventos","calendar"],["google","search"],["lab","chat"],["wheel","wheel"],["mind","sparkle"],["games","game"]].forEach(function(x){if(x[0]===id)ic=x[1];});
-  var NM={biz:"Gestão do negócio",checklist:"Checklist",kanban:"Quadro de tarefas",pros:"Prospecção",rotina:"Rotina comercial",semana:"Agenda da semana",crm:"Clientes e metas",comercial:"Calendário comercial",mei:"MEI",apoio:"Onde buscar ajuda",rede:"Rede de empreendedoras",eventos:"Eventos",google:"Google para o negócio",lab:"Mensagens com assistente",wheel:"Roda do conteúdo",mind:"Mentalidade",games:"Jogos com recompensas"};
+  [["biz","coin"],["checklist","check"],["kanban","puzzle"],["pros","compass"],["rotina","briefcase"],["semana","calendar"],["crm","heart"],["comercial","calendar"],["mei","file"],["apoio","briefcase"],["rede","users"],["eventos","calendar"],["google","search"],["lab","chat"],["wheel","wheel"],["mind","sparkle"],["games","game"],["vendas","compass"]].forEach(function(x){if(x[0]===id)ic=x[1];});
+  var NM={vendas:"Check-up das vendas",biz:"Gestão do negócio",checklist:"Checklist",kanban:"Quadro de tarefas",pros:"Prospecção",rotina:"Rotina comercial",semana:"Agenda da semana",crm:"Clientes e metas",comercial:"Calendário comercial",mei:"MEI",apoio:"Onde buscar ajuda",rede:"Rede de empreendedoras",eventos:"Eventos",google:"Google para o negócio",lab:"Mensagens com assistente",wheel:"Roda do conteúdo",mind:"Mentalidade",games:"Jogos com recompensas"};
   nm=NM[id]||id;
   app.innerHTML=back(nm,"presente")+'<div class="tut"><div class="tutic"><i></i>'+ico(ic,48)+'</div><h2 style="margin:0 0 8px">'+nm+'</h2><p>'+(PTD[id]||"")+'</p></div><div class="card" style="margin-top:6px"><b style="color:#6e2539">Disponível no seu app sob medida</b><p class="small" style="margin:6px 0 10px">No seu app, esta ferramenta já vem com a sua marca. E você ainda tem espaço para uma social media de bolso criando o seu conteúdo.</p>'+contactBtn("Quero no meu app","Oi, Eve! Vi a ferramenta "+nm+" e quero um app com espaço para uma social media de bolso.")+'</div>'+foot();
 }
+/* Check-up das vendas: trava, notas, plano e funil da semana */
+var VD={tab:"trava"};
+var VDS=[
+ ["Poucas pessoas conhecem o meu trabalho","O problema está na divulgação. Mostre o seu trabalho com constância e deixe o seu negócio fácil de achar.",[["wheel","Roda do conteúdo"],["google","Google para o negócio"]]],
+ ["Muita gente pergunta, mas poucas compram","Olhe a oferta, o preço e a forma de responder. Pergunte a quem não comprou o que faltou.",[["lab","Mensagens com assistente"],["pros","Prospecção"]]],
+ ["Eu vendo, mas não sobra dinheiro","Vender mais pode aumentar o problema. Calcule o custo de cada coisa e revise os preços antes de divulgar mais.",[["biz","Gestão do negócio"]]],
+ ["Esqueço de responder e perco pedidos","Falta organização da rotina. Escreva o que está pendente e reserve um horário fixo para responder.",[["rotina","Rotina comercial"],["kanban","Quadro de tarefas"]]],
+ ["Não sei como fazer o negócio crescer","Procure parceiras que já falam com o seu público e observe o que a sua região ainda não tem.",[["rede","Rede de empreendedoras"],["pros","Prospecção"]]]
+];
+var VDA=[
+ ["Conheço bem as minhas clientes","Converse com 5 clientes e pergunte o que fez cada uma comprar.","crm","Clientes e metas"],
+ ["Sei explicar o meu diferencial","Escreva em uma frase por que escolher você. Bom atendimento é obrigação, não diferencial.","lab","Mensagens com assistente"],
+ ["Divulgo o meu trabalho","Escolha um quadro fixo por semana e publique mesmo nos dias sem vontade.","wheel","Roda do conteúdo"],
+ ["Consigo fechar vendas","Faça a lista de possíveis clientes e chame 5 por semana.","pros","Prospecção"],
+ ["Cuido do relacionamento com clientes","Anote a data do próximo contato com cada cliente e cumpra.","crm","Clientes e metas"],
+ ["Acompanho os meus resultados","Anote toda semana quantas pessoas alcançou, conversou e comprou.","vdfunil","Funil da semana"]
+];
+var VDP=[["negocio","Meu negócio ou ideia","O que eu faço ou quero fazer?"],["desafio","Meu principal desafio","O que preciso resolver nas vendas?"],["aprendi","O que aprendi","O que da trilha pode me ajudar?"],["causa","A causa","O que pode estar travando?"],["estrategia","Minha solução","O que vou experimentar?"],["recursos","Meus recursos","O que já tenho para começar?"],["parceiros","Minhas parceiras","Quem pode me ajudar?"],["acao","Minha primeira ação","O que farei nas próximas 24 horas?"],["meta","Minha meta","Que resultado quero em 7 dias?"],["acompanhar","Meu acompanhamento","Como vou medir os resultados?"]];
+function vdL(){var r=ls("cg_vd");return (r&&typeof r==="object")?r:{};}
+function vdS(r){ls("cg_vd",r);}
+function vdTab(t){VD.tab=t;vVendas();window.scrollTo(0,0);}
+function vdWk(){var d=new Date(),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function vdWkLabel(k){var p=k.split("-");return p[2]+"/"+p[1];}
+function vdGo(id){if(id==="vdfunil"){vdTab("funil");}else{go(id);}}
+function vVendas(){
+  var tabs=[["trava","Minha trava"],["notas","Notas"],["plano","Meu mapa"],["funil","Funil da semana"]],
+  h=back("Check-up das vendas","presente")+'<h2>Check-up das vendas</h2><p>Descubra onde as vendas estão travadas e o que fazer agora. Tudo fica só no seu celular.</p><div class="drow" style="margin-bottom:10px">';
+  tabs.forEach(function(t){h+='<button class="dpill'+(VD.tab===t[0]?' on':'')+'" onclick="vdTab(\''+t[0]+'\')">'+t[1]+'</button>';});
+  h+='</div>';
+  if(VD.tab==="trava")h+=vdTravaHtml();else if(VD.tab==="notas")h+=vdNotasHtml();else if(VD.tab==="plano")h+=vdPlanoHtml();else h+=vdFunilHtml();
+  h+=starsBox("vendas")+foot();
+  app.innerHTML=h;
+  if(VD.tab==="notas")vdNotasCalc();
+  if(VD.tab==="funil")vdFunilCalc();
+}
+/* 1. Minha trava */
+function vdTravaHtml(){
+  var r=vdL(),h='<div class="card"><b>O que mais parece com o seu negócio hoje?</b><p class="small" style="margin:4px 0 10px">Vender pouco é o resultado. Escolha a causa:</p>';
+  VDS.forEach(function(s,i){h+='<button class="dpill'+(r.sit===i?' on':'')+'" style="display:block;width:100%;text-align:left;margin:0 0 8px;border-radius:14px;font-size:16px;padding:12px" onclick="vdSit('+i+')">'+dEsc(s[0])+'</button>';});
+  h+='</div>';
+  if(r.sit!=null&&VDS[r.sit]){var s=VDS[r.sit];
+    h+='<div class="card" style="margin-top:12px;border-left:5px solid #1f4e52"><b style="color:#1f4e52">O que fazer</b><p style="margin:6px 0 10px">'+dEsc(s[1])+'</p><div class="drow">'+s[2].map(function(b){return '<button class="primary" style="width:auto;padding:10px 16px" onclick="go(\''+b[0]+'\')">'+dEsc(b[1])+'</button>';}).join('')+'</div></div>';}
+  return h;
+}
+function vdSit(i){var r=vdL();r.sit=i;vdS(r);snd("go");vVendas();}
+/* 2. Notas */
+function vdNotasHtml(){
+  var r=vdL(),n=r.notas||{},h='<div class="card"><b>Dê uma nota de 0 a 10</b><p class="small" style="margin:4px 0 4px">0 é "ainda não faço" e 10 é "faço muito bem". Só você vê.</p>';
+  VDA.forEach(function(a,i){var v=(n[i]!=null)?n[i]:5;h+='<label class="l" for="vn'+i+'" style="display:flex;justify-content:space-between"><span>'+dEsc(a[0])+'</span><b id="vo'+i+'">'+v+'</b></label><input id="vn'+i+'" type="range" min="0" max="10" step="1" value="'+v+'" oninput="vdNotasCalc(true)" style="width:100%;accent-color:#6e2539">';});
+  return h+'</div><div id="vdn"></div>';
+}
+function vdNotasCalc(save){
+  var n={},min=11,mi=0,tot=0,ch=false;
+  VDA.forEach(function(a,i){var e=document.getElementById("vn"+i);if(!e)return;var v=parseInt(e.value,10)||0;n[i]=v;tot+=v;var o=document.getElementById("vo"+i);if(o)o.textContent=v;if(v<min){min=v;mi=i;}});
+  if(save){var r=vdL();r.notas=n;vdS(r);}
+  var out=document.getElementById("vdn");if(!out)return;
+  var a=VDA[mi],bt=(a[2]==="vdfunil")?'Abrir '+a[3]:'Abrir '+a[3];
+  out.innerHTML='<div class="card" style="margin-top:12px;border-left:5px solid #6e2539"><b style="color:#6e2539">Sua área que mais precisa de atenção</b><p style="margin:6px 0 4px;font-size:18px"><b>'+dEsc(a[0])+'</b> (nota '+min+')</p><p>'+dEsc(a[1])+'</p><button class="primary" style="margin-top:6px" onclick="vdGo(\''+a[2]+'\')">'+dEsc(bt)+'</button><p class="small" style="margin:10px 0 0">Média geral: '+(tot/VDA.length).toLocaleString("pt-BR",{maximumFractionDigits:1})+' de 10</p></div>';
+}
+/* 3. Meu plano */
+function vdPlanoHtml(){
+  var p=vdL().plano||{},h='<div class="card"><b>Meu mapa de evolução comercial</b><p class="small" style="margin:4px 0 4px">Um problema, uma solução e uma ação. Comece pelo que você já tem.</p>';
+  VDP.forEach(function(f){h+='<label class="l" for="vp_'+f[0]+'">'+f[1]+'. '+f[2]+'</label><textarea id="vp_'+f[0]+'" class="inp" rows="2" oninput="vdPlanoSave()" style="width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid #c9b48e;background:#fffdf8;color:#2f2024">'+dEsc(p[f[0]]||"")+'</textarea>';});
+  h+='<button class="primary" style="margin-top:12px" onclick="vdPlanoCopy()">Copiar meu mapa</button><p class="small" id="vpm" style="margin:8px 0 0"></p></div>';
+  return h;
+}
+function vdPlanoSave(){
+  var r=vdL(),p={},full=true;
+  VDP.forEach(function(f){var e=document.getElementById("vp_"+f[0]);p[f[0]]=e?e.value:"";if(!p[f[0]].trim())full=false;});
+  r.plano=p;
+  if(full&&!r.planoOk){r.planoOk=1;addPts(10);toast("Mapa pronto! +10 de coragem");}
+  vdS(r);
+}
+function vdPlanoCopy(){
+  vdPlanoSave();var p=vdL().plano||{},t="Meu mapa de evolução comercial\n"+VDP.map(function(f){return f[1]+": "+(p[f[0]]||"");}).join("\n"),m=document.getElementById("vpm");
+  try{navigator.clipboard.writeText(t).then(function(){if(m)m.textContent="Copiado.";},function(){if(m)m.textContent="Não consegui copiar. Tente de novo.";});}catch(e){if(m)m.textContent="Não consegui copiar. Tente de novo.";}
+}
+/* 4. Funil da semana */
+var VDF=[["a","Pessoas que alcancei"],["c","Pessoas com quem conversei"],["p","Propostas que apresentei"],["v","Vendas que fechei"],["g","Quanto gastei (R$)"],["r","Quanto recebi (R$)"]];
+function vdFunilHtml(){
+  var k=vdWk(),f=(vdL().funil||{})[k]||{},h='<div class="card"><b>Semana de '+vdWkLabel(k)+'</b><p class="small" style="margin:4px 0 4px">Anote até no papel. Sem números, não dá para saber se está dando certo.</p>';
+  VDF.forEach(function(x){h+='<label class="l" for="vf_'+x[0]+'">'+x[1]+'</label><input id="vf_'+x[0]+'" class="inp" inputmode="decimal" placeholder="0" value="'+dEsc(f[x[0]]||"")+'" oninput="vdFunilCalc(true)" style="width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid #c9b48e;background:#fffdf8;color:#2f2024">';});
+  return h+'</div><div id="vdf"></div><div id="vdh"></div>';
+}
+function vdPc(a,b){return b>0?fPc(a/b*100):"-";}
+function vdFunilCalc(save){
+  var k=vdWk(),f={},r=vdL();
+  VDF.forEach(function(x){var e=document.getElementById("vf_"+x[0]);f[x[0]]=e?e.value:"";});
+  if(save){r.funil=r.funil||{};r.funil[k]=f;var ks=Object.keys(r.funil).sort();while(ks.length>12){delete r.funil[ks.shift()];}vdS(r);}
+  var a=nBR(f.a),c=nBR(f.c),p=nBR(f.p),v=nBR(f.v),g=nBR(f.g),rc=nBR(f.r),out=document.getElementById("vdf");
+  if(out){out.innerHTML='<div class="card" style="margin-top:12px;border-left:5px solid #1f4e52"><b style="color:#1f4e52">O que os números mostram</b><p style="margin:6px 0 0">Alcancei '+a+', conversei com '+c+', apresentei '+p+' e vendi '+v+'.<br>Conversaram: '+vdPc(c,a)+' · Receberam proposta: '+vdPc(p,c)+' · Compraram: '+vdPc(v,p)+'<br>Resultado: '+fBR(rc-g)+(g>0?' (para cada R$ 1 gasto, voltaram '+(rc/g).toLocaleString("pt-BR",{maximumFractionDigits:1})+')':'')+(v>0?'<br>Ticket médio: '+fBR(rc/v):'')+'</p></div>';}
+  var h=document.getElementById("vdh");
+  if(h){var fn=r.funil||{},ks=Object.keys(fn).sort().reverse().filter(function(x){return x!==k;}).slice(0,4);
+    h.innerHTML=ks.length?'<div class="card" style="margin-top:12px"><b>Semanas anteriores</b>'+ks.map(function(x){var q=fn[x];return '<p style="margin:6px 0 0">'+vdWkLabel(x)+': alcancei '+(nBR(q.a))+', vendi '+(nBR(q.v))+', resultado '+fBR(nBR(q.r)-nBR(q.g))+'</p>';}).join('')+'</div>':'';}
+}
+
 var PRATICA=[["No Método EVEC","A Geradora IAsmin cria legendas, posts e roteiros com a cara da cliente.",[]],["No meu Instagram","No meu perfil, planejo a semana e posto com constância, sem depender de inspiração.",[]]];
 function vPratica(){
   var h=PRATICA.map(function(p,i){return dg(p[0],i?"#1f4e52":"#6e2539",'<p>'+dEsc(p[1])+'</p>'+p[2].map(function(u){return '<img src="'+u+'" alt="" style="width:100%;border-radius:14px;margin:8px 0">';}).join('')+(i?'<a class="link" href="'+INSTAGRAM+'" target="_blank" rel="noopener" style="font-weight:700">Ver o meu Instagram</a>':''));}).join('');
@@ -2463,7 +2559,7 @@ function crMetaDraw(){var g=gLoad(),e=document.getElementById("gb");if(!e)return
 function render(){
   var v=state.view;
   app.className="view";
-  if(v==="eve")vEve();else if(v==="home")vHome();else if(v==="profile")vProfile();else if(v==="search")vSearch();else if(v==="mind")vMind();else if(v==="biz")vBiz();else if(v==="mei")vMei();else if(v==="kanban")vKanban();else if(v==="rotina")vRotina();else if(v==="pros")vPros();else if(v==="lab")vLab();else if(v==="semana")vSemana();else if(v==="tutorial"){TUT=0;vTutorial();}else if(v==="historia")vHistoria();else if(v==="oque")vOque();else if(v==="usar")vUsar();else if(v==="plock")vPlock();else if(v==="pratica")vPratica();else if(v==="presente")vPresente();else if(v==="conheca")vConheca();else if(v==="checklist")vChecklist();else if(v==="comercial")vComercial();else if(v==="google")vGoogle();else if(v==="apoio")vApoio();else if(v==="rede")vRede();else if(v==="eventos")vEventos();else if(v==="crm")vCrm();else if(v==="locked")vLocked(state.lk);else if(v==="quiz")vQuiz();else if(v==="match")vMatch();else if(v==="cases")vCases();else if(v==="wheel")vWheel();else if(v==="portfolio")vPortfolio();else if(v==="plans")vPlans();else if(v==="games")vGames();else if(v==="snake")vSnake();else if(v==="maze")vMaze();else if(v==="cross")vCross();else if(v==="contact")vContact();else if(v==="doll")vDoll();else if(v==="feedback")vFeedback();else if(v==="demo")vDemo();else if(v==="privacy")vPrivacy();else if(v==="access")vAccess();
+  if(v==="eve")vEve();else if(v==="home")vHome();else if(v==="profile")vProfile();else if(v==="search")vSearch();else if(v==="mind")vMind();else if(v==="biz")vBiz();else if(v==="mei")vMei();else if(v==="kanban")vKanban();else if(v==="rotina")vRotina();else if(v==="pros")vPros();else if(v==="lab")vLab();else if(v==="semana")vSemana();else if(v==="tutorial"){TUT=0;vTutorial();}else if(v==="historia")vHistoria();else if(v==="oque")vOque();else if(v==="usar")vUsar();else if(v==="plock")vPlock();else if(v==="pratica")vPratica();else if(v==="presente")vPresente();else if(v==="conheca")vConheca();else if(v==="checklist")vChecklist();else if(v==="comercial")vComercial();else if(v==="google")vGoogle();else if(v==="apoio")vApoio();else if(v==="rede")vRede();else if(v==="eventos")vEventos();else if(v==="crm")vCrm();else if(v==="vendas")vVendas();else if(v==="locked")vLocked(state.lk);else if(v==="quiz")vQuiz();else if(v==="match")vMatch();else if(v==="cases")vCases();else if(v==="wheel")vWheel();else if(v==="portfolio")vPortfolio();else if(v==="plans")vPlans();else if(v==="games")vGames();else if(v==="snake")vSnake();else if(v==="maze")vMaze();else if(v==="cross")vCross();else if(v==="contact")vContact();else if(v==="doll")vDoll();else if(v==="feedback")vFeedback();else if(v==="demo")vDemo();else if(v==="privacy")vPrivacy();else if(v==="access")vAccess();
   var kids=app.children;for(var i=0;i<kids.length;i++){if(noA){kids[i].style.animation="none";}else{kids[i].style.animationDelay=(i*55)+"ms";}}
   noA=false;
   var tab=(v==="portfolio"||v==="plans")?v:"home";
@@ -2472,6 +2568,7 @@ function render(){
 }
 
 var TEO={
+vendas:["Check-up das vendas","Quatro passos curtos: achar a causa da venda baixa, dar notas ao negócio, preencher o mapa de evolução comercial e acompanhar o funil da semana.","Vender pouco é só o resultado. Sem achar a causa e sem medir, fica difícil saber o que ajustar.","Comece pela aba Minha trava. Depois dê as notas, preencha o mapa e anote os números toda semana."],
 checklist:["Checklist do negócio","Uma lista de tudo o que o seu negócio precisa para funcionar de verdade.","O que não está escrito se perde. E ver o progresso dá ânimo para continuar.","Marque o que você já tem. Escolha um item pendente por semana e comemore cada um que concluir."],
 kanban:["Quadro de tarefas","Um quadro com colunas, que mostra o que falta fazer, o que está andando e o que já terminou.","A cabeça cansa quando guarda tudo. No quadro, você vê o que importa agora e para de se sentir atrasada.","Tire tudo da cabeça. Deixe no máximo 3 tarefas em Fazendo e termine antes de começar outra."],
 pros:["Prospecção","Procurar quem pode virar cliente, em vez de esperar que ela apareça.","Quem só espera vende por sorte. Quem procura todo dia vende com constância.","Defina uma meta pequena por semana, por exemplo 5 contatos. Faça a lista, mande uma mensagem curta e volte a falar com quem não respondeu."],
@@ -2495,7 +2592,7 @@ function addTeo(id){
   var h=app.querySelector("h2"),p=h&&h.nextElementSibling;
   if(p&&p.tagName==="P")p.parentNode.insertBefore(d,p.nextSibling);else if(h)h.parentNode.insertBefore(d,h.nextSibling);
 }
-[["mind","vMind"],["mei","vMei"],["kanban","vKanban"],["rotina","vRotina"],["pros","vPros"],["lab","vLab"],["semana","vSemana"],["checklist","vChecklist"],["comercial","vComercial"],["google","vGoogle"],["apoio","vApoio"],["rede","vRede"],["eventos","vEventos"],["crm","vCrm"],["wheel","vWheel"],["games","vGames"]].forEach(function(x){var f=window[x[1]];if(typeof f==="function"){window[x[1]]=function(){f.apply(this,arguments);addTeo(x[0]);};}});
+[["mind","vMind"],["mei","vMei"],["kanban","vKanban"],["rotina","vRotina"],["pros","vPros"],["lab","vLab"],["semana","vSemana"],["checklist","vChecklist"],["comercial","vComercial"],["google","vGoogle"],["apoio","vApoio"],["rede","vRede"],["eventos","vEventos"],["crm","vCrm"],["vendas","vVendas"],["wheel","vWheel"],["games","vGames"]].forEach(function(x){var f=window[x[1]];if(typeof f==="function"){window[x[1]]=function(){f.apply(this,arguments);addTeo(x[0]);};}});
 if(/[?&]eve(=|&|$)/.test(location.search))state.view="eve";
 render();
 if("serviceWorker" in navigator){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadSW&&!window.__rl){window.__rl=1;location.reload();}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
