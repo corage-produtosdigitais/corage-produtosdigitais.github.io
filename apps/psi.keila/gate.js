@@ -1,4 +1,4 @@
-(function(){var K="gate_keila_ok",SALT="kd-keila-2026",HASH="aa245cd45ab7bc4964897757f0c2a223b30cf22387e73ff9b574af61bdc6967b",RESET="1",LK="keila-gate";
+(function(){var K="gate_keila_ok",SALT="kd-keila-2026",HASH="13d56fc71c073cd49b28db09bca4ad1aebdc19f973e153ceb8e5b002014ca1ac",RESET="1",LK="keila-gate";
 try{if(sessionStorage.getItem(K)==="1")return}catch(e){}
 var own=null;try{var o=JSON.parse(localStorage.getItem(LK));if(o&&o.v===RESET)own=o}catch(e){}
 var st=document.createElement("style");st.textContent="main{display:none!important}";document.head.appendChild(st);
