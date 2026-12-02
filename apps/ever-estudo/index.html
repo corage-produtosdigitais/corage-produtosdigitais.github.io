@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ever Estudo</title>
+<meta name="theme-color" content="#7C2F3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ever Estudo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única de celular, cabeçalho com filete dourado, conteúdo em caixas recolhíveis, menu fixo embaixo */
+:root{
+  --creme:#F4EADB;
+  --off:#FBF8F3;
+  --marsala:#7C2F3B;
+  --petroleo:#1E4D57;
+  --marrom:#4A3328;
+  --terracota:#BF6A4D;
+  --ouro:#B8924A;
+  --linha:#E4D6C0;
+  --display:'Cormorant Garamond', Georgia, serif;
+  --corpo:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--off);
+  color:var(--marrom);
+  font-family:var(--corpo);
+  font-size:17px;
+  line-height:1.5;
+  padding:0 0 calc(86px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+header{padding:calc(22px + env(safe-area-inset-top)) 0 18px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);font-weight:700;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--ouro);opacity:.6}
+h1{font-family:var(--display);font-weight:600;font-size:38px;line-height:1.1;margin:10px 0 6px;color:var(--marsala);text-wrap:balance}
+.sub{margin:0;font-size:17px}
+.resumo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{background:var(--creme);border:1px solid var(--linha);border-radius:18px;padding:12px 14px}
+.tile b{display:block;font-family:var(--display);font-size:32px;line-height:1;color:var(--petroleo);font-variant-numeric:tabular-nums}
+.tile span{font-size:15px}
+h2{font-family:var(--display);font-weight:600;font-size:27px;margin:22px 0 10px;color:var(--petroleo);text-wrap:balance}
+p{margin:0 0 10px}
+.view{display:none}
+.view.on{display:block}
+
+/* caixas recolhíveis */
+.box{background:#fff;border:1px solid var(--linha);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.box > .head{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.box > .head:focus-visible,.btn:focus-visible,.nav button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chk:focus-visible{outline:3px solid var(--terracota);outline-offset:2px}
+.head .tt{flex:1;min-width:0}
+.head .tt strong{display:block;font-family:var(--display);font-size:22px;font-weight:700;line-height:1.15;color:var(--marrom)}
+.head .tt small{font-size:15px;color:var(--petroleo)}
+.chev{width:22px;height:22px;stroke:var(--ouro);fill:none;stroke-width:1.8;transition:transform .2s}
+.box.open .chev{transform:rotate(180deg)}
+.box .body{display:none;padding:2px 16px 16px;border-top:1px solid var(--linha)}
+.box.open .body{display:block}
+.bar{height:8px;border-radius:99px;background:var(--creme);overflow:hidden;margin-top:6px;border:1px solid var(--linha)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--petroleo),var(--terracota));border-radius:99px;transition:width .3s}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--marsala);font-size:16px}
+
+/* checklist */
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--linha)}
+.item:last-child{border-bottom:0}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ouro);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0;margin-top:1px}
+.chk svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;opacity:0}
+.item.done .chk{background:var(--petroleo);border-color:var(--petroleo)}
+.item.done .chk svg{opacity:1}
+.item.done .txt{text-decoration:line-through;color:#8a7466}
+.txt{flex:1;padding-top:2px}
+.txt small{display:block;color:var(--petroleo);font-size:15px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;border:1.5px solid var(--marsala);background:var(--marsala);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.suave{background:transparent;color:var(--marsala)}
+.btn.verde{background:var(--petroleo);border-color:var(--petroleo)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.centro{justify-content:center}
+a.link{color:var(--petroleo);font-weight:700}
+select,input[type=text],input[type=url],textarea{width:100%;font:inherit;color:var(--marrom);background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:11px 13px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px;color:var(--petroleo)}
+
+/* missão do dia */
+.missao{background:var(--creme);border:1px solid var(--ouro);border-radius:22px;padding:6px 16px 18px;position:relative}
+.missao::before{content:"";position:absolute;left:18px;right:18px;top:5px;height:1px;background:var(--ouro);opacity:.5}
+.feito{display:none;text-align:center;font-family:var(--display);font-size:24px;color:var(--petroleo);padding:8px 0 0}
+.missao.ok .feito{display:block}
+
+/* cartão de palavras */
+.card{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:26px 20px;text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.card .en{font-family:var(--display);font-size:42px;font-weight:700;color:var(--marsala);line-height:1.1}
+.card .pt{font-size:20px;font-weight:700;color:var(--petroleo)}
+.card .ex{font-size:16px;font-style:italic}
+.card .exp{font-size:15px;color:#8a7466}
+.oculto{visibility:hidden}
+.card .pron{font-size:20px;font-weight:700;color:var(--terracota)}
+
+/* cursos */
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--creme);border:1px solid var(--linha);color:var(--petroleo);margin-right:6px}
+.curso{padding:14px 0;border-bottom:1px dashed var(--linha)}
+.curso:last-child{border-bottom:0}
+.curso h3{font-family:var(--display);font-size:22px;margin:0 0 2px;color:var(--marrom)}
+.aviso{font-size:15px;background:var(--creme);border-radius:14px;padding:10px 14px;border:1px solid var(--linha)}
+
+/* menu fixo */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--off);border-top:1px solid var(--ouro);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav button{background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:#8a7466;padding:6px 2px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;cursor:pointer}
+.nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--marsala);background:var(--creme)}
+
+/* post-its */
+.postits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pi{border-radius:6px 6px 18px 6px;padding:12px 12px 10px;min-height:130px;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 8px rgba(74,51,40,.18);transform:rotate(-1deg);color:var(--marrom)}
+.pi:nth-child(even){transform:rotate(1.2deg)}
+.pi .t{flex:1;white-space:pre-wrap;word-break:break-word;font-size:16px}
+.pi small{font-size:13px;font-weight:700}
+.pi a{color:var(--petroleo);font-weight:800;font-size:15px;word-break:break-all}
+.pi .acoes{display:flex;gap:8px}
+.pi .acoes button{background:rgba(255,255,255,.65);border:0;border-radius:99px;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--marrom)}
+.c-amarelo{background:#F6E3A1}.c-rosa{background:#F2C6C2}.c-verde{background:#CFE3D2}.c-azul{background:#C9DEE3}
+.cores{display:flex;gap:10px;margin:6px 0}
+.cores button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.cores button.on{border-color:var(--marsala)}
+.passo{display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-weight:800;color:var(--marsala)}
+.passo b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--marsala);color:#fff;display:grid;place-items:center;font-size:16px}
+/* confete */
+.confete{position:fixed;top:-12px;width:10px;height:14px;border-radius:50%;z-index:20;pointer-events:none;animation:cai 1.6s ease-in forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion: reduce){.confete{display:none}.chev,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ever Estudo</div>
+    <h1 id="saud">Olá</h1>
+    <p class="sub" id="fase"></p>
+    <div class="resumo">
+      <div class="tile"><b id="tPct">0%</b><span>do caminho feito</span></div>
+      <div class="tile"><b id="tSeq">0</b><span id="tSeqTxt">dias seguidos</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="view on" id="v-hoje"></section>
+    <section class="view" id="v-trilhas"></section>
+    <section class="view" id="v-palavras"></section>
+    <section class="view" id="v-cursos"></section>
+    <section class="view" id="v-notas"></section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Menu">
+  <div class="in">
+    <button data-v="hoje" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Hoje</button>
+    <button data-v="trilhas"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Trilhas</button>
+    <button data-v="palavras"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>Palavras</button>
+    <button data-v="cursos"><svg viewBox="0 0 24 24"><path d="M4 6c3-1.5 5-1.5 8 0v13c-3-1.5-5-1.5-8 0zM20 6c-3-1.5-5-1.5-8 0v13c3-1.5 5-1.5 8 0z"/></svg>Cursos</button>
+    <button data-v="notas"><svg viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/></svg>Notas</button>
+  </div>
+</nav>
+
+<script>
+/* ---------- dados ---------- */
+var TRILHAS = [
+  {id:'ing', nome:'Inglês de produto', quando:'Dez a Fev', foco:'Ler e entender, sem pressão de falar.',
+   busca:'https://www.youtube.com/results?search_query=ingl%C3%AAs+para+tecnologia+e+produto+digital',
+   mods:['Aprender todos os termos da aba Palavras','Ler 10 posts curtos sobre produto ou IA','Assistir 5 vídeos com legenda sobre produto','Entender uma vaga de produto escrita em inglês','Escrever minha apresentação de 30 segundos em inglês','Ler um case de produto em inglês até o fim']},
+  {id:'cla', nome:'Claude na prática', quando:'Dez a Fev, junto com o inglês', foco:'Do básico ao Claude Code, de graça e com certificado.',
+   busca:'https://www.anthropic.com/learn',
+   mods:['Básicos: conversar, pedir bem e pedir revisão','Projetos e instruções personalizadas','Artefatos e documentos','Claude Code: criar e mudar um app','Projeto real: terminar um app seu ou de cliente','Publicar no GitHub e contar a história no LinkedIn','Certificado gratuito da Anthropic Academy']},
+  {id:'dad', nome:'Dados e métricas', quando:'Mar a Mai', foco:'Entender números para decidir melhor.',
+   busca:'https://www.youtube.com/results?search_query=sql+para+iniciantes+em+portugu%C3%AAs',
+   mods:['Planilha: fórmulas básicas e tabela dinâmica','SQL: SELECT e WHERE','SQL: GROUP BY e JOIN','Entender conversão, retenção e NPS','Entender custo por cliente e retorno','Montar um painel simples de um projeto meu']},
+  {id:'pro', nome:'Fundamentos de produto', quando:'Jun a Ago', foco:'Como um produto nasce, cresce e é decidido.',
+   busca:'https://www.youtube.com/results?search_query=product+management+para+iniciantes+em+portugu%C3%AAs',
+   mods:['Descoberta: conversar com quem usa','Problema primeiro, solução depois','Histórias de usuário','Priorização: o que fazer primeiro','Roadmap: o plano em etapas','Mini case: um projeto meu','Mini case: um projeto de cliente']},
+  {id:'mba', nome:'MBA grátis: produtos digitais e growth', quando:'Uma disciplina por mês, a partir de março', foco:'Os 9 temas de um MBA de 360 h, com fontes gratuitas. Não dá diploma, mas dá conhecimento e projeto para o portfólio.',
+   busca:'https://www.youtube.com/results?search_query=gest%C3%A3o+de+produtos+digitais+e+growth+aula+completa',
+   mods:[
+    {t:'1. Dados para decidir',s:'Análise de dados, painéis e relatórios para decidir com números.',l:[['Looker Studio (grátis)','https://lookerstudio.google.com'],['Aulas no YouTube','https://www.youtube.com/results?search_query=business+analytics+para+iniciantes+dashboard']]},
+    {t:'2. Gestão e estratégia de produto',s:'Papel de quem cuida do produto, descoberta, Jobs-to-be-Done, priorização (RICE, MoSCoW, Kano), roadmap, MVP, North Star e lançamento.',l:[['Descoberta e Jobs-to-be-Done','https://www.youtube.com/results?search_query=product+discovery+jobs+to+be+done'],['Priorização RICE, MoSCoW e Kano','https://www.youtube.com/results?search_query=prioriza%C3%A7%C3%A3o+RICE+MoSCoW+Kano']]},
+    {t:'3. Monetização e modelos de negócio',s:'Business Model Canvas, assinatura, freemium, preço, LTV e payback.',l:[['Cursos gratuitos do Sebrae','https://sebrae.com.br'],['Canvas e unit economics','https://www.youtube.com/results?search_query=business+model+canvas+e+unit+economics+LTV+CAC']]},
+    {t:'4. Bem-estar e performance',s:'Engajamento, mindfulness e prevenção de estresse e burnout.',l:[['Yale: ciência do bem-estar (inglês)','https://www.coursera.org/learn/the-science-of-well-being'],['Aulas no YouTube','https://www.youtube.com/results?search_query=bem-estar+no+trabalho+e+burnout+aula']]},
+    {t:'5. Produto guiado por dados e OKRs',s:'Métricas para priorizar, OKRs, experimentos e impacto.',l:[['Guia de OKRs do Google (inglês)','https://rework.withgoogle.com/guides/set-goals-with-okrs/'],['OKR na prática','https://www.youtube.com/results?search_query=OKR+na+pr%C3%A1tica+para+produto']]},
+    {t:'6. Ágil em escala',s:'Scrum, Nexus, LeSS e SAFe: como vários times trabalham juntos.',l:[['Guia do Scrum (português)','https://scrumguides.org'],['Frameworks explicados','https://www.youtube.com/results?search_query=SAFe+LeSS+Nexus+agile+em+larga+escala+explicado']]},
+    {t:'7. Growth: aquisição e retenção',s:'Funil AARRR, custo de aquisição, onboarding, coortes, churn, teste A/B e crescimento guiado pelo produto.',l:[['Funil AARRR e growth','https://www.youtube.com/results?search_query=growth+hacking+funil+AARRR'],['Teste A/B e retenção','https://www.youtube.com/results?search_query=teste+A%2FB+e+reten%C3%A7%C3%A3o+coortes+churn']]},
+    {t:'8. Jornada do consumidor',s:'Jornada de decisão, pontos de contato, UX e experiência.',l:[['Mapa de jornada do cliente','https://www.youtube.com/results?search_query=mapa+de+jornada+do+cliente']]},
+    {t:'9. Marketing e posicionamento',s:'Branding, segmentação e posicionamento. Quem vem do marketing já tem boa base: aqui é revisão.',l:[['Posicionamento e branding','https://www.youtube.com/results?search_query=posicionamento+de+mercado+e+branding']]},
+    'Mini projeto: aplicar tudo em um produto meu',
+    'Um post no LinkedIn para cada disciplina']},
+  {id:'ia', nome:'IA aplicada a produto', quando:'O ano todo, junto com meus estudos', foco:'Usar IA com critério dentro de um produto.',
+   busca:'https://www.youtube.com/results?search_query=ia+generativa+aplicada+a+produtos+digitais',
+   mods:['Entender o que a IA faz bem e o que faz mal','Agentes e assistentes: como funcionam','Avaliar qualidade das respostas','Custos e limites de uso','Privacidade e LGPD básica','Trabalho final do meu curso, com um projeto real']},
+  {id:'vag', nome:'Construir com IA (vaga-alvo)', quando:'Mar a Ago, aos poucos', foco:'O que a vaga de desenvolvedora com foco em IA pede. Aqui o objetivo é entender e saber conversar, não programar tudo sozinha.',
+   busca:'https://www.youtube.com/results?search_query=rag+e+agentes+de+ia+explicado+em+portugu%C3%AAs',
+   mods:['Ler código simples: HTML, JavaScript e TypeScript','Git e GitHub: commit, branch e pull request','Banco de dados: o que é PostgreSQL','API: como um app conversa com outro','Agentes e fluxos autônomos: o que são','RAG e busca semântica: explicar com minhas palavras','Evals: testar se a IA acertou','Deploy e nuvem: Netlify, GitHub Pages e noção de AWS','Segurança e privacidade (LGPD)']},
+  {id:'can', nome:'Candidaturas', quando:'Set em diante', foco:'Mostrar o que já foi construído.',
+   busca:'https://www.linkedin.com/jobs/search/?keywords=produto%20digital',
+   mods:['LinkedIn atualizado com foco em produtos com IA','Portfólio com um case de projeto meu','Lista de 20 empresas para acompanhar','5 conversas com mulheres de produto','Primeiras candidaturas enviadas','Ir a um evento de produto por mês']}
+];
+
+var TERMOS = [
+ ['roadmap','plano do produto em etapas','Our roadmap shows what we will build this year.','rôud-mép'],
+ ['backlog','lista de tarefas a fazer','The team reviews the backlog every week.','bék-lóg'],
+ ['stakeholder','pessoa interessada ou afetada pelo projeto','We need to align with every stakeholder.','stêik-rôul-der'],
+ ['user story','pedido escrito do ponto de vista de quem usa','Each user story describes one need.','iú-zer stó-ri'],
+ ['KPI','indicador de resultado','Our main KPI is monthly active users.','kêi-pi-ái'],
+ ['retention','retenção: quem continua usando','Retention improved after the new onboarding.','ri-tén-chân'],
+ ['churn','cancelamento ou abandono','Churn dropped by two percent.','tchârn'],
+ ['conversion','conversão: quem faz a ação desejada','The conversion rate of the page is high.','kon-vâr-jân'],
+ ['MVP','primeira versão mínima do produto','We launched an MVP in three weeks.','ém-vi-pi'],
+ ['sprint','ciclo curto de trabalho, em geral de 1 a 2 semanas','This sprint we will fix the login.','sprínt'],
+ ['discovery','descoberta: entender o problema antes de criar','Discovery helped us find the real problem.','dis-kâ-vâ-ri'],
+ ['feedback','retorno de quem usou','We collected feedback from ten users.','fíd-bék'],
+ ['onboarding','primeiros passos de quem chega no produto','A simple onboarding makes people stay.','ón-bór-din'],
+ ['funnel','funil: etapas até a compra','Most people leave at the second step of the funnel.','fâ-nel'],
+ ['pain point','dor: o que incomoda quem usa','The main pain point is losing progress.','pêin pôint'],
+ ['trade-off','escolha em que se ganha uma coisa e perde outra','Speed and quality are a trade-off.','trêid-óf'],
+ ['prioritization','decidir o que vem primeiro','Prioritization keeps the team focused.','prai-ó-ri-tai-zêi-chân'],
+ ['deadline','prazo final','The deadline is next Friday.','déd-lain'],
+ ['deliverable','entrega combinada','The first deliverable is the prototype.','di-lí-ve-ra-bol'],
+ ['feature','funcionalidade do produto','We added a new feature for reminders.','fí-tchâr'],
+ ['release','lançamento de uma versão','The next release is in March.','ri-lís'],
+ ['dashboard','painel com números','The dashboard shows daily sales.','déch-bórd'],
+ ['insight','descoberta útil a partir dos dados','This test gave us a valuable insight.','ín-sait'],
+ ['user journey','jornada: o caminho de quem usa o produto','We mapped the whole user journey.','iú-zer djâr-ni'],
+ ['A/B test','teste que compara duas versões','The A/B test showed version B won.','êi-bi-tést'],
+ ['launch','lançar','We will launch the app next month.','lântch'],
+ ['scope','escopo: o que está dentro do projeto','Adding more tasks changes the scope.','scôup'],
+ ['prototype','protótipo: modelo para testar a ideia','We tested the prototype with five clients.','prôu-to-taip'],
+ ['requirements','requisitos: o que o produto precisa ter','The requirements are clear.','ri-cuái-er-mânts'],
+ ['product owner','pessoa que decide o que o time constrói','The product owner approves the priorities.','pró-dâkt ôu-ner'],
+ ['agent','agente: IA que executa tarefas em etapas','The agent books the meeting by itself.','êi-djent'],
+ ['RAG','a IA consulta seus documentos antes de responder','We use RAG so the answers come from our files.','rég'],
+ ['embeddings','números que representam o sentido de um texto','Embeddings help us find similar documents.','em-bé-dinks'],
+ ['evals','testes que medem se a IA acertou','We run evals before every release.','i-vóls'],
+ ['human-in-the-loop','uma pessoa revisa antes de seguir','Human-in-the-loop keeps the output safe.','riú-man in dâ lúp'],
+ ['deploy','publicar o app no ar','The deploy takes two minutes.','di-plói'],
+ ['API','jeito de um app conversar com outro','The app calls the API to get the data.','êi-pi-ái'],
+ ['pull request','pedido para juntar uma mudança no código','I opened a pull request with the fix.','pul ri-cuést']
+];
+
+var CURSOS = [
+ {id:'c1',nome:'Duolingo',onde:'Aplicativo',custo:'Grátis',trilha:'ing',url:'https://www.duolingo.com',desc:'Cinco a dez minutos por dia criam o hábito de inglês.'},
+ {id:'c2',nome:'Inglês para tecnologia (YouTube)',onde:'YouTube',custo:'Grátis',trilha:'ing',url:'https://www.youtube.com/results?search_query=ingl%C3%AAs+para+tecnologia+e+produto+digital',desc:'Aulas curtas com os termos que aparecem em vagas e reuniões.'},
+ {id:'c3',nome:'WoMakersCode',onde:'Site',custo:'Gratuito e com bolsas',trilha:'dad',url:'https://www.womakerscode.org',desc:'ONG com cursos para mulheres em tecnologia, incluindo dados.'},
+ {id:'c4',nome:'PrograMaria',onde:'Site',custo:'Vários gratuitos',trilha:'pro',url:'https://programaria.org',desc:'Comunidade e cursos para mulheres em tecnologia.'},
+ {id:'c5',nome:'Alura',onde:'Plataforma',custo:'Pago',trilha:'pro',url:'https://www.alura.com.br',desc:'Formações em português de produto, dados e SQL.'},
+ {id:'c6',nome:'DIO',onde:'Plataforma',custo:'Muitos gratuitos',trilha:'ia',url:'https://www.dio.me',desc:'Bootcamps e trilhas gratuitas de tecnologia e IA, em português.'},
+ {id:'c7',nome:'Fundação Bradesco, Escola Virtual',onde:'Site',custo:'Gratuito',trilha:'dad',url:'https://www.ev.org.br',desc:'Cursos gratuitos com certificado, em português.'},
+ {id:'c8',nome:'Coursera',onde:'Plataforma',custo:'Em vários cursos dá para assistir sem pagar',trilha:'pro',url:'https://www.coursera.org',desc:'Busque por Gestão de Produto e Análise de Dados. Muitos têm legenda em português.'},
+ {id:'c10',nome:'Anthropic Academy',onde:'Site (em inglês)',custo:'Gratuito, com certificado',trilha:'cla',url:'https://www.anthropic.com/learn',desc:'Cursos oficiais sobre Claude, agentes e Claude Code. Comece pelo Claude 101. Use o tradutor do navegador.'},
+ {id:'c11',nome:'GitHub Skills',onde:'Site (em inglês)',custo:'Gratuito',trilha:'vag',url:'https://skills.github.com',desc:'Pratique Git e GitHub em exercícios curtos, dentro do próprio GitHub.'},
+ {id:'c12',nome:'Cursos de IA e agentes (DIO)',onde:'Plataforma',custo:'Muitos gratuitos',trilha:'vag',url:'https://www.dio.me',desc:'Busque por agentes de IA, RAG e banco de dados, em português.'},
+ {id:'c13',nome:'Digital Product Leadership (Tera)',onde:'Aulas ao vivo',custo:'Pago, confirme o valor no site',trilha:'pro',url:'https://somostera.com',desc:'Formação para quem muda de carreira: aulas ao vivo, mentorias com líderes e um projeto de produto do zero.'},
+ {id:'c14',nome:'Formação em Product Management (PM3)',onde:'Formação',custo:'Pago, cerca de R$ 2.500 a 4.500',trilha:'pro',url:'https://pm3.com.br',desc:'Trilha completa, da descoberta às métricas, com tutoria e projetos aplicados. Valor aproximado: confirme no site.'},
+ {id:'c15',nome:'Curso de Product Management (EBAC)',onde:'Curso online',custo:'Pago, cerca de R$ 2.500 a 4.500',trilha:'pro',url:'https://ebaconline.com.br',desc:'Trilha completa com tutoria e projetos aplicados. Valor aproximado: confirme no site.'},
+ {id:'c16',nome:'Gestão de Produtos Digitais (Universidade da Virgínia)',onde:'Coursera, em português',custo:'Dá para fazer sem certificado',trilha:'mba',url:'https://www.coursera.org/learn/uva-darden-digital-product-management-pt',desc:'Métodos modernos de gestão de produto, roadmap, testes e crescimento. Procure a opção de curso completo sem certificado.'},
+ {id:'c17',nome:'Introdução à Gestão de Produtos de Software (Universidade de Alberta)',onde:'Coursera, em português',custo:'Confirme a opção gratuita',trilha:'mba',url:'https://www.coursera.org/learn/introduction-to-software-product-management-pt',desc:'Primeiro contato com o trabalho de quem cuida de um produto de software.'},
+ {id:'c9',nome:'Meu curso principal (faculdade, pós ou outro)',onde:'Meu curso',custo:'O meu',trilha:'ia',url:'',desc:'Cole aqui o link de acesso à sua turma ou plataforma.'}
+];
+
+/* ---------- estado ---------- */
+var KEY = 'guia-eve-v1';
+var S = {done:{}, dias:[], known:{}, cursos:{}, extras:[], notas:{}, foco:'', eventos:{}, nome:'', postits:[]};
+var memoria = null;
+function carregar(){
+  try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); for(var k in o) S[k]=o[k]; } }
+  catch(e){ if(memoria) S = memoria; }
+}
+function salvar(){
+  memoria = S;
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+carregar();
+
+/* ---------- utilidades ---------- */
+function h(tag, attrs, kids){
+  var el = document.createElement(tag);
+  if(attrs) for(var k in attrs){
+    if(k==='class') el.className = attrs[k];
+    else if(k==='text') el.textContent = attrs[k];
+    else if(k.indexOf('on')===0) el.addEventListener(k.slice(2), attrs[k]);
+    else el.setAttribute(k, attrs[k]);
+  }
+  (kids||[]).forEach(function(c){ if(c) el.appendChild(typeof c==='string' ? document.createTextNode(c) : c); });
+  return el;
+}
+function svgChev(){
+  var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('class','chev');
+  var p = document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d','M6 9l6 6 6-6'); p.setAttribute('stroke-linecap','round');
+  s.appendChild(p); return s;
+}
+function svgCheck(){
+  var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');
+  var p = document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d','M5 12.5l4.5 4.5L19 7.5'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round');
+  s.appendChild(p); return s;
+}
+function hojeStr(d){ d = d||new Date(); var m = String(d.getMonth()+1).padStart(2,'0'), dd = String(d.getDate()).padStart(2,'0'); return d.getFullYear()+'-'+m+'-'+dd; }
+function semanaKey(){ var d = new Date(); var t = new Date(d.getFullYear(),0,1); var n = Math.floor((d - t)/86400000); return d.getFullYear()+'-S'+Math.ceil((n + t.getDay() + 1)/7); }
+function confete(){
+  var cores = ['#7C2F3B','#1E4D57','#BF6A4D','#B8924A','#F4EADB'];
+  for(var i=0;i<46;i++){
+    var c = h('span',{class:'confete'});
+    c.style.left = (Math.random()*100)+'vw';
+    c.style.background = cores[i%cores.length];
+    c.style.animationDelay = (Math.random()*0.5)+'s';
+    c.style.animationDuration = (1.2+Math.random()*1.2)+'s';
+    document.body.appendChild(c);
+    (function(x){ setTimeout(function(){ x.remove(); }, 3200); })(c);
+  }
+}
+function sequencia(){
+  var set = {}; S.dias.forEach(function(d){ set[d]=1; });
+  var d = new Date(); var n = 0;
+  if(!set[hojeStr(d)]) d.setDate(d.getDate()-1);
+  while(set[hojeStr(d)]){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function progTrilha(t){
+  var f = 0; t.mods.forEach(function(_,i){ if(S.done[t.id+i]) f++; });
+  return {f:f, n:t.mods.length, p:Math.round(100*f/t.mods.length)};
+}
+function progGeral(){
+  var f=0, n=0; TRILHAS.forEach(function(t){ var p = progTrilha(t); f+=p.f; n+=p.n; });
+  return Math.round(100*f/n);
+}
+function faseDoAno(){
+  var m = new Date().getMonth();
+  if(m===11 || m<=1) return 'ing';
+  if(m<=4) return 'dad';
+  if(m<=7) return 'pro';
+  return 'can';
+}
+function focoAtual(){ return S.foco || faseDoAno(); }
+function trilhaPorId(id){ return TRILHAS.filter(function(t){ return t.id===id; })[0]; }
+
+/* ---------- cabeçalho ---------- */
+function cabecalho(){
+  var hr = new Date().getHours();
+  var s = hr<12 ? 'Bom dia' : hr<18 ? 'Boa tarde' : 'Boa noite';
+  if(S.nome) s += ', ' + S.nome;
+  document.getElementById('saud').textContent = s;
+  document.getElementById('fase').textContent = 'Foco de agora: ' + trilhaPorId(focoAtual()).nome + '. Só 15 minutos hoje.';
+  document.getElementById('tPct').textContent = progGeral()+'%';
+  var q = sequencia();
+  document.getElementById('tSeq').textContent = q;
+  document.getElementById('tSeqTxt').textContent = q===1 ? 'dia seguido' : 'dias seguidos';
+}
+
+/* ---------- caixas recolhíveis exclusivas ---------- */
+function caixa(titulo, sub, corpoEl, abertaPorPadrao, extraHead){
+  var box = h('div',{class:'box'+(abertaPorPadrao?' open':'')});
+  var head = h('button',{class:'head','aria-expanded':abertaPorPadrao?'true':'false',type:'button'},[
+    h('div',{class:'tt'},[h('strong',{text:titulo}), sub? h('small',{text:sub}):null, extraHead||null]),
+    svgChev()
+  ]);
+  var body = h('div',{class:'body'},[corpoEl]);
+  head.addEventListener('click', function(){
+    var abrir = !box.classList.contains('open');
+    var pai = box.parentNode;
+    Array.prototype.forEach.call(pai.querySelectorAll(':scope > .box.open'), function(b){ b.classList.remove('open'); b.querySelector('.head').setAttribute('aria-expanded','false'); });
+    if(abrir){ box.classList.add('open'); head.setAttribute('aria-expanded','true'); }
+  });
+  box.appendChild(head); box.appendChild(body);
+  return box;
+}
+function itemCheck(texto, sub, marcado, onToggle){
+  var it = h('div',{class:'item'+(marcado?' done':'')});
+  var b = h('button',{class:'chk',type:'button','aria-label':'Marcar como feito','aria-pressed':marcado?'true':'false'},[svgCheck()]);
+  b.addEventListener('click', function(){
+    var novo = !it.classList.contains('done');
+    it.classList.toggle('done', novo);
+    b.setAttribute('aria-pressed', novo?'true':'false');
+    onToggle(novo);
+  });
+  it.appendChild(b);
+  it.appendChild(h('div',{class:'txt'},[document.createTextNode(texto), sub ? (typeof sub==='string' ? h('small',{text:sub}) : h('small',{},[sub])) : null]));
+  return it;
+}
+
+/* ---------- aba Hoje ---------- */
+function renderHoje(){
+  var v = document.getElementById('v-hoje'); v.textContent='';
+  var foco = focoAtual();
+  var tarefas = {
+    ing:['10 min: aprender 5 termos novos na aba Palavras','5 min: ler um post curto em inglês sobre produto ou IA'],
+    dad:['10 min: um exercício de planilha ou SQL','5 min: anotar uma métrica e o que ela mostra'],
+    pro:['10 min: uma aula da trilha de produto','5 min: anotar uma ideia no mini case'],
+    ia:['10 min: uma aula ou texto sobre IA aplicada','5 min: anotar o que dá para usar num projeto meu'],
+    mba:['10 min: um vídeo ou texto da disciplina da vez','5 min: anotar o que aprendi em 3 linhas'],
+    cla:['10 min: uma aula da Anthropic Academy ou um exercício com o Claude','5 min: anotar o que dá para usar num app seu'],
+    vag:['10 min: um vídeo ou texto sobre o tema da vez','5 min: explicar o tema com as suas palavras'],
+    can:['10 min: ajustar LinkedIn ou portfólio','5 min: uma conversa, mensagem ou candidatura']
+  }[foco];
+  var hj = hojeStr();
+  var estado = (S.hoje && S.hoje.dia===hj) ? S.hoje : (S.hoje = {dia:hj, t:[false,false]});
+
+  v.appendChild(h('h2',{text:'Sua missão de hoje'}));
+  var m = h('div',{class:'missao'+(S.dias.indexOf(hj)>=0?' ok':'')});
+  m.appendChild(h('div',{style:'height:10px'}));
+  var concl = h('button',{class:'btn verde',type:'button',text:'Concluir meu dia'});
+  tarefas.forEach(function(t,i){
+    m.appendChild(itemCheck(t, null, estado.t[i], function(x){ estado.t[i]=x; salvar(); }));
+  });
+  concl.addEventListener('click', function(){
+    if(S.dias.indexOf(hj)<0){ S.dias.push(hj); }
+    salvar(); confete(); m.classList.add('ok'); cabecalho();
+  });
+  m.appendChild(h('div',{class:'row centro',style:'margin-top:12px'},[concl]));
+  m.appendChild(h('div',{class:'feito',text:'Dia concluído. Muito bem!'}));
+  v.appendChild(m);
+
+  var cx = h('div',{style:'margin-top:16px'});
+  var foc = h('div');
+  foc.appendChild(h('label',{for:'selFoco',text:'No que você quer focar hoje?'}));
+  var sel = h('select',{id:'selFoco'});
+  TRILHAS.forEach(function(t){ var o = h('option',{value:t.id,text:t.nome}); if(t.id===foco) o.selected = true; sel.appendChild(o); });
+  sel.addEventListener('change', function(){ S.foco = sel.value; S.hoje = null; salvar(); cabecalho(); renderHoje(); });
+  foc.appendChild(sel);
+  foc.appendChild(h('p',{style:'margin-top:8px;font-size:15px',text:'O app sugere o foco pela época do ano. Você pode mudar quando quiser.'}));
+  cx.appendChild(caixa('Mudar o foco de hoje', null, foc, false));
+
+  var nota = h('div');
+  nota.appendChild(h('label',{for:'notaSem',text:'O que aprendi esta semana'}));
+  var ta = h('textarea',{id:'notaSem',placeholder:'Escreva aqui em poucas linhas. Vira post no LinkedIn.'});
+  ta.value = S.notas[semanaKey()] || '';
+  ta.addEventListener('input', function(){ S.notas[semanaKey()] = ta.value; salvar(); });
+  nota.appendChild(ta);
+  var cp = h('button',{class:'btn suave',type:'button',text:'Copiar texto',style:'margin-top:10px'});
+  cp.addEventListener('click', function(){
+    try{ navigator.clipboard.writeText(ta.value).then(function(){ cp.textContent='Copiado'; setTimeout(function(){ cp.textContent='Copiar texto'; },1800); }).catch(function(){ cp.textContent='Selecione e copie'; }); }
+    catch(e){ cp.textContent='Selecione e copie'; }
+  });
+  nota.appendChild(cp);
+  cx.appendChild(caixa('Meu post da semana', 'Um aprendizado por semana vira portfólio', nota, false));
+
+  var perfil = h('div');
+  perfil.appendChild(h('label',{for:'nomeIn',text:'Meu nome'}));
+  var ni = h('input',{type:'text',id:'nomeIn',placeholder:'Como você quer ser chamada?'});
+  ni.value = S.nome || '';
+  ni.addEventListener('input', function(){ S.nome = ni.value.trim(); salvar(); cabecalho(); });
+  perfil.appendChild(ni);
+  perfil.appendChild(h('p',{style:'margin-top:14px',text:'Seu progresso fica salvo só neste aparelho. Para levar para outro, copie o código aqui e cole em Restaurar no outro aparelho.'}));
+  var msg = h('p',{style:'font-weight:700;color:var(--petroleo)'});
+  var cc = h('button',{class:'btn suave',type:'button',text:'Copiar meu código'});
+  cc.addEventListener('click', function(){
+    var cod = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    try{ navigator.clipboard.writeText(cod).then(function(){ msg.textContent='Código copiado.'; }).catch(function(){ msg.textContent='Não consegui copiar. Tente de novo.'; }); }
+    catch(e){ msg.textContent='Não consegui copiar. Tente de novo.'; }
+  });
+  perfil.appendChild(cc);
+  perfil.appendChild(h('label',{for:'restIn',text:'Restaurar'}));
+  var ri = h('textarea',{id:'restIn',placeholder:'Cole aqui o código copiado'});
+  perfil.appendChild(ri);
+  var rb = h('button',{class:'btn verde',type:'button',style:'margin-top:10px',text:'Restaurar progresso'});
+  rb.addEventListener('click', function(){
+    try{
+      var o = JSON.parse(decodeURIComponent(escape(atob(ri.value.trim()))));
+      if(!o || typeof o!=='object' || !o.done) throw new Error('x');
+      S = Object.assign({done:{},dias:[],known:{},cursos:{},extras:[],notas:{},foco:'',eventos:{},nome:''}, o); salvar(); cabecalho(); renderHoje();
+    }catch(e){ msg.textContent='Esse código não funcionou. Copie de novo, inteiro.'; }
+  });
+  perfil.appendChild(rb);
+  perfil.appendChild(msg);
+  cx.appendChild(caixa('Meu nome e meu progresso', 'Levar para outro aparelho', perfil, !S.nome));
+
+  if(!S.inicio) S.inicio = hojeStr();
+  var ini = new Date(S.inicio+'T12:00:00'); var diaN = Math.max(1, Math.min(90, Math.floor((new Date()-ini)/86400000)+1));
+  var totalP = 0, feitoP = 0;
+  PLANO.forEach(function(f,fi){ f.it.forEach(function(_,ii){ totalP++; if(S.done['p90-'+fi+'-'+ii]) feitoP++; }); });
+  var plano = h('div');
+  var barP = h('div',{class:'bar'},[h('i',{style:'width:'+Math.round(100*feitoP/totalP)+'%'})]);
+  var txtP = h('p',{class:'pct',style:'margin-top:6px',text:'Dia '+diaN+' de 90 · '+feitoP+' de '+totalP+' passos'});
+  plano.appendChild(barP); plano.appendChild(txtP);
+  PLANO.forEach(function(f,fi){
+    plano.appendChild(h('h3',{style:'font-family:var(--display);font-size:21px;margin:16px 0 2px;color:var(--marsala)',text:f.t}));
+    f.it.forEach(function(txt,ii){
+      var k = 'p90-'+fi+'-'+ii;
+      plano.appendChild(itemCheck(txt, null, !!S.done[k], function(x){
+        if(x) S.done[k]=true; else delete S.done[k]; salvar();
+        var n=0; PLANO.forEach(function(g,gi){ g.it.forEach(function(_,ii2){ if(S.done['p90-'+gi+'-'+ii2]) n++; }); });
+        barP.firstChild.style.width = Math.round(100*n/totalP)+'%';
+        txtP.textContent = 'Dia '+diaN+' de 90 · '+n+' de '+totalP+' passos';
+        if(x) confete();
+      }));
+    });
+  });
+  cx.appendChild(caixa('Meu plano de 90 dias', 'Dia '+diaN+' de 90', plano, false));
+
+  var tela = h('div');
+  tela.appendChild(h('p',{text:'Deixe o app como um ícone no celular para abrir com um toque.'}));
+  tela.appendChild(h('p',{style:'font-weight:700;margin-bottom:2px',text:'iPhone'}));
+  tela.appendChild(h('p',{text:'Abra no Safari, toque no botão de compartilhar e escolha "Adicionar à Tela de Início".'}));
+  tela.appendChild(h('p',{style:'font-weight:700;margin-bottom:2px',text:'Android'}));
+  tela.appendChild(h('p',{text:'Abra no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial".'}));
+  tela.appendChild(h('p',{style:'font-weight:700;margin-bottom:2px',text:'Computador'}));
+  tela.appendChild(h('p',{text:'Salve nos favoritos com Ctrl+D (ou Cmd+D no Mac).'}));
+  cx.appendChild(caixa('Deixar na tela do celular', 'Um toque para abrir', tela, false));
+
+  var atalhos = h('div',{class:'row'});
+  atalhos.appendChild(h('button',{class:'btn suave',type:'button',text:'Ir para as Palavras',onclick:function(){ ir('palavras'); }}));
+  atalhos.appendChild(h('button',{class:'btn suave',type:'button',text:'Ver meus cursos',onclick:function(){ ir('cursos'); }}));
+  cx.appendChild(h('div',{style:'margin-top:4px'},[atalhos]));
+  v.appendChild(cx);
+}
+
+/* ---------- aba Trilhas ---------- */
+function renderTrilhas(){
+  var v = document.getElementById('v-trilhas'); v.textContent='';
+  v.appendChild(h('h2',{text:'Minhas trilhas'}));
+  v.appendChild(h('p',{text:'Marque cada passo quando terminar. Faça no seu tempo e na ordem que quiser.'}));
+  var atual = focoAtual();
+  var lista = h('div');
+  TRILHAS.forEach(function(t){
+    var corpo = h('div');
+    corpo.appendChild(h('p',{text:t.foco}));
+    var barra = h('div',{class:'bar'},[h('i')]);
+    var pctEl = h('span',{class:'pct'});
+    function atualizar(){ var p = progTrilha(t); barra.firstChild.style.width = p.p+'%'; pctEl.textContent = p.f+' de '+p.n+' passos'; cabecalho(); }
+    t.mods.forEach(function(mod,i){
+      var m = (typeof mod==='string') ? {t:mod} : mod;
+      var sub = null;
+      if(m.s || m.l){
+        sub = h('span');
+        if(m.s) sub.appendChild(document.createTextNode(m.s));
+        if(m.l){
+          var lk = h('span',{style:'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px'});
+          m.l.forEach(function(l){ lk.appendChild(h('a',{class:'btn suave',style:'min-height:40px;padding:6px 14px;font-size:15px',href:l[1],target:'_blank',rel:'noopener',text:l[0]})); });
+          sub.appendChild(lk);
+        }
+      }
+      corpo.appendChild(itemCheck(m.t, sub, !!S.done[t.id+i], function(x){ if(x) S.done[t.id+i]=true; else delete S.done[t.id+i]; salvar(); atualizar(); }));
+    });
+    corpo.appendChild(h('div',{class:'row',style:'margin-top:12px'},[
+      h('a',{class:'btn suave',href:t.busca,target:'_blank',rel:'noopener',text:t.id==='can'?'Ver vagas':'Procurar aulas'})
+    ]));
+    var topo = h('div',{style:'margin-top:6px'},[barra, pctEl]);
+    var cx = caixa(t.nome, t.quando, corpo, t.id===atual, topo);
+    lista.appendChild(cx);
+    atualizar();
+  });
+  v.appendChild(lista);
+}
+
+/* ---------- aba Palavras ---------- */
+var idxPalavra = 0, mostrando = false;
+function pendentes(){ var r=[]; TERMOS.forEach(function(t,i){ if(!S.known[i]) r.push(i); }); return r; }
+function renderPalavras(){
+  var v = document.getElementById('v-palavras'); v.textContent='';
+  v.appendChild(h('h2',{text:'Palavras de produto'}));
+  var pend = pendentes();
+  var sabe = TERMOS.length - pend.length;
+  v.appendChild(h('p',{text:sabe+' de '+TERMOS.length+' termos que você já sabe.'}));
+  var bar = h('div',{class:'bar',style:'margin-bottom:14px'},[h('i',{style:'width:'+Math.round(100*sabe/TERMOS.length)+'%'})]);
+  v.appendChild(bar);
+
+  if(!pend.length){
+    v.appendChild(h('div',{class:'card'},[h('div',{class:'en',text:'Todas!'}),h('div',{class:'pt',text:'Você já sabe todos os termos.'})]));
+    var rr = h('div',{class:'row centro',style:'margin-top:14px'},[h('button',{class:'btn suave',type:'button',text:'Estudar tudo de novo',onclick:function(){ S.known={}; salvar(); idxPalavra=0; renderPalavras(); }})]);
+    v.appendChild(rr); confete(); return;
+  }
+  if(idxPalavra >= pend.length) idxPalavra = 0;
+  var i = pend[idxPalavra]; var t = TERMOS[i];
+  var card = h('div',{class:'card'},[
+    h('div',{class:'en',text:t[0]}),
+    h('div',{class:'pron',text:'Fala-se: '+t[3]}),
+    h('div',{class:'pt'+(mostrando?'':' oculto'),text:t[1]}),
+    h('div',{class:'ex'+(mostrando?'':' oculto'),text:'"'+t[2]+'"'}),
+    mostrando? null : h('div',{class:'exp',text:'Toque em Ver significado'})
+  ]);
+  v.appendChild(card);
+
+  var ouvir = h('div',{class:'row centro',style:'margin-top:14px'});
+  var aviso = h('p',{style:'text-align:center;font-size:15px;margin-top:8px'});
+  function falar(txt){
+    try{
+      var u = new SpeechSynthesisUtterance(txt); u.lang='en-US'; u.rate=0.85;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); aviso.textContent='';
+    }catch(e){ aviso.textContent='O seu aparelho não tem voz disponível. Leia o "Fala-se".'; }
+  }
+  ouvir.appendChild(h('button',{class:'btn suave',type:'button',text:'Ouvir a palavra',onclick:function(){ falar(t[0].replace('/',' ')); }}));
+  if(mostrando) ouvir.appendChild(h('button',{class:'btn suave',type:'button',text:'Ouvir a frase',onclick:function(){ falar(t[2]); }}));
+  v.appendChild(ouvir); v.appendChild(aviso);
+
+  var acoes = h('div',{class:'row centro',style:'margin-top:16px'});
+  if(!mostrando){
+    acoes.appendChild(h('button',{class:'btn',type:'button',text:'Ver significado',onclick:function(){ mostrando=true; renderPalavras(); }}));
+  } else {
+    acoes.appendChild(h('button',{class:'btn suave',type:'button',text:'Ainda não',onclick:function(){ mostrando=false; idxPalavra++; renderPalavras(); }}));
+    acoes.appendChild(h('button',{class:'btn verde',type:'button',text:'Já sei',onclick:function(){ S.known[i]=true; salvar(); mostrando=false; renderPalavras(); }}));
+  }
+  v.appendChild(acoes);
+  v.appendChild(h('p',{style:'text-align:center;margin-top:14px;font-size:15px',text:'Faltam '+pend.length+' termos.'}));
+}
+
+/* ---------- aba Cursos ---------- */
+var EVENTOS = [
+ {id:'e1',nome:'Cubo Itaú',desc:'Eventos e comunidade de inovação em São Paulo. Veja a agenda.',url:'https://cubo.network'},
+ {id:'e2',nome:'Google for Startups',desc:'Eventos e programas para quem cria produtos e startups.',url:'https://startup.google.com'},
+ {id:'e3',nome:'Product Arena',desc:'Meetups de produto em São Paulo. Busque a próxima data.',url:'https://www.google.com/search?q=Product+Arena+meetup+produto+S%C3%A3o+Paulo'},
+ {id:'e4',nome:'Mulheres de Produto',desc:'Comunidade de mulheres que trabalham com produto.',url:'https://www.google.com/search?q=Mulheres+de+Produto+comunidade'}
+];
+var EVENTO_ST = ['Quero ir','Já fui','Participo'];
+var PLANO = [
+ {t:'Dias 1 a 30: base e visibilidade', it:[
+  'Terminar o Claude 101 na Anthropic Academy e baixar o certificado',
+  'Estudar 5 termos por dia na aba Palavras',
+  'Atualizar o LinkedIn com foco em produtos com IA',
+  'Escrever o case do meu projeto principal: problema, solução e resultado',
+  'Ir a um evento ou encontro de produto',
+  'Escrever minha apresentação de 30 segundos']},
+ {t:'Dias 31 a 60: portfólio e conversas', it:[
+  'Fazer um curso de Claude Code na Anthropic Academy',
+  'Publicar o case no LinkedIn e fazer 1 post por semana',
+  'Conversar com 3 pessoas que trabalham com produto',
+  'Listar 20 empresas e 10 vagas parecidas, incluindo marketing de produto e growth',
+  'Fazer 5 exercícios de SQL',
+  'Ir a mais um evento de produto']},
+ {t:'Dias 61 a 90: candidaturas e decisão', it:[
+  'Decidir se vale um curso pago (PM3 ou Tera) ou seguir só com o gratuito',
+  'Enviar as 10 primeiras candidaturas, adaptando o currículo',
+  'Preparar 3 histórias minhas em situação, ação e resultado',
+  'Criar um segundo case de portfólio com outro projeto',
+  'Rever o plano e definir os próximos 90 dias']}
+];
+var CUSTO_ST = ['Quero fazer','Fazendo','Concluído'];
+function cursoBloco(c){
+  var d = S.cursos[c.id] || (S.cursos[c.id] = {st:0, link:''});
+  var el = h('div',{class:'curso'});
+  el.appendChild(h('h3',{text:c.nome}));
+  el.appendChild(h('div',{},[h('span',{class:'tag',text:c.onde}),h('span',{class:'tag',text:c.custo}),h('span',{class:'tag',text:trilhaPorId(c.trilha).nome})]));
+  el.appendChild(h('p',{style:'margin-top:6px',text:c.desc}));
+  var linha = h('div',{class:'row',style:'margin-bottom:6px'});
+  if(c.url) linha.appendChild(h('a',{class:'btn suave',href:c.url,target:'_blank',rel:'noopener',text:'Abrir o site'}));
+  el.appendChild(linha);
+  var idS = 'st-'+c.id, idL = 'lk-'+c.id;
+  el.appendChild(h('label',{for:idS,text:'Como está'}));
+  var sel = h('select',{id:idS});
+  CUSTO_ST.forEach(function(n,k){ var o = h('option',{value:String(k),text:n}); if(k===d.st) o.selected=true; sel.appendChild(o); });
+  sel.addEventListener('change', function(){ d.st = parseInt(sel.value,10); salvar(); if(d.st===2) confete(); });
+  el.appendChild(sel);
+  el.appendChild(h('label',{for:idL,text:'Meu link de acesso'}));
+  var inp = h('input',{type:'url',id:idL,placeholder:'Cole aqui o link da sua turma ou aula'});
+  inp.value = d.link || '';
+  inp.addEventListener('input', function(){ d.link = inp.value; salvar(); abrirMeu.style.display = /^https?:\/\//i.test(inp.value) ? 'inline-flex' : 'none'; abrirMeu.href = inp.value; });
+  el.appendChild(inp);
+  var abrirMeu = h('a',{class:'btn verde',target:'_blank',rel:'noopener',text:'Abrir meu acesso',style:'margin-top:10px;display:'+(/^https?:\/\//i.test(d.link||'')?'inline-flex':'none'),href:d.link||'#'});
+  el.appendChild(abrirMeu);
+  return el;
+}
+function renderCursos(){
+  var v = document.getElementById('v-cursos'); v.textContent='';
+  v.appendChild(h('h2',{text:'Meus cursos'}));
+  v.appendChild(h('p',{class:'aviso',text:'Guarde só o link de acesso. Não escreva senhas aqui.'}));
+  v.appendChild(h('div',{style:'height:12px'}));
+  var lista = h('div');
+  TRILHAS.forEach(function(t){
+    var cs = CURSOS.filter(function(c){ return c.trilha===t.id; }).concat(S.extras.filter(function(c){ return c.trilha===t.id; }));
+    if(!cs.length) return;
+    var corpo = h('div');
+    cs.forEach(function(c){ corpo.appendChild(cursoBloco(c)); });
+    lista.appendChild(caixa(t.nome, cs.length+(cs.length===1?' curso':' cursos'), corpo, false));
+  });
+
+  var ev = h('div');
+  ev.appendChild(h('p',{text:'Meta: ir a um evento ou encontro de produto por mês. É assim que as vagas aparecem.'}));
+  EVENTOS.forEach(function(e){
+    var d = S.eventos[e.id] || (S.eventos[e.id] = {st:0});
+    var b = h('div',{class:'curso'});
+    b.appendChild(h('h3',{text:e.nome}));
+    b.appendChild(h('p',{text:e.desc}));
+    b.appendChild(h('a',{class:'btn suave',href:e.url,target:'_blank',rel:'noopener',text:'Abrir o site'}));
+    b.appendChild(h('label',{for:'ev-'+e.id,text:'Como está'}));
+    var sl = h('select',{id:'ev-'+e.id});
+    EVENTO_ST.forEach(function(n,k){ var o = h('option',{value:String(k),text:n}); if(k===d.st) o.selected=true; sl.appendChild(o); });
+    sl.addEventListener('change', function(){ d.st = parseInt(sl.value,10); salvar(); if(d.st===1) confete(); });
+    b.appendChild(sl);
+    ev.appendChild(b);
+  });
+  var rd = h('div');
+  rd.appendChild(h('p',{text:'Olhe toda segunda-feira, 5 minutos. Salve ou se inscreva no que combinar com você.'}));
+  var semK = 'radar-'+semanaKey();
+  rd.appendChild(itemCheck('Olhei o radar esta semana', null, !!S.done[semK], function(x){ if(x) S.done[semK]=true; else delete S.done[semK]; salvar(); }));
+  [['Luma São Paulo','Eventos de tecnologia e inovação, com aviso de novidades.','https://luma.com/saopaulo'],
+   ['Mulheres de Produto','Festival e encontros da comunidade.','https://mulheresdeproduto.com'],
+   ['Sympla','Busque por mulheres, tecnologia e produto.','https://www.sympla.com.br'],
+   ['WoMakersCode','Newsletter com eventos presenciais.','https://www.womakerscode.org'],
+   ['Microsoft Reactor','Eventos em português, presenciais e ao vivo.','https://developer.microsoft.com/pt-br/reactor/']
+  ].forEach(function(r){
+    var b = h('div',{class:'curso'});
+    b.appendChild(h('h3',{text:r[0]}));
+    b.appendChild(h('p',{text:r[1]}));
+    b.appendChild(h('a',{class:'btn suave',href:r[2],target:'_blank',rel:'noopener',text:'Abrir'}));
+    rd.appendChild(b);
+  });
+  lista.appendChild(caixa('Radar de eventos', 'Onde achar eventos novos toda semana', rd, false));
+
+  lista.appendChild(caixa('Comunidades e eventos', EVENTOS.length+' lugares para conhecer gente de produto', ev, false));
+
+  var novo = h('div');
+  novo.appendChild(h('label',{for:'nNome',text:'Nome do curso'}));
+  var nNome = h('input',{type:'text',id:'nNome'});
+  novo.appendChild(nNome);
+  novo.appendChild(h('label',{for:'nLink',text:'Link'}));
+  var nLink = h('input',{type:'url',id:'nLink',placeholder:'https://'});
+  novo.appendChild(nLink);
+  novo.appendChild(h('label',{for:'nTr',text:'Em qual trilha entra?'}));
+  var nTr = h('select',{id:'nTr'});
+  TRILHAS.forEach(function(t){ nTr.appendChild(h('option',{value:t.id,text:t.nome})); });
+  novo.appendChild(nTr);
+  novo.appendChild(h('button',{class:'btn',type:'button',style:'margin-top:14px',text:'Adicionar curso',onclick:function(){
+    var n = nNome.value.trim(); if(!n) return;
+    var l = nLink.value.trim();
+    S.extras.push({id:'x'+Date.now(), nome:n, onde:'Adicionado por mim', custo:'—', trilha:nTr.value, url:/^https?:\/\//i.test(l)?l:'', desc:'Curso que eu escolhi.'});
+    salvar(); renderCursos();
+  }}));
+  lista.appendChild(caixa('Adicionar outro curso', 'Para o que você encontrar por aí', novo, false));
+  v.appendChild(lista);
+}
+
+
+/* ---------- aba Notas: Claudia + post-its ---------- */
+var CORES_PI = [['amarelo','#F6E3A1'],['rosa','#F2C6C2'],['verde','#CFE3D2'],['azul','#C9DEE3']];
+var ASSUNTOS = [
+  'Não sei por onde começar',
+  'Entender o que faz uma pessoa de produto',
+  'Preparar meu LinkedIn para vagas de produto',
+  'Preparar para uma entrevista',
+  'Entender uma palavra ou sigla',
+  'Criar um app simples do zero',
+  'Escolher o próximo curso',
+  'Outra dúvida'
+];
+function pedidoClaudia(assunto, duvida){
+  return 'Você é a Claudia, mentora especialista em aplicativos e gerente de produto (product manager) com muitos anos de experiência no Brasil. '
+  + 'Você está me ajudando. Eu sou a Eve, tenho 46 anos, sou formada em marketing, fui empreendedora por muitos anos e estou em transição de carreira para vagas de produto e produtos com IA. Não sei inglês e tenho TDAH. '
+  + 'Regras para responder: escreva em português do Brasil, com frases curtas e palavras simples. Se usar uma palavra difícil ou em inglês, explique em uma linha. '
+  + 'Dê no máximo 5 passos, um por vez, e termine com UMA pergunta para eu responder. Seja carinhosa, direta e sincera. Não me venda cursos pagos.\n\n'
+  + 'Assunto: ' + assunto + '\n'
+  + 'Minha dúvida: ' + (duvida || '(ainda não escrevi, comece me perguntando o que preciso)');
+}
+function copiarTexto(txt, aoFim){
+  try{ navigator.clipboard.writeText(txt).then(function(){ aoFim(true); }).catch(function(){ aoFim(false); }); }
+  catch(e){ aoFim(false); }
+}
+function renderNotas(){
+  var v = document.getElementById('v-notas'); v.textContent='';
+  v.appendChild(h('h2',{text:'Notas e Claudia'}));
+  var lista = h('div');
+
+  /* Claudia */
+  var c = h('div');
+  c.appendChild(h('p',{text:'A Claudia é sua mentora de apps e de produto. Sem custo: você usa a sua conta grátis em uma destas ajudas.'}));
+  c.appendChild(h('div',{class:'passo'},[h('b',{text:'1'}), 'Escolha o assunto e escreva sua dúvida']));
+  var sel = h('select',{id:'clAss','aria-label':'Assunto'});
+  ASSUNTOS.forEach(function(a){ sel.appendChild(h('option',{value:a,text:a})); });
+  c.appendChild(sel);
+  var dv = h('textarea',{id:'clDuv',placeholder:'Escreva aqui, do seu jeito (pode ser curto).'});
+  dv.style.minHeight='90px'; dv.style.marginTop='10px';
+  c.appendChild(dv);
+  c.appendChild(h('div',{class:'passo'},[h('b',{text:'2'}), 'Copie o pedido para a Claudia']));
+  var msg = h('p',{class:'aviso',text:'Toque no botão. O pedido vai ser copiado.'});
+  c.appendChild(h('button',{class:'btn',type:'button',text:'Copiar pedido',onclick:function(){
+    copiarTexto(pedidoClaudia(sel.value, dv.value.trim()), function(ok){
+      msg.textContent = ok ? 'Copiado. Agora vá para o passo 3.' : 'Não consegui copiar. Tente de novo.';
+    });
+  }}));
+  c.appendChild(h('div',{style:'height:10px'}));
+  c.appendChild(msg);
+  c.appendChild(h('div',{class:'passo'},[h('b',{text:'3'}), 'Abra uma ajuda e cole o pedido lá']));
+  c.appendChild(h('p',{class:'aviso',text:'Crie sua conta grátis com o Gmail. A primeira é a mais fácil.'}));
+  var r3 = h('div',{class:'row',style:'margin-top:10px'});
+  [['Gemini','https://gemini.google.com'],['Claude','https://claude.ai'],['ChatGPT','https://chatgpt.com']].forEach(function(a,i){
+    r3.appendChild(h('a',{class:'btn'+(i? ' suave':' verde'),href:a[1],target:'_blank',rel:'noopener',text:'Abrir '+a[0]}));
+  });
+  c.appendChild(r3);
+  c.appendChild(h('div',{class:'passo'},[h('b',{text:'4'}), 'Volte e cole a resposta aqui']));
+  var resp = h('textarea',{id:'clResp',placeholder:'Cole aqui a resposta da Claudia.'});
+  c.appendChild(resp);
+  var m4 = h('p',{class:'aviso',style:'margin-top:10px',text:'Depois de colar, guarde. Ela vira um post-it.'});
+  c.appendChild(h('div',{style:'height:10px'}));
+  c.appendChild(h('button',{class:'btn',type:'button',text:'Guardar como post-it',onclick:function(){
+    var t = resp.value.trim(); if(!t){ m4.textContent='Cole a resposta primeiro.'; return; }
+    S.postits.unshift({id:'p'+Date.now(), cor:'rosa', txt:t, link:'', tit:'Claudia: '+sel.value, data:hojeStr()});
+    salvar(); confete(); renderNotas();
+    var b = document.getElementById('boxPostits'); if(b){ b.querySelector('.head').click(); }
+  }}));
+  c.appendChild(h('div',{style:'height:10px'}));
+  c.appendChild(m4);
+  lista.appendChild(caixa('Falar com a Claudia','Mentora de apps e de produto, em 4 passos',c,true));
+
+  /* Post-its */
+  var b = h('div');
+  var form = h('div');
+  var editId = null, corSel = 'amarelo';
+  var ta = h('textarea',{placeholder:'Escreva sua nota.'}); ta.style.minHeight='90px';
+  var ln = h('input',{type:'url',placeholder:'Link (se quiser): https://…'}); ln.style.marginTop='10px';
+  var cores = h('div',{class:'cores'});
+  function pintaCores(){
+    cores.textContent='';
+    CORES_PI.forEach(function(c2){
+      var bt = h('button',{type:'button','aria-label':'Cor '+c2[0],class:(c2[0]===corSel?'on':'')});
+      bt.style.background=c2[1];
+      bt.addEventListener('click', function(){ corSel=c2[0]; pintaCores(); });
+      cores.appendChild(bt);
+    });
+  }
+  pintaCores();
+  var btSalvar = h('button',{class:'btn',type:'button',text:'Salvar post-it'});
+  var btCancela = h('button',{class:'btn suave',type:'button',text:'Limpar',style:'display:none'});
+  form.appendChild(ta); form.appendChild(ln); form.appendChild(cores);
+  form.appendChild(h('div',{class:'row'},[btSalvar, btCancela]));
+  var grade = h('div',{class:'postits'});
+  function limpar(){ editId=null; ta.value=''; ln.value=''; btSalvar.textContent='Salvar post-it'; btCancela.style.display='none'; }
+  btCancela.addEventListener('click', limpar);
+  btSalvar.addEventListener('click', function(){
+    var t = ta.value.trim(), l = ln.value.trim();
+    if(!t && !l) return;
+    if(l && !/^https?:\/\//i.test(l)) l = 'https://' + l;
+    if(editId){
+      S.postits.forEach(function(p){ if(p.id===editId){ p.txt=t; p.link=l; p.cor=corSel; } });
+    } else {
+      S.postits.unshift({id:'p'+Date.now(), cor:corSel, txt:t, link:l, tit:'', data:hojeStr()});
+    }
+    salvar(); limpar(); desenha();
+  });
+  function desenha(){
+    grade.textContent='';
+    if(!S.postits.length){ grade.appendChild(h('p',{class:'aviso',text:'Nada por aqui ainda. Escreva sua primeira nota acima.'})); return; }
+    S.postits.forEach(function(p){
+      var card = h('div',{class:'pi c-'+p.cor});
+      if(p.tit) card.appendChild(h('small',{text:p.tit}));
+      if(p.txt) card.appendChild(h('div',{class:'t',text:p.txt}));
+      if(p.link) card.appendChild(h('a',{href:p.link,target:'_blank',rel:'noopener',text:'Abrir link'}));
+      card.appendChild(h('div',{class:'acoes'},[
+        h('button',{type:'button',text:'Editar',onclick:function(){
+          editId=p.id; ta.value=p.txt||''; ln.value=p.link||''; corSel=p.cor; pintaCores();
+          btSalvar.textContent='Salvar mudança'; btCancela.style.display='inline-flex'; ta.focus(); window.scrollTo(0,0);
+        }}),
+        h('button',{type:'button',text:'Apagar',onclick:function(ev){
+          var bt = ev.currentTarget;
+          if(bt.getAttribute('data-ok')!=='1'){ bt.setAttribute('data-ok','1'); bt.textContent='Tem certeza?'; setTimeout(function(){ bt.setAttribute('data-ok','0'); bt.textContent='Apagar'; },3000); return; }
+          S.postits = S.postits.filter(function(x){ return x.id!==p.id; }); salvar(); desenha();
+        }})
+      ]));
+      grade.appendChild(card);
+    });
+  }
+  desenha();
+  b.appendChild(form); b.appendChild(grade);
+  var bx = caixa('Meus post-its','Notas e links de estudo',b,false);
+  bx.id='boxPostits';
+  lista.appendChild(bx);
+  v.appendChild(lista);
+}
+
+/* ---------- navegação ---------- */
+function ir(nome){
+  Array.prototype.forEach.call(document.querySelectorAll('.view'), function(s){ s.classList.toggle('on', s.id==='v-'+nome); });
+  Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.getAttribute('data-v')===nome); });
+  if(nome==='hoje') renderHoje();
+  if(nome==='trilhas') renderTrilhas();
+  if(nome==='palavras'){ mostrando=false; renderPalavras(); }
+  if(nome==='cursos') renderCursos();
+  if(nome==='notas') renderNotas();
+  cabecalho();
+  window.scrollTo(0,0);
+}
+Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){
+  b.addEventListener('click', function(){ ir(b.getAttribute('data-v')); });
+});
+cabecalho();
+renderHoje();
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>
