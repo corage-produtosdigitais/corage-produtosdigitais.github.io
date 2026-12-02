@@ -177,4 +177,4 @@ $("ctas").innerHTML=Object.keys(CTA).map(function(k){return"<li>"+esc(CTA[k])+"<
 $("hts").innerHTML=HTS.map(function(h,i){return'<div class="card"><b>'+esc(h[0])+'</b><p style="margin:6px 0 8px;font-size:17px">'+esc(h[1])+'</p><button class="btn sec" type="button" data-i="'+i+'" style="min-height:46px;font-size:17px;margin:0">Copiar</button></div>'}).join("");
 $("hts").onclick=function(e){var b=e.target.closest("button");if(!b)return;copiar(HTS[+b.getAttribute("data-i")][1],b)};
 })();
-</script></body></html>
+</script><script defer src="acess.js"></script></body></html>
