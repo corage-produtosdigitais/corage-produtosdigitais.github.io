@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Modelo de app para mentoras | CorAge</title>
+<meta name="description" content="Modelo de app para mentoras: diagnóstico, mapa de evolução, encontros e materiais, com a sua marca.">
+<meta name="theme-color" content="#F7F0E6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App da mentora">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F0E6;--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#6e2539;--petroleo:#1f4e52;--ouro:#b08a57;--linha:#e4d6c0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(170deg,#FBF6EE,#F2E7D8);color:var(--ink);font:400 18px/1.55 'Poppins',system-ui,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 16px 120px}
+.wrap{max-width:640px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--ouro);margin-bottom:18px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--marsala);color:#F7F0E6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.top b{font-weight:700;font-size:17px;color:var(--marsala);line-height:1.1}.top small{display:block;color:var(--soft);font-size:13px;font-weight:500}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo);margin-bottom:6px}
+h1{font-weight:700;font-size:28px;line-height:1.2;color:var(--marsala);margin:0 0 10px}
+h2{font-weight:700;font-size:22px;line-height:1.25;color:var(--marsala);margin:0 0 8px}
+p{margin:0 0 12px}.small{font-size:15px;color:var(--soft)}
+.view{display:none}.view.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(70,40,30,.07)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:999px;border:1px solid rgba(110,37,57,.35);background:rgba(110,37,57,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--marsala);font:600 17px 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
+.btn.pt{background:rgba(31,78,82,.10);border-color:rgba(31,78,82,.35);color:var(--petroleo)}
+.btn.solid{background:var(--marsala);color:#fff;border-color:var(--marsala)}
+.btn svg,.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-weight:600;font-size:16px;margin:14px 0 6px}label small{display:block;font-weight:400;color:var(--soft)}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid #c9b48e;background:#fffdf8;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--marsala)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.row b{color:var(--marsala);font-size:20px}
+details{background:var(--card);border:1px solid var(--linha);border-radius:18px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;color:var(--petroleo);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+summary::-webkit-details-marker{display:none}summary i{font-style:normal;color:var(--ouro);font-size:24px;transition:transform .2s}
+details[open] summary i{transform:rotate(45deg)}.dgb{padding:0 18px 16px}
+.res{border-left:5px solid var(--petroleo);margin-top:14px}
+.bar{height:12px;border-radius:9px;background:#e6d7b5;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--marsala),var(--ouro));width:0;transition:width .3s}
+.enc{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--linha)}
+.chk{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--petroleo);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.chk.on{background:var(--petroleo)}.chk svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.enc.done .t{text-decoration:line-through;color:var(--soft)}.enc .t{flex:1}.enc .t small{display:block;color:var(--soft);font-size:14px}
+.del{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;padding:6px;cursor:pointer}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:616px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:26px;background:rgba(255,253,248,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(176,138,87,.45);box-shadow:0 10px 30px rgba(70,40,30,.18)}
+nav button{flex:1;border:0;background:none;border-radius:20px;padding:8px 2px;font:600 12px 'Poppins',sans-serif;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:54px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:rgba(110,37,57,.12);color:var(--marsala)}
+footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">M</div><div><b>Sua marca de mentoria</b><small>Modelo de app para mentoras</small></div></div>
+
+<!-- INÍCIO -->
+<section class="view on" id="v-inicio">
+  <span class="tag">Modelo de app</span>
+  <h1>A sua mentoria, no celular da sua cliente</h1>
+  <p>Veja como o app pode ficar com a sua marca, as suas cores e a sua história. Toque e teste cada tela.</p>
+  <button class="btn" onclick="ir('diag')"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Fazer o diagnóstico</button>
+  <button class="btn pt" onclick="ir('mapa')"><svg viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></svg>Preencher o meu mapa</button>
+  <button class="btn" onclick="ir('enc')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Ver os meus encontros</button>
+  <div style="height:16px"></div>
+  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um diagnóstico rápido, um mapa para escolher o próximo passo, a agenda dos encontros com tarefas e materiais de apoio. Tudo fica só no celular dela.</p></div></details>
+  <details><summary>O que a mentora ganha<i>+</i></summary><div class="dgb"><p>A cliente volta ao app entre os encontros, faz as tarefas e chega mais preparada. Você acompanha com menos mensagens soltas.</p></div></details>
+  <details><summary>Como fica com a sua marca<i>+</i></summary><div class="dgb"><p>Suas cores, sua foto, sua história e o seu WhatsApp. Os textos e os materiais são os da sua mentoria.</p></div></details>
+  <details><summary>Deixe o app no celular<i>+</i></summary><div class="dgb"><p><b>iPhone:</b> Safari, Compartilhar, Adicionar à Tela de Início.</p><p><b>Android:</b> Chrome, menu, Instalar aplicativo.</p></div></details>
+  <a class="btn solid" id="zap" target="_blank" rel="noopener" href="#">Quero um app assim</a>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="view" id="v-diag">
+  <h1>Diagnóstico rápido</h1>
+  <p>Dê uma nota de 0 a 10. Zero é "ainda não faço" e 10 é "faço muito bem". Só você vê.</p>
+  <div class="card" id="dq"></div>
+  <div id="dr"></div>
+</section>
+
+<!-- MAPA -->
+<section class="view" id="v-mapa">
+  <h1>Meu mapa de evolução</h1>
+  <p>Um problema, uma solução e uma ação. Comece pelo que você já tem.</p>
+  <div class="card"><div class="row"><span class="small">Preenchido</span><b id="mp">0 de 6</b></div><div class="bar"><i id="mb"></i></div><div id="mf"></div>
+  <button class="btn pt" onclick="copiar()"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar o meu mapa</button></div>
+</section>
+
+<!-- ENCONTROS -->
+<section class="view" id="v-enc">
+  <h1>Meus encontros</h1>
+  <p>Anote a data, o tema e a tarefa de cada encontro. Marque quando fizer.</p>
+  <div class="card"><label for="ed">Data</label><input type="date" id="ed"><label for="et">Tema do encontro</label><input type="text" id="et" placeholder="Ex.: Precificação"><label for="ea">Tarefa para depois</label><input type="text" id="ea" placeholder="Ex.: Calcular o custo de cada serviço">
+  <button class="btn solid" onclick="addEnc()">Adicionar encontro</button></div>
+  <div class="card" id="el"></div>
+</section>
+
+<!-- MATERIAIS -->
+<section class="view" id="v-mat">
+  <h1>Materiais de apoio</h1>
+  <p>Espaço para os seus guias, checklists e frases. Estes são exemplos.</p>
+  <details><summary>Antes de cada encontro<i>+</i></summary><div class="dgb"><p>1. Releia a tarefa do último encontro.<br>2. Anote uma dúvida.<br>3. Separe seus números da semana.</p></div></details>
+  <details><summary>Depois de cada encontro<i>+</i></summary><div class="dgb"><p>1. Escreva a primeira ação em 24 horas.<br>2. Marque o dia no calendário.<br>3. Conte para uma pessoa o que vai fazer.</p></div></details>
+  <details><summary>Para o dia difícil<i>+</i></summary><div class="dgb"><p>Faça só a menor tarefa do dia. Continuar devagar também é continuar.</p></div></details>
+  <details><summary>Seu material aqui<i>+</i></summary><div class="dgb"><p>No seu app, entram os seus PDFs, vídeos curtos e links, organizados do jeito que você ensina.</p></div></details>
+</section>
+
+<footer>CorAge · Produtos Digitais<br>@eve.imagememarca<br>© 2026 · Todos os direitos reservados</footer>
+</div>
+
+<nav aria-label="Menu">
+  <button data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+  <button data-v="diag"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Diagnóstico</button>
+  <button data-v="mapa"><svg viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/></svg>Mapa</button>
+  <button data-v="enc"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Encontros</button>
+  <button data-v="mat"><svg viewBox="0 0 24 24"><path d="M4 6c3-1.5 5-1.5 8 0v13c-3-1.5-5-1.5-8 0zM20 6c-3-1.5-5-1.5-8 0v13c3-1.5 5-1.5 8 0z"/></svg>Materiais</button>
+</nav>
+
+<script>
+var KEY="cg_modelo_mentora_v1";
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));return (r&&typeof r==="object")?r:{};}catch(e){return {};}}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2600);}
+$("zap").href="https://wa.me/5511981004617?text="+encodeURIComponent("Oi! Vi o modelo de app para mentoras e quero saber mais.");
+
+function ir(v){
+  [].forEach.call(document.querySelectorAll(".view"),function(s){s.classList.toggle("on",s.id==="v-"+v);});
+  [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===v);});
+  window.scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.addEventListener("click",function(){ir(b.getAttribute("data-v"));});});
+/* caixas recolhíveis: ao abrir uma, a anterior fecha */
+[].forEach.call(document.querySelectorAll("details"),function(d){d.addEventListener("toggle",function(){if(d.open){[].forEach.call(d.parentNode.querySelectorAll(":scope > details[open]"),function(o){if(o!==d)o.open=false;});}});});
+
+/* diagnóstico */
+var DA=[
+ ["Clareza do que eu quero","Escreva em uma frase o resultado que você quer nos próximos 3 meses."],
+ ["Organização da rotina","Reserve um horário fixo por dia para o que traz resultado e evite deixar tudo na cabeça."],
+ ["Divulgação do meu trabalho","Escolha um quadro fixo por semana e publique, mesmo nos dias sem vontade."],
+ ["Fechar vendas","Faça a lista de possíveis clientes e chame 5 por semana."],
+ ["Controle do dinheiro","Anote o que entra e o que sai. Calcule o custo de cada serviço antes de definir o preço."],
+ ["Rede de apoio","Converse com uma pessoa nova por semana e indique alguém para criar parceria."]
+];
+(function(){var h="";DA.forEach(function(a,i){var v=(S.notas&&S.notas[i]!=null)?S.notas[i]:5;h+='<label for="n'+i+'" class="row"><span>'+esc(a[0])+'</span><b id="o'+i+'">'+v+'</b></label><input type="range" id="n'+i+'" min="0" max="10" step="1" value="'+v+'" oninput="calc(true)">';});$("dq").innerHTML=h;})();
+function calc(sv){
+  var n={},min=11,mi=0,tot=0;
+  DA.forEach(function(a,i){var v=parseInt($("n"+i).value,10)||0;n[i]=v;tot+=v;$("o"+i).textContent=v;if(v<min){min=v;mi=i;}});
+  if(sv){S.notas=n;save();}
+  $("dr").innerHTML='<div class="card res"><b style="color:var(--petroleo)">Área que mais precisa de atenção</b><p style="margin:8px 0 4px;font-size:19px"><b>'+esc(DA[mi][0])+'</b> (nota '+min+')</p><p>'+esc(DA[mi][1])+'</p><button class="btn pt" onclick="ir(\'mapa\')">Levar para o meu mapa</button><p class="small" style="margin:10px 0 0">Média geral: '+(tot/DA.length).toLocaleString("pt-BR",{maximumFractionDigits:1})+' de 10</p></div>';
+}
+calc(false);
+
+/* mapa */
+var MF=[["desafio","Meu principal desafio","O que preciso resolver?"],["causa","A causa","O que pode estar travando?"],["solucao","Minha solução","O que vou experimentar?"],["recursos","Meus recursos","O que já tenho para começar?"],["acao","Minha primeira ação","O que farei nas próximas 24 horas?"],["meta","Minha meta","Que resultado quero em 7 dias?"]];
+(function(){var p=S.mapa||{},h="";MF.forEach(function(f){h+='<label for="m_'+f[0]+'">'+f[1]+'<small>'+f[2]+'</small></label><textarea id="m_'+f[0]+'" oninput="mapaSave()">'+esc(p[f[0]]||"")+'</textarea>';});$("mf").innerHTML=h;mapaProg();})();
+function mapaProg(){var c=0;MF.forEach(function(f){if($("m_"+f[0]).value.trim())c++;});$("mp").textContent=c+" de "+MF.length;$("mb").style.width=(c/MF.length*100)+"%";return c;}
+function mapaSave(){var p={};MF.forEach(function(f){p[f[0]]=$("m_"+f[0]).value;});S.mapa=p;var c=mapaProg();if(c===MF.length&&!S.mapaOk){S.mapaOk=1;toast("Mapa pronto! Agora é só começar.");}save();}
+function copiar(){var p=S.mapa||{},t="Meu mapa de evolução\n"+MF.map(function(f){return f[1]+": "+(p[f[0]]||"");}).join("\n");
+  try{navigator.clipboard.writeText(t).then(function(){toast("Copiado.");},function(){toast("Não consegui copiar.");});}catch(e){toast("Não consegui copiar.");}}
+
+/* encontros */
+function dBR(d){var p=String(d||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:"Sem data";}
+function drawEnc(){
+  var L=S.enc||[];L.sort(function(a,b){return String(a.d||"9").localeCompare(String(b.d||"9"));});
+  if(!L.length){$("el").innerHTML='<p class="small" style="margin:0">Nenhum encontro ainda. Adicione o primeiro acima.</p>';return;}
+  var feitas=L.filter(function(x){return x.f;}).length,h='<div class="row"><b style="font-size:17px">Tarefas</b><span class="small">'+feitas+' de '+L.length+' feitas</span></div>';
+  L.forEach(function(x,i){h+='<div class="enc'+(x.f?' done':'')+'"><button class="chk'+(x.f?' on':'')+'" aria-label="Marcar tarefa como feita" onclick="togEnc('+i+')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><div class="t"><b>'+esc(x.t||"Encontro")+'</b><small>'+dBR(x.d)+(x.a?' · '+esc(x.a):'')+'</small></div><button class="del" onclick="delEnc('+i+')">Apagar</button></div>';});
+  $("el").innerHTML=h;
+}
+function addEnc(){var t=$("et").value.trim(),d=$("ed").value,a=$("ea").value.trim();if(!t&&!d){toast("Escreva o tema ou escolha a data.");return;}
+  S.enc=S.enc||[];S.enc.push({t:t,d:d,a:a,f:0});save();$("et").value="";$("ea").value="";drawEnc();toast("Encontro adicionado.");}
+function togEnc(i){var L=S.enc||[];if(!L[i])return;L[i].f=L[i].f?0:1;save();drawEnc();if(L[i].f)toast("Tarefa feita!");}
+function delEnc(i){var L=S.enc||[];L.splice(i,1);save();drawEnc();}
+drawEnc();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
