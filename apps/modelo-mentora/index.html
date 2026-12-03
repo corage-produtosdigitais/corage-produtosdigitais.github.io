@@ -7,13 +7,13 @@
 <meta name="description" content="Modelo de app para mentoras: diagnóstico, mapa de evolução, encontros e materiais, com a sua marca.">
 <meta name="theme-color" content="#F7F0E6">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App da mentora">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F0E6;--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#6e2539;--petroleo:#1f4e52;--ouro:#b08a57;--linha:#e4d6c0}
+:root{--bg:#F7F0E6;--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#5B3A73;--petroleo:#3D2652;--ouro:#D1A94E;--linha:#e4d6c0}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:linear-gradient(170deg,#FBF6EE,#F2E7D8);color:var(--ink);font:400 18px/1.55 'Poppins',system-ui,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 16px 120px}
 .wrap{max-width:640px;margin:0 auto}
@@ -27,8 +27,8 @@ p{margin:0 0 12px}.small{font-size:15px;color:var(--soft)}
 .view{display:none}.view.on{display:block;animation:in .35s ease both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(70,40,30,.07)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:999px;border:1px solid rgba(110,37,57,.35);background:rgba(110,37,57,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--marsala);font:600 17px 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
-.btn.pt{background:rgba(31,78,82,.10);border-color:rgba(31,78,82,.35);color:var(--petroleo)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:999px;border:1px solid rgba(91,58,115,.35);background:rgba(91,58,115,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--marsala);font:600 17px 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
+.btn.pt{background:rgba(61,38,82,.10);border-color:rgba(61,38,82,.35);color:var(--petroleo)}
 .btn.solid{background:var(--marsala);color:#fff;border-color:var(--marsala)}
 .btn svg,.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 label{display:block;font-weight:600;font-size:16px;margin:14px 0 6px}label small{display:block;font-weight:400;color:var(--soft)}
@@ -47,10 +47,10 @@ details[open] summary i{transform:rotate(45deg)}.dgb{padding:0 18px 16px}
 .chk.on{background:var(--petroleo)}.chk svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .enc.done .t{text-decoration:line-through;color:var(--soft)}.enc .t{flex:1}.enc .t small{display:block;color:var(--soft);font-size:14px}
 .del{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;padding:6px;cursor:pointer}
-nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:616px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:26px;background:rgba(255,253,248,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(176,138,87,.45);box-shadow:0 10px 30px rgba(70,40,30,.18)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:616px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:26px;background:rgba(255,253,248,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(209,169,78,.45);box-shadow:0 10px 30px rgba(70,40,30,.18)}
 nav button{flex:1;border:0;background:none;border-radius:20px;padding:8px 2px;font:600 12px 'Poppins',sans-serif;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:54px}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-nav button.on{background:rgba(110,37,57,.12);color:var(--marsala)}
+nav button.on{background:rgba(91,58,115,.12);color:var(--marsala)}
 footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
 </style>
