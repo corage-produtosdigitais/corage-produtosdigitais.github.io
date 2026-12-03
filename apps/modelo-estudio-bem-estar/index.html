@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Modelo de app para estúdio de bem-estar | CorAge</title>
+<meta name="description" content="Modelo de app para estúdios de bem-estar, yoga, massagem e spa: quiz de rotina, pausa do dia, lembrete de volta e agendamento.">
+<meta name="theme-color" content="#F7F0E6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App do estúdio">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#6e2539;--petroleo:#1f4e52;--ouro:#b08a57;--linha:#e4d6c0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(170deg,#FBF6EE,#F2E7D8);color:var(--ink);font:400 18px/1.55 'Poppins',system-ui,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 16px 120px}
+.wrap{max-width:640px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--ouro);margin-bottom:18px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--marsala);color:#F7F0E6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.top b{font-weight:700;font-size:17px;color:var(--marsala);line-height:1.1}.top small{display:block;color:var(--soft);font-size:13px;font-weight:500}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo);margin-bottom:6px}
+h1{font-weight:700;font-size:28px;line-height:1.2;color:var(--marsala);margin:0 0 10px}
+p{margin:0 0 12px}.small{font-size:15px;color:var(--soft)}
+.view{display:none}.view.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(70,40,30,.07)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:999px;border:1px solid rgba(110,37,57,.35);background:rgba(110,37,57,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--marsala);font:600 17px 'Poppins',sans-serif;text-decoration:none;cursor:pointer}
+.btn.pt{background:rgba(31,78,82,.10);border-color:rgba(31,78,82,.35);color:var(--petroleo)}
+.btn.solid{background:var(--marsala);color:#fff;border-color:var(--marsala)}
+.btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-weight:600;font-size:16px;margin:14px 0 6px}
+input[type=text],select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid #c9b48e;background:#fffdf8;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.row b{color:var(--marsala);font-size:20px}
+details{background:var(--card);border:1px solid var(--linha);border-radius:18px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;color:var(--petroleo);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+summary::-webkit-details-marker{display:none}summary i{font-style:normal;color:var(--ouro);font-size:24px;transition:transform .2s}
+details[open] summary i{transform:rotate(45deg)}.dgb{padding:0 18px 16px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;border-radius:16px;border:1.5px solid var(--linha);background:#fff;padding:13px 14px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer}
+.opt.on{border-color:var(--petroleo);background:rgba(31,78,82,.10);font-weight:600}
+.bar{height:12px;border-radius:9px;background:#e6d7b5;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--marsala),var(--ouro));width:0;transition:width .3s}
+.enc{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}
+.chk{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--petroleo);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.chk.on{background:var(--petroleo)}.chk svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.enc.done .t{text-decoration:line-through;color:var(--soft)}.enc .t{flex:1}
+.res{border-left:5px solid var(--petroleo);margin-top:14px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ph figure{margin:0;text-align:center;font-size:14px;color:var(--soft)}
+.ph img,.ph .vz{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#efe3cf;border:1px dashed #c9b48e;display:flex;align-items:center;justify-content:center}
+.del{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;padding:6px;cursor:pointer}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:616px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:26px;background:rgba(255,253,248,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(176,138,87,.45);box-shadow:0 10px 30px rgba(70,40,30,.18)}
+nav button{flex:1;border:0;background:none;border-radius:20px;padding:8px 2px;font:600 12px 'Poppins',sans-serif;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:54px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:rgba(110,37,57,.12);color:var(--marsala)}
+footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">E</div><div><b>Seu estúdio de bem-estar</b><small>Modelo de app para estúdios de bem-estar</small></div></div>
+
+<section class="view on" id="v-inicio">
+  <span class="tag">Modelo de app</span>
+  <h1>Uma pausa só sua, todo dia</h1>
+  <p>Veja como o app pode ficar com a sua marca, as suas cores e o seu atendimento. Toque e teste cada tela.</p>
+  <button class="btn" onclick="ir('quiz')"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Fazer o quiz da pausa</button>
+  <button class="btn pt" onclick="ir('rotina')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Ver a pausa de hoje</button>
+  <button class="btn" onclick="ir('agendar')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar um horário</button>
+  <div style="height:16px"></div>
+  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz de rotina de bem-estar, a pausa do dia com sequência, o lembrete da próxima visita e o agendamento pelo WhatsApp.</p></div></details>
+  <details><summary>O que a profissional ganha<i>+</i></summary><div class="dgb"><p>A cliente volta ao app entre os atendimentos, lembra do cuidado e agenda com facilidade. Seu trabalho fica à vista todos os dias.</p></div></details>
+  <details><summary>Como fica com a sua marca<i>+</i></summary><div class="dgb"><p>Suas cores, sua foto, sua história e o seu WhatsApp. Os textos e as dicas são os que você usa no seu atendimento.</p></div></details>
+  <details><summary>Deixe o app no celular<i>+</i></summary><div class="dgb"><p><b>iPhone:</b> Safari, Compartilhar, Adicionar à Tela de Início.</p><p><b>Android:</b> Chrome, menu, Instalar aplicativo.</p></div></details>
+  <a class="btn solid" id="zap" target="_blank" rel="noopener" href="#">Quero um app assim</a>
+</section>
+
+<section class="view" id="v-quiz">
+  <h1>Quiz da sua pausa</h1>
+  <p id="qintro">Cinco perguntas rápidas sobre a sua rotina. Escolha a resposta mais parecida com você.</p>
+  <div class="card" id="qbox"></div>
+  <div id="qres"></div>
+</section>
+
+<section class="view" id="v-rotina">
+  <h1>Pausa de hoje</h1>
+  <p>Marque o que fez hoje. Sem cobrança: o que importa é voltar.</p>
+  <div class="card"><div class="row"><span class="small">Hoje</span><b id="rp">0 de 0</b></div><div class="bar"><i id="rb"></i></div><div id="rl"></div>
+  <p class="small" style="margin:12px 0 0" id="rs"></p></div>
+</section>
+
+<section class="view" id="v-retorno">
+  <h1>Meu retorno</h1>
+  <p>Marque a data do próximo atendimento e deixe o lembrete na sua agenda.</p>
+  <div class="card"><label for="rd">Data do retorno</label><input type="date" id="rd" style="width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid #c9b48e;background:#fffdf8">
+  <button class="btn solid" onclick="retSalvar()">Guardar a data</button><div id="rr"></div></div>
+</section>
+
+<section class="view" id="v-agendar">
+  <h1>Agendar</h1>
+  <p>Escolha e envie. A conversa abre no WhatsApp.</p>
+  <div class="card">
+    <label for="an">Seu nome</label><input type="text" id="an" placeholder="Como posso te chamar?">
+    <label for="as">Serviço</label><select id="as"><option>Aula experimental</option><option>Massagem</option><option>Yoga</option><option>Pacote mensal</option></select>
+    <label for="ad">Dia preferido</label><select id="ad"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option></select>
+    <label for="ah">Horário</label><select id="ah"><option>Manhã</option><option>Tarde</option><option>Noite</option></select>
+    <button class="btn solid" onclick="enviar()">Enviar pelo WhatsApp</button>
+    <p class="small" style="margin:10px 0 0">No seu app, a mensagem vai para o seu WhatsApp.</p>
+  </div>
+</section>
+
+<footer>CorAge · Produtos Digitais<br>@eve.imagememarca<br>© 2026 · Todos os direitos reservados<br>Sugestões gerais. Não substituem orientação profissional.</footer>
+</div>
+
+<nav aria-label="Menu">
+  <button data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+  <button data-v="quiz"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Quiz</button>
+  <button data-v="rotina"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Rotina</button>
+  <button data-v="retorno"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Retorno</button>
+  <button data-v="agendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar</button>
+</nav>
+
+<script>
+var CFG={"id": "modelo_estudio_v1", "para": "para estúdios de bem-estar", "quiz": [{"q": "Você tem um tempo só seu na semana?", "o": [["Quase nunca", 0, "Reserve 15 minutos na agenda só para você."], ["De vez em quando", 1, ""], ["Sim, toda semana", 2, ""]]}, {"q": "Como é o seu sono?", "o": [["Corrido e curto", 0, "Desligue as telas um pouco antes de dormir."], ["Mais ou menos", 1, ""], ["Tranquilo", 2, ""]]}, {"q": "Você se movimenta ou alonga durante a semana?", "o": [["Quase nunca", 0, "Comece com 5 minutos de alongamento por dia."], ["1 ou 2 vezes", 1, ""], ["3 vezes ou mais", 2, ""]]}, {"q": "Você faz pausas durante o dia?", "o": [["Não faço", 0, "Faça 2 minutos de respiração entre as tarefas."], ["Algumas", 1, ""], ["Sim", 2, ""]]}, {"q": "Quando foi a sua última visita a um espaço de cuidado?", "o": [["Faz muito tempo", 0, "Marque uma aula ou sessão experimental."], ["Há alguns meses", 1, ""], ["Recente", 2, ""]]}], "levels": [["Pausa em construção", "Você já começou. Pequenos momentos fazem diferença no seu dia."], ["Pausa no caminho", "Você tem bons hábitos e pode ajustar alguns detalhes."], ["Pausa em dia", "Parabéns! Continue com a constância e volte quando quiser."]], "rotina": ["Respirar fundo por 2 minutos", "Alongar com calma", "Beber água ao longo do dia", "Fazer uma pausa sem tela", "Reservar um momento só seu"]};
+var KEY="cg_"+CFG.id;
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));return (r&&typeof r==="object")?r:{};}catch(e){return {};}}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove();},2600);}
+function waUrl(t){return "https://wa.me/5511981004617?text="+encodeURIComponent(t);}
+$("zap").href=waUrl("Oi! Vi o modelo de app "+CFG.para+" e quero saber mais.");
+function ir(v){
+  [].forEach.call(document.querySelectorAll(".view"),function(s){s.classList.toggle("on",s.id==="v-"+v);});
+  [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===v);});
+  window.scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.addEventListener("click",function(){ir(b.getAttribute("data-v"));});});
+[].forEach.call(document.querySelectorAll("details"),function(d){d.addEventListener("toggle",function(){if(d.open){[].forEach.call(d.parentNode.querySelectorAll(":scope > details[open]"),function(o){if(o!==d)o.open=false;});}});});
+
+/* quiz: uma pergunta por vez */
+var qi=0,qa=[];
+function qDraw(){
+  var q=CFG.quiz[qi];
+  var h='<div class="row"><span class="small">Pergunta '+(qi+1)+' de '+CFG.quiz.length+'</span></div><div class="bar"><i style="width:'+(qi/CFG.quiz.length*100)+'%"></i></div><p><b>'+esc(q.q)+'</b></p>';
+  q.o.forEach(function(o,k){h+='<button class="opt" onclick="qPick('+k+')">'+esc(o[0])+'</button>';});
+  $("qbox").innerHTML=h;$("qres").innerHTML="";
+}
+function qPick(k){qa[qi]=k;qi++;if(qi<CFG.quiz.length)qDraw();else qEnd();}
+function qEnd(){
+  var tot=0,tips=[];CFG.quiz.forEach(function(q,i){var o=q.o[qa[i]];tot+=o[1];if(o[1]===0&&tips.length<3)tips.push(o[2]);});
+  var max=CFG.quiz.length*2,lv=tot/max<0.4?0:(tot/max<0.75?1:2),L=CFG.levels[lv];
+  S.quiz={lv:lv,tips:tips,d:new Date().toISOString().slice(0,10)};save();
+  qShow();
+}
+function qShow(){
+  var r=S.quiz;if(!r){qDraw();return;}
+  var L=CFG.levels[r.lv];
+  $("qbox").innerHTML='<p class="small" style="margin:0">Seu resultado</p><h1 style="margin:4px 0 8px;font-size:24px">'+esc(L[0])+'</h1><p>'+esc(L[1])+'</p>'+(r.tips.length?'<p><b>Para começar:</b></p>'+r.tips.map(function(t){return '<p style="margin:0 0 6px">• '+esc(t)+'</p>';}).join(''):'')+'<p class="small">Sugestão geral. A profissional avalia o seu caso no atendimento.</p><button class="btn pt" onclick="ir(\'rotina\')">Ver a minha rotina</button><button class="btn" onclick="qRefazer()">Refazer o quiz</button>';
+  $("qres").innerHTML='';
+}
+function qRefazer(){S.quiz=null;save();qi=0;qa=[];qDraw();}
+if(S.quiz)qShow();else qDraw();
+
+/* rotina do dia */
+function hoje(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function rDraw(){
+  S.dias=S.dias||{};var t=hoje(),d=S.dias[t]||{},c=0,h="";
+  CFG.rotina.forEach(function(x,i){var on=!!d[i];if(on)c++;h+='<div class="enc'+(on?' done':'')+'"><button class="chk'+(on?' on':'')+'" aria-label="Marcar como feito" onclick="rTog('+i+')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><div class="t">'+esc(x)+'</div></div>';});
+  $("rl").innerHTML=h;$("rp").textContent=c+" de "+CFG.rotina.length;$("rb").style.width=(c/CFG.rotina.length*100)+"%";
+  var seq=0,dt=new Date();for(var k=0;k<60;k++){var key=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"),dd=S.dias[key];var full=dd&&CFG.rotina.every(function(_,i){return dd[i];});if(full)seq++;else if(k>0)break;dt.setDate(dt.getDate()-1);}
+  $("rs").textContent=seq?("Dias seguidos com tudo feito: "+seq):"Complete tudo hoje para começar a sequência.";
+}
+function rTog(i){S.dias=S.dias||{};var t=hoje();S.dias[t]=S.dias[t]||{};S.dias[t][i]=S.dias[t][i]?0:1;var ks=Object.keys(S.dias).sort();while(ks.length>60){delete S.dias[ks.shift()];}save();rDraw();if(CFG.rotina.every(function(_,k){return S.dias[t][k];}))toast("Rotina de hoje completa!");}
+rDraw();
+
+/* retorno */
+function retDraw(){var d=S.ret;if(!d){$("rr").innerHTML="";return;}var t=new Date(d+"T12:00:00"),n=new Date();n.setHours(12,0,0,0);var f=Math.round((t-n)/86400000),p=d.split("-").reverse().join("/");
+  var msg=f>0?"Faltam "+f+" dias para o seu retorno.":(f===0?"O seu retorno é hoje.":"Essa data já passou. Marque um novo retorno.");
+  var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Retorno")+"&dates="+d.replace(/-/g,"")+"/"+d.replace(/-/g,"");
+  $("rr").innerHTML='<div class="card res" style="margin-top:14px"><b style="color:var(--petroleo)">'+p+'</b><p style="margin:6px 0 0">'+msg+'</p><a class="btn pt" target="_blank" rel="noopener" href="'+g+'">Colocar na minha agenda</a></div>';}
+function retSalvar(){var d=$("rd").value;if(!d){toast("Escolha a data.");return;}S.ret=d;save();retDraw();toast("Data guardada.");}
+if(S.ret)$("rd").value=S.ret;retDraw();
+
+/* agendar */
+function enviar(){var n=$("an").value.trim()||"Cliente";window.open(waUrl("Oi! Sou "+n+". Quero agendar "+$("as").value+", de preferência "+$("ad").value+", no período da "+$("ah").value.toLowerCase()+"."),"_blank");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
