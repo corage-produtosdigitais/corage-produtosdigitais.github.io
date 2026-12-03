@@ -33,7 +33,7 @@ details{margin:0 0 10px}summary{font-weight:500;color:var(--deep);cursor:pointer
 var LS='keila-cofre',DBN='keila-cofre-db',enc=new TextEncoder(),dec=new TextDecoder();
 var DEMO=false,DB=null,KEY=null,SALT=null,V={n:'home',p:{}},MES=new Date(),REC=null,Q=Promise.resolve(),oc=0,tS=0;
 var ST={agendada:'Agendada',realizada:'Realizada',faltou:'Faltou',cancelada:'Cancelada'};
-var MODS=['Online','Presencial · Rua Ceci, 2211','Presencial · Rua Orense, 41'];
+var MODS=['Online','Presencial · Av. Paulista, 509','Presencial · Rua Orense, 41'];
 var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
