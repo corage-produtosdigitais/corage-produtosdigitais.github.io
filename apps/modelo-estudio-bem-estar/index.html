@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App do estúdio">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Fraunces:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#7A5638;--petroleo:#553B26;--ouro:#D8B98A;--linha:#e4d6c0}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -55,6 +55,17 @@ nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width
 nav button.on{background:rgba(122,86,56,.12);color:var(--marsala)}
 footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;display:inline-block}.chip.on{background:var(--marsala);border-color:var(--marsala);color:#fff}
+input[type=range]{accent-color:var(--marsala)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal figure{margin:0;background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;font-size:14px;color:var(--soft)}.gal img{width:100%;display:block}.gal figcaption{padding:8px 10px}
+.big{font-weight:600;font-size:58px;line-height:1;text-align:center;color:var(--marsala);margin:6px 0 10px;font-variant-numeric:tabular-nums}.pz{background:linear-gradient(160deg,var(--card),#fff);animation:resp 8s ease-in-out infinite}@keyframes resp{50%{box-shadow:0 0 0 14px rgba(0,0,0,.03)}}.sd{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--linha)}.sd b{width:44px;font-size:15px}.sd input{flex:1}.sd.hj b{color:var(--marsala);text-decoration:underline}
+body{font-family:'Karla',system-ui,sans-serif}h1,.top b,summary,.big{font-family:'Fraunces',Georgia,serif}
+nav{top:0;bottom:auto;left:0;right:0;max-width:none;border-radius:0 0 22px 22px;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;background:rgba(255,253,248,.95);border:0;border-bottom:1px solid var(--linha)}nav button{min-height:50px}nav button.on{background:none;color:var(--marsala);box-shadow:inset 0 -3px 0 var(--marsala);border-radius:0}body{padding-top:calc(env(safe-area-inset-top) + 86px);padding-bottom:40px}
+.card,details{background:rgba(122,86,56,.07);border:0;box-shadow:none;border-radius:16px}.btn{border-radius:14px}.opt{border-radius:12px;background:#fff}
+.top{flex-direction:column;text-align:center;border-bottom:0;gap:6px}.logo{width:60px;height:60px;border-radius:50%;font-size:26px}.top::after{content:'';width:60px;height:3px;background:var(--ouro);border-radius:3px}
+body{background:linear-gradient(180deg,rgba(122,86,56,.10),#FBF8F2 55%)}
+
 </style>
 </head>
 <body>
@@ -67,9 +78,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <p>Veja como o app pode ficar com a sua marca, as suas cores e o seu atendimento. Toque e teste cada tela.</p>
   <button class="btn" onclick="ir('quiz')"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Fazer o quiz da pausa</button>
   <button class="btn pt" onclick="ir('rotina')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Ver a pausa de hoje</button>
+  <button class="btn pt" onclick="ir('tool')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>Fazer uma pausa guiada</button>
   <button class="btn" onclick="ir('agendar')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar um horário</button>
   <div style="height:16px"></div>
-  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz de rotina de bem-estar, a pausa do dia com sequência, o lembrete da próxima visita e o agendamento pelo WhatsApp.</p></div></details>
+  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz da sua pausa, a pausa do dia, uma pausa guiada com tempo e frases calmas, um planner da semana e o agendamento pelo WhatsApp.</p></div></details>
   <details><summary>O que a profissional ganha<i>+</i></summary><div class="dgb"><p>A cliente volta ao app entre os atendimentos, lembra do cuidado e agenda com facilidade. Seu trabalho fica à vista todos os dias.</p></div></details>
   <details><summary>Como fica com a sua marca<i>+</i></summary><div class="dgb"><p>Suas cores, sua foto, sua história e o seu WhatsApp. Os textos e as dicas são os que você usa no seu atendimento.</p></div></details>
   <details><summary>Deixe o app no celular<i>+</i></summary><div class="dgb"><p><b>iPhone:</b> Safari, Compartilhar, Adicionar à Tela de Início.</p><p><b>Android:</b> Chrome, menu, Instalar aplicativo.</p></div></details>
@@ -90,11 +102,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <p class="small" style="margin:12px 0 0" id="rs"></p></div>
 </section>
 
-<section class="view" id="v-retorno">
-  <h1>Meu retorno</h1>
-  <p>Marque a data do próximo atendimento e deixe o lembrete na sua agenda.</p>
-  <div class="card"><label for="rd">Data do retorno</label><input type="date" id="rd" style="width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid #c9b48e;background:#fffdf8">
-  <button class="btn solid" onclick="retSalvar()">Guardar a data</button><div id="rr"></div></div>
+<section class="view" id="v-tool">
+  <h1>Pausa guiada</h1>
+  <p>Escolha quanto tempo você tem.</p>
+  <div class="card pz"><div class="chips" id="pd" style="justify-content:center"></div><div class="big" id="pt">5:00</div><p id="pf" style="text-align:center;min-height:56px;font-size:19px">Sente-se com conforto.</p><button class="btn solid" id="pb" onclick="pGo()">Começar a pausa</button></div>
+  <div class="card"><b>Minha semana</b><div id="sw"></div></div>
 </section>
 
 <section class="view" id="v-agendar">
@@ -117,7 +129,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <button data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
   <button data-v="quiz"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Quiz</button>
   <button data-v="rotina"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Rotina</button>
-  <button data-v="retorno"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Retorno</button>
+  <button data-v="tool"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>Pausa</button>
   <button data-v="agendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar</button>
 </nav>
 
@@ -176,13 +188,25 @@ function rDraw(){
 function rTog(i){S.dias=S.dias||{};var t=hoje();S.dias[t]=S.dias[t]||{};S.dias[t][i]=S.dias[t][i]?0:1;var ks=Object.keys(S.dias).sort();while(ks.length>60){delete S.dias[ks.shift()];}save();rDraw();if(CFG.rotina.every(function(_,k){return S.dias[t][k];}))toast("Rotina de hoje completa!");}
 rDraw();
 
-/* retorno */
-function retDraw(){var d=S.ret;if(!d){$("rr").innerHTML="";return;}var t=new Date(d+"T12:00:00"),n=new Date();n.setHours(12,0,0,0);var f=Math.round((t-n)/86400000),p=d.split("-").reverse().join("/");
-  var msg=f>0?"Faltam "+f+" dias para o seu retorno.":(f===0?"O seu retorno é hoje.":"Essa data já passou. Marque um novo retorno.");
-  var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Retorno")+"&dates="+d.replace(/-/g,"")+"/"+d.replace(/-/g,"");
-  $("rr").innerHTML='<div class="card res" style="margin-top:14px"><b style="color:var(--petroleo)">'+p+'</b><p style="margin:6px 0 0">'+msg+'</p><a class="btn pt" target="_blank" rel="noopener" href="'+g+'">Colocar na minha agenda</a></div>';}
-function retSalvar(){var d=$("rd").value;if(!d){toast("Escolha a data.");return;}S.ret=d;save();retDraw();toast("Data guardada.");}
-if(S.ret)$("rd").value=S.ret;retDraw();
+/* ferramenta */
+var TM={t:null};
+function tStop(){if(TM.t){clearInterval(TM.t);TM.t=null;}}
+function tick(sec,onTick,onEnd){tStop();var end=Date.now()+sec*1000;TM.t=setInterval(function(){var left=Math.max(0,Math.ceil((end-Date.now())/1000));onTick(left);if(left<=0){tStop();if(onEnd)onEnd();}},250);onTick(sec);}
+function bip(){try{if(navigator.vibrate)navigator.vibrate(200);var A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();setTimeout(function(){o.stop();a.close();},180);}catch(e){}}
+function mm(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function br(d){return d.split("-").reverse().join("/");}
+var _ir0=ir;ir=function(v){if(typeof toolStop==="function")toolStop();_ir0(v);};
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.title=b.textContent;});
+
+var PD=[3,5,10],PS=5,PO=0,PF=["Solte os ombros.","Inspire pelo nariz, devagar.","Solte o ar pela boca.","Sinta os pés no chão.","Deixe a mandíbula leve.","Não precisa fazer nada agora.","Volte a atenção para a respiração."];
+function pdDraw(){$("pd").innerHTML=PD.map(function(m){return '<button class="chip'+(PS===m?' on':'')+'" onclick="pdPick('+m+')">'+m+' min</button>';}).join("");}
+function pdPick(m){if(PO)return;PS=m;$("pt").textContent=m+":00";pdDraw();}
+function pGo(){if(PO){toolStop();return;}PO=1;$("pb").textContent="Encerrar";var tot=PS*60;tick(tot,function(l){$("pt").textContent=mm(l);$("pf").textContent=PF[Math.floor((tot-l)/20)%PF.length];},function(){bip();PO=0;$("pb").textContent="Começar a pausa";$("pt").textContent=PS+":00";$("pf").textContent="Pausa concluída. Leve essa calma com você.";toast("Pausa concluída!");});}
+function toolStop(){tStop();if(PO){PO=0;$("pb").textContent="Começar a pausa";$("pt").textContent=PS+":00";$("pf").textContent="Sente-se com conforto.";}}
+var DS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+function swDraw(){var a=S.sem||[],hj=(new Date().getDay()+6)%7;$("sw").innerHTML=DS.map(function(d,i){return '<div class="sd'+(i===hj?' hj':'')+'"><b>'+d+'</b><input type="text" id="sw'+i+'" placeholder="Uma intenção" value="'+esc(a[i]||"")+'" oninput="swSave()"></div>';}).join("");}
+function swSave(){S.sem=DS.map(function(_,i){return $("sw"+i).value;});save();}
+pdDraw();swDraw();
 
 /* agendar */
 function enviar(){var n=$("an").value.trim()||"Cliente";window.open(waUrl("Oi! Sou "+n+". Quero agendar "+$("as").value+", de preferência "+$("ad").value+", no período da "+$("ah").value.toLowerCase()+"."),"_blank");}

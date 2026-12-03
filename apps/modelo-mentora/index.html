@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App mentora">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F7F0E6;--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#5B3A73;--petroleo:#3D2652;--ouro:#D1A94E;--linha:#e4d6c0}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -53,6 +53,18 @@ nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width
 nav button.on{background:rgba(91,58,115,.12);color:var(--marsala)}
 footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;display:inline-block}.chip.on{background:var(--marsala);border-color:var(--marsala);color:#fff}
+input[type=range]{accent-color:var(--marsala)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal figure{margin:0;background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;font-size:14px;color:var(--soft)}.gal img{width:100%;display:block}.gal figcaption{padding:8px 10px}
+.ra{display:block;margin:0 auto;max-width:300px;width:100%}.rs{display:flex;align-items:center;gap:10px;margin:6px 0}.rs span{width:96px;font-size:14px;flex:none}.rs input{flex:1}.rs b{width:22px;text-align:right;font-size:15px}
+body{font-family:'Poppins',system-ui,sans-serif}h1,.top b,summary,.big{font-family:'Playfair Display',Georgia,serif}
+nav{left:0;right:0;bottom:0;max-width:none;border-radius:0;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);background:#fffdf8;border:0;border-top:1px solid var(--linha);box-shadow:none}nav button{border-radius:0;position:relative}nav button.on{background:none;color:var(--marsala)}nav button.on::before{content:'';position:absolute;top:-7px;left:22%;right:22%;height:3px;background:var(--marsala);border-radius:0 0 3px 3px}
+.card{border-radius:12px;border:0;border-top:6px solid var(--marsala);box-shadow:0 6px 18px rgba(91,58,115,.14)}details{border-radius:12px;border:0;border-left:5px solid var(--marsala)}.btn{border-radius:12px}
+.top{background:var(--marsala);margin:calc(-1*(env(safe-area-inset-top) + 14px)) -16px 18px;padding:calc(env(safe-area-inset-top) + 16px) 16px 16px;border:0;border-radius:0 0 28px 28px}.top b{color:#fff}.top small{color:rgba(255,255,255,.82)}.logo{background:#fff;color:var(--marsala)}
+body{background:#FAF8F4}
+#v-inicio>button.btn{justify-content:flex-start;min-height:72px;padding:0 22px;border-radius:18px;font-size:18px}#v-inicio>button.btn svg{width:30px;height:30px}
+
 </style>
 </head>
 <body>
@@ -85,8 +97,9 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
 
 <!-- MAPA -->
 <section class="view" id="v-mapa">
-  <h1>Meu mapa de evolução</h1>
-  <p>Um problema, uma solução e uma ação. Comece pelo que você já tem.</p>
+  <h1>Roda e mapa de evolução</h1>
+  <p>Comece pela roda. Depois preencha o mapa com um problema, uma solução e uma ação.</p>
+  <div class="card"><b>Roda do negócio</b><p class="small" style="margin:4px 0 8px">Dê uma nota de 0 a 10 para cada área.</p><svg class="ra" id="rsvg" viewBox="0 0 300 300"></svg><div id="rsl"></div><p class="small" id="rm" style="margin:10px 0 0"></p></div>
   <div class="card"><div class="row"><span class="small">Preenchido</span><b id="mp">0 de 6</b></div><div class="bar"><i id="mb"></i></div><div id="mf"></div>
   <button class="btn pt" onclick="copiar()"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar o meu mapa</button></div>
 </section>
@@ -116,7 +129,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
 <nav aria-label="Menu">
   <button data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
   <button data-v="diag"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Diagnóstico</button>
-  <button data-v="mapa"><svg viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/></svg>Mapa</button>
+  <button data-v="mapa"><svg viewBox="0 0 24 24"><path d="M12 3l8 6-3 10H7L4 9z"/><path d="M12 3v9l8-3M12 12l5 7M12 12L7 19M12 12L4 9"/></svg>Roda</button>
   <button data-v="enc"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Encontros</button>
   <button data-v="mat"><svg viewBox="0 0 24 24"><path d="M4 6c3-1.5 5-1.5 8 0v13c-3-1.5-5-1.5-8 0zM20 6c-3-1.5-5-1.5-8 0v13c3-1.5 5-1.5 8 0z"/></svg>Materiais</button>
 </nav>
@@ -165,6 +178,21 @@ function mapaProg(){var c=0;MF.forEach(function(f){if($("m_"+f[0]).value.trim())
 function mapaSave(){var p={};MF.forEach(function(f){p[f[0]]=$("m_"+f[0]).value;});S.mapa=p;var c=mapaProg();if(c===MF.length&&!S.mapaOk){S.mapaOk=1;toast("Mapa pronto! Agora é só começar.");}save();}
 function copiar(){var p=S.mapa||{},t="Meu mapa de evolução\n"+MF.map(function(f){return f[1]+": "+(p[f[0]]||"");}).join("\n");
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiado.");},function(){toast("Não consegui copiar.");});}catch(e){toast("Não consegui copiar.");}}
+
+
+var RAR=["Finanças","Clientes","Marketing","Processos","Equipe","Produto","Tempo","Propósito"];
+function rData(){if(!S.roda)S.roda=RAR.map(function(){return 5;});return S.roda;}
+function rDraw(){var R=rData(),cx=150,cy=150,rad=110,n=RAR.length,g="",pts=[];
+ [2,4,6,8,10].forEach(function(l){var p=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;p.push((cx+rad*l/10*Math.cos(a)).toFixed(1)+","+(cy+rad*l/10*Math.sin(a)).toFixed(1));}g+='<polygon points="'+p.join(" ")+'" fill="none" stroke="#d9c9ac" stroke-width="1"/>';});
+ for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;g+='<line x1="150" y1="150" x2="'+(cx+rad*Math.cos(a)).toFixed(1)+'" y2="'+(cy+rad*Math.sin(a)).toFixed(1)+'" stroke="#d9c9ac"/>';pts.push((cx+rad*R[i]/10*Math.cos(a)).toFixed(1)+","+(cy+rad*R[i]/10*Math.sin(a)).toFixed(1));g+='<text x="'+(cx+(rad+22)*Math.cos(a)).toFixed(1)+'" y="'+(cy+(rad+22)*Math.sin(a)+4).toFixed(1)+'" font-size="11" text-anchor="middle" fill="#6f5a5e">'+RAR[i]+'</text>';}
+ g+='<polygon points="'+pts.join(" ")+'" fill="var(--marsala)" fill-opacity=".25" stroke="var(--marsala)" stroke-width="2"/>';
+ $("rsvg").innerHTML=g;
+ $("rsl").innerHTML=RAR.map(function(x,i){return '<div class="rs"><span>'+x+'</span><input type="range" min="0" max="10" value="'+R[i]+'" aria-label="'+x+'" oninput="rSet('+i+',this.value)"><b id="rv'+i+'">'+R[i]+'</b></div>';}).join("");
+ rMsg();}
+function rMsg(){var R=rData(),m=0;for(var i=1;i<R.length;i++)if(R[i]<R[m])m=i;$("rm").textContent="Área para olhar primeiro: "+RAR[m]+". É uma ideia para a conversa com a sua mentora.";}
+function rSet(i,v){var R=rData();R[i]=+v;$("rv"+i).textContent=v;save();var s=$("rsvg"),keep=$("rsl").innerHTML;rDrawSvg();rMsg();}
+function rDrawSvg(){var R=rData(),cx=150,cy=150,rad=110,n=RAR.length,pts=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;pts.push((cx+rad*R[i]/10*Math.cos(a)).toFixed(1)+","+(cy+rad*R[i]/10*Math.sin(a)).toFixed(1));}var p=$("rsvg").querySelectorAll("polygon");p[p.length-1].setAttribute("points",pts.join(" "));}
+rDraw();
 
 /* encontros */
 function dBR(d){var p=String(d||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:"Sem data";}

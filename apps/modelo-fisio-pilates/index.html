@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App fisio e pilates">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#9A6418;--petroleo:#6E450F;--ouro:#E2BC72;--linha:#e4d6c0}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -55,6 +55,15 @@ nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width
 nav button.on{background:rgba(154,100,24,.12);color:var(--marsala)}
 footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;display:inline-block}.chip.on{background:var(--marsala);border-color:var(--marsala);color:#fff}
+input[type=range]{accent-color:var(--marsala)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal figure{margin:0;background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;font-size:14px;color:var(--soft)}.gal img{width:100%;display:block}.gal figcaption{padding:8px 10px}
+.gr{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:14px}.gr div{flex:1;background:var(--marsala);border-radius:6px 6px 0 0;min-height:4px;position:relative}.gr span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;color:var(--soft)}
+body{font-family:'DM Sans',system-ui,sans-serif}h1,.top b,summary,.big{font-family:'DM Sans',system-ui,sans-serif}
+.card{border-radius:12px;border:0;border-top:6px solid var(--marsala);box-shadow:0 6px 18px rgba(154,100,24,.14)}details{border-radius:12px;border:0;border-left:5px solid var(--marsala)}.btn{border-radius:12px}
+body{background:linear-gradient(180deg,rgba(154,100,24,.10),#FBF8F2 55%)}
+
 </style>
 </head>
 <body>
@@ -67,9 +76,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <p>Veja como o app pode ficar com a sua marca, as suas cores e o seu atendimento. Toque e teste cada tela.</p>
   <button class="btn" onclick="ir('quiz')"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Fazer o quiz do movimento</button>
   <button class="btn pt" onclick="ir('rotina')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Ver o movimento de hoje</button>
+  <button class="btn pt" onclick="ir('tool')"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M5 9l7 2 7-2M9 21l3-7 3 7"/></svg>Alongar com tempo guiado</button>
   <button class="btn" onclick="ir('agendar')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar um horário</button>
   <div style="height:16px"></div>
-  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz de hábitos de movimento, o cuidado do dia com sequência, o desafio de 7 dias e o agendamento pelo WhatsApp.</p></div></details>
+  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz do movimento, o movimento do dia, uma sequência de alongamentos com tempo e uma escala de desconforto, e o agendamento pelo WhatsApp.</p></div></details>
   <details><summary>O que a profissional ganha<i>+</i></summary><div class="dgb"><p>A cliente volta ao app entre os atendimentos, lembra do cuidado e agenda com facilidade. Seu trabalho fica à vista todos os dias.</p></div></details>
   <details><summary>Como fica com a sua marca<i>+</i></summary><div class="dgb"><p>Suas cores, sua foto, sua história e o seu WhatsApp. Os textos e as dicas são os que você usa no seu atendimento.</p></div></details>
   <details><summary>Deixe o app no celular<i>+</i></summary><div class="dgb"><p><b>iPhone:</b> Safari, Compartilhar, Adicionar à Tela de Início.</p><p><b>Android:</b> Chrome, menu, Instalar aplicativo.</p></div></details>
@@ -90,10 +100,14 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <p class="small" style="margin:12px 0 0" id="rs"></p></div>
 </section>
 
-<section class="view" id="v-desafio">
-  <h1>Desafio de 7 dias</h1>
-  <p>Toque no dia em que você fez o cuidado. Sem pressa e sem cobrança.</p>
-  <div class="card"><div class="row"><span class="small">Dias feitos</span><b id="dp">0 de 7</b></div><div class="bar"><i id="db"></i></div><div id="dg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><p id="dm" class="small" style="margin:12px 0 0"></p></div>
+<section class="view" id="v-tool">
+  <h1>Alongar</h1>
+  <p>Cinco alongamentos de 30 segundos. Sem forçar.</p>
+  <div class="card"><div class="row"><span class="small" id="as1">Passo 0 de 5</span><b id="at">0:30</b></div><div class="bar"><i id="ab"></i></div>
+  <h1 style="font-size:24px;margin:6px 0" id="an1">Pronta?</h1><p id="ai">Toque em começar e siga as instruções.</p>
+  <button class="btn solid" id="abt" onclick="aGo()">Começar a sequência</button></div>
+  <div class="card"><b>Como está o desconforto agora?</b><label for="dr">De 0 (nenhum) a 10: <b id="dv">0</b></label><input type="range" id="dr" min="0" max="10" value="0" style="width:100%" oninput="$('dv').textContent=this.value"><button class="btn pt" onclick="dSalvar()">Guardar</button>
+  <div class="gr" id="dg"></div><p class="small" style="margin:10px 0 0">Se sentir dor forte, pare e fale com a sua fisioterapeuta.</p></div>
 </section>
 
 <section class="view" id="v-agendar">
@@ -116,7 +130,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <button data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
   <button data-v="quiz"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Quiz</button>
   <button data-v="rotina"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Rotina</button>
-  <button data-v="desafio"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></svg>Desafio</button>
+  <button data-v="tool"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M5 9l7 2 7-2M9 21l3-7 3 7"/></svg>Alongar</button>
   <button data-v="agendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar</button>
 </nav>
 
@@ -175,11 +189,24 @@ function rDraw(){
 function rTog(i){S.dias=S.dias||{};var t=hoje();S.dias[t]=S.dias[t]||{};S.dias[t][i]=S.dias[t][i]?0:1;var ks=Object.keys(S.dias).sort();while(ks.length>60){delete S.dias[ks.shift()];}save();rDraw();if(CFG.rotina.every(function(_,k){return S.dias[t][k];}))toast("Rotina de hoje completa!");}
 rDraw();
 
-/* desafio */
-function desDraw(){var D=S.des||{},c=0,h="";for(var i=1;i<=7;i++){var on=!!D[i];if(on)c++;h+='<button class="opt'+(on?' on':'')+'" style="text-align:center;margin:0" onclick="desTog('+i+')">Dia '+i+(on?' ✓':'')+'</button>';}
-  $("dg").innerHTML=h;$("dp").textContent=c+" de 7";$("db").style.width=(c/7*100)+"%";$("dm").textContent=c===7?"Desafio concluído! Conte para a profissional e peça o seu presente.":"Continue no seu ritmo.";}
-function desTog(i){S.des=S.des||{};S.des[i]=S.des[i]?0:1;save();desDraw();if(Object.keys(S.des).filter(function(k){return S.des[k];}).length===7)toast("Desafio concluído!");}
-desDraw();
+/* ferramenta */
+var TM={t:null};
+function tStop(){if(TM.t){clearInterval(TM.t);TM.t=null;}}
+function tick(sec,onTick,onEnd){tStop();var end=Date.now()+sec*1000;TM.t=setInterval(function(){var left=Math.max(0,Math.ceil((end-Date.now())/1000));onTick(left);if(left<=0){tStop();if(onEnd)onEnd();}},250);onTick(sec);}
+function bip(){try{if(navigator.vibrate)navigator.vibrate(200);var A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();setTimeout(function(){o.stop();a.close();},180);}catch(e){}}
+function mm(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function br(d){return d.split("-").reverse().join("/");}
+var _ir0=ir;ir=function(v){if(typeof toolStop==="function")toolStop();_ir0(v);};
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.title=b.textContent;});
+
+var AL=[["Pescoço","Incline a cabeça para um lado, sem forçar. Respire fundo."],["Ombros","Gire os ombros para trás, devagar, cinco vezes."],["Coluna","Em pé, entrelace as mãos e alongue os braços para cima."],["Quadril","Sentada, cruze um tornozelo sobre o joelho oposto e incline o tronco."],["Pernas","Em pé, apoie o calcanhar à frente e incline o tronco com a coluna reta."]],AI=-1;
+function aGo(){if(AI>=0){aFim(true);return;}AI=0;$("abt").textContent="Parar";aPasso();}
+function aPasso(){if(AI>=AL.length){aFim(false);return;}var x=AL[AI];$("as1").textContent="Passo "+(AI+1)+" de "+AL.length;$("an1").textContent=x[0];$("ai").textContent=x[1];$("ab").style.width=(AI/AL.length*100)+"%";tick(30,function(l){$("at").textContent=mm(l);},function(){bip();AI++;aPasso();});}
+function aFim(parou){tStop();AI=-1;$("abt").textContent="Começar a sequência";$("at").textContent="0:30";if(parou){$("an1").textContent="Pronta?";$("ai").textContent="Toque em começar e siga as instruções.";$("as1").textContent="Passo 0 de 5";$("ab").style.width="0";}else{$("ab").style.width="100%";$("an1").textContent="Sequência feita!";$("ai").textContent="Beba um pouco de água e volte quando quiser.";toast("Muito bem!");}}
+function toolStop(){if(AI>=0)aFim(true);}
+function dDraw(){var L=(S.dor||[]).slice(0,7).reverse();$("dg").innerHTML=L.map(function(x){return '<div style="height:'+Math.max(4,x.n*9)+'px"><span>'+x.n+'</span></div>';}).join("");}
+function dSalvar(){S.dor=S.dor||[];S.dor.unshift({n:+$("dr").value,d:hoje()});S.dor=S.dor.slice(0,30);save();dDraw();toast("Guardado.");}
+dDraw();
 
 /* agendar */
 function enviar(){var n=$("an").value.trim()||"Cliente";window.open(waUrl("Oi! Sou "+n+". Quero agendar "+$("as").value+", de preferência "+$("ad").value+", no período da "+$("ah").value.toLowerCase()+"."),"_blank");}

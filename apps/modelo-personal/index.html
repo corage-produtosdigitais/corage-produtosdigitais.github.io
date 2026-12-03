@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Modelo de app para personal trainer | CorAge</title>
-<meta name="description" content="Modelo de app para personal trainer: quiz de hábitos, rotina do dia, quarta aba própria e agendamento.">
+<meta name="description" content="Modelo de app para personal trainer: quiz de hábitos, rotina do dia, ficha de treino com cronômetro de descanso e agendamento.">
 <meta name="theme-color" content="#F7F0E6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="App do personal">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--card:#FFFDF8;--ink:#2f2024;--soft:#6f5a5e;--marsala:#B5302A;--petroleo:#7F211D;--ouro:#EBA94A;--linha:#e4d6c0}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -55,6 +55,18 @@ nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width
 nav button.on{background:rgba(181,48,42,.12);color:var(--marsala)}
 footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;display:inline-block}.chip.on{background:var(--marsala);border-color:var(--marsala);color:#fff}
+input[type=range]{accent-color:var(--marsala)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal figure{margin:0;background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;font-size:14px;color:var(--soft)}.gal img{width:100%;display:block}.gal figcaption{padding:8px 10px}
+.big{font-weight:800;font-size:60px;line-height:1;text-align:center;color:var(--marsala);margin:6px 0 10px;font-variant-numeric:tabular-nums}.sr{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+body{font-family:'Montserrat',system-ui,sans-serif}h1,.top b,summary,.big{font-family:'Montserrat',system-ui,sans-serif}
+nav{width:auto;left:50%;right:auto;transform:translateX(-50%);gap:2px;padding:6px;border-radius:40px;background:var(--marsala);border:0}nav button{font-size:0;color:rgba(255,255,255,.7);min-width:54px;min-height:50px;border-radius:30px}nav button.on{background:rgba(255,255,255,.2);color:#fff}
+.card,details{border-radius:6px;box-shadow:none;border:1px solid var(--marsala)}.btn,.opt,input[type=text],select{border-radius:6px}.chip{border-radius:6px}
+.top{background:var(--marsala);margin:calc(-1*(env(safe-area-inset-top) + 14px)) -16px 18px;padding:calc(env(safe-area-inset-top) + 16px) 16px 16px;border:0;border-radius:0 0 28px 28px}.top b{color:#fff}.top small{color:rgba(255,255,255,.82)}.logo{background:#fff;color:var(--marsala)}
+body{background:#FAF8F4}
+#v-inicio>button.btn{justify-content:flex-start;min-height:72px;padding:0 22px;border-radius:18px;font-size:18px}#v-inicio>button.btn svg{width:30px;height:30px}
+h1{text-transform:uppercase;letter-spacing:.02em;font-weight:800;font-size:25px}
 </style>
 </head>
 <body>
@@ -67,9 +79,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <p>Veja como o app pode ficar com a sua marca, as suas cores e o seu atendimento. Toque e teste cada tela.</p>
   <button class="btn" onclick="ir('quiz')"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Fazer o quiz do treino</button>
   <button class="btn pt" onclick="ir('rotina')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Ver o treino de hoje</button>
+  <button class="btn pt" onclick="ir('tool')"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Abrir o treino e o cronômetro</button>
   <button class="btn" onclick="ir('agendar')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar um horário</button>
   <div style="height:16px"></div>
-  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz de hábitos de movimento, o cuidado do dia com sequência, o lembrete da próxima avaliação e o agendamento pelo WhatsApp.</p></div></details>
+  <details><summary>O que a cliente encontra aqui<i>+</i></summary><div class="dgb"><p>Um quiz do treino, o movimento do dia, a ficha de treino com séries e um cronômetro de descanso, e o agendamento pelo WhatsApp.</p></div></details>
   <details><summary>O que a profissional ganha<i>+</i></summary><div class="dgb"><p>A cliente volta ao app entre os atendimentos, lembra do cuidado e agenda com facilidade. Seu trabalho fica à vista todos os dias.</p></div></details>
   <details><summary>Como fica com a sua marca<i>+</i></summary><div class="dgb"><p>Suas cores, sua foto, sua história e o seu WhatsApp. Os textos e as dicas são os que você usa no seu atendimento.</p></div></details>
   <details><summary>Deixe o app no celular<i>+</i></summary><div class="dgb"><p><b>iPhone:</b> Safari, Compartilhar, Adicionar à Tela de Início.</p><p><b>Android:</b> Chrome, menu, Instalar aplicativo.</p></div></details>
@@ -90,11 +103,13 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <p class="small" style="margin:12px 0 0" id="rs"></p></div>
 </section>
 
-<section class="view" id="v-retorno">
-  <h1>Meu retorno</h1>
-  <p>Marque a data do próximo atendimento e deixe o lembrete na sua agenda.</p>
-  <div class="card"><label for="rd">Data do retorno</label><input type="date" id="rd" style="width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid #c9b48e;background:#fffdf8">
-  <button class="btn solid" onclick="retSalvar()">Guardar a data</button><div id="rr"></div></div>
+<section class="view" id="v-tool">
+  <h1>Treino do dia</h1>
+  <p>Marque as séries. O descanso começa sozinho.</p>
+  <div class="card"><div class="big" id="td">0:45</div><div class="chips" id="tp" style="justify-content:center"></div><button class="btn solid" id="tb" onclick="tGo()">Iniciar descanso</button></div>
+  <div class="card"><b>Meus exercícios</b><div id="tl"></div>
+  <label for="tn">Novo exercício</label><input type="text" id="tn" placeholder="Ex.: Agachamento"><label for="ts">Séries</label><select id="ts"><option>3</option><option>4</option><option>5</option></select>
+  <button class="btn pt" onclick="tAdd()">Adicionar</button></div>
 </section>
 
 <section class="view" id="v-agendar">
@@ -117,7 +132,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin:26px 0 0;line-h
   <button data-v="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
   <button data-v="quiz"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 6-4 8-9s6-4 8-7"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Quiz</button>
   <button data-v="rotina"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Rotina</button>
-  <button data-v="retorno"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Retorno</button>
+  <button data-v="tool"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Treino</button>
   <button data-v="agendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agendar</button>
 </nav>
 
@@ -176,13 +191,29 @@ function rDraw(){
 function rTog(i){S.dias=S.dias||{};var t=hoje();S.dias[t]=S.dias[t]||{};S.dias[t][i]=S.dias[t][i]?0:1;var ks=Object.keys(S.dias).sort();while(ks.length>60){delete S.dias[ks.shift()];}save();rDraw();if(CFG.rotina.every(function(_,k){return S.dias[t][k];}))toast("Rotina de hoje completa!");}
 rDraw();
 
-/* retorno */
-function retDraw(){var d=S.ret;if(!d){$("rr").innerHTML="";return;}var t=new Date(d+"T12:00:00"),n=new Date();n.setHours(12,0,0,0);var f=Math.round((t-n)/86400000),p=d.split("-").reverse().join("/");
-  var msg=f>0?"Faltam "+f+" dias para o seu retorno.":(f===0?"O seu retorno é hoje.":"Essa data já passou. Marque um novo retorno.");
-  var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Retorno")+"&dates="+d.replace(/-/g,"")+"/"+d.replace(/-/g,"");
-  $("rr").innerHTML='<div class="card res" style="margin-top:14px"><b style="color:var(--petroleo)">'+p+'</b><p style="margin:6px 0 0">'+msg+'</p><a class="btn pt" target="_blank" rel="noopener" href="'+g+'">Colocar na minha agenda</a></div>';}
-function retSalvar(){var d=$("rd").value;if(!d){toast("Escolha a data.");return;}S.ret=d;save();retDraw();toast("Data guardada.");}
-if(S.ret)$("rd").value=S.ret;retDraw();
+/* ferramenta */
+var TM={t:null};
+function tStop(){if(TM.t){clearInterval(TM.t);TM.t=null;}}
+function tick(sec,onTick,onEnd){tStop();var end=Date.now()+sec*1000;TM.t=setInterval(function(){var left=Math.max(0,Math.ceil((end-Date.now())/1000));onTick(left);if(left<=0){tStop();if(onEnd)onEnd();}},250);onTick(sec);}
+function bip(){try{if(navigator.vibrate)navigator.vibrate(200);var A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();setTimeout(function(){o.stop();a.close();},180);}catch(e){}}
+function mm(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function br(d){return d.split("-").reverse().join("/");}
+var _ir0=ir;ir=function(v){if(typeof toolStop==="function")toolStop();_ir0(v);};
+[].forEach.call(document.querySelectorAll("nav button"),function(b){b.title=b.textContent;});
+
+var RP=[30,45,60,90],RS=45,RR=0;
+function tpDraw(){$("tp").innerHTML=RP.map(function(s){return '<button class="chip'+(RS===s?' on':'')+'" onclick="tPick('+s+')">'+s+' s</button>';}).join("");}
+function tPick(s){if(RR)return;RS=s;$("td").textContent=mm(s);tpDraw();}
+function tGo(){if(RR){tStop();RR=0;$("tb").textContent="Iniciar descanso";$("td").textContent=mm(RS);return;}tRun();}
+function tRun(){RR=1;$("tb").textContent="Parar";tick(RS,function(l){$("td").textContent=mm(l);},function(){RR=0;$("tb").textContent="Iniciar descanso";$("td").textContent=mm(RS);bip();toast("Descanso acabou. Próxima série!");});}
+function toolStop(){tStop();RR=0;$("tb").textContent="Iniciar descanso";$("td").textContent=mm(RS);}
+function trData(){var t=hoje();if(!S.tr||S.tr.d!==t){var old=(S.tr&&S.tr.l)||[{n:"Agachamento",s:3},{n:"Remada",s:3}];S.tr={d:t,l:old.map(function(x){return {n:x.n,s:x.s,f:0};})};}return S.tr;}
+function trDraw(){var T=trData();$("tl").innerHTML=T.l.map(function(x,i){var c="";for(var k=1;k<=x.s;k++)c+='<button class="chk'+(x.f>=k?' on':'')+'" aria-label="Série '+k+'" onclick="trSet('+i+','+k+')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>';return '<div class="enc" style="flex-wrap:wrap"><div class="t"><b>'+esc(x.n)+'</b><br><span class="small">'+x.f+' de '+x.s+' séries</span></div><button class="del" onclick="trDel('+i+')">Tirar</button><div class="sr" style="width:100%">'+c+'</div></div>';}).join("")||'<p class="small">Adicione o primeiro exercício.</p>';}
+function trSet(i,k){var T=trData(),x=T.l[i],novo=x.f<k;x.f=(x.f===k)?k-1:k;save();trDraw();if(novo&&x.f<x.s&&!RR)tRun();}
+function trAdd(){}
+function tAdd(){var n=$("tn").value.trim();if(!n){toast("Escreva o nome do exercício.");return;}var T=trData();T.l.push({n:n,s:+$("ts").value,f:0});save();$("tn").value="";trDraw();}
+function trDel(i){trData().l.splice(i,1);save();trDraw();}
+tpDraw();trDraw();
 
 /* agendar */
 function enviar(){var n=$("an").value.trim()||"Cliente";window.open(waUrl("Oi! Sou "+n+". Quero agendar "+$("as").value+", de preferência "+$("ad").value+", no período da "+$("ah").value.toLowerCase()+"."),"_blank");}
