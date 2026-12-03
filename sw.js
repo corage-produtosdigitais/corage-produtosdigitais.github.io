@@ -1,4 +1,4 @@
-var CACHE = "corage-raio-x-v208";
+var CACHE = "corage-raio-x-v209";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
