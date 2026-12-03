@@ -190,6 +190,7 @@ function fDraw(){var L=S.fotos||[];$("fl").innerHTML=L.map(function(x,i){return 
 function fDel(i){S.fotos.splice(i,1);save();fDraw();}
 fDraw();
 
+
 /* agendar */
 function enviar(){var n=$("an").value.trim()||"Cliente";window.open(waUrl("Oi! Sou "+n+". Quero agendar "+$("as").value+", de preferência "+$("ad").value+", no período da "+$("ah").value.toLowerCase()+"."),"_blank");}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
