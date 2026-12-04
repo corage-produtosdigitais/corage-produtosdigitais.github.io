@@ -167,6 +167,9 @@ label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px;color:var(-
 .canal textarea{min-height:70px}
 .em-notas header{display:none}
 .em-notas main{padding-top:18px}
+.selo{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+.selo.aula{background:var(--petroleo);color:#fff}
+.selo.nota{background:#F6E3A1;color:var(--marrom)}
 </style>
 </head>
 <body>
@@ -1034,6 +1037,7 @@ function renderNotas(){
     else if(!achadas.length) lst.appendChild(h('p',{class:'aviso',text:'Nada encontrado. Tente outra palavra.'}));
     achadas.forEach(function(n){
       var c = h('button',{class:'ncard',type:'button',onclick:function(){ CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }});
+      c.appendChild(h('span',{class:'selo '+(n.aula?'aula':'nota'),text:n.aula?'AULA · GRAVAÇÃO':'NOTA'}));
       c.appendChild(h('strong',{text:n.tit||'(sem título)'}));
       c.appendChild(h('small',{text:dataBR(n.data)+(n.assunto?' · '+n.assunto:'')+(n.tags.length?' · '+n.tags.map(function(t){return '#'+t;}).join(' '):'')}));
       if(n.insights.length){
