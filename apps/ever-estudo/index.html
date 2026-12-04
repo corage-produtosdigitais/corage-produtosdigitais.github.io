@@ -928,6 +928,14 @@ var NOTAS_PRONTAS = {
   S.cad.unshift(novaNota(n)); salvar();
 })();
 
+(function(){
+  if(!S.seeded) S.seeded={};
+  if(S.seeded.womancodeAudio5) return;
+  S.seeded.womancodeAudio5=1;
+  var n={"id": "m-womancode-audio5", "tit": "Áudio 5: GitHub e produtividade com IA (Ana Lívia Braga)", "assunto": "Womancode", "data": "2026-12-03", "tags": ["womancode", "github", "ia", "produtividade"], "folha": "Só o começo da fala (o áudio termina cedo). Quando vier o resto, cole na caixa Aula e use o pedido para o Gemini.", "insights": [{"t": "Dá para criar uma assinatura gratuita e começar a usar o serviço sem ter acesso pela empresa.", "cor": "amarelo"}, {"t": "Com a conta você conversa com a IA e pode criar o seu próprio agente para trabalhar com você.", "cor": "rosa"}, {"t": "Quem fala: Ana Lívia Braga, do GitHub (parte inicial da fala, sobre produtividade).", "cor": "verde"}, {"t": "Usar a IA a seu favor: a fala vai continuar com dicas de produtividade (trecho cortado).", "cor": "azul"}, {"t": "Falar com mulheres na tecnologia tem um valor especial.", "cor": "amarelo"}], "resumo": "", "transc": "...desenvolvendo e para contar um pouco, né, sobre, ah, todas as novidades, especialmente, né, compartilhar dicas aí de produtividade que vocês já podem ir hoje para a empresa de vocês, se vocês trabalham, então vocês têm acesso, também para quem não trabalha, se você ainda não tem uma assinatura, você consegue criar uma assinatura gratuita para você começar a utilizar esse serviço aí e conversar e criar agents de vocês, quem sabe aí, né, para trabalhar com vocês. E para isso, então, eu quero chamar a Ana Lívia Braga do GitHub para compartilhar com vocês. Bem-vinda!\nOi, gente, bom dia!\nMuito feliz de estar aqui. Adorei o convite, muito obrigada.\nEh, tem pouquinho tempo que eu estou no GitHub, então, assim, é sempre uma emoção nova estar falando com vocês sobre, eh, sobre produtividade, mas também sobre o GitHub em si, e falar com mulheres é sempre muito especial, né? A gente, a gente que é mulher na tech, né? A gente sabe como é que é.\nE, eh, bom, tivemos palestras maravilhosas aqui, falas maravilhosas sobre como você pode usar a IA a seu favor, usar todos...", "refs": [{"t": "Ana Lívia Braga, GitHub (palestrante, Womancode 03/12/2026)", "tipo": "Pessoa ou autor", "url": ""}, {"t": "GitHub: assinatura gratuita", "tipo": "Artigo ou site", "url": "https://github.com"}], "usos": {"stories": {"como": "Contar que dá para criar conta grátis e montar o seu agente.", "quando": "", "feito": false}}, "aula": true};
+  S.cad.unshift(novaNota(n)); salvar();
+})();
+
 /* voz (só funciona onde o aparelho deixa) */
 var REC = null, GRAV = false;
 function gravarVoz(n, ta, st, bt){
