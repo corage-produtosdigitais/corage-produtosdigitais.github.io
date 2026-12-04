@@ -945,6 +945,10 @@ function renderClaudia(v){
   vz.appendChild(rv);
   vz.appendChild(h('div',{class:'passo'},[h('b',{text:'3'}), 'Toque no ícone de voz e converse']));
   vz.appendChild(h('p',{class:'aviso',text:'No Gemini, toque em “Live”. No Claude e no ChatGPT, toque no ícone de ondas ou microfone. A voz e o limite grátis dependem de cada aplicativo.'}));
+  var vzv = h('div',{style:'margin-top:10px'});
+  vzv.appendChild(h('p',{style:'margin:0 0 6px;font-weight:800;color:var(--marsala)',text:'Quer uma voz mais feminina?'}));
+  vzv.appendChild(h('p',{class:'aviso',text:'Escolha a voz dentro do aplicativo. No Gemini, abra as opções da conversa por voz (Live) e troque a voz. No ChatGPT, vá em Configurações e procure Voz. O nome do menu pode mudar um pouco. Teste algumas até achar a que combina com a Claudia.'}));
+  vz.appendChild(vzv);
   vz.appendChild(h('div',{class:'passo'},[h('b',{text:'4'}), 'Guarde o que importou']));
   vz.appendChild(h('p',{class:'aviso',text:'Depois, copie o que ela disse, cole na caixa do passo 4 da outra caixa e guarde como nota.'}));
   lista.appendChild(caixa('Falar com a Claudia Lins por voz','Conversando, sem digitar',vz,false));
