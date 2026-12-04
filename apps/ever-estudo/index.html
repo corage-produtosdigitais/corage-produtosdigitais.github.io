@@ -165,6 +165,8 @@ label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px;color:var(-
 .canal:last-child{border-bottom:0}
 .canal h4{margin:0 0 4px;font-family:var(--display);font-size:20px;color:var(--marsala)}
 .canal textarea{min-height:70px}
+.em-notas header{display:none}
+.em-notas main{padding-top:18px}
 </style>
 </head>
 <body>
@@ -993,16 +995,20 @@ function renderNotas(){
   if(CAD.id && acharNota(CAD.id)){ renderNotaAberta(v, acharNota(CAD.id)); return; }
   CAD.id = null;
   v.appendChild(h('h2',{text:'Minhas notas'}));
-  var q = h('input',{type:'text',id:'cadQ',placeholder:'Buscar: título, assunto, etiqueta ou texto'});
+  var q = h('input',{type:'text',id:'cadQ',placeholder:'Buscar'});
   q.value = CAD.q;
-  v.appendChild(q);
-  var filtros = h('div'); v.appendChild(filtros);
-  var lst = h('div',{style:'margin-top:10px'});
   var acoes = h('div',{class:'row',style:'margin:10px 0'},[
     h('button',{class:'btn',type:'button',text:'+ Nova nota',onclick:function(){ var n=novaNota({}); S.cad.unshift(n); salvar(); CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }}),
     h('button',{class:'btn verde',type:'button',text:'+ Nova aula',onclick:function(){ var n=novaNota({aula:true}); S.cad.unshift(n); salvar(); CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }})
   ]);
   v.appendChild(acoes);
+  var lin = h('div',{class:'row',style:'margin:0 0 6px;flex-wrap:nowrap'});
+  var wq = h('div',{style:'flex:1'},[q]); lin.appendChild(wq);
+  var btF = h('button',{class:'chip'+((CAD.tag||CAD.ass)?' on':''),type:'button',text:'Filtrar',onclick:function(){ CAD.fil=!CAD.fil; filtros.style.display=CAD.fil?'block':'none'; }});
+  lin.appendChild(btF);
+  v.appendChild(lin);
+  var filtros = h('div',{style:'display:'+((CAD.fil||CAD.tag||CAD.ass)?'block':'none')}); v.appendChild(filtros);
+  var lst = h('div',{style:'margin-top:10px'});
   v.appendChild(lst);
   function pinta(){
     var tags={}, ass={};
@@ -1221,6 +1227,7 @@ function ir(nome){
   if(nome==='palavras'){ mostrando=false; renderPalavras(); }
   if(nome==='cursos') renderCursos();
   if(nome==='notas') renderNotas();
+  document.body.classList.toggle('em-notas', nome==='notas');
   cabecalho();
   window.scrollTo(0,0);
 }
