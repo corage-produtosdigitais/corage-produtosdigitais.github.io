@@ -34,6 +34,7 @@ small a{color:#1f2a4a;font-weight:600}
 <h2 style="margin-top:18px"><em>Onde dinheiro e vida se encontram</em></h2>
 <p>Psicanálise + finanças para quem ganha bem, mas vive no limite.</p>
 <details style="text-align:left;margin-bottom:6px"><summary>Baixe o app no celular</summary><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque no menu ⋮ e em "Instalar aplicativo".</p></details>
+<button id="tocar" style="background:#c9a24f;color:#1f2a4a">Ouvir as moedinhas 🪙</button>
 <button data-go="calcular">Fazer um cálculo</button><button class="sec" data-go="vida">Cuidar do meu dinheiro</button><button class="sec" data-go="podleve">CL na mídia</button>
 
 </section>
@@ -104,9 +105,11 @@ var ps=document.querySelectorAll(".p");ps.forEach(function(c){c.onchange=functio
 var ac,mudo=ls("cl-mudo")||false;
 function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!="running")ac.resume();return ac}
 function nota(f,t,d,v,tipo){var c=ctx(),o=c.createOscillator(),g=c.createGain(),i=c.currentTime+t;o.type=tipo||"sine";o.frequency.value=f;g.gain.setValueAtTime(v,i);g.gain.exponentialRampToValueAtTime(.001,i+d);o.connect(g);g.connect(c.destination);o.start(i);o.stop(i+d)}
-function moeda(){if(mudo)return;try{nota(988,0,.09,.12,"square");nota(1319,.08,.35,.12,"square");nota(2637,.1,.4,.05);nota(3520,.16,.3,.03)}catch(e){}}
+var som=new Audio("moeda.wav");som.preload="auto";
+function chuva(){for(var i=0;i<9;i++){var c=document.createElement("i");c.className="conf";c.textContent="🪙";c.style.cssText="width:auto;height:auto;font-style:normal;font-size:28px;animation-duration:1.8s;left:"+Math.random()*90+"vw;animation-delay:"+Math.random()*.4+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},2400,c)}}
+function moeda(){chuva();if(mudo)return;try{som.currentTime=0;var p=som.play();if(p)p.catch(function(){})}catch(e){}}
 document.addEventListener("submit",moeda,true);
-document.addEventListener("click",function(e){if(e.target.closest("#abrir,#salvar,#vb,.eq,nav button,#inicio button"))moeda()});
+document.addEventListener("click",function(e){if(e.target.closest("#abrir,#salvar,#vb,#tocar,.eq,nav button,#inicio button"))moeda()});
 document.addEventListener("change",function(e){if(e.target.type=="checkbox"&&e.target.checked)moeda()});
 function rot(){$("som").textContent="Som de moedas: "+(mudo?"desligado":"ligado")}rot();
 $("som").onclick=function(){mudo=!mudo;ls("cl-mudo",mudo);rot();moeda()};
