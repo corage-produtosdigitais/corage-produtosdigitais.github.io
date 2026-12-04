@@ -993,6 +993,21 @@ function lerResposta(txt){
   return out;
 }
 
+var PEDE_CANAL = {
+ podcast:['Roteiro do episódio e cortes curtos para divulgar.','Crie um roteiro para um episódio de podcast (abertura, 3 blocos de conversa e fechamento) e sugira 3 cortes de 30 a 60 segundos para divulgar nas redes, com título e a frase de abertura de cada corte.'],
+ stories:['Sequência de 5 stories prontos.','Crie uma sequência de 5 stories curtos (texto de até 2 linhas por story, com sugestão de imagem ou enquete) contando este aprendizado.'],
+ post:['Carrossel ou legenda, só um dos dois.','Crie UM post para Instagram (escolha entre carrossel de 6 slides ou legenda curta, não os dois) com título forte e chamada final.'],
+ reuniao:['3 pontos para levar à reunião.','Resuma em 3 pontos objetivos, com 1 ação prática cada, o que posso levar para uma reunião de trabalho.'],
+ palestra:['Estrutura de fala de 5 minutos.','Monte a estrutura de uma fala de 5 minutos: abertura com uma história, 3 ideias principais, um exemplo e um fechamento.']
+};
+function pedidoCanal(n,k){
+  var ins = n.insights.map(function(i){ return '- '+i.t; }).join('\n');
+  var fonte = (n.refs&&n.refs[0]) ? n.refs[0].t : ('Aula: '+(n.tit||''));
+  return 'Você é minha assistente de conteúdo. Fale em português do Brasil, com palavras simples e frases curtas, no tom leve da Eve (acessível, sem termos difíceis).\n\n'
+   + 'Tarefa: '+PEDE_CANAL[k][1]+'\n\nCite a fonte para trazer autoridade: '+fonte+' ('+dataBR(n.data)+').\n\n'
+   + 'Insights da nota "'+(n.tit||'')+'":\n'+ins+(n.resumo?'\n\nResumo:\n'+n.resumo:'')
+   + '\n\nNão invente nada além do que está acima.';
+}
 function renderNotas(){
   var v = document.getElementById('v-notas'); v.textContent='';
   if(CAD.id && acharNota(CAD.id)){ renderNotaAberta(v, acharNota(CAD.id)); return; }
@@ -1194,7 +1209,7 @@ function renderNotaAberta(v, n){
 
   /* onde usar */
   var us = h('div');
-  us.appendChild(h('p',{class:'aviso',text:'Para trazer autoridade, diga de onde veio: “Aprendi isso em tal aula, em tal dia”. Escreva como e quando você vai usar em cada lugar.'}));
+  us.appendChild(h('p',{class:'aviso',text:'Escolha o lugar, copie o pedido e cole na IA. Ela usa os insights desta nota. Dica de autoridade: cite a aula e a data.'}));
   var ul = h('div'); us.appendChild(ul);
   function pintaUsos(){
     ul.textContent='';
@@ -1202,17 +1217,25 @@ function renderNotaAberta(v, n){
       var u = n.usos[c[0]] || (n.usos[c[0]]={como:'',quando:'',feito:false});
       var d = h('div',{class:'canal'});
       d.appendChild(h('h4',{text:c[1]}));
-      var co = h('textarea',{placeholder:'Como eu uso aqui','aria-label':'Como usar em '+c[1]}); co.value=u.como||'';
-      co.addEventListener('input', function(){ u.como=co.value; salvar(); });
-      var qu = h('input',{type:'text',placeholder:'Quando (ex.: episódio de sexta)',style:'margin-top:8px','aria-label':'Quando em '+c[1]}); qu.value=u.quando||'';
-      qu.addEventListener('input', function(){ u.quando=qu.value; salvar(); });
-      d.appendChild(co); d.appendChild(qu);
-      d.appendChild(itemCheck('Já usei','',!!u.feito,function(m){ u.feito=m; salvar(); }));
+      d.appendChild(h('p',{class:'aviso',text:PEDE_CANAL[c[0]][0]}));
+      if(u.como && !u.res) d.appendChild(h('p',{style:'margin:8px 0',text:'Ideia: '+u.como}));
+      var m = h('p',{class:'aviso',style:'display:none;margin-top:8px'});
+      d.appendChild(h('div',{class:'row',style:'margin:8px 0'},[
+        h('button',{class:'btn',type:'button',text:'Copiar pedido para a IA',onclick:function(){
+          copiarTexto(pedidoCanal(n,c[0]), function(ok){ m.style.display='block'; m.textContent = ok ? 'Copiado! Abra o Gemini, cole e envie. Depois cole a resposta abaixo.' : 'Não consegui copiar. Tente de novo.'; });
+        }}),
+        h('a',{class:'btn suave',href:'https://gemini.google.com/app',target:'_blank',rel:'noopener',text:'Abrir o Gemini'})
+      ]));
+      d.appendChild(m);
+      var re = h('textarea',{placeholder:'Cole aqui a resposta da IA para '+c[1].toLowerCase(),'aria-label':'Resposta para '+c[1]}); re.value=u.res||'';
+      re.addEventListener('input', function(){ u.res=re.value; salvar(); });
+      d.appendChild(re);
+      d.appendChild(itemCheck('Já usei','',!!u.feito,function(mk){ u.feito=mk; salvar(); }));
       ul.appendChild(d);
     });
   }
   pintaUsos();
-  lista.appendChild(caixa('Onde usar para ter autoridade','Podcast, stories, post, reunião, palestra',us,false));
+  lista.appendChild(caixa('Transformar em conteúdo','Podcast, stories, post, reunião, palestra',us,false));
   v.appendChild(lista);
 
   v.appendChild(h('div',{class:'row centro'},[h('button',{type:'button',class:'perigo',text:'Apagar esta nota',onclick:function(ev){
