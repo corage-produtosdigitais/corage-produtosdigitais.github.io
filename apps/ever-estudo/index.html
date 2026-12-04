@@ -867,6 +867,10 @@ function renderClaudia(v){
   var dv = h('textarea',{id:'clDuv',placeholder:'Escreva aqui, do seu jeito (pode ser curto).'});
   dv.style.minHeight='90px'; dv.style.marginTop='10px';
   c.appendChild(dv);
+  var stv = h('p',{class:'aviso',style:'margin-top:8px',text:'Ou toque no botão e fale a sua dúvida.'});
+  var btv = h('button',{class:'btn verde',type:'button',text:'Gravar minha voz',style:'margin-top:8px'});
+  btv.addEventListener('click', function(){ gravarVoz({}, dv, stv, btv, 'Gravar minha voz'); });
+  c.appendChild(btv); c.appendChild(stv);
   c.appendChild(h('div',{class:'passo'},[h('b',{text:'2'}), 'Copie o pedido para a Claudia']));
   var msg = h('p',{class:'aviso',text:'Toque no botão. O pedido vai ser copiado.'});
   c.appendChild(h('button',{class:'btn',type:'button',text:'Copiar pedido',onclick:function(){
@@ -1026,10 +1030,11 @@ var NOTAS_PRONTAS = {
 
 /* voz (só funciona onde o aparelho deixa) */
 var REC = null, GRAV = false;
-function gravarVoz(n, ta, st, bt){
+function gravarVoz(n, ta, st, bt, rot){
+  rot = rot || 'Gravar e transcrever agora';
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ st.textContent = 'Este aparelho não transcreve aqui. Grave no app Gravações (botão do balão com aspas) ou use o Gemini e cole o texto abaixo.'; return; }
-  if(GRAV){ GRAV=false; if(REC) REC.stop(); bt.textContent='Gravar e transcrever agora'; st.textContent='Parado.'; return; }
+  if(!SR){ st.textContent = 'Aqui não deu para gravar. Toque na caixa de texto e use o microfone do teclado do celular para ditar.'; return; }
+  if(GRAV){ GRAV=false; if(REC) REC.stop(); bt.textContent=rot; st.textContent='Parado.'; return; }
   var r = new SR(); r.lang='pt-BR'; r.continuous=true; r.interimResults=true; REC=r; GRAV=true;
   var base = ta.value ? ta.value+' ' : '', fin='';
   r.onresult = function(e){
@@ -1038,7 +1043,7 @@ function gravarVoz(n, ta, st, bt){
     ta.value = base+fin+ino; n.transc = ta.value; salvar();
   };
   r.onerror = function(){ st.textContent='Não consegui ouvir. Veja se o microfone está liberado.'; };
-  r.onend = function(){ if(GRAV){ base = ta.value+' '; fin=''; try{ r.start(); }catch(e){ GRAV=false; bt.textContent='Gravar e transcrever agora'; } } };
+  r.onend = function(){ if(GRAV){ base = ta.value+' '; fin=''; try{ r.start(); }catch(e){ GRAV=false; bt.textContent=rot; } } };
   try{ r.start(); bt.textContent='Parar'; st.textContent='Ouvindo… fale perto do microfone.'; }catch(e){ GRAV=false; st.textContent='Não deu para começar.'; }
 }
 function pedidoAula(n){
