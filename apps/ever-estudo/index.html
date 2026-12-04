@@ -287,6 +287,17 @@ function salvar(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
 }
 carregar();
+/* nota pronta (uma vez só): aula Womancode de 03/12/2026 */
+(function(){
+  if(!S.seeded) S.seeded = {};
+  if(S.seeded.womancode1203) return;
+  S.seeded.womancode1203 = 1;
+  if(!S.postits) S.postits = [];
+  S.postits.unshift({id:'p-womancode-1203', cor:'amarelo', tit:'Womancode · aula de 03/12/2026: Fluxo de caixa semanal',
+    txt:'Fluxo de caixa = o registro do dinheiro que entra e que sai do negócio.\n\nPasso 1: meu fluxo de caixa semanal.\n- Data: essencial para saber a cronologia.\n- Descrição: seja específica (o que foi).\n- Colunas: Data, Descrição, Entrada (+), Saída (−) e Saldo do dia.\n- No fim da semana: soma das entradas, das saídas e o líquido.\n- Regra de ouro: nunca misturar gastos pessoais com os do negócio.\n\nPreço simples = A + B + C\nA: custo por unidade (material, embalagem, taxas)\nB: minha hora (valor da hora × tempo gasto)\nC: margem de segurança (reinvestir e pagar os custos fixos)\n\nFeito na prática: planilha de fluxo de caixa e tabela mensal no app CorAge (Financeiro).',
+    link:'', data:hojeStr()});
+  salvar();
+})();
 
 /* ---------- utilidades ---------- */
 function h(tag, attrs, kids){
