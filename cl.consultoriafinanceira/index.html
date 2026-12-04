@@ -23,6 +23,9 @@ nav button{margin:0 3px;padding:10px 2px;font-size:13px;background:transparent;c
 #niver{position:fixed;inset:0;background:var(--n);color:#fff;z-index:9;display:flex;flex-direction:column;justify-content:center;padding:32px;text-align:center;overflow:auto}#niver h1{color:#e3c47a;font-size:42px;margin-bottom:16px}
 .conf{position:fixed;top:-12px;width:8px;height:14px;z-index:10;animation:cai 3.5s linear forwards;pointer-events:none}@keyframes cai{to{transform:translateY(110vh) rotate(700deg)}}
 small a{color:#1f2a4a;font-weight:600}
+#cena{height:340px;border-radius:18px;margin-top:12px;background:#1f2a4a url(v-caribe.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 8px #000}
+#bola{width:90px;height:90px;border-radius:50%;background:#ffffff40;border:2px solid #fff;transition:transform 4s ease-in-out}#fase{margin-top:70px;font-weight:600;font-size:20px}
+.barra{height:12px;border-radius:9px;background:#eee3c8;margin-top:12px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--v);transition:width .6s}
 </style></head><body>
 <div id="niver"><h1>Feliz aniversário, Cibele!</h1><p>Que o seu novo ciclo tenha dinheiro em ordem, tempo livre e muita vida.</p><p style="margin-top:14px">Este app é o meu presente para você.<br><em>Com carinho, Eve</em></p><button id="abrir" style="background:#c9a24f;color:#1f2a4a">Abrir meu presente</button></div>
 <main>
@@ -38,6 +41,10 @@ small a{color:#1f2a4a;font-weight:600}
 <section id="calcular"><h2>Calculadoras</h2><div id="tools"></div></section>
 
 <section id="vida"><h2>Dinheiro e vida</h2>
+<details><summary>Meditar e viajar ✈️</summary><label for="dest">Para onde sua mente vai hoje?</label><select id="dest"><option value="v-caribe.jpg">Caribe</option><option value="v-mar.jpg">Pôr do sol no mar</option><option value="v-praia.jpg">Praia ao entardecer</option></select>
+<div id="cena"><div id="bola"></div><p id="fase">Respire com calma</p></div><button id="medir">Começar 1 minuto</button><small>Respire no seu ritmo. Se sentir desconforto, pare.</small></details>
+<details><summary>Minha próxima viagem 🌍</summary><label>Destino</label><input id="vd" placeholder="Para onde?"><label>Quanto vai custar (R$)</label><input id="vc" inputmode="decimal"><label>Já guardei (R$)</label><input id="vg" inputmode="decimal"><label>Em quantos meses quero ir</label><input id="vm" inputmode="numeric"><button id="vb">Planejar</button><div class="res" id="vr"></div><div class="barra"><i id="vp"></i></div>
+<p style="margin-top:12px;font-weight:600">Mala pronta</p><div id="mala"></div></details>
 <details><summary>Checklist de finanças</summary><div id="check"></div></details>
 <details><summary>Como o dinheiro me fez sentir hoje?</summary><label>Sentimento</label><select id="sent"><option>Segurança</option><option>Ansiedade</option><option>Culpa</option><option>Alegria</option><option>Medo</option></select><label>O que aconteceu?</label><input id="nota" placeholder="Em uma frase"><button id="salvar">Guardar</button><div id="diario"></div><small>Fica salvo só neste celular.</small></details>
 <details><summary>Pausa antes de comprar</summary><div class="chk"><input type="checkbox" class="p">Eu preciso disso agora?</div><div class="chk"><input type="checkbox" class="p">Cabe no mês sem apertar?</div><div class="chk"><input type="checkbox" class="p">Eu compraria amanhã também?</div><div class="chk"><input type="checkbox" class="p">Não é para compensar um sentimento?</div><div class="res" id="pausa" style="display:block">Marque o que for verdade.</div></details>
@@ -47,7 +54,7 @@ small a{color:#1f2a4a;font-weight:600}
 <a class="btn" href="https://youtu.be/U-z0AI2wtZ8" target="_blank" rel="noopener">Abrir no YouTube</a><a class="btn sec" href="https://www.youtube.com/@podleve_cast" target="_blank" rel="noopener">Mais episódios do Podleve</a></section>
 
 <section id="sobre" class="center"><h2>Fale com a Cibele</h2><div class="card">Consultoria · Treinamentos · Palestras<br><br>Autora do livro <em>Uma Mulher Metamorfose</em></div>
-<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><div class="card"><b>Seu QR Code</b><br>Peça para apontarem a câmera e baixarem seu app.<img src="qr.png" alt="QR Code do app" style="width:220px;display:block;margin:10px auto"><a class="btn" href="qr.png" download="qr-cibele.png">Baixar QR Code</a><a class="btn sec" href="arte-story.png" download="story-cibele.png">Baixar arte para stories</a><button class="sec" id="share">Compartilhar nas redes</button></div><small style="margin-top:24px">Criado por CorAge · Produtos Digitais<br><a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">corageprodutosdigitais.com.br</a><br>© 2026</small></section>
+<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><div class="card"><b>Seu QR Code</b><br>Peça para apontarem a câmera e baixarem seu app.<img src="qr.png" alt="QR Code do app" style="width:220px;display:block;margin:10px auto"><a class="btn" href="qr.png" download="qr-cibele.png">Baixar QR Code</a><a class="btn sec" href="arte-story.png" download="story-cibele.png">Baixar arte para stories</a><button class="sec" id="som">Som de moedas: ligado</button><button class="sec" id="share">Compartilhar nas redes</button></div><small style="margin-top:24px">Criado por CorAge · Produtos Digitais<br><a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">corageprodutosdigitais.com.br</a><br>© 2026</small></section>
 </main>
 <nav><button class="on" data-go="inicio">Início</button><button data-go="calcular">Calcular</button><button data-go="vida">Vida</button><button data-go="podleve">Mídia</button><button data-go="sobre">Contato</button></nav>
 <script>
@@ -94,5 +101,21 @@ var dia=ls("cl-diario")||[];
 function mostra(){$("diario").textContent="";dia.slice(0,7).forEach(function(d){var p=document.createElement("p");p.style.marginTop="8px";p.textContent=d;$("diario").appendChild(p)})}
 $("salvar").onclick=function(){dia.unshift(new Date().toLocaleDateString("pt-BR")+" · "+$("sent").value+($("nota").value?": "+$("nota").value:""));ls("cl-diario",dia);$("nota").value="";mostra()};mostra();
 var ps=document.querySelectorAll(".p");ps.forEach(function(c){c.onchange=function(){var n=document.querySelectorAll(".p:checked").length;$("pausa").textContent=n==4?"Pode comprar com consciência.":n>=2?"Espere 24 horas e olhe de novo.":"Respire. Talvez não seja a hora."}});
+var ac,mudo=ls("cl-mudo")||false;
+function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!="running")ac.resume();return ac}
+function nota(f,t,d,v,tipo){var c=ctx(),o=c.createOscillator(),g=c.createGain(),i=c.currentTime+t;o.type=tipo||"sine";o.frequency.value=f;g.gain.setValueAtTime(v,i);g.gain.exponentialRampToValueAtTime(.001,i+d);o.connect(g);g.connect(c.destination);o.start(i);o.stop(i+d)}
+function moeda(){if(mudo)return;try{nota(988,0,.09,.12,"square");nota(1319,.08,.35,.12,"square");nota(2637,.1,.4,.05);nota(3520,.16,.3,.03)}catch(e){}}
+document.addEventListener("submit",moeda,true);
+document.addEventListener("click",function(e){if(e.target.closest("#abrir,#salvar,#vb,.eq,nav button,#inicio button"))moeda()});
+document.addEventListener("change",function(e){if(e.target.type=="checkbox"&&e.target.checked)moeda()});
+function rot(){$("som").textContent="Som de moedas: "+(mudo?"desligado":"ligado")}rot();
+$("som").onclick=function(){mudo=!mudo;ls("cl-mudo",mudo);rot();moeda()};
+$("dest").onchange=function(){$("cena").style.backgroundImage="url("+this.value+")"};
+var tm=[];
+function para(msg){tm.forEach(clearTimeout);tm=[];$("bola").style.transform="";$("fase").textContent=msg;$("medir").textContent="Começar 1 minuto"}
+$("medir").onclick=function(){if(tm.length)return para("Respire com calma");this.textContent="Parar";for(var k=0;k<6;k++){[[0,"Inspire",1.9,330],[4000,"Segure",1.9,392],[6000,"Solte",1,262]].forEach(function(f){tm.push(setTimeout(function(){$("fase").textContent=f[1];$("bola").style.transform="scale("+f[2]+")";if(!mudo)nota(f[3],0,2.5,.06)},k*10000+f[0]))})}tm.push(setTimeout(function(){para("Boa viagem de volta");festa()},60000));if(!mudo)ctx()};
+var vi=ls("cl-viagem")||{};["vd","vc","vg","vm"].forEach(function(i){$(i).value=vi[i]||"";$(i).oninput=function(){vi[i]=this.value;ls("cl-viagem",vi)}});
+$("vb").onclick=function(){var c=num($("vc").value),g=num($("vg").value),m=Math.round(num($("vm").value)),r=$("vr");r.style.display="block";if(c<=0||m<1){r.textContent="Preencha o custo e os meses.";return}var falta=Math.max(0,c-g);r.textContent=falta?($("vd").value||"Sua viagem")+": guarde "+R(falta/m)+" por mês.":"Pode fazer as malas!";$("vp").style.width=Math.min(100,g/c*100)+"%"};
+var mala=ls("cl-mala")||{};["Documentos e passaporte","Seguro viagem","Reserva para imprevistos","Cartão liberado para o exterior","Protetor solar e óculos"].forEach(function(t,i){var l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox">'+t;var c=l.firstChild;c.checked=!!mala[i];c.onchange=function(){mala[i]=c.checked;ls("cl-mala",mala)};$("mala").appendChild(l)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
