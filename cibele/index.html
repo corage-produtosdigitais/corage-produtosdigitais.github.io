@@ -22,6 +22,7 @@ nav button{margin:0 3px;padding:10px 2px;font-size:13px;background:transparent;c
 .vid{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;border:1px solid var(--g)}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #niver{position:fixed;inset:0;background:var(--n);color:#fff;z-index:9;display:flex;flex-direction:column;justify-content:center;padding:32px;text-align:center;overflow:auto}#niver h1{color:#e3c47a;font-size:42px;margin-bottom:16px}
 .conf{position:fixed;top:-12px;width:8px;height:14px;z-index:10;animation:cai 3.5s linear forwards;pointer-events:none}@keyframes cai{to{transform:translateY(110vh) rotate(700deg)}}
+small a{color:#1f2a4a;font-weight:600}
 </style></head><body>
 <div id="niver"><h1>Feliz aniversário, Cibele!</h1><p>Que o seu novo ciclo tenha dinheiro em ordem, tempo livre e muita vida.</p><p style="margin-top:14px">Este app é o meu presente para você.<br><em>Com carinho, Eve</em></p><button id="abrir" style="background:#c9a24f;color:#1f2a4a">Abrir meu presente</button></div>
 <main>
@@ -29,8 +30,9 @@ nav button{margin:0 3px;padding:10px 2px;font-size:13px;background:transparent;c
 <img class="foto" src="foto.png" alt="Cibele Lucena"><h1>Cibele Lucena</h1><p>Consultora Psicanalista Financeira</p>
 <h2 style="margin-top:18px"><em>Onde dinheiro e vida se encontram</em></h2>
 <p>Psicanálise + finanças para quem ganha bem, mas vive no limite.</p>
+<details style="text-align:left;margin-bottom:6px"><summary>Baixe o app no celular</summary><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque no menu ⋮ e em "Instalar aplicativo".</p></details>
 <button data-go="calcular">Fazer um cálculo</button><button class="sec" data-go="vida">Cuidar do meu dinheiro</button><button class="sec" data-go="podleve">Assistir no Podleve</button>
-<details style="text-align:left;margin-top:20px"><summary>Deixe o app no seu celular</summary><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque no menu ⋮ e em "Instalar aplicativo".</p></details>
+
 </section>
 
 <section id="calcular"><h2>Calculadoras</h2><div id="tools"></div></section>
@@ -45,8 +47,7 @@ nav button{margin:0 3px;padding:10px 2px;font-size:13px;background:transparent;c
 <a class="btn" href="https://youtu.be/U-z0AI2wtZ8" target="_blank" rel="noopener">Abrir no YouTube</a><a class="btn sec" href="https://www.youtube.com/@podleve_cast" target="_blank" rel="noopener">Mais episódios do Podleve</a></section>
 
 <section id="sobre" class="center"><h2>Fale com a Cibele</h2><div class="card">Consultoria · Treinamentos · Palestras<br><br>Autora do livro <em>Uma Mulher Metamorfose</em></div>
-<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><button class="sec" id="share">Compartilhar o app</button><button class="sec" id="rever">Rever meu presente</button>
-<small style="margin-top:24px">CorAge · Produtos Digitais<br>@eve.imagememarca · © 2026</small></section>
+<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><div class="card"><b>Seu QR Code</b><br>Peça para apontarem a câmera e baixarem seu app.<img src="qr.png" alt="QR Code do app" style="width:220px;display:block;margin:10px auto"><a class="btn" href="qr.png" download="qr-cibele.png">Baixar QR Code</a><a class="btn sec" href="arte-story.png" download="story-cibele.png">Baixar arte para stories</a><button class="sec" id="share">Compartilhar nas redes</button></div><small style="margin-top:24px">Criado por CorAge · Produtos Digitais<br><a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">corageprodutosdigitais.com.br</a><br>© 2026</small></section>
 </main>
 <nav><button class="on" data-go="inicio">Início</button><button data-go="calcular">Calcular</button><button data-go="vida">Vida</button><button data-go="podleve">Podleve</button><button data-go="sobre">Contato</button></nav>
 <script>
@@ -55,9 +56,8 @@ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k))
 function go(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==id)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.go==id)});scrollTo(0,0)}
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
 function festa(){for(var i=0;i<70;i++){var c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=["#c9a24f","#e3c47a","#4f7a63","#fff","#7a2e3a"][i%5];c.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},5200,c)}}
-if(ls("cl-visto"))$("niver").style.display="none";else festa();
+if(location.search.indexOf("presente")<0||ls("cl-visto"))$("niver").style.display="none";else festa();
 $("abrir").onclick=function(){$("niver").style.display="none";ls("cl-visto",1);festa()};
-$("rever").onclick=function(){$("niver").style.display="flex";festa()};
 $("share").onclick=function(){var u=location.href.split("?")[0];if(navigator.share)navigator.share({title:"Cibele Lucena",url:u});else{navigator.clipboard.writeText(u);this.textContent="Link copiado"}};
 function num(s){s=String(s).replace(/[^\d,.-]/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return parseFloat(s)||0}
 function R(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}

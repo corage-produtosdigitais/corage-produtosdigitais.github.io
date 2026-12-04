@@ -175,4 +175,6 @@ function anuIniciar(){if(anuOk)return;anuOk=true;var b=$("anuBox"),fr=[];
  function fit(){fr.forEach(function(f){try{var d=f.contentDocument;if(d&&d.body)f.style.height=Math.max(200,d.documentElement.scrollHeight)+"px"}catch(e){}})}
  fr.forEach(function(f){f.addEventListener("load",function(){fit();setInterval(fit,700)})})}
 P.regs.forEach(function(r){var d=document.createElement("details");var s=document.createElement("summary");s.textContent=r[0];var v=document.createElement("div");v.innerHTML=r[1].split("{{REG}}").join(CFG.registro);d.appendChild(s);d.appendChild(v);d.addEventListener("toggle",function(){if(d.open)[].forEach.call($("regs").children,function(o){if(o!==d)o.open=false})});$("regs").appendChild(d)});
-</script></body></html>
+</script>
+<div id="credito-corage" style="clear:both;width:100%;text-align:center;font:13px/1.7 Poppins,system-ui,sans-serif;padding:16px 12px 110px;background:#faf6ee;color:#4a1f2b">Quer um app assim? Fale com a CorAge<br><a style="color:#7a2e3a;font-weight:600" href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a style="color:#7a2e3a;font-weight:600" href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">conheça o site</a></div>
+</body></html>
