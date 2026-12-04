@@ -1,4 +1,4 @@
-var C="cibele-v7",F=["./","index.html","foto.png","icon-192.png","qr.png","moeda.wav","moeda-baixo.wav","v-caribe.jpg","v-mar.jpg","v-praia.jpg","arte-story.png"];
+var C="cibele-v8",F=["./","index.html","foto.png","icon-192.png","qr.png","moeda.wav","moeda-baixo.wav","mar.mp3","mar-baixo.mp3","v-caribe.jpg","v-mar.jpg","v-praia.jpg","arte-story.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("cibele-")==0&&x!=C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){if(e.request.method!="GET"||e.request.url.indexOf(self.location.origin)!=0)return;e.respondWith(fetch(e.request).then(function(r){var y=r.clone();caches.open(C).then(function(c){c.put(e.request,y)});return r}).catch(function(){return caches.match(e.request,{ignoreSearch:true})}))});

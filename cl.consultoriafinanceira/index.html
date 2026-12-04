@@ -44,7 +44,7 @@ small a{color:#1f2a4a;font-weight:600}
 <section id="calcular"><h2>Calculadoras</h2><div id="tools"></div></section>
 
 <section id="vida"><h2>Dinheiro e vida</h2>
-<details><summary>Meditar e viajar ✈️</summary><label for="dest">Para onde sua mente vai hoje?</label><select id="dest"><option value="v-caribe.jpg">Caribe</option><option value="v-mar.jpg">Pôr do sol no mar</option><option value="v-praia.jpg">Praia ao entardecer</option></select>
+<details><summary>Meditar e viajar ✈️</summary><p style="margin-top:10px;font:italic 500 21px/1.35 'Cormorant Garamond',serif">Antes de gastar, respire, planeje e siga em busca do seu sonho.</p><label for="dest">Para onde sua mente vai hoje?</label><select id="dest"><option value="v-caribe.jpg">Caribe</option><option value="v-mar.jpg">Pôr do sol no mar</option><option value="v-praia.jpg">Praia ao entardecer</option></select>
 <div id="cena"><div id="bola"></div><p id="fase">Respire com calma</p></div><button id="medir">Começar 1 minuto</button><small>Respire no seu ritmo. Se sentir desconforto, pare.</small></details>
 <details><summary>Minha próxima viagem 🌍</summary><label>Destino</label><input id="vd" placeholder="Para onde?"><label>Quanto vai custar (R$)</label><input id="vc" inputmode="decimal"><label>Já guardei (R$)</label><input id="vg" inputmode="decimal"><label>Em quantos meses quero ir</label><input id="vm" inputmode="numeric"><button id="vb">Planejar</button><div class="res" id="vr"></div><div class="barra"><i id="vp"></i></div>
 <p style="margin-top:12px;font-weight:600">Mala pronta</p><div id="mala"></div></details>
@@ -64,6 +64,7 @@ small a{color:#1f2a4a;font-weight:600}
 var $=function(i){return document.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function go(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==id)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.go==id)});scrollTo(0,0)}
+document.querySelectorAll("nav [data-go]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.go!="vida"&&$("medir").textContent=="Parar")para("Respire com calma")})});
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
 function festa(){for(var i=0;i<70;i++){var c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=["#c9a24f","#e3c47a","#4f7a63","#fff","#7a2e3a"][i%5];c.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},5200,c)}}
 if(Date.now()>=Date.parse("2026-12-06T00:00:00-03:00")||ls("cl-visto"))$("niver").style.display="none";else festa();
@@ -115,11 +116,12 @@ document.addEventListener("submit",function(e){if([].some.call(e.target.querySel
 document.addEventListener("click",function(e){if(e.target.id=="salvar")moeda()});
 document.addEventListener("change",function(e){if(e.target.type=="checkbox"&&e.target.checked&&(!e.target.classList.contains("p")||document.querySelectorAll(".p:checked").length==4))moeda()});
 function rot(){mudo=nivel==0;$("vol").innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+["<path d='M17 9l5 6M22 9l-5 6'/>","<path d='M17 9a4 4 0 010 6'/>","<path d='M17 9a4 4 0 010 6M19.5 6a8 8 0 010 12'/>"][nivel]+'</svg>'+["Mudo","Baixo","Alto"][nivel]}rot();
-$("vol").onclick=function(){nivel=(nivel+1)%3;ls("cl-nivel",nivel);rot();if(!mudo){var a=sons[nivel];a.currentTime=0;var p=a.play();if(p)p.catch(function(){})}};
+$("vol").onclick=function(){nivel=(nivel+1)%3;ls("cl-nivel",nivel);rot();if($("medir").textContent=="Parar"){tocaMar()}else if(!mudo){var a=sons[nivel];a.currentTime=0;var p=a.play();if(p)p.catch(function(){})}};
 $("dest").onchange=function(){$("cena").style.backgroundImage="url("+this.value+")"};
-var tm=[];
-function para(msg){tm.forEach(clearTimeout);tm=[];$("bola").style.transform="";$("fase").textContent=msg;$("medir").textContent="Começar 1 minuto"}
-$("medir").onclick=function(){if(tm.length)return para("Respire com calma");this.textContent="Parar";for(var k=0;k<6;k++){[[0,"Inspire",1.9,330],[4000,"Segure",1.9,392],[6000,"Solte",1,262]].forEach(function(f){tm.push(setTimeout(function(){$("fase").textContent=f[1];$("bola").style.transform="scale("+f[2]+")";if(!mudo)nota(f[3],0,2.5,nivel*.03)},k*10000+f[0]))})}tm.push(setTimeout(function(){para("Boa viagem de volta");moeda()},60000));if(!mudo)ctx()};
+var tm=[],mar;
+function tocaMar(){if(mar)mar.pause();if(mudo)return;var t=mar?mar.currentTime:0;mar=new Audio(nivel==1?"mar-baixo.mp3":"mar.mp3");mar.currentTime=t;var p=mar.play();if(p)p.catch(function(){})}
+function para(msg){if(mar){mar.pause();mar=null}tm.forEach(clearTimeout);tm=[];$("bola").style.transform="";$("fase").textContent=msg;$("medir").textContent="Começar 1 minuto"}
+$("medir").onclick=function(){if(tm.length)return para("Respire com calma");this.textContent="Parar";mar=null;tocaMar();for(var k=0;k<6;k++){[[0,"Inspire",1.9,330],[4000,"Segure",1.9,392],[6000,"Solte",1,262]].forEach(function(f){tm.push(setTimeout(function(){$("fase").textContent=f[1];$("bola").style.transform="scale("+f[2]+")";},k*10000+f[0]))})}tm.push(setTimeout(function(){para("Boa viagem de volta");moeda()},60000));};
 var vi=ls("cl-viagem")||{};["vd","vc","vg","vm"].forEach(function(i){$(i).value=vi[i]||"";$(i).oninput=function(){vi[i]=this.value;ls("cl-viagem",vi)}});
 $("vb").onclick=function(){var c=num($("vc").value),g=num($("vg").value),m=Math.round(num($("vm").value)),r=$("vr");r.style.display="block";if(c<=0||m<1){r.textContent="Preencha o custo e os meses.";return}var falta=Math.max(0,c-g);moeda();r.textContent=falta?($("vd").value||"Sua viagem")+": guarde "+R(falta/m)+" por mês.":"Pode fazer as malas!";$("vp").style.width=Math.min(100,g/c*100)+"%"};
 var mala=ls("cl-mala")||{};["Documentos e passaporte","Seguro viagem","Reserva para imprevistos","Cartão liberado para o exterior","Protetor solar e óculos"].forEach(function(t,i){var l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox">'+t;var c=l.firstChild;c.checked=!!mala[i];c.onchange=function(){mala[i]=c.checked;ls("cl-mala",mala)};$("mala").appendChild(l)});
