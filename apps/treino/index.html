@@ -826,7 +826,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function pad(n){return String(n).padStart(2,'0')}
 function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 const today=ymd(new Date());
-S.shop=S.shop||{};S.team=S.team||{};S.prof=S.prof||{};S.yas=S.yas||{list:[]};S.cyc=S.cyc||{p:[],log:{}};S.swap=S.swap||{};Object.keys(S.swap).forEach(k=>{if(S.swap[k]==='bike_aq')S.swap[k]='bola_aq';if(S.swap[k]==='bike_cardio')S.swap[k]='circuito_el';});S.cyc.p=S.cyc.p||[];S.cyc.log=S.cyc.log||{};S.vibe=S.vibe||{};S.look=S.look||{};S.look.p=S.look.p||[];S.look.t=S.look.t||{};
+S.shop=S.shop||{};S.team=S.team||{};S.prof=S.prof||{};S.yas=S.yas||{list:[]};S.cyc=S.cyc||{p:[],log:{}};S.swap=S.swap||{};Object.keys(S.swap).forEach(k=>{if(S.swap[k]==='bike_aq')S.swap[k]='bola_aq';if(S.swap[k]==='bike_cardio')S.swap[k]='circuito_el';});S.cyc.p=S.cyc.p||[];S.cyc.log=S.cyc.log||{};S.vibe=S.vibe||{};S.look=S.look||{};S.look.p=S.look.p||[];S.look.t=S.look.t||{};S.rt=S.rt||[];S.med=S.med||{list:[],log:{}};S.med.list=S.med.list||[];S.med.log=S.med.log||{};S.trh=S.trh||'17:00';
 if(S.doneDate!==today){if(S.doneDate)S.wh[S.doneDate]=S.water||0;S.done={};S.water=0;S.meals={};S.doneDate=today;}
 if(!S.weights.length)S.weights.push({d:today,kg:60,seed:1});
 function wsOf(ds){const d=new Date(ds+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)}
@@ -922,6 +922,7 @@ function renderTreino(){
   let h='';
   let p='';
   p+='<div class="week"><b>'+wh.length+'</b><span>de '+wkg()+' treinos nesta semana. Qualquer número já é vitória.</span></div>';
+  p+=medAlert();
   p+=vibeBox();
   p+=lkLine();
   p+=cyTip();
@@ -1198,6 +1199,34 @@ function dayData(ds){
     w:S.weights.find(x=>x.d===ds),c:S.waist.find(x=>x.d===ds),b:S.bp.filter(x=>x.d===ds),
     sl:S.sleep.find(x=>x.d===ds),ck:S.checks.filter(x=>x.d===ds),ph:PH.filter(x=>x.d===ds)};
 }
+const MEDQ=[['08:00','Depois do café'],['13:00','Depois do almoço'],['20:30','Depois do jantar'],['22:00','Antes de dormir']];
+const ICSD=['MO','TU','WE','TH','FR','SA','SU'];
+function medList(){return S.med.list.slice().sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)}
+function medTaken(id){return !!((S.med.log[today]||{})[id])}
+function nowHM(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+function medOpts(cur){const l=MEDQ.slice();if(!l.some(x=>x[0]===cur))l.push([cur,'Horário']);return l.map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[0]+' · '+x[1]+'</option>').join('')}
+function medAlert(){const late=medList().filter(m=>m.t<=nowHM()&&!medTaken(m.id));if(!late.length)return '';const t=late[0].t,g=late.filter(m=>m.t===t);
+  return '<div class="panel" style="margin:0 0 12px"><b>Hora do remédio · '+t+'</b><p style="margin:4px 0 8px">'+g.map(m=>esc(m.n)).join(', ')+'</p><button class="btn small" data-act="medTakeT" data-t="'+t+'">Já tomei</button></div>';}
+function renderMed(){
+  const L=medList();
+  let h='<p style="margin:0 0 8px">Marque o que você já tomou hoje. Os nomes ficam só neste aparelho. O app só lembra: doses e horários seguem a orientação do seu médico.</p>';
+  if(!L.length)h+='<p class="how">Nenhum remédio cadastrado ainda.</p>';
+  h+=L.map(m=>'<div class="panel" style="margin:0 0 8px"><b>'+esc(m.n)+'</b><div class="row" style="margin-top:6px"><select data-act="mdt" data-id="'+m.id+'" aria-label="Horário">'+medOpts(m.t)+'</select><button class="btn small alt'+(medTaken(m.id)?' on':'')+'" data-act="medTake" data-id="'+m.id+'" aria-pressed="'+(medTaken(m.id)?'true':'false')+'">'+(medTaken(m.id)?'✓ Tomei hoje':'Tomei hoje')+'</button><button class="lnk" data-act="medDel" data-id="'+m.id+'">Apagar</button></div></div>').join('');
+  h+='<div class="lk"><h3>Adicionar remédio</h3><label>Nome</label><input id="md-n" type="text" maxlength="40" placeholder="Como está na caixinha"><label>Quando</label><select id="md-w">'+MEDQ.map(x=>'<option value="'+x[0]+'">'+x[0]+' · '+x[1]+'</option>').join('')+'</select><div class="row"><button class="btn small" data-act="medAdd">Adicionar</button></div></div>';
+  if(L.length)h+='<h3>Lembrete no celular e no relógio</h3><button class="btn small" data-act="icsMed">Criar lembretes no Calendário</button><p class="how" style="margin:8px 0 0">Toque, escolha <b>Calendário</b> e confirme. O aviso chega todo dia no horário, no iPhone e no Apple Watch, e repete 20 minutos depois. Se mudar um horário, apague os eventos "Remédios" antigos no Calendário e crie de novo.</p>';
+  return h;}
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function icsEv(uid,title,hm,rrule,alarms){const d=today.replace(/-/g,'');let o='BEGIN:VEVENT\r\nUID:'+uid+'@treino-leve\r\nDTSTAMP:'+d+'T000000Z\r\nDTSTART:'+d+'T'+hm.replace(':','')+'00\r\nDURATION:PT15M\r\nRRULE:'+rrule+'\r\nSUMMARY:'+icsEsc(title)+'\r\n';alarms.forEach(a=>{o+='BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:'+icsEsc(title)+'\r\nTRIGGER:'+a+'\r\nEND:VALARM\r\n'});return o+'END:VEVENT\r\n'}
+function icsWrap(ev){return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Treino leve//PT\r\nCALSCALE:GREGORIAN\r\n'+ev.join('')+'END:VCALENDAR\r\n'}
+function medIcsText(){const g={};medList().forEach(m=>{(g[m.t]=g[m.t]||[]).push(m.n)});return icsWrap(Object.keys(g).map(t=>icsEv('med-'+t.replace(':',''),'Remédios: '+g[t].join(', '),t,'FREQ=DAILY',['PT0S','PT20M'])))}
+function trIcsText(){const by=S.plan.slice().sort().map(w=>ICSD[w-1]).join(',');return icsWrap([icsEv('treino-'+S.trh.replace(':',''),'Hora do treino',S.trh,'FREQ=WEEKLY;BYDAY='+by,['-PT15M','PT0S'])])}
+function treinoTexto(){const dy=DAYS.find(d=>d.n===S.cur);if(!dy)return '';return 'Treino de hoje: '+dy.nome+'\n'+dayItems(dy).map((it,i)=>(S.done[dy.n+':'+i]?'✓ ':'• ')+EX[it.id].nome+' · '+it.s).join('\n')}
+function saveFile(name,mime,text){try{const f=new File([text],name,{type:mime});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}const u=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
+function renderRelogio(){
+  return '<p style="margin:0 0 10px">O Apple Watch não abre este app, mas mostra o treino e os avisos que vêm do iPhone. Tudo grátis:</p>'
+  +'<h3 style="margin-top:0">1. Lista do treino no relógio</h3><button class="btn small" data-act="shareTreino">Enviar o treino de hoje</button><p class="how" style="margin:8px 0 0">Escolha <b>Notas</b> ou <b>Lembretes</b>. A lista aparece no relógio.</p>'
+  +'<h3>2. Aviso da hora do treino</h3><div class="lk"><label>Horário</label><select data-act="trh">'+['06:00','07:00','12:00','17:00','18:00','19:00','20:00'].map(x=>'<option'+(x===S.trh?' selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="row"><button class="btn small" data-act="icsTr">Criar aviso no Calendário</button></div><p class="how" style="margin:8px 0 0">Avisa nos dias de treino do seu plano ('+S.plan.map(w=>['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][w-1]).join(', ')+'), 15 minutos antes e na hora.</p>'
+  +'<h3>3. Treino com batimentos</h3><p style="margin:0">Quando for treinar, abra o app <b>Treino</b> do relógio e inicie o tipo que combina (Força ou Caminhada). Ele conta os batimentos e as calorias.</p>';}
 function renderAgenda(){
   const first=new Date(calY,calM,1),off=(first.getDay()+6)%7,dim=new Date(calY,calM+1,0).getDate();
   let h='<h2>Minha agenda</h2><p class="sub" style="margin:4px 0 12px">Veja seus dias de treino e o que você já fez.</p>';
@@ -1237,6 +1266,8 @@ function renderAgenda(){
    +'<p class="how" style="margin:8px 0 0">Toque nos dias em que você pretende treinar. O calendário mostra qual treino cai em cada dia.</p>'
    +'<h3>Meta de água</h3><div class="stp"><button class="btn alt small" data-act="wgm" aria-label="Menos água">−</button><b>'+wg()+' copos · '+k1(wg()*0.25)+' L</b><button class="btn alt small" data-act="wgp" aria-label="Mais água">+</button></div>'
    +'<h3>Meta de cardio por semana</h3><div class="stp"><button class="btn alt small" data-act="cgm" aria-label="Menos minutos">−</button><b>'+cg()+' min</b><button class="btn alt small" data-act="cgp" aria-label="Mais minutos">+</button></div>');
+  h+=box('rem','Remédios e lembretes',S.med.list.length?'· '+S.med.list.filter(m=>medTaken(m.id)).length+'/'+S.med.list.length+' hoje':'',renderMed());
+  h+=box('relo','No Apple Watch','',renderRelogio());
   return h;
 }
 
@@ -1409,12 +1440,29 @@ function yasBox(){
    +'<p class="how" style="margin:6px 0 0">O pedido é copiado sozinho. No Gemini, é só colar e enviar. Crie sua conta grátis com o Gmail, se ainda não tiver.</p>'
    +'<p class="stp">3. Guarde a resposta aqui</p><textarea data-act="yas" data-f="r" placeholder="Cole aqui a resposta da IAsmin">'+esc(Y.r||'')+'</textarea>'
    +'<div class="row"><button class="btn" data-act="yassave">Guardar no app</button></div></div>';
-  if(Y.list&&Y.list.length){h+='<h3>Respostas guardadas</h3>'+Y.list.map((e,i)=>'<div class="ans"><b>'+esc(e.q||'')+'</b> · '+dm(e.d)+'\n'+esc(e.t)+'</div><button class="lnk" data-act="yasdel" data-i="'+i+'">Apagar</button>').join('');}
+  if(Y.list&&Y.list.length){h+='<h3>Respostas guardadas</h3>'+Y.list.map((e,i)=>'<div class="ans"><b>'+esc(e.q||'')+'</b> · '+dm(e.d)+'\n'+esc(e.t)+'</div><div class="row" style="margin-top:4px">'+(/^(Treino|Ciclo: treino|Look)/.test(e.q||'')?'':'<button class="btn small" data-act="rtadd" data-i="'+i+'">⭐ Testei e gostei</button>')+'<button class="lnk" data-act="yasdel" data-i="'+i+'">Apagar</button></div>').join('');}
   return box('yas','<span class="emo">🥗</span>IAsmin, nutri e coach','',h);
 }
 
+
+const RTK=[['frango','🍗','Frango',/frango|peito de|sobrecoxa|coxa/i],['ovo','🍳','Ovos',/\bovos?\b|omelete/i],['batata','🍠','Batata-doce',/batata/i],['carne','🥩','Carne',/carne|bife|patinho|acém|moíd|coxão/i],['peixe','🐟','Peixe e frutos do mar',/peixe|tilápia|salm[ãa]o|atum|sardinha|camar|merluza/i],['feijao','🫘','Feijão e grãos',/feij|lentilha|gr[ãa]o.de.bico/i],['legumes','🥦','Legumes e verduras',/abóbora|abobrinha|brócolis|cenoura|legume|couve|chuchu|berinjela|espinafre/i],['outros','🍽️','Outras','']];
+function rtGuess(t,title){for(const x of [title||'',t||'']){let b=null,bi=1e9;RTK.forEach(k=>{if(!k[3])return;const m=x.search(k[3]);if(m>=0&&m<bi){bi=m;b=k[0];}});if(b)return b;}return 'outros';}
+function rtName(t){const l=(t||'').split('\n').map(x=>x.replace(/[*#_>`-]+/g,' ').replace(/\s+/g,' ').trim()).filter(x=>x.length>3);return (l[0]||'Receita').slice(0,60);}
+function rtAdd(n,t,k,q){S.rt=S.rt||[];if(S.rt.some(r=>r.t===t))return false;S.rt.unshift({d:today,n:n,t:t,k:k||rtRuess(t,q)});return true;}
+function rtRuess(t,q){return rtGuess(t,q);}
+function rtBox(){
+  const L=S.rt||[];
+  let h='<p class="how" style="margin:0 0 8px">Receitas que você já fez e aprovou, separadas pelo ingrediente principal. Toque em <b>Testei e gostei</b> numa resposta guardada ou em <b>Fiz essa receita!</b> para ela vir para cá.</p>';
+  if(!L.length)h+='<p class="how">Ainda não tem nenhuma. A primeira que você aprovar aparece aqui.</p>';
+  RTK.forEach(k=>{const it=L.map((r,i)=>[r,i]).filter(x=>x[0].k===k[0]);if(!it.length)return;
+    h+='<h3>'+k[1]+' '+k[2]+' ('+it.length+')</h3>'+it.map(x=>{const r=x[0],i=x[1];
+      return '<div class="ans"><b>⭐ '+esc(r.n)+'</b> · '+dm(r.d)+'\n'+esc(r.t)+'</div>'
+       +'<div class="row" style="margin-top:4px"><select data-act="rtk" data-i="'+i+'" aria-label="Ingrediente principal">'+RTK.map(o=>'<option value="'+o[0]+'"'+(o[0]===r.k?' selected':'')+'>'+o[1]+' '+o[2]+'</option>').join('')+'</select><button class="lnk" data-act="rtdel" data-i="'+i+'">Apagar</button></div>';}).join('');});
+  return box('rtest','<span class="emo">⭐</span>Receitas testadas',L.length?'('+L.length+')':'',h);
+}
 function renderReceitas(){
   let h='<h2>Receitas fáceis</h2><p class="sub" style="margin:4px 0 12px">Feitas na air fryer e na panela elétrica, com o que está na lista de compras.</p>';
+  h+=rtBox();
   h+=yasBox();
   RECEITAS.forEach(r=>{
     h+=box('rc-'+r[0],'<span class="emo">'+r[1]+'</span>'+r[2],'',
@@ -1839,7 +1887,7 @@ function onAct(e){
   const b=e.target.closest('[data-act]'); if(!b)return;
   const a=b.dataset.act;
   if(a==='view')SND.nav();else if(a==='start')SND.sweep();else if(a!=='cup'&&a!=='done'&&a!=='meal')SND.tap();
-  if(a==='kg'||a==='rng'||a==='bpm'||a==='age'||a==='photo'||a==='team'||a==='prof'||a==='avatar'||a==='avdel'||a==='yas'||a==='opt'||a==='lksel'||a==='lkc'||a==='lkph'||a==='lkcb'||a==='lkcor')return;
+  if(a==='kg'||a==='rng'||a==='bpm'||a==='age'||a==='photo'||a==='team'||a==='prof'||a==='avatar'||a==='avdel'||a==='yas'||a==='opt'||a==='lksel'||a==='lkc'||a==='lkph'||a==='lkcb'||a==='lkcor'||a==='mdt'||a==='trh'||a==='rtk')return;
   if(a==='view'){view=b.dataset.v;openId=FIRSTBOX[view];save();render();window.scrollTo({top:0});}
   else if(a==='box'||a==='info'||a==='agua'){const k=b.dataset.k||a;openId=openId===k?null:k;render();}
   else if(a==='day'){S.cur=+b.dataset.n;openId=null;finished=false;ckPending=false;save();render();window.scrollTo({top:0});}
@@ -1853,7 +1901,7 @@ function onAct(e){
     const t=yasPrompt();const go=()=>{toast('Pedido copiado! Cole no Gemini');setTimeout(()=>window.open('https://gemini.google.com/app','_blank','noopener'),700);};
     try{navigator.clipboard.writeText(t).then(go,()=>{prompt('Copie este pedido:',t);});}catch(er){go();}}
   else if(a==='yassave'){const t=(S.yas.r||'').trim();if(!t){toast('Cole a resposta primeiro');return;}
-    S.yas.list=S.yas.list||[];S.yas.list.unshift({d:today,q:S.yas.q||'',t:t});S.yas.list=S.yas.list.slice(0,10);S.yas.r='';save();render();celebrate('Guardado! Boa escolha 🥗',false);}
+    S.yas.list=S.yas.list||[];S.yas.list.unshift({d:today,q:S.yas.q||'',t:t});S.yas.list=S.yas.list.slice(0,30);S.yas.r='';save();render();celebrate('Guardado! Boa escolha 🥗',false);}
   else if(a==='yasdel'){S.yas.list.splice(+b.dataset.i,1);save();render();}
   else if(a==='cyp'){cyMo--;if(cyMo<0){cyMo=11;cyY--;}render();}
   else if(a==='cyn'){cyMo++;if(cyMo>11){cyMo=0;cyY++;}render();}
@@ -1867,6 +1915,13 @@ function onAct(e){
   else if(a==='vb'){const d=b.dataset.d,v=+b.dataset.v;S.vibe=S.vibe||{};if(vibeOf(d)===v){delete S.vibe[d];if(S.cyc.log[d]){delete S.cyc.log[d].en;if(!Object.keys(S.cyc.log[d]).length)delete S.cyc.log[d];}}else S.vibe[d]=v;save();render();}
   else if(a==='lkRoll'){lkRoll();save();render();celebrate('Look sorteado!',false);}
   else if(a==='lkAdd'){const n=val('lk-n').trim();if(!n){flash('lk-n');return;}S.look.p.push({c:S.look.c||'top',n:n.slice(0,40),k:val('lk-k')||''});S.look.p=S.look.p.slice(-60);save();render();celebrate('Peça adicionada!',false);}
+  else if(a==='medAdd'){const n=(val('md-n')||'').trim();if(!n){toast('Escreva o nome do remédio.');return;}S.med.list.push({id:'m'+Date.now(),n:n.slice(0,40),t:val('md-w')||'08:00'});save();render();toast('Remédio adicionado.');}
+  else if(a==='medDel'){S.med.list=S.med.list.filter(m=>m.id!==b.dataset.id);save();render();}
+  else if(a==='medTake'){const l=S.med.log[today]=S.med.log[today]||{};if(l[b.dataset.id])delete l[b.dataset.id];else l[b.dataset.id]=1;save();render();}
+  else if(a==='medTakeT'){const l=S.med.log[today]=S.med.log[today]||{};S.med.list.filter(m=>m.t===b.dataset.t).forEach(m=>{l[m.id]=1});save();render();celebrate('Anotado!',false);}
+  else if(a==='icsMed'){saveFile('remedios.ics','text/calendar',medIcsText());}
+  else if(a==='icsTr'){if(!S.plan.length){toast('Escolha os dias de treino em Meus dias e metas.');return;}saveFile('treino.ics','text/calendar',trIcsText());}
+  else if(a==='shareTreino'){const t=treinoTexto();if(navigator.share){navigator.share({title:'Treino de hoje',text:t}).catch(()=>{});}else{try{navigator.clipboard.writeText(t);toast('Copiado. Cole em Notas ou Lembretes.');}catch(e){toast('Não consegui copiar.');}}}
   else if(a==='lkLove'){const x=LKP.find(y=>String(y.id)===b.dataset.id);if(x){x.love=x.love?0:1;saveLkp();render();if(x.love)celebrate('Que bom que você amou!',false);}}
   else if(a==='lkGood'){const x=LKP.find(y=>String(y.id)===b.dataset.id);if(x){x.good=x.good?0:1;saveLkp();render();}}
   else if(a==='lkPdel'){LKP=LKP.filter(y=>String(y.id)!==b.dataset.id);saveLkp();render();}
@@ -1891,7 +1946,9 @@ function onAct(e){
   else if(a==='avdel'){delete S.avatar;save();render();}
   else if(a==='teamwa'){const f=b.dataset.f,d=((S.team||{})[f+'t']||'').replace(/\D/g,'');
     if(d.length<10){toast('Digite o WhatsApp com DDD primeiro');}else{window.open('https://wa.me/'+(d.length<=11?'55'+d:d),'_blank','noopener');}}
-  else if(a==='rfeita'){celebrate('Parabéns! Você cozinhou: '+b.dataset.n+' 👩‍🍳',true);}
+  else if(a==='rfeita'){const rr=RECEITAS.find(x=>x[2]===b.dataset.n);if(rr)rtAdd(rr[2],rr[5].join('\n')+'\n'+rr[6].join('\n'),rtGuess(rr[5].join(' '),rr[2]));save();celebrate('Parabéns! Você cozinhou: '+b.dataset.n+' 👩‍🍳 Guardei em Receitas testadas.',true);render();}
+  else if(a==='rtadd'){const e=S.yas.list[+b.dataset.i];if(e){const ok=rtAdd(rtName(e.t),e.t,null,e.q);save();render();toast(ok?'Guardada em Receitas testadas ⭐':'Essa já está nas testadas');}}
+  else if(a==='rtdel'){S.rt.splice(+b.dataset.i,1);save();render();}
   else if(a==='shopclear'){S.shop={};save();render();}
   else if(a==='shopshare'){const t=shopText();try{if(navigator.share){navigator.share({text:t}).catch(()=>{});}else{navigator.clipboard.writeText(t).then(()=>toast('Lista copiada!'),()=>toast('Não consegui copiar'));}}catch(er){toast('Não consegui enviar');}}
   else if(a==='timer'){startTimer(+b.dataset.sec,b.dataset.l);}
@@ -1964,6 +2021,9 @@ document.getElementById('app').addEventListener('change',e=>{
   const ph=e.target.closest('[data-act="photo"]');
   if(ph){if(ph.files&&ph.files[0])addPhoto(ph.files[0]);return;}
   const ls=e.target.closest('[data-act="lksel"]');if(ls){const t=S.look.t[today]=S.look.t[today]||{};if(ls.value)t[ls.dataset.c]=ls.value;else delete t[ls.dataset.c];save();render();return;}
+  const mdt=e.target.closest('[data-act="mdt"]');if(mdt){const m=S.med.list.find(x=>x.id===mdt.dataset.id);if(m){m.t=mdt.value;save();render();}return;}
+  const rtk=e.target.closest('[data-act="rtk"]');if(rtk){const r=S.rt[+rtk.dataset.i];if(r){r.k=rtk.value;save();render();}return;}
+  const trh=e.target.closest('[data-act="trh"]');if(trh){S.trh=trh.value;save();render();return;}
   const lph=e.target.closest('[data-act="lkph"]');if(lph){if(lph.files&&lph.files[0])addLookPhoto(lph.files[0]);return;}
   const lcb=e.target.closest('[data-act="lkcb"]');if(lcb){S.look.cb=+lcb.value;save();render();return;}
   const lco=e.target.closest('[data-act="lkcor"]');if(lco){const q=S.look.p[+lco.dataset.i];if(q){q.k=lco.value;save();render();}return;}
