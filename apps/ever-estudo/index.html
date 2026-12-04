@@ -170,6 +170,9 @@ label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px;color:var(-
 .selo{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:99px;padding:3px 10px;margin-bottom:6px}
 .selo.aula{background:var(--petroleo);color:#fff}
 .selo.nota{background:#F6E3A1;color:var(--marrom)}
+.gtit{font-family:var(--display);font-size:22px;color:var(--marsala);margin:18px 0 6px}
+.lin{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;margin:0 0 6px;min-height:48px;cursor:pointer}
+.lin .selo{margin:0;flex:none}.lin b{flex:1;font-size:16px}.lin small{flex:none;color:var(--petroleo)}
 </style>
 </head>
 <body>
@@ -1020,6 +1023,11 @@ function renderNotas(){
     h('button',{class:'btn verde',type:'button',text:'+ Nova aula',onclick:function(){ var n=novaNota({aula:true}); S.cad.unshift(n); salvar(); CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }})
   ]);
   v.appendChild(acoes);
+  var seg = h('div',{class:'chips'});
+  [['notas','Notas'],['indice','Índice'],['post','Post-its']].forEach(function(m){
+    seg.appendChild(h('button',{class:'chip'+((CAD.modo||'notas')===m[0]?' on':''),type:'button',text:m[1],onclick:function(){ CAD.modo=m[0]; renderNotas(); }}));
+  });
+  v.appendChild(seg);
   var lin = h('div',{class:'row',style:'margin:0 0 6px;flex-wrap:nowrap'});
   var wq = h('div',{style:'flex:1'},[q]); lin.appendChild(wq);
   var btF = h('button',{class:'chip'+((CAD.tag||CAD.ass)?' on':''),type:'button',text:'Filtrar',onclick:function(){ CAD.fil=!CAD.fil; filtros.style.display=CAD.fil?'block':'none'; }});
@@ -1050,6 +1058,36 @@ function renderNotas(){
     var achadas = S.cad.filter(function(n){ return notaCasa(n,CAD.q,CAD.tag,CAD.ass); }).sort(function(a,b){ return a.data<b.data?1:(a.data>b.data?-1:0); });
     if(!S.cad.length) lst.appendChild(h('p',{class:'aviso',text:'Nenhuma nota ainda. Toque em “+ Nova nota” ou “+ Nova aula”.'}));
     else if(!achadas.length) lst.appendChild(h('p',{class:'aviso',text:'Nada encontrado. Tente outra palavra.'}));
+    if(CAD.modo==='indice'){
+      var grupos={};
+      achadas.forEach(function(n){ var g=n.assunto||'Sem assunto'; (grupos[g]=grupos[g]||[]).push(n); });
+      Object.keys(grupos).sort().forEach(function(g){
+        lst.appendChild(h('h3',{class:'gtit',text:g+' ('+grupos[g].length+')'}));
+        grupos[g].forEach(function(n){
+          lst.appendChild(h('button',{class:'lin',type:'button',onclick:function(){ CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }},[
+            h('span',{class:'selo '+(n.aula?'aula':'nota'),text:n.aula?'AULA':'NOTA'}),
+            h('b',{text:n.tit||'(sem título)'}),
+            h('small',{text:dataBR(n.data)})
+          ]));
+        });
+      });
+      return;
+    }
+    if(CAD.modo==='post'){
+      var gr = h('div',{class:'postits'}); var tot=0;
+      achadas.forEach(function(n){
+        n.insights.forEach(function(it){
+          tot++;
+          var card = h('button',{class:'pi c-'+it.cor,type:'button',style:'text-align:left;border:0;font:inherit;cursor:pointer',onclick:function(){ CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }});
+          card.appendChild(h('div',{class:'t',text:it.t}));
+          card.appendChild(h('small',{text:(n.tit||'').slice(0,40)}));
+          gr.appendChild(card);
+        });
+      });
+      if(!tot) lst.appendChild(h('p',{class:'aviso',text:'Nenhum post-it ainda.'}));
+      lst.appendChild(gr);
+      return;
+    }
     achadas.forEach(function(n){
       var c = h('button',{class:'ncard',type:'button',onclick:function(){ CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }});
       c.appendChild(h('span',{class:'selo '+(n.aula?'aula':'nota'),text:n.aula?'AULA · GRAVAÇÃO':'NOTA'}));
