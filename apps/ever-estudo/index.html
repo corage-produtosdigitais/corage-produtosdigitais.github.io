@@ -311,6 +311,18 @@ carregar();
   salvar();
 })();
 
+/* nota pronta (uma vez só): áudio 3, painel de liderança e IA */
+(function(){
+  if(!S.seeded) S.seeded = {};
+  if(S.seeded.womancodeAudio3) return;
+  S.seeded.womancodeAudio3 = 1;
+  if(!S.postits) S.postits = [];
+  S.postits.unshift({id:'p-womancode-audio3', cor:'verde', tit:'Womancode · áudio 3: Coragem, repertório e IA como mentora',
+    txt:"Não existe mais ‘ponto cego’ fixo: tudo muda o tempo todo. Em vez de reclamar ‘mudou de novo’, aceitar que mudou uma variável e se adaptar (resiliência e adaptabilidade).\n\n3 pontos do painel: 1) contexto, 2) linhas de chegada (parar de mudar a régua a cada avanço que vejo nos outros, para conseguir perceber a minha construção), 3) repertório.\n\nRepertório: tudo que aprendi na vida serve (vendas, fisioterapia, outras carreiras). Quem vem de outra área não deve esconder isso: é expansão de carreira. Ex.: quem foi vendedora sabe comunicar, convencer e priorizar entregas, e isso é diferencial.\n\nCrescimento e liderança não é dominar todas as ferramentas de IA. É somar o meu repertório usando as ferramentas e fazer outras pessoas chegarem na mesma página que eu (tornar o conhecimento acessível, sem foco só em projeção).\n\nMe desafiar: testar e criar coisas em casa, onde é mais seguro, para estimular a criatividade e explorar a tecnologia da vez (hoje é IA, amanhã será outra).\n\nFundamentos + IA andam juntos, um potencializa o outro. Usar a IA como mentora: conversar sobre trade-offs, pedir uma simulação de entrevista (e dizer o nível de rigor), pedir um incidente de mentira para eu investigar. Um agente próprio também ajuda a criar processos e rituais de trabalho.\n\nPergunta final: uma competência para a mulher crescer na era da IA? Resposta: CORAGEM, para aprender, para pedir ajuda e para arriscar.\n\n(Anotado a partir da transcrição do áudio 3.)",
+    link:'', data:hojeStr()});
+  salvar();
+})();
+
 /* ---------- utilidades ---------- */
 function h(tag, attrs, kids){
   var el = document.createElement(tag);
