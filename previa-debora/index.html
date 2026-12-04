@@ -23,7 +23,7 @@
 .op:active,.op.on{background:var(--r);color:#fff;border-color:var(--r)}
 .lock{position:relative;filter:blur(3px);user-select:none;pointer-events:none}
 .tag{display:inline-block;background:var(--t);color:#fff;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}
-.nav{display:flex;gap:8px;margin:14px 0 4px}.nav button{flex:1;font:inherit;font-size:14px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--s);background:var(--b2);color:var(--r);cursor:pointer}
+.nav{display:flex;gap:8px;margin:14px 0 4px}.nav button{flex:1;font:inherit;font-size:13px;padding:10px 2px;border-radius:12px;border:1.5px solid var(--s);background:var(--b2);color:var(--r);cursor:pointer}
 .nav button.on{background:var(--r);color:#fff;border-color:var(--r)}
 .back{background:none;border:0;color:var(--r);font:inherit;padding:6px 0;cursor:pointer}
 .ex{font-size:13px;color:#7a6a85;text-align:center;margin-top:22px}
@@ -55,12 +55,13 @@ var I={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',quiz:'<path d=
 function ic(n){return '<svg viewBox="0 0 24 24">'+I[n]+'</svg>'}
 var st=0,ans=[],K="previa_debora";
 try{var sv=JSON.parse(localStorage.getItem(K));if(sv&&sv.done){ans=sv.ans}}catch(e){}
-function nav(a){var t=[["home","Início"],["quiz","Diagnóstico"],["link","Links"],["mic","Palestras"]];
+function nav(a){var t=[["home","Início"],["quiz","Diagnóstico"],["link","Links"],["mic","Palestras"],["br","Briefing"]];
 document.getElementById("nav").innerHTML=t.map(function(x){return '<button class="'+(a===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
-function go(p){nav(p);var v=document.getElementById("v");window.scrollTo(0,0);
+function go(p){if(p==="br"){location.href="../briefing-app.html";return}nav(p);var v=document.getElementById("v");window.scrollTo(0,0);
 if(p==="home")v.innerHTML=home();else if(p==="quiz"){if(ans.length===Q.length)v.innerHTML=res();else{st=ans.length;v.innerHTML=qz()}}
 else if(p==="link")v.innerHTML=links();else v.innerHTML=talks()}
 function home(){return '<div class="hero"><small>Mentoria · Palestras · Instituto</small><h1>Descubra sua maturidade financeira</h1><p>Um teste rápido de 2 minutos. Você recebe seu resultado na hora, com 3 passos práticos para começar.</p><button class="btn" onclick="go(\'quiz\')">Fazer o diagnóstico</button><button class="btn l" onclick="go(\'link\')">Conhecer a mentoria</button></div>'+
+'<div class="card" style="border-left-color:var(--r)"><h2>Antes da nossa próxima conversa</h2><p>Responda o briefing do seu app. Leva uns 10 minutos e vale ouro para a gente começar certo.</p><button class="btn" onclick="go(\'br\')">Responder o briefing</button></div>'+
 '<div class="card"><h2>Como funciona</h2><p>8 perguntas simples. Sem certo ou errado. Seu resultado fica salvo só no seu celular.</p></div>'+
 '<div class="card"><h2>Quer o seu app assim?</h2><p>Esta é uma prévia de exemplo. Cada detalhe pode ser ajustado ao jeito de trabalhar da mentora.</p></div>'+
 '<button class="btn o" onclick="alert(\'No celular: toque em Compartilhar e depois em Adicionar à Tela de Início.\')">'+'Instalar na tela do celular</button>'}
