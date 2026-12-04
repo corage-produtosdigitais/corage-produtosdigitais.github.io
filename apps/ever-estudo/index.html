@@ -140,6 +140,31 @@ label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px;color:var(-
 .confete{position:fixed;top:-12px;width:10px;height:14px;border-radius:50%;z-index:20;pointer-events:none;animation:cai 1.6s ease-in forwards}
 @keyframes cai{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 @media (prefers-reduced-motion: reduce){.confete{display:none}.chev,.bar i{transition:none}}
+/* cadernos */
+.busca{display:flex;gap:8px;margin:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1.5px solid var(--linha);background:#fff;color:var(--petroleo);border-radius:99px;font:inherit;font-size:15px;font-weight:700;padding:6px 14px;min-height:40px;cursor:pointer}
+.chip.on{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.ncard{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-left:5px solid var(--ouro);border-radius:16px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.ncard strong{display:block;font-family:var(--display);font-size:22px;line-height:1.15;color:var(--marrom)}
+.ncard small{display:block;font-size:14px;color:var(--petroleo);margin-top:2px}
+.ncard .pt{font-size:15px;margin-top:6px;color:var(--marrom)}
+.pontos{display:flex;gap:4px;margin-top:8px}
+.pontos i{width:14px;height:14px;border-radius:3px;display:block}
+.folha{background:#fffdf7;border:1px solid var(--linha);border-radius:6px 16px 16px 6px;border-left:3px double var(--terracota);padding:0 14px;box-shadow:0 2px 8px rgba(74,51,40,.1)}
+.folha textarea{border:0;background:repeating-linear-gradient(transparent,transparent 31px,#e4d6c0 31px,#e4d6c0 32px);line-height:32px;font-size:18px;padding:0;margin:0;min-height:360px;border-radius:0;resize:none;overflow:hidden}
+.folha textarea:focus{outline:none}
+.pi [contenteditable]{outline:none}
+.pi .acoes button.cor{width:36px;padding:0}
+.perigo{background:none;border:0;color:#9b3b2e;font:inherit;font-weight:700;text-decoration:underline;padding:12px 0;min-height:44px;cursor:pointer}
+.titnota{font-family:var(--display);font-size:28px;font-weight:700;color:var(--marsala)}
+.ref{padding:10px 0;border-bottom:1px dashed var(--linha)}
+.ref:last-child{border-bottom:0}
+.ref small{display:block;color:var(--petroleo);font-size:14px;font-weight:700}
+.canal{padding:10px 0;border-bottom:1px dashed var(--linha)}
+.canal:last-child{border-bottom:0}
+.canal h4{margin:0 0 4px;font-family:var(--display);font-size:20px;color:var(--marsala)}
+.canal textarea{min-height:70px}
 </style>
 </head>
 <body>
@@ -795,13 +820,9 @@ function copiarTexto(txt, aoFim){
   try{ navigator.clipboard.writeText(txt).then(function(){ aoFim(true); }).catch(function(){ aoFim(false); }); }
   catch(e){ aoFim(false); }
 }
-function renderNotas(){
-  var v = document.getElementById('v-notas'); v.textContent='';
-  v.appendChild(h('h2',{text:'Notas e Claudia'}));
-  var lista = h('div');
-
+function renderClaudia(v){
   /* Claudia */
-  var c = h('div');
+  var c = h('div'); var lista = h('div');
   c.appendChild(h('p',{text:'A Claudia é sua mentora de apps e de produto. Sem custo: você usa a sua conta grátis em uma destas ajudas.'}));
   c.appendChild(h('div',{class:'passo'},[h('b',{text:'1'}), 'Escolha o assunto e escreva sua dúvida']));
   var sel = h('select',{id:'clAss','aria-label':'Assunto'});
@@ -829,81 +850,341 @@ function renderNotas(){
   c.appendChild(h('div',{class:'passo'},[h('b',{text:'4'}), 'Volte e cole a resposta aqui']));
   var resp = h('textarea',{id:'clResp',placeholder:'Cole aqui a resposta da Claudia.'});
   c.appendChild(resp);
-  var m4 = h('p',{class:'aviso',style:'margin-top:10px',text:'Depois de colar, guarde. Ela vira um post-it.'});
+  var m4 = h('p',{class:'aviso',style:'margin-top:10px',text:'Depois de colar, guarde. Ela vira uma nota no caderno.'});
   c.appendChild(h('div',{style:'height:10px'}));
-  c.appendChild(h('button',{class:'btn',type:'button',text:'Guardar como post-it',onclick:function(){
+  c.appendChild(h('button',{class:'btn',type:'button',text:'Guardar como nota',onclick:function(){
     var t = resp.value.trim(); if(!t){ m4.textContent='Cole a resposta primeiro.'; return; }
-    S.postits.unshift({id:'p'+Date.now(), cor:'rosa', txt:t, link:'', tit:'Claudia: '+sel.value, data:hojeStr()});
-    salvar(); confete(); renderNotas();
-    var b = document.getElementById('boxPostits'); if(b){ b.querySelector('.head').click(); }
+    var nn = novaNota({tit:'Claudia: '+sel.value, assunto:'Claudia', tags:['claudia'], folha:t});
+    S.cad.unshift(nn); salvar(); confete(); CAD.id=nn.id; renderNotas(); window.scrollTo(0,0);
   }}));
   c.appendChild(h('div',{style:'height:10px'}));
   c.appendChild(m4);
-  lista.appendChild(caixa('Falar com a Claudia','Mentora de apps e de produto, em 4 passos',c,true));
+  lista.appendChild(caixa('Falar com a Claudia','Mentora de apps e de produto, em 4 passos',c,false));
+  v.appendChild(lista);
 
-  /* Post-its */
-  var b = h('div');
-  var form = h('div');
-  var editId = null, corSel = 'amarelo';
-  var ta = h('textarea',{placeholder:'Escreva sua nota.'}); ta.style.minHeight='90px';
-  var ln = h('input',{type:'url',placeholder:'Link (se quiser): https://…'}); ln.style.marginTop='10px';
-  var cores = h('div',{class:'cores'});
-  function pintaCores(){
-    cores.textContent='';
-    CORES_PI.forEach(function(c2){
-      var bt = h('button',{type:'button','aria-label':'Cor '+c2[0],class:(c2[0]===corSel?'on':'')});
-      bt.style.background=c2[1];
-      bt.addEventListener('click', function(){ corSel=c2[0]; pintaCores(); });
-      cores.appendChild(bt);
+}
+/* ---------- Cadernos: notas estilo caderno ---------- */
+var CAD = {id:null, q:'', tag:'', ass:''};
+var CANAIS = [['podcast','Podcast'],['stories','Stories'],['post','Post'],['reuniao','Reunião'],['palestra','Palestra']];
+var PI_CORES = ['amarelo','rosa','verde','azul'];
+var TIPOS_REF = ['Pessoa ou autor','Livro','Artigo ou site','Vídeo ou aula','Empresa ou dado','Outro'];
+function dataBR(s){ if(!s) return ''; var p=s.split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : s; }
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function novaNota(o){
+  var n = {id:'n'+Date.now()+Math.floor(Math.random()*99), tit:'', assunto:'', data:hojeStr(), tags:[], folha:'', insights:[], resumo:'', transc:'', refs:[], usos:{}, aula:false};
+  for(var k in o) n[k]=o[k];
+  return n;
+}
+function acharNota(id){ for(var i=0;i<S.cad.length;i++){ if(S.cad[i].id===id) return S.cad[i]; } return null; }
+function notaCasa(n,q,tag,ass){
+  if(tag && n.tags.indexOf(tag)<0) return false;
+  if(ass && n.assunto!==ass) return false;
+  if(!q) return true;
+  var blob = norm([n.tit,n.assunto,n.tags.join(' '),n.folha,n.resumo,n.insights.map(function(i){return i.t;}).join(' '),n.refs.map(function(r){return r.t;}).join(' ')].join(' '));
+  return norm(q).split(/\s+/).every(function(w){ return !w || blob.indexOf(w)>=0; });
+}
+function corHex(c){ for(var i=0;i<CORES_PI.length;i++){ if(CORES_PI[i][0]===c) return CORES_PI[i][1]; } return '#F6E3A1'; }
+
+/* notas prontas (migração única dos post-its antigos) */
+var NOTAS_PRONTAS = {
+ 'p-womancode-1203':{ass:'Womancode', tags:['womancode','finanças','preço'],
+  ins:['Fluxo de caixa é o registro do dinheiro que entra e sai.','Data e descrição específica: sem elas eu perco a cronologia.','Nunca misturar gastos pessoais com os do negócio.','Preço = A custos + B minha hora + C margem de segurança.','Somar entradas e saídas da semana mostra o líquido.'],
+  refs:[['Womancode · aula de 03/12/2026: fluxo de caixa semanal','Aula']],
+  usos:{stories:['Mostrar o fluxo de caixa do app CorAge, sem valores reais','']}, post:null},
+ 'p-womancode-audio1':{ass:'Womancode', tags:['womancode','liderança','ia'],
+  ins:['A IA muda toda semana: conectar a tecnologia com a vida real, não decorar a ferramenta da vez.','A IA não substitui criatividade, análise e decisão.','Liderança não é cargo: todas somos líderes da nossa vida.','No mercado, postura importa, e a mudança é exponencial.','Conectar o lado humano na liderança.'],
+  refs:[['Womancode · painel de liderança e IA, em 03/12/2026','Aula']],
+  usos:{podcast:['Conversar sobre liderança que não depende de cargo','']}},
+ 'p-womancode-audio3':{ass:'Womancode', tags:['womancode','liderança','ia','coragem'],
+  ins:['Não existe mais ponto cego fixo: tudo muda o tempo todo, então adaptar em vez de reclamar.','Repertório de outras áreas é expansão de carreira, não algo a esconder.','Liderar é fazer os outros chegarem na mesma página que eu.','Fundamentos e IA andam juntos: usar a IA como mentora.','Coragem para aprender, pedir ajuda e arriscar.'],
+  refs:[['Womancode · painel de liderança e IA, em 03/12/2026','Aula']],
+  usos:{stories:['Contar que a competência mais citada foi coragem','']}}
+};
+(function(){
+  if(!S.cad) S.cad = [];
+  if(S.cadMig) return;
+  S.cadMig = 1;
+  (S.postits||[]).forEach(function(p){
+    var x = NOTAS_PRONTAS[p.id] || {};
+    var usos = {};
+    for(var k in (x.usos||{})) usos[k] = {como:x.usos[k][0], quando:x.usos[k][1], feito:false};
+    S.cad.push(novaNota({
+      id:'m'+p.id, tit:(p.tit||'Post-it').replace(/^Womancode · /,'').replace(/^Claudia: /,'Claudia: '),
+      assunto:x.ass||'', data:p.data||hojeStr(), tags:x.tags||[], folha:p.txt||'',
+      insights:(x.ins||[]).map(function(t,i){ return {t:t, cor:PI_CORES[i%4]}; }),
+      refs:(x.refs||[]).map(function(r){ return {t:r[0], tipo:r[1]==='Aula'?'Vídeo ou aula':'Outro', url:''}; }),
+      usos:usos, aula:!!x.ass
+    }));
+  });
+  salvar();
+})();
+
+/* voz (só funciona onde o aparelho deixa) */
+var REC = null, GRAV = false;
+function gravarVoz(n, ta, st, bt){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ st.textContent = 'Este aparelho não transcreve aqui. Grave no app Gravações (botão do balão com aspas) ou use o Gemini e cole o texto abaixo.'; return; }
+  if(GRAV){ GRAV=false; if(REC) REC.stop(); bt.textContent='Gravar e transcrever agora'; st.textContent='Parado.'; return; }
+  var r = new SR(); r.lang='pt-BR'; r.continuous=true; r.interimResults=true; REC=r; GRAV=true;
+  var base = ta.value ? ta.value+' ' : '', fin='';
+  r.onresult = function(e){
+    var ino='';
+    for(var i=e.resultIndex;i<e.results.length;i++){ var t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t+' '; else ino+=t; }
+    ta.value = base+fin+ino; n.transc = ta.value; salvar();
+  };
+  r.onerror = function(){ st.textContent='Não consegui ouvir. Veja se o microfone está liberado.'; };
+  r.onend = function(){ if(GRAV){ base = ta.value+' '; fin=''; try{ r.start(); }catch(e){ GRAV=false; bt.textContent='Gravar e transcrever agora'; } } };
+  try{ r.start(); bt.textContent='Parar'; st.textContent='Ouvindo… fale perto do microfone.'; }catch(e){ GRAV=false; st.textContent='Não deu para começar.'; }
+}
+function pedidoAula(n){
+  return 'Você é minha assistente de estudos. Leia a transcrição da aula abaixo e responda em português do Brasil, com palavras simples e frases curtas, EXATAMENTE neste formato, sem texto antes nem depois:\n\n'
+  + 'RESUMO:\n(até 6 linhas)\n\nINSIGHTS:\n- (de 5 a 8 frases curtas, uma ideia por linha)\n\nREFERÊNCIAS:\n- (pessoas, livros, empresas, dados ou links citados na aula; se não houver, escreva: nenhuma)\n\n'
+  + 'ONDE USAR:\nPODCAST: (uma ideia de como usar este aprendizado)\nSTORIES: (uma ideia)\nPOST: (uma ideia)\nREUNIÃO: (uma ideia)\nPALESTRA: (uma ideia)\n\n'
+  + 'Não invente nada que não esteja na transcrição. Se um trecho estiver confuso, ignore-o.\n\nAula: ' + (n.tit||'(sem título)') + '\n\nTranscrição:\n' + (n.transc||'');
+}
+function limpaLinha(l){ return l.replace(/\*\*/g,'').replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim(); }
+function lerResposta(txt){
+  var sec={}, cur=null;
+  txt.split(/\r?\n/).forEach(function(l){
+    var m = l.replace(/\*\*/g,'').replace(/^#+\s*/,'').trim().match(/^(RESUMO|INSIGHTS|REFER[ÊE]NCIAS|ONDE USAR)\s*:?\s*(.*)$/i);
+    if(m){ cur = norm(m[1]).toUpperCase(); sec[cur]=[]; if(m[2]) sec[cur].push(m[2]); return; }
+    if(cur) sec[cur].push(l);
+  });
+  var out = {resumo:'', insights:[], refs:[], usos:{}};
+  out.resumo = (sec['RESUMO']||[]).join('\n').trim();
+  out.insights = (sec['INSIGHTS']||[]).map(limpaLinha).filter(Boolean);
+  (sec['REFERENCIAS']||[]).map(limpaLinha).filter(function(x){ return x && !/^nenhuma/i.test(x); }).forEach(function(x){
+    var u = x.match(/https?:\/\/\S+/); out.refs.push({t:x.replace(/https?:\/\/\S+/,'').replace(/[\s(:-]+$/,'').trim()||x, tipo:'Outro', url:u?u[0]:''});
+  });
+  (sec['ONDE USAR']||[]).forEach(function(l){
+    var m = limpaLinha(l).match(/^(PODCAST|STORIES|POST|REUNI[ÃA]O|PALESTRA)\s*:\s*(.+)$/i);
+    if(m){ var k = norm(m[1]); out.usos[k]=m[2].trim(); }
+  });
+  return out;
+}
+
+function renderNotas(){
+  var v = document.getElementById('v-notas'); v.textContent='';
+  if(CAD.id && acharNota(CAD.id)){ renderNotaAberta(v, acharNota(CAD.id)); return; }
+  CAD.id = null;
+  v.appendChild(h('h2',{text:'Minhas notas'}));
+  var q = h('input',{type:'text',id:'cadQ',placeholder:'Buscar: título, assunto, etiqueta ou texto'});
+  q.value = CAD.q;
+  v.appendChild(q);
+  var filtros = h('div'); v.appendChild(filtros);
+  var lst = h('div',{style:'margin-top:10px'});
+  var acoes = h('div',{class:'row',style:'margin:10px 0'},[
+    h('button',{class:'btn',type:'button',text:'+ Nova nota',onclick:function(){ var n=novaNota({}); S.cad.unshift(n); salvar(); CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }}),
+    h('button',{class:'btn verde',type:'button',text:'+ Nova aula',onclick:function(){ var n=novaNota({aula:true}); S.cad.unshift(n); salvar(); CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }})
+  ]);
+  v.appendChild(acoes);
+  v.appendChild(lst);
+  function pinta(){
+    var tags={}, ass={};
+    S.cad.forEach(function(n){ n.tags.forEach(function(t){ tags[t]=1; }); if(n.assunto) ass[n.assunto]=1; });
+    filtros.textContent='';
+    var cs = h('div',{class:'chips'});
+    cs.appendChild(h('button',{class:'chip'+(!CAD.tag?' on':''),type:'button',text:'Todas',onclick:function(){ CAD.tag=''; pinta(); }}));
+    Object.keys(tags).sort().forEach(function(t){
+      cs.appendChild(h('button',{class:'chip'+(CAD.tag===t?' on':''),type:'button',text:'#'+t,onclick:function(){ CAD.tag=(CAD.tag===t?'':t); pinta(); }}));
+    });
+    filtros.appendChild(cs);
+    var as = Object.keys(ass).sort();
+    if(as.length){
+      var sel = h('select',{'aria-label':'Filtrar por assunto'},[h('option',{value:'',text:'Todos os assuntos'})]);
+      as.forEach(function(a){ sel.appendChild(h('option',{value:a,text:a})); });
+      sel.value = CAD.ass;
+      sel.addEventListener('change', function(){ CAD.ass=sel.value; pinta(); });
+      filtros.appendChild(sel);
+    }
+    lst.textContent='';
+    var achadas = S.cad.filter(function(n){ return notaCasa(n,CAD.q,CAD.tag,CAD.ass); }).sort(function(a,b){ return a.data<b.data?1:(a.data>b.data?-1:0); });
+    if(!S.cad.length) lst.appendChild(h('p',{class:'aviso',text:'Nenhuma nota ainda. Toque em “+ Nova nota” ou “+ Nova aula”.'}));
+    else if(!achadas.length) lst.appendChild(h('p',{class:'aviso',text:'Nada encontrado. Tente outra palavra.'}));
+    achadas.forEach(function(n){
+      var c = h('button',{class:'ncard',type:'button',onclick:function(){ CAD.id=n.id; renderNotas(); window.scrollTo(0,0); }});
+      c.appendChild(h('strong',{text:n.tit||'(sem título)'}));
+      c.appendChild(h('small',{text:dataBR(n.data)+(n.assunto?' · '+n.assunto:'')+(n.tags.length?' · '+n.tags.map(function(t){return '#'+t;}).join(' '):'')}));
+      if(n.insights.length){
+        c.appendChild(h('div',{class:'pt',text:n.insights[0].t}));
+        var pts = h('div',{class:'pontos'});
+        n.insights.slice(0,8).forEach(function(i){ var d=h('i'); d.style.background=corHex(i.cor); pts.appendChild(d); });
+        c.appendChild(pts);
+      } else if(n.folha){ c.appendChild(h('div',{class:'pt',text:n.folha.slice(0,110)+(n.folha.length>110?'…':'')})); }
+      lst.appendChild(c);
     });
   }
-  pintaCores();
-  var btSalvar = h('button',{class:'btn',type:'button',text:'Salvar post-it'});
-  var btCancela = h('button',{class:'btn suave',type:'button',text:'Limpar',style:'display:none'});
-  form.appendChild(ta); form.appendChild(ln); form.appendChild(cores);
-  form.appendChild(h('div',{class:'row'},[btSalvar, btCancela]));
-  var grade = h('div',{class:'postits'});
-  function limpar(){ editId=null; ta.value=''; ln.value=''; btSalvar.textContent='Salvar post-it'; btCancela.style.display='none'; }
-  btCancela.addEventListener('click', limpar);
-  btSalvar.addEventListener('click', function(){
-    var t = ta.value.trim(), l = ln.value.trim();
-    if(!t && !l) return;
-    if(l && !/^https?:\/\//i.test(l)) l = 'https://' + l;
-    if(editId){
-      S.postits.forEach(function(p){ if(p.id===editId){ p.txt=t; p.link=l; p.cor=corSel; } });
-    } else {
-      S.postits.unshift({id:'p'+Date.now(), cor:corSel, txt:t, link:l, tit:'', data:hojeStr()});
-    }
-    salvar(); limpar(); desenha();
-  });
-  function desenha(){
-    grade.textContent='';
-    if(!S.postits.length){ grade.appendChild(h('p',{class:'aviso',text:'Nada por aqui ainda. Escreva sua primeira nota acima.'})); return; }
-    S.postits.forEach(function(p){
-      var card = h('div',{class:'pi c-'+p.cor});
-      if(p.tit) card.appendChild(h('small',{text:p.tit}));
-      if(p.txt) card.appendChild(h('div',{class:'t',text:p.txt}));
-      if(p.link) card.appendChild(h('a',{href:p.link,target:'_blank',rel:'noopener',text:'Abrir link'}));
+  var tm=null;
+  q.addEventListener('input', function(){ CAD.q=q.value; clearTimeout(tm); tm=setTimeout(pinta,150); });
+  pinta();
+  var rest = h('div',{style:'margin-top:18px'}); v.appendChild(rest);
+  renderClaudia(rest);
+}
+
+function renderNotaAberta(v, n){
+  var topo = h('div',{class:'row',style:'margin-top:14px'},[
+    h('button',{class:'btn suave',type:'button',text:'← Minhas notas',onclick:function(){
+      if(!n.tit && !n.folha && !n.insights.length && !n.transc){ S.cad = S.cad.filter(function(x){ return x.id!==n.id; }); salvar(); }
+      if(GRAV){ GRAV=false; if(REC) REC.stop(); }
+      CAD.id=null; renderNotas(); window.scrollTo(0,0);
+    }})
+  ]);
+  v.appendChild(topo);
+  var tit = h('input',{type:'text',class:'titnota',placeholder:'Título da nota',style:'margin-top:12px'}); tit.value=n.tit;
+  tit.addEventListener('input', function(){ n.tit=tit.value; salvar(); });
+  v.appendChild(tit);
+  var meta = h('div',{class:'row',style:'margin-top:8px'});
+  var dt = h('input',{type:'date','aria-label':'Data',style:'flex:1;min-width:150px'}); dt.value=n.data;
+  dt.addEventListener('change', function(){ n.data=dt.value||hojeStr(); salvar(); });
+  var as = h('input',{type:'text',placeholder:'Assunto (ex.: Finanças)',list:'listaAss',style:'flex:2;min-width:180px'}); as.value=n.assunto;
+  as.addEventListener('input', function(){ n.assunto=as.value.trim(); salvar(); });
+  var dl = h('datalist',{id:'listaAss'}); var vistos={};
+  S.cad.forEach(function(x){ if(x.assunto && !vistos[x.assunto]){ vistos[x.assunto]=1; dl.appendChild(h('option',{value:x.assunto})); } });
+  meta.appendChild(dt); meta.appendChild(as); meta.appendChild(dl);
+  v.appendChild(meta);
+  var tg = h('input',{type:'text',placeholder:'Etiquetas separadas por vírgula (ex.: ia, liderança)',style:'margin-top:8px'}); tg.value=n.tags.join(', ');
+  tg.addEventListener('input', function(){ var a=[]; tg.value.split(',').forEach(function(t){ t=norm(t.trim()).replace(/^#/,'').replace(/\s+/g,'-'); if(t && a.indexOf(t)<0) a.push(t); }); n.tags=a; salvar(); });
+  v.appendChild(tg);
+
+  /* quadro de insights */
+  v.appendChild(h('h2',{text:'Insights'}));
+  var quadro = h('div',{class:'postits'});
+  function pintaQuadro(){
+    quadro.textContent='';
+    if(!n.insights.length) quadro.appendChild(h('p',{class:'aviso',style:'grid-column:1/3',text:'Escreva abaixo os principais insights, um por post-it.'}));
+    n.insights.forEach(function(it,i){
+      var card = h('div',{class:'pi c-'+it.cor});
+      var t = h('div',{class:'t',contenteditable:'true',role:'textbox','aria-label':'Insight'}); t.textContent=it.t;
+      t.addEventListener('input', function(){ it.t=t.textContent; salvar(); });
+      card.appendChild(t);
       card.appendChild(h('div',{class:'acoes'},[
-        h('button',{type:'button',text:'Editar',onclick:function(){
-          editId=p.id; ta.value=p.txt||''; ln.value=p.link||''; corSel=p.cor; pintaCores();
-          btSalvar.textContent='Salvar mudança'; btCancela.style.display='inline-flex'; ta.focus(); window.scrollTo(0,0);
-        }}),
+        h('button',{type:'button',class:'cor','aria-label':'Mudar a cor',text:'●',onclick:function(){ it.cor=PI_CORES[(PI_CORES.indexOf(it.cor)+1)%4]; salvar(); pintaQuadro(); }}),
         h('button',{type:'button',text:'Apagar',onclick:function(ev){
-          var bt = ev.currentTarget;
+          var bt=ev.currentTarget;
           if(bt.getAttribute('data-ok')!=='1'){ bt.setAttribute('data-ok','1'); bt.textContent='Tem certeza?'; setTimeout(function(){ bt.setAttribute('data-ok','0'); bt.textContent='Apagar'; },3000); return; }
-          S.postits = S.postits.filter(function(x){ return x.id!==p.id; }); salvar(); desenha();
+          n.insights.splice(i,1); salvar(); pintaQuadro();
         }})
       ]));
-      grade.appendChild(card);
+      quadro.appendChild(card);
     });
   }
-  desenha();
-  b.appendChild(form); b.appendChild(grade);
-  var bx = caixa('Meus post-its','Notas e links de estudo',b,false);
-  bx.id='boxPostits';
-  lista.appendChild(bx);
+  pintaQuadro();
+  v.appendChild(quadro);
+  var ni = h('input',{type:'text',placeholder:'Novo insight: uma ideia curta'});
+  function addIns(){ var t=ni.value.trim(); if(!t) return; n.insights.push({t:t,cor:PI_CORES[n.insights.length%4]}); ni.value=''; salvar(); pintaQuadro(); }
+  ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addIns(); } });
+  v.appendChild(h('div',{class:'row',style:'margin-bottom:6px'},[h('div',{style:'flex:1;min-width:200px'},[ni]), h('button',{class:'btn',type:'button',text:'Adicionar insight',onclick:addIns})]));
+
+  /* folha */
+  v.appendChild(h('h2',{text:'Folha do caderno'}));
+  var fo = h('div',{class:'folha'});
+  var ta = h('textarea',{placeholder:'Escreva aqui a sua anotação, como em um caderno.','aria-label':'Folha do caderno'}); ta.value=n.folha;
+  function ajusta(){ ta.style.height='auto'; ta.style.height=Math.max(360,ta.scrollHeight+8)+'px'; }
+  ta.addEventListener('input', function(){ n.folha=ta.value; salvar(); ajusta(); });
+  fo.appendChild(ta); v.appendChild(fo);
+  setTimeout(ajusta,0);
+
+  /* caixas */
+  var lista = h('div',{style:'margin-top:16px'});
+  /* aula */
+  var a = h('div');
+  a.appendChild(h('div',{class:'passo'},[h('b',{text:'1'}),'Pegue o texto da aula']));
+  var st = h('p',{class:'aviso',text:'Pode ditar aqui, ou colar o texto vindo do app Gravações ou do Gemini.'});
+  var tr = h('textarea',{placeholder:'A transcrição da aula fica aqui.','aria-label':'Transcrição'}); tr.value=n.transc;
+  tr.addEventListener('input', function(){ n.transc=tr.value; salvar(); });
+  var bg = h('button',{class:'btn verde',type:'button',text:'Gravar e transcrever agora'});
+  bg.addEventListener('click', function(){ gravarVoz(n,tr,st,bg); });
+  a.appendChild(h('div',{class:'row',style:'margin:8px 0'},[bg]));
+  a.appendChild(st); a.appendChild(h('div',{style:'height:8px'})); a.appendChild(tr);
+  a.appendChild(h('div',{class:'passo'},[h('b',{text:'2'}),'Copie o pedido e abra o Gemini']));
+  var m2 = h('p',{class:'aviso',style:'display:none'});
+  a.appendChild(h('div',{class:'row'},[
+    h('button',{class:'btn',type:'button',text:'Copiar pedido',onclick:function(){
+      if(!(n.transc||'').trim()){ m2.style.display='block'; m2.textContent='Coloque o texto da aula primeiro.'; return; }
+      copiarTexto(pedidoAula(n), function(ok){ m2.style.display='block'; m2.textContent = ok ? 'Copiado! Agora abra o Gemini, cole e envie.' : 'Não consegui copiar sozinho. Segure o dedo no texto do pedido e copie.'; });
+    }}),
+    h('a',{class:'btn suave',href:'https://gemini.google.com/app',target:'_blank',rel:'noopener',text:'Abrir o Gemini'})
+  ]));
+  a.appendChild(m2);
+  a.appendChild(h('div',{class:'passo'},[h('b',{text:'3'}),'Cole a resposta aqui']));
+  var resp = h('textarea',{placeholder:'Cole aqui a resposta do Gemini.','aria-label':'Resposta do Gemini'});
+  var m3 = h('p',{class:'aviso',style:'display:none'});
+  a.appendChild(resp);
+  a.appendChild(h('div',{class:'row',style:'margin-top:8px'},[h('button',{class:'btn',type:'button',text:'Colocar no caderno',onclick:function(){
+    var r = lerResposta(resp.value);
+    if(!r.resumo && !r.insights.length){ m3.style.display='block'; m3.textContent='Não achei o resumo. Cole a resposta inteira do Gemini.'; return; }
+    n.resumo = r.resumo;
+    if(r.resumo){ n.folha = 'RESUMO DA AULA\n'+r.resumo+(n.folha?'\n\n'+n.folha:''); ta.value=n.folha; ajusta(); }
+    r.insights.forEach(function(t){ n.insights.push({t:t,cor:PI_CORES[n.insights.length%4]}); });
+    r.refs.forEach(function(x){ n.refs.push(x); });
+    CANAIS.forEach(function(c){ if(r.usos[c[0]]){ var u=n.usos[c[0]]||{como:'',quando:'',feito:false}; if(!u.como) u.como=r.usos[c[0]]; n.usos[c[0]]=u; } });
+    n.aula=true; salvar(); confete(); resp.value='';
+    pintaQuadro(); pintaRefs(); pintaUsos();
+    m3.style.display='block'; m3.textContent='Pronto! Resumo na folha, insights no quadro, referências e ideias de uso nas caixas abaixo.';
+  }})]));
+  a.appendChild(m3);
+  lista.appendChild(caixa('Aula: transcrever e resumir','Em 3 passos, sem custo',a,!!n.aula && !n.resumo));
+
+  /* referências */
+  var rf = h('div');
+  var rl = h('div');
+  function pintaRefs(){
+    rl.textContent='';
+    if(!n.refs.length) rl.appendChild(h('p',{class:'aviso',text:'Anote aqui de onde veio a ideia: pessoa, livro, aula, site. Citar a fonte traz autoridade.'}));
+    n.refs.forEach(function(x,i){
+      var d = h('div',{class:'ref'});
+      d.appendChild(h('small',{text:x.tipo||'Outro'}));
+      d.appendChild(h('div',{text:x.t}));
+      if(x.url) d.appendChild(h('a',{class:'link',href:x.url,target:'_blank',rel:'noopener',text:'Abrir link'}));
+      d.appendChild(h('div',{},[h('button',{type:'button',class:'perigo',text:'Apagar',onclick:function(ev){
+        var bt=ev.currentTarget;
+        if(bt.getAttribute('data-ok')!=='1'){ bt.setAttribute('data-ok','1'); bt.textContent='Tem certeza?'; setTimeout(function(){ bt.setAttribute('data-ok','0'); bt.textContent='Apagar'; },3000); return; }
+        n.refs.splice(i,1); salvar(); pintaRefs();
+      }})]));
+      rl.appendChild(d);
+    });
+  }
+  rf.appendChild(rl);
+  var rT = h('select',{'aria-label':'Tipo'}); TIPOS_REF.forEach(function(t){ rT.appendChild(h('option',{value:t,text:t})); });
+  var rN = h('input',{type:'text',placeholder:'Nome (ex.: autora, livro ou aula)'});
+  var rU = h('input',{type:'url',placeholder:'Link (se tiver)'});
+  rf.appendChild(h('label',{text:'Nova referência'})); rf.appendChild(rT); rf.appendChild(h('div',{style:'height:8px'})); rf.appendChild(rN); rf.appendChild(h('div',{style:'height:8px'})); rf.appendChild(rU);
+  rf.appendChild(h('button',{class:'btn',type:'button',style:'margin-top:10px',text:'Adicionar referência',onclick:function(){
+    var t=rN.value.trim(), u=rU.value.trim(); if(!t && !u) return;
+    if(u && !/^https?:\/\//i.test(u)) u='https://'+u;
+    n.refs.push({t:t||u, tipo:rT.value, url:u}); rN.value=''; rU.value=''; salvar(); pintaRefs();
+  }}));
+  lista.appendChild(caixa('Referências e links','De onde vem esta ideia',rf,false));
+  pintaRefs();
+
+  /* onde usar */
+  var us = h('div');
+  us.appendChild(h('p',{class:'aviso',text:'Para trazer autoridade, diga de onde veio: “Aprendi isso em tal aula, em tal dia”. Escreva como e quando você vai usar em cada lugar.'}));
+  var ul = h('div'); us.appendChild(ul);
+  function pintaUsos(){
+    ul.textContent='';
+    CANAIS.forEach(function(c){
+      var u = n.usos[c[0]] || (n.usos[c[0]]={como:'',quando:'',feito:false});
+      var d = h('div',{class:'canal'});
+      d.appendChild(h('h4',{text:c[1]}));
+      var co = h('textarea',{placeholder:'Como eu uso aqui','aria-label':'Como usar em '+c[1]}); co.value=u.como||'';
+      co.addEventListener('input', function(){ u.como=co.value; salvar(); });
+      var qu = h('input',{type:'text',placeholder:'Quando (ex.: episódio de sexta)',style:'margin-top:8px','aria-label':'Quando em '+c[1]}); qu.value=u.quando||'';
+      qu.addEventListener('input', function(){ u.quando=qu.value; salvar(); });
+      d.appendChild(co); d.appendChild(qu);
+      d.appendChild(itemCheck('Já usei','',!!u.feito,function(m){ u.feito=m; salvar(); }));
+      ul.appendChild(d);
+    });
+  }
+  pintaUsos();
+  lista.appendChild(caixa('Onde usar para ter autoridade','Podcast, stories, post, reunião, palestra',us,false));
   v.appendChild(lista);
+
+  v.appendChild(h('div',{class:'row centro'},[h('button',{type:'button',class:'perigo',text:'Apagar esta nota',onclick:function(ev){
+    var bt=ev.currentTarget;
+    if(bt.getAttribute('data-ok')!=='1'){ bt.setAttribute('data-ok','1'); bt.textContent='Toque de novo para apagar'; setTimeout(function(){ bt.setAttribute('data-ok','0'); bt.textContent='Apagar esta nota'; },3000); return; }
+    S.cad = S.cad.filter(function(x){ return x.id!==n.id; }); salvar(); CAD.id=null; renderNotas(); window.scrollTo(0,0);
+  }})]));
 }
 
 /* ---------- navegação ---------- */
