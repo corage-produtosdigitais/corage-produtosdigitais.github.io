@@ -119,7 +119,7 @@ function rot(){mudo=nivel==0;$("vol").innerHTML='<svg width="18" height="18" vie
 $("vol").onclick=function(){nivel=(nivel+1)%3;ls("cl-nivel",nivel);rot();if($("medir").textContent=="Parar"){tocaMar()}else if(!mudo){var a=sons[nivel];a.currentTime=0;var p=a.play();if(p)p.catch(function(){})}};
 $("dest").onchange=function(){$("cena").style.backgroundImage="url("+this.value+")"};
 var tm=[],mar;
-function tocaMar(){if(mar)mar.pause();if(mudo)return;var t=mar?mar.currentTime:0;mar=new Audio(nivel==1?"mar-baixo.mp3":"mar.mp3");mar.currentTime=t;var p=mar.play();if(p)p.catch(function(){})}
+function tocaMar(){if(mar)mar.pause();if(mudo)return;var t=mar?mar.currentTime:0;mar=new Audio(nivel==1?"mar-baixo.mp3?2":"mar.mp3?2");mar.currentTime=t;var p=mar.play();if(p)p.catch(function(){})}
 function para(msg){if(mar){mar.pause();mar=null}tm.forEach(clearTimeout);tm=[];$("bola").style.transform="";$("fase").textContent=msg;$("medir").textContent="Começar 1 minuto"}
 $("medir").onclick=function(){if(tm.length)return para("Respire com calma");this.textContent="Parar";mar=null;tocaMar();for(var k=0;k<6;k++){[[0,"Inspire",1.9,330],[4000,"Segure",1.9,392],[6000,"Solte",1,262]].forEach(function(f){tm.push(setTimeout(function(){$("fase").textContent=f[1];$("bola").style.transform="scale("+f[2]+")";},k*10000+f[0]))})}tm.push(setTimeout(function(){para("Boa viagem de volta");moeda()},60000));};
 var vi=ls("cl-viagem")||{};["vd","vc","vg","vm"].forEach(function(i){$(i).value=vi[i]||"";$(i).oninput=function(){vi[i]=this.value;ls("cl-viagem",vi)}});
