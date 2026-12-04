@@ -26,15 +26,17 @@ small a{color:#1f2a4a;font-weight:600}
 #cena{height:340px;border-radius:18px;margin-top:12px;background:#1f2a4a url(v-caribe.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 8px #000}
 #bola{width:90px;height:90px;border-radius:50%;background:#ffffff40;border:2px solid #fff;transition:transform 4s ease-in-out}#fase{margin-top:70px;font-weight:600;font-size:20px}
 .barra{height:12px;border-radius:9px;background:#eee3c8;margin-top:12px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--v);transition:width .6s}
+#vol{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:8;width:auto;margin:0;padding:8px 14px;font-size:13px;display:flex;gap:7px;align-items:center;background:#ffffffe8;color:var(--n);backdrop-filter:blur(8px)}main{padding-top:62px!important}
+.moeda{position:fixed;top:-40px;width:30px;height:30px;border-radius:50%;z-index:10;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff6c9,#f2c94c 42%,#c8941f 75%,#9a6c0d);border:2px solid #a87812;box-shadow:inset 0 0 0 3px #f7d977,0 3px 8px #0003;color:#8a5f07;font:700 14px/22px Poppins,sans-serif;text-align:center;font-style:normal;animation:cai 1.9s ease-in forwards}
 </style></head><body>
 <div id="niver"><h1>Feliz aniversário, Cibele!</h1><p>Que o seu novo ciclo tenha dinheiro em ordem, tempo livre e muita vida.</p><p style="margin-top:14px">Este app é o meu presente para você.<br><em>Com carinho, Eve</em></p><button id="abrir" style="background:#c9a24f;color:#1f2a4a">Abrir meu presente</button></div>
+<button id="vol" type="button"></button>
 <main>
 <section id="inicio" class="on center">
 <img class="foto" src="foto.png" alt="Cibele Lucena"><h1>Cibele Lucena</h1><p>Consultora Psicanalista Financeira</p>
 <h2 style="margin-top:18px"><em>Onde dinheiro e vida se encontram</em></h2>
 <p>Psicanálise + finanças para quem ganha bem, mas vive no limite.</p>
 <details style="text-align:left;margin-bottom:6px"><summary>Baixe o app no celular</summary><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque no menu ⋮ e em "Instalar aplicativo".</p></details>
-<button id="tocar" style="background:#c9a24f;color:#1f2a4a">Ouvir as moedinhas 🪙</button>
 <button data-go="calcular">Fazer um cálculo</button><button class="sec" data-go="vida">Cuidar do meu dinheiro</button><button class="sec" data-go="podleve">CL na mídia</button>
 
 </section>
@@ -55,7 +57,7 @@ small a{color:#1f2a4a;font-weight:600}
 <a class="btn" href="https://youtu.be/U-z0AI2wtZ8" target="_blank" rel="noopener">Abrir no YouTube</a><a class="btn sec" href="https://www.youtube.com/@podleve_cast" target="_blank" rel="noopener">Mais episódios do Podleve</a></section>
 
 <section id="sobre" class="center"><h2>Fale com a Cibele</h2><div class="card">Consultoria · Treinamentos · Palestras<br><br>Autora do livro <em>Uma Mulher Metamorfose</em></div>
-<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><div class="card"><b>Seu QR Code</b><br>Peça para apontarem a câmera e baixarem seu app.<img src="qr.png" alt="QR Code do app" style="width:220px;display:block;margin:10px auto"><a class="btn" href="qr.png" download="qr-cibele.png">Baixar QR Code</a><a class="btn sec" href="arte-story.png" download="story-cibele.png">Baixar arte para stories</a><button class="sec" id="som">Som de moedas: ligado</button><button class="sec" id="share">Compartilhar nas redes</button></div><small style="margin-top:24px">Criado por CorAge · Produtos Digitais<br><a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">corageprodutosdigitais.com.br</a><br>© 2026</small></section>
+<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><div class="card"><b>Seu QR Code</b><br>Peça para apontarem a câmera e baixarem seu app.<img src="qr.png" alt="QR Code do app" style="width:220px;display:block;margin:10px auto"><a class="btn" href="qr.png" download="qr-cibele.png">Baixar QR Code</a><a class="btn sec" href="arte-story.png" download="story-cibele.png">Baixar arte para stories</a><button class="sec" id="share">Compartilhar nas redes</button></div><small style="margin-top:24px">Criado por CorAge · Produtos Digitais<br><a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">corageprodutosdigitais.com.br</a><br>© 2026</small></section>
 </main>
 <nav><button class="on" data-go="inicio">Início</button><button data-go="calcular">Calcular</button><button data-go="vida">Vida</button><button data-go="podleve">Mídia</button><button data-go="sobre">Contato</button></nav>
 <script>
@@ -105,20 +107,21 @@ var ps=document.querySelectorAll(".p");ps.forEach(function(c){c.onchange=functio
 var ac,mudo=ls("cl-mudo")||false;
 function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!="running")ac.resume();return ac}
 function nota(f,t,d,v,tipo){var c=ctx(),o=c.createOscillator(),g=c.createGain(),i=c.currentTime+t;o.type=tipo||"sine";o.frequency.value=f;g.gain.setValueAtTime(v,i);g.gain.exponentialRampToValueAtTime(.001,i+d);o.connect(g);g.connect(c.destination);o.start(i);o.stop(i+d)}
-var som=new Audio("moeda.wav");som.preload="auto";
-function chuva(){for(var i=0;i<9;i++){var c=document.createElement("i");c.className="conf";c.textContent="🪙";c.style.cssText="width:auto;height:auto;font-style:normal;font-size:28px;animation-duration:1.8s;left:"+Math.random()*90+"vw;animation-delay:"+Math.random()*.4+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},2400,c)}}
-function moeda(){chuva();if(mudo)return;try{som.currentTime=0;var p=som.play();if(p)p.catch(function(){})}catch(e){}}
-document.addEventListener("submit",moeda,true);
-document.addEventListener("click",function(e){if(e.target.closest("#abrir,#salvar,#vb,#tocar,.eq,nav button,#inicio button"))moeda()});
-document.addEventListener("change",function(e){if(e.target.type=="checkbox"&&e.target.checked)moeda()});
-function rot(){$("som").textContent="Som de moedas: "+(mudo?"desligado":"ligado")}rot();
-$("som").onclick=function(){mudo=!mudo;ls("cl-mudo",mudo);rot();moeda()};
+var nivel=ls("cl-nivel");if(nivel===null)nivel=2;
+var sons=[null,new Audio("moeda-baixo.wav"),new Audio("moeda.wav")];
+function chuva(){for(var i=0;i<14;i++){var c=document.createElement("i");c.className="moeda";c.textContent="$";c.style.left=Math.random()*90+"vw";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},2700,c)}}
+function moeda(){chuva();if(mudo)return;try{var a=sons[nivel];a.currentTime=0;var p=a.play();if(p)p.catch(function(){})}catch(e){}}
+document.addEventListener("submit",function(e){if([].some.call(e.target.querySelectorAll("input"),function(i){return i.value}))moeda()});
+document.addEventListener("click",function(e){if(e.target.id=="salvar")moeda()});
+document.addEventListener("change",function(e){if(e.target.type=="checkbox"&&e.target.checked&&(!e.target.classList.contains("p")||document.querySelectorAll(".p:checked").length==4))moeda()});
+function rot(){mudo=nivel==0;$("vol").innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>'+["<path d='M17 9l5 6M22 9l-5 6'/>","<path d='M17 9a4 4 0 010 6'/>","<path d='M17 9a4 4 0 010 6M19.5 6a8 8 0 010 12'/>"][nivel]+'</svg>'+["Mudo","Baixo","Alto"][nivel]}rot();
+$("vol").onclick=function(){nivel=(nivel+1)%3;ls("cl-nivel",nivel);rot();if(!mudo){var a=sons[nivel];a.currentTime=0;var p=a.play();if(p)p.catch(function(){})}};
 $("dest").onchange=function(){$("cena").style.backgroundImage="url("+this.value+")"};
 var tm=[];
 function para(msg){tm.forEach(clearTimeout);tm=[];$("bola").style.transform="";$("fase").textContent=msg;$("medir").textContent="Começar 1 minuto"}
-$("medir").onclick=function(){if(tm.length)return para("Respire com calma");this.textContent="Parar";for(var k=0;k<6;k++){[[0,"Inspire",1.9,330],[4000,"Segure",1.9,392],[6000,"Solte",1,262]].forEach(function(f){tm.push(setTimeout(function(){$("fase").textContent=f[1];$("bola").style.transform="scale("+f[2]+")";if(!mudo)nota(f[3],0,2.5,.06)},k*10000+f[0]))})}tm.push(setTimeout(function(){para("Boa viagem de volta");festa()},60000));if(!mudo)ctx()};
+$("medir").onclick=function(){if(tm.length)return para("Respire com calma");this.textContent="Parar";for(var k=0;k<6;k++){[[0,"Inspire",1.9,330],[4000,"Segure",1.9,392],[6000,"Solte",1,262]].forEach(function(f){tm.push(setTimeout(function(){$("fase").textContent=f[1];$("bola").style.transform="scale("+f[2]+")";if(!mudo)nota(f[3],0,2.5,nivel*.03)},k*10000+f[0]))})}tm.push(setTimeout(function(){para("Boa viagem de volta");moeda()},60000));if(!mudo)ctx()};
 var vi=ls("cl-viagem")||{};["vd","vc","vg","vm"].forEach(function(i){$(i).value=vi[i]||"";$(i).oninput=function(){vi[i]=this.value;ls("cl-viagem",vi)}});
-$("vb").onclick=function(){var c=num($("vc").value),g=num($("vg").value),m=Math.round(num($("vm").value)),r=$("vr");r.style.display="block";if(c<=0||m<1){r.textContent="Preencha o custo e os meses.";return}var falta=Math.max(0,c-g);r.textContent=falta?($("vd").value||"Sua viagem")+": guarde "+R(falta/m)+" por mês.":"Pode fazer as malas!";$("vp").style.width=Math.min(100,g/c*100)+"%"};
+$("vb").onclick=function(){var c=num($("vc").value),g=num($("vg").value),m=Math.round(num($("vm").value)),r=$("vr");r.style.display="block";if(c<=0||m<1){r.textContent="Preencha o custo e os meses.";return}var falta=Math.max(0,c-g);moeda();r.textContent=falta?($("vd").value||"Sua viagem")+": guarde "+R(falta/m)+" por mês.":"Pode fazer as malas!";$("vp").style.width=Math.min(100,g/c*100)+"%"};
 var mala=ls("cl-mala")||{};["Documentos e passaporte","Seguro viagem","Reserva para imprevistos","Cartão liberado para o exterior","Protetor solar e óculos"].forEach(function(t,i){var l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox">'+t;var c=l.firstChild;c.checked=!!mala[i];c.onchange=function(){mala[i]=c.checked;ls("cl-mala",mala)};$("mala").appendChild(l)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
