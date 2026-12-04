@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cibele Lucena · Onde dinheiro e vida se encontram</title><meta name="theme-color" content="#1f2a4a"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1f2a4a;--g:#b8923f;--c:#faf6ee;--v:#4f7a63}*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 Poppins,system-ui,sans-serif;background:var(--c);color:var(--n);padding-bottom:96px}
+main{max-width:520px;margin:auto;padding:18px}h1,h2{font-family:"Cormorant Garamond",serif;line-height:1.15}h1{font-size:34px}h2{font-size:28px;margin:6px 0 12px}
+section{display:none}section.on{display:block}.center{text-align:center}em{color:var(--g)}
+.foto{width:140px;height:140px;border-radius:50%;border:3px solid var(--g);padding:4px;margin:8px auto;display:block;object-fit:cover}
+.card,details{background:#fff;border:1px solid #e8dcc0;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px #1f2a4a0d}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary:after{content:"+";color:var(--g);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
+label{display:block;font-size:14px;margin:12px 0 4px}input,select{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:1px solid #d9cba8;background:#fffdf8;color:var(--n)}
+button,.btn{display:block;width:100%;text-align:center;text-decoration:none;font:600 16px Poppins,sans-serif;background:var(--n);color:#fff;border:1px solid var(--g);border-radius:30px;padding:13px;margin-top:14px;cursor:pointer}
+.sec{background:transparent;color:var(--n)}.res{margin-top:14px;padding:14px;border-radius:14px;background:#f4ecd9;display:none}.res b{font-size:20px}
+small{display:block;font-size:13px;opacity:.75;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#ffffffe8;backdrop-filter:blur(12px);border-top:1px solid #e8dcc0;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{margin:0 3px;padding:10px 2px;font-size:13px;background:transparent;color:var(--n);border-color:transparent}nav button.on{background:var(--n);color:#fff;border-color:var(--g)}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc button{margin:0;border-radius:16px;background:#fff;color:var(--n);font-size:20px}.calc .op{background:#f4ecd9}.calc .eq{background:var(--n);color:#fff}
+#tela{font-size:30px;text-align:right;margin-bottom:10px}
+.chk{display:flex;gap:12px;align-items:center;margin:12px 0;font-size:16px}.chk input{width:22px;height:22px;accent-color:var(--v)}
+.vid{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;border:1px solid var(--g)}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#niver{position:fixed;inset:0;background:var(--n);color:#fff;z-index:9;display:flex;flex-direction:column;justify-content:center;padding:32px;text-align:center;overflow:auto}#niver h1{color:#e3c47a;font-size:42px;margin-bottom:16px}
+.conf{position:fixed;top:-12px;width:8px;height:14px;z-index:10;animation:cai 3.5s linear forwards;pointer-events:none}@keyframes cai{to{transform:translateY(110vh) rotate(700deg)}}
+small a{color:#1f2a4a;font-weight:600}
+</style></head><body>
+<div id="niver"><h1>Feliz aniversário, Cibele!</h1><p>Que o seu novo ciclo tenha dinheiro em ordem, tempo livre e muita vida.</p><p style="margin-top:14px">Este app é o meu presente para você.<br><em>Com carinho, Eve</em></p><button id="abrir" style="background:#c9a24f;color:#1f2a4a">Abrir meu presente</button></div>
+<main>
+<section id="inicio" class="on center">
+<img class="foto" src="foto.png" alt="Cibele Lucena"><h1>Cibele Lucena</h1><p>Consultora Psicanalista Financeira</p>
+<h2 style="margin-top:18px"><em>Onde dinheiro e vida se encontram</em></h2>
+<p>Psicanálise + finanças para quem ganha bem, mas vive no limite.</p>
+<details style="text-align:left;margin-bottom:6px"><summary>Baixe o app no celular</summary><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque no menu ⋮ e em "Instalar aplicativo".</p></details>
+<button data-go="calcular">Fazer um cálculo</button><button class="sec" data-go="vida">Cuidar do meu dinheiro</button><button class="sec" data-go="podleve">Assistir no Podleve</button>
+
+</section>
+
+<section id="calcular"><h2>Calculadoras</h2><div id="tools"></div></section>
+
+<section id="vida"><h2>Dinheiro e vida</h2>
+<details><summary>Checklist de finanças</summary><div id="check"></div></details>
+<details><summary>Como o dinheiro me fez sentir hoje?</summary><label>Sentimento</label><select id="sent"><option>Segurança</option><option>Ansiedade</option><option>Culpa</option><option>Alegria</option><option>Medo</option></select><label>O que aconteceu?</label><input id="nota" placeholder="Em uma frase"><button id="salvar">Guardar</button><div id="diario"></div><small>Fica salvo só neste celular.</small></details>
+<details><summary>Pausa antes de comprar</summary><div class="chk"><input type="checkbox" class="p">Eu preciso disso agora?</div><div class="chk"><input type="checkbox" class="p">Cabe no mês sem apertar?</div><div class="chk"><input type="checkbox" class="p">Eu compraria amanhã também?</div><div class="chk"><input type="checkbox" class="p">Não é para compensar um sentimento?</div><div class="res" id="pausa" style="display:block">Marque o que for verdade.</div></details>
+</section>
+
+<section id="podleve"><h2>Cibele no Podleve</h2><div class="vid"><iframe src="https://www.youtube.com/embed/U-z0AI2wtZ8" title="Cibele no Podleve" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<a class="btn" href="https://youtu.be/U-z0AI2wtZ8" target="_blank" rel="noopener">Abrir no YouTube</a><a class="btn sec" href="https://www.youtube.com/@podleve_cast" target="_blank" rel="noopener">Mais episódios do Podleve</a></section>
+
+<section id="sobre" class="center"><h2>Fale com a Cibele</h2><div class="card">Consultoria · Treinamentos · Palestras<br><br>Autora do livro <em>Uma Mulher Metamorfose</em></div>
+<a class="btn" href="https://ig.me/m/cl.consultoriafinanceira" target="_blank" rel="noopener">Enviar mensagem</a><a class="btn sec" href="https://www.instagram.com/cl.consultoriafinanceira/" target="_blank" rel="noopener">Ver o Instagram</a><div class="card"><b>Seu QR Code</b><br>Peça para apontarem a câmera e baixarem seu app.<img src="qr.png" alt="QR Code do app" style="width:220px;display:block;margin:10px auto"><a class="btn" href="qr.png" download="qr-cibele.png">Baixar QR Code</a><a class="btn sec" href="arte-story.png" download="story-cibele.png">Baixar arte para stories</a><button class="sec" id="share">Compartilhar nas redes</button></div><small style="margin-top:24px">Criado por CorAge · Produtos Digitais<br><a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a> · <a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">corageprodutosdigitais.com.br</a><br>© 2026</small></section>
+</main>
+<nav><button class="on" data-go="inicio">Início</button><button data-go="calcular">Calcular</button><button data-go="vida">Vida</button><button data-go="podleve">Podleve</button><button data-go="sobre">Contato</button></nav>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function go(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==id)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.go==id)});scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+function festa(){for(var i=0;i<70;i++){var c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=["#c9a24f","#e3c47a","#4f7a63","#fff","#7a2e3a"][i%5];c.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(c);setTimeout(function(x){x.remove()},5200,c)}}
+if(Date.now()>=Date.parse("2026-12-06T00:00:00-03:00")||ls("cl-visto"))$("niver").style.display="none";else festa();
+$("abrir").onclick=function(){$("niver").style.display="none";ls("cl-visto",1);festa()};
+$("share").onclick=function(){var u=location.href.split("?")[0];if(navigator.share)navigator.share({title:"Cibele Lucena",url:u});else{navigator.clipboard.writeText(u);this.textContent="Link copiado"}};
+function num(s){s=String(s).replace(/[^\d,.-]/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return parseFloat(s)||0}
+function R(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function P(v){return v.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%"}
+var UF={AC:19,AL:20.5,AM:20,AP:18,BA:20.5,CE:20,DF:20,ES:17,GO:19,MA:23,MG:18,MS:17,MT:17,PA:19,PB:20,PE:20.5,PI:22.5,PR:19.5,RJ:22,RN:20,RO:19.5,RR:20,RS:17,SC:17,SE:19,SP:18,TO:20};
+var ufs=Object.keys(UF).map(function(u){return[u,u]});
+function inss(s){var t=0,a=0;[[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]].forEach(function(f){if(s>a)t+=(Math.min(s,f[0])-a)*f[1];a=f[0]});return t}
+function irrf(bruto,i,dep){var base=bruto-Math.max(i+dep*189.59,607.2),t=0;if(base>4664.68)t=base*.275-908.73;else if(base>3751.05)t=base*.225-675.49;else if(base>2826.65)t=base*.15-394.16;else if(base>2428.8)t=base*.075-182.16;var r=bruto<=5000?t:bruto<=7350?978.62-.133145*bruto:0;return Math.max(0,t-Math.max(0,r))}
+function pmt(v,i,n){return i?v*i/(1-Math.pow(1+i,-n)):v/n}
+var T=[
+["ICMS",[["v","Valor (R$)"],["u","Estado",ufs,"SP"],["a","Alíquota % (pode ajustar)"],["m","Tipo",[["d","ICMS já está no preço (por dentro)"],["f","Quero somar o ICMS ao valor líquido"]]]],function(x){var a=x.a/100;if(a>=1)return"Confira a alíquota.";var tot=x.m=="d"?x.v:x.v/(1-a),i=tot*a;return"ICMS: <b>"+R(i)+"</b><br>Preço com ICMS: "+R(tot)+"<br>Sem ICMS: "+R(tot-i)},"Alíquota geral de referência (2026). Produtos podem ter alíquota própria e fundo de pobreza: confira na Sefaz."],
+["DIFAL (venda para outro estado)",[["v","Valor da operação (R$)"],["u","Estado de destino",ufs,"BA"],["a","Alíquota interna do destino %"],["i","Alíquota interestadual",[["7","7%"],["12","12%"],["4","4% (importado)"]]]],function(x){var d=Math.max(0,x.a-x.i);return"DIFAL: <b>"+R(x.v*d/100)+"</b><br>Diferença: "+P(d)},"Estimativa em base única. Alguns estados usam base dupla ou fundo extra."],
+["Preço de venda e margem",[["c","Custo (R$)"],["i","Impostos %"],["t","Taxas e comissões %"],["l","Lucro desejado %"]],function(x){var s=(+num(x.i)+num(x.t)+num(x.l))/100;if(s>=1)return"A soma dos percentuais precisa ser menor que 100%.";var p=x.c/(1-s);return"Preço de venda: <b>"+R(p)+"</b><br>Lucro: "+R(p*num(x.l)/100)}],
+["Quanto vale minha hora",[["s","Quanto quero receber no mês (R$)"],["c","Custos do mês (R$)"],["h","Horas vendidas no mês"],["i","Impostos %"]],function(x){if(!x.h||num(x.i)>=100)return"Preencha as horas e confira os impostos.";return"Sua hora: <b>"+R((num(x.s)+x.c)/x.h/(1-num(x.i)/100))+"</b>"}],
+["Salário líquido (CLT 2026)",[["s","Salário bruto (R$)"],["d","Dependentes"]],function(x){var n=inss(x.s),r=irrf(x.s,n,x.d);return"Líquido: <b>"+R(x.s-n-r)+"</b><br>INSS: "+R(n)+"<br>Imposto de renda: "+R(r)},"Estimativa sem outros descontos ou benefícios."],
+["Juros compostos",[["v","Valor inicial (R$)"],["m","Aporte por mês (R$)"],["i","Juros ao mês %"],["n","Meses"]],function(x){var i=x.i/100,f=Math.pow(1+i,x.n),t=x.v*f+(i?x.m*(f-1)/i:x.m*x.n),a=x.v+x.m*x.n;return"Total: <b>"+R(t)+"</b><br>Você colocou: "+R(a)+"<br>Juros: "+R(t-a)}],
+["Parcelas e financiamento",[["v","Valor (R$)"],["i","Juros ao mês %"],["n","Número de parcelas"]],function(x){if(x.n<1)return"Informe as parcelas.";var p=pmt(x.v,x.i/100,x.n);return"Parcela: <b>"+R(p)+"</b><br>Total pago: "+R(p*x.n)+"<br>Só de juros: "+R(p*x.n-x.v)},"Tabela Price, sem seguros e tarifas."],
+["À vista ou parcelado?",[["a","Preço à vista (R$)"],["p","Valor da parcela (R$)"],["n","Número de parcelas"],["r","Seu rendimento ao mês %"]],function(x){if(x.n<1)return"Informe as parcelas.";var i=x.r/100,vp=i?x.p*(1-Math.pow(1+i,-x.n))/i:x.p*x.n;return"<b>"+(vp<x.a?"Parcelar compensa":"À vista compensa")+"</b><br>Parcelas valem hoje: "+R(vp)},"Considera a primeira parcela em 30 dias e o dinheiro disponível investido."],
+["Porcentagem e desconto",[["v","Valor (R$)"],["p","Porcentagem %"]],function(x){var q=x.v*x.p/100;return P(num(x.p))+" = <b>"+R(q)+"</b><br>Com desconto: "+R(x.v-q)+"<br>Com acréscimo: "+R(x.v+q)}],
+["Orçamento 50-30-20",[["r","Renda do mês (R$)"]],function(x){return"Essencial: <b>"+R(x.r*.5)+"</b><br>Desejos: <b>"+R(x.r*.3)+"</b><br>Futuro: <b>"+R(x.r*.2)+"</b>"}],
+["Reserva de emergência",[["g","Gasto essencial por mês (R$)"],["m","Meses de proteção",[["6","6 meses"],["12","12 meses"],["3","3 meses"]]],["a","Quanto consigo guardar por mês (R$)"]],function(x){var t=x.g*x.m;return"Meta: <b>"+R(t)+"</b>"+(x.a?"<br>Você chega em "+Math.ceil(t/x.a)+" meses (sem contar rendimento).":"")}],
+["DAS do MEI (2026)",[["t","Atividade",[["86.05","Serviços"],["82.05","Comércio ou indústria"],["87.05","Comércio e serviços"]]],["f","Faturamento no ano até agora (R$)"]],function(x){return"DAS do mês: <b>"+R(+x.t)+"</b><br>"+(x.f>81000?"Passou do limite de R$ 81.000.":"Falta "+R(81000-x.f)+" para o limite anual.")},"Vence dia 20. No ano de abertura o limite é proporcional."]];
+var box=$("tools");
+box.innerHTML='<details name="t"><summary>Calculadora</summary><div id="tela">0</div><div class="calc" id="calc"></div></details>';
+T.forEach(function(t,k){var h='<details name="t"><summary>'+t[0]+'</summary><form>';t[1].forEach(function(f){h+='<label>'+f[1]+'<'+(f[2]?'select name="'+f[0]+'">'+f[2].map(function(o){return'<option value="'+o[0]+'"'+(o[0]==f[3]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>':'input name="'+f[0]+'" inputmode="decimal" placeholder="0">')+'</label>'});h+='<button>Calcular</button></form><div class="res"></div>'+(t[3]?'<small>'+t[3]+'</small>':'')+'</details>';box.insertAdjacentHTML("beforeend",h);var d=box.lastElementChild,f=d.querySelector("form"),e=f.elements;
+if(e.u){var set=function(){e.a.value=String(UF[e.u.value]).replace(".",",")};e.u.onchange=set;set()}
+f.onsubmit=function(ev){ev.preventDefault();var x={};t[1].forEach(function(q){var v=e[q[0]].value;x[q[0]]=q[2]?v:num(v)});var r=d.querySelector(".res");r.innerHTML=t[2](x);r.style.display="block"}});
+document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)d.parentNode.querySelectorAll(":scope>details").forEach(function(o){if(o!=d)o.open=false})})});
+var ex="";
+["C","(",")","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",",","⌫","="].forEach(function(k){var b=document.createElement("button");b.textContent=k;if("÷×−+".indexOf(k)>-1)b.className="op";if(k=="=")b.className="eq";b.onclick=function(){if(k=="C")ex="";else if(k=="⌫")ex=ex.slice(0,-1);else if(k=="="){try{var s=ex.replace(/,/g,".").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(!/^[\d.+\-*\/() ]+$/.test(s))throw 0;var v=Function('"use strict";return('+s.replace(/\b0+(?=\d)/g,"")+')')();if(!isFinite(v))throw 0;ex=String(Math.round(v*1e8)/1e8).replace(".",",")}catch(e){$("tela").textContent="Confira a conta";return}}else ex+=k;$("tela").textContent=ex||"0"};$("calc").appendChild(b)});
+var itens=["Metas e sonhos","Extrato bancário","Fatura do cartão de crédito","Boletos e contas a pagar","Uma planilha simples e funcional","Força de vontade e necessidade"],m=ls("cl-chk")||{};
+itens.forEach(function(t,i){var l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox">'+t;var c=l.firstChild;c.checked=!!m[i];c.onchange=function(){m[i]=c.checked;ls("cl-chk",m);if(itens.every(function(_,j){return m[j]}))festa()};$("check").appendChild(l)});
+var dia=ls("cl-diario")||[];
+function mostra(){$("diario").textContent="";dia.slice(0,7).forEach(function(d){var p=document.createElement("p");p.style.marginTop="8px";p.textContent=d;$("diario").appendChild(p)})}
+$("salvar").onclick=function(){dia.unshift(new Date().toLocaleDateString("pt-BR")+" · "+$("sent").value+($("nota").value?": "+$("nota").value:""));ls("cl-diario",dia);$("nota").value="";mostra()};mostra();
+var ps=document.querySelectorAll(".p");ps.forEach(function(c){c.onchange=function(){var n=document.querySelectorAll(".p:checked").length;$("pausa").textContent=n==4?"Pode comprar com consciência.":n>=2?"Espere 24 horas e olhe de novo.":"Respire. Talvez não seja a hora."}});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
