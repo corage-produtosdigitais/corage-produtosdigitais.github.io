@@ -952,6 +952,22 @@ var NOTAS_PRONTAS = {
   S.cad.unshift(novaNota(n)); salvar();
 })();
 
+(function(){
+  if(S.fixOrd1) return; S.fixOrd1=1;
+  S.cad.forEach(function(n){
+    var m=(n.tit||'').match(/^[ÁáAa]udio\s+(\d+)/);
+    if(n.id==='mp-womancode-1203'){
+      n.ord=0; n.data='2026-12-03'; n.assunto='AdeSampa';
+      n.tags=n.tags.filter(function(t){return t!=='womancode';}).concat(['adesampa']);
+      n.folha=(n.folha||'').replace(/Womancode/g,'AdeSampa'); n.tit=n.tit.replace(/Womancode/g,'AdeSampa');
+      n.refs.forEach(function(r){ r.t=r.t.replace(/Womancode/g,'AdeSampa'); });
+    } else if(m){
+      n.ord=parseInt(m[1],10); n.data='2026-12-03'; n.tit=n.tit.replace(/^[áa]udio/,'Áudio');
+    }
+  });
+  salvar();
+})();
+
 /* voz (só funciona onde o aparelho deixa) */
 var REC = null, GRAV = false;
 function gravarVoz(n, ta, st, bt){
@@ -1055,7 +1071,7 @@ function renderNotas(){
       filtros.appendChild(sel);
     }
     lst.textContent='';
-    var achadas = S.cad.filter(function(n){ return notaCasa(n,CAD.q,CAD.tag,CAD.ass); }).sort(function(a,b){ return a.data<b.data?1:(a.data>b.data?-1:0); });
+    var achadas = S.cad.filter(function(n){ return notaCasa(n,CAD.q,CAD.tag,CAD.ass); }).sort(function(a,b){ if(a.data!==b.data) return a.data<b.data?1:-1; return (a.ord||0)-(b.ord||0); });
     if(!S.cad.length) lst.appendChild(h('p',{class:'aviso',text:'Nenhuma nota ainda. Toque em “+ Nova nota” ou “+ Nova aula”.'}));
     else if(!achadas.length) lst.appendChild(h('p',{class:'aviso',text:'Nada encontrado. Tente outra palavra.'}));
     if(CAD.modo==='indice'){
