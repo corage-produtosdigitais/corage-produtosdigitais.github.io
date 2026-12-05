@@ -569,10 +569,10 @@ const NUM={"primavera.clara":"8.3 7.3 8.34","primavera.quente":"7.3 7.4 6.34","p
 function buildCabelo(k){
   const nu=NUM[k].split(" ");
   const [tons,ref,ev]=CAB[k];
-  $("tab-cab").innerHTML='<h2 class="sub">Tons de tintura</h2><div class="grid">'+tons.split(",").map((x,i)=>{const [n,h]=x.split(":");return loja("tintura de cabelo "+nu[i]+" "+n,nu[i]+" · "+n,h)}).join("")+'</div>'
+  $("tab-cab").innerHTML='<div style="background:#7A2E3B;color:#fff;border-radius:14px;padding:14px;margin:0 0 12px;text-align:center;font-weight:700;font-size:19px">⚠️ Procure seu cabeleireiro visagista antes de tingir.</div><h2 class="sub">Tons de tintura</h2><div class="grid">'+tons.split(",").map((x,i)=>{const [n,h]=x.split(":");return loja("tintura de cabelo "+nu[i]+" "+n,nu[i]+" · "+n,h)}).join("")+'</div>'
     +'<div class="note"><b>Como ler o número:</b> antes do ponto é a altura do tom (1 preto, 10 loiro claríssimo). Depois do ponto é o reflexo: em geral, .1 cinza, .2 irisado, .3 dourado, .4 cobre, .5 acaju, .6 vermelho. Muda de marca para marca: confira na embalagem.</div>'
     +`<div class="note"><b>Reflexos:</b> ${ref}<br><b>Evite:</b> ${ev}</div>`
-    +'<div class="note">A cor da caixa pode ficar diferente no seu cabelo. Antes de tingir, fale com um cabeleireiro visagista. Se for usar tintura em casa, faça o teste de alergia e de mecha indicado na embalagem.</div>';
+    +'<div class="note">A cor da caixa pode ficar diferente no seu cabelo. Se for usar tintura em casa, faça o teste de alergia e de mecha indicado na embalagem.</div>';
 }
 function buildMakeAces(e,s){
   buildCabelo(e+"."+s);
