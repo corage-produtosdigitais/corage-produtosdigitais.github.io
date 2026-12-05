@@ -1216,7 +1216,12 @@ function vPlans(){
   ];
   for(var i=0;i<plans.length;i++){var p=plans[i];
     h+=dg(p[1],"#6e2539",'<p class="small">'+p[2]+'</p><ul class="list app">'+p[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>');}
-  h+='</div><div class="sp"></div><button class="primary" style="width:100%" onclick="go(\'contact\')">Deixar meu contato</button>'+foot();
+  var li=function(a){return '<ul class="list app">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';};
+  h+='</div><h3 style="margin-top:22px">Área da Profissional</h3><p class="small">Prévia com dados de exemplo. Um recurso à parte, só para você.</p><div class="grps">'+
+   dg("Clientes","#1f4e52",li(["<b>Cliente Exemplo A</b> · retorno em 12/12","<b>Cliente Exemplo B</b> · primeira conversa","<b>Cliente Exemplo C</b> · enviar lembrete"]))+
+   dg("Ferramentas","#6e2539",li(["Agenda de retornos","Calculadora de preço","Mensagens prontas"]))+
+   dg("Jogos com a sua marca","#8a6a2a",li(["Desafio de 7 dias","Palavras cruzadas da sua área","Recompensas para quem volta"]))+
+   '</div><div class="sp"></div><button class="primary" style="width:100%" onclick="go(\'contact\')">Deixar meu contato</button>'+foot();
   app.innerHTML=h;
 }
 function acc(t,p){return '<div class="acc" onclick="if(event.target.closest(\'button\')&&!event.target.closest(\'.body\'))toggle(this)"><button><div><b>'+t+'</b></div><em>+</em></button><div class="body"><p style="margin:0">'+p+'</p></div></div>';}
