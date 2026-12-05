@@ -655,6 +655,7 @@ h2:after{background:linear-gradient(90deg,#6e2539,#b08a57)!important}
 .jdots{display:flex;justify-content:center;gap:7px;margin-top:22px}.jdots i{width:7px;height:7px;border-radius:99px;background:rgba(110,37,57,.22);transition:all .35s var(--spring)}.jdots i.on{width:22px;background:#6e2539}
 html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-image:linear-gradient(180deg,rgba(138,52,75,.96),rgba(98,28,48,.92))!important;border:1px solid rgba(214,180,120,.85)!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){.ckl:before{animation:none!important;display:none}#app>*,.ckl:after,.tabs:before{animation:none;transition:none}.primary:active,.ghost:active,.ckl:active,.ib:active,.tile:active{transform:none}}
+.hdr .hbtns{display:none!important}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a237ea8b496d4c9c8ea8725fd11d5b1a"}'></script>
 </head>
@@ -851,7 +852,7 @@ var works=[
  {ic:"heart",col:"#6e2539",tg:"Para quem cuida",t:"Saúde e cuidado",d:"Apps para quem cuida de pessoas, com a sua marca e as suas cores. Escolha a área:",groups:[
   {n:"Psicólogas",col:"#e6d7b5",lt:1,items:[
    {n:"Psicóloga Keila",s:"Quiz, roda das emoções, respiração, diário e desafio de 7 dias",u:APP_PSI},
-   {n:"Cris, psicóloga e líderes",s:"Clima da equipe, preparo para a NR-1 e desafio para líderes",u:"https://eve-imagem-e-marca.github.io/app-cristiane/"},
+   {n:"Psicóloga Cris",s:"Para líderes e empresas: clima da equipe, NR-1 e desafio de 7 dias",u:"https://eve-imagem-e-marca.github.io/app-cristiane/"},
    {n:"Adilene, relações e adoção",s:"Quiz de relações, roda do bem-estar e conteúdo sobre adoção",u:"https://corage-produtosdigitais.github.io/psi.adilenecarvalho/"},
    {n:"Sil, psicóloga junguiana",s:"Mandala, diário de sonhos, roda das emoções, respiração e desafio de 7 dias",u:"https://corage-produtosdigitais.github.io/apps/psi.silnegreti/"},
    {n:"Suzana, neuropsicóloga",s:"Respiração guiada, ancoragem 5-4-3-2-1 e jogos para a mente",u:"https://corage-produtosdigitais.github.io/suzanarapassi.psi/"},
@@ -1004,7 +1005,7 @@ function vHome(){
   function tl(c,ic,t,sub,go2){return '<button class="ckl" style="--c:'+c+';display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin:0 0 10px;padding:14px 16px" onclick="go(\''+go2+'\')"><span style="flex:none;display:flex">'+ico(ic,26)+'</span><span style="flex:1;display:block"><b style="display:block;font-size:18px">'+t+'</b><span style="display:block;font-size:14px;font-weight:400;opacity:.92">'+sub+'</span></span><span style="font-size:20px">→</span></button>';}
   window.OQ_B2=b2;window.OQ_B4=b4;
   var hb=HIST.map(function(p){return '<p style="margin:0 0 10px"><b>'+p[0]+'.</b> '+dEsc(p[1])+'</p>';}).join('');
-  h+='<div class="card ia">'+b1.replace(/<button class="ckl"[^>]*>Conheça a minha história<\/button>/,'')+box("heart","Minha história","Toque para ler",hb)+'</div><div style="margin-top:14px">'+tl("#14363a","scan","Faça o Raio-X grátis","Veja em minutos o que já está forte no seu trabalho","quiz")+tl("#6e2539","heart","Um presente para você","Veja o que o seu app pode ter","presente")+'</div>'+jnav('home');
+  h='<div class="card ia" style="margin-top:18px;text-align:center"><img src="'+EVEIMG+'" alt="Eve Cabreira" style="width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--marsala)"><h1 style="margin:16px 0 6px">'+(profile.name?profile.name+", oi!":"Oi, eu sou a Éve!")+'</h1><p>Crio apps com a sua cara, para o seu trabalho ficar mais leve.</p><button class="primary" style="width:100%" onclick="go(\'portfolio\')">Ver os apps</button><p style="margin:16px 0 0"><button class="link" onclick="go(\'quiz\')">Fazer o Raio-X grátis</button></p></div>';
   h+=miniFoot();
   app.innerHTML=h;
   setTimeout(function(){var f=document.getElementById("fg");if(f)f.style.strokeDashoffset=off;},150);
@@ -1142,28 +1143,16 @@ function grpOne(d){if(!d.open)return;var all=d.parentNode.querySelectorAll("deta
 function vPortfolio(){
   var h='<h2>Portfólio</h2>';
   var AC="onclick=\"if(event.target.closest('button')&&event.target.closest('.acc')===this&&!event.target.closest('.body'))toggle(this)\"",first=true;
-  for(var k=0;k<works.length;k++){var w=works[k];
-    var cs=w.col?' style="--wc:'+w.col+'"':'';h+='<div class="acc'+(w.lt?' lt':'')+(first?' open':'')+'" '+AC+cs+'><button><div class="cic" style="width:44px;height:44px">'+ico(w.ic||"sparkle",24)+'</div><div style="flex:1"><span style="font-size:14px">'+(w.tg||'')+'</span><b>'+w.t+'</b></div><em>+</em></button><div class="body"><p>'+w.d+'</p>'+subList(w)+(w.u?'<a class="primary cta" '+(w.col?'style="background:'+w.col+'!important;color:#fff!important;border-color:'+w.col+'!important" ':'')+'href="'+w.u+'" target="_blank" rel="noopener">'+ico("phone",20)+'<span>'+w.b+'</span></a>':'')+'</div></div>';first=false;}
-  h+='<div class="sp"></div>'+vendaBox();
+  for(var k=0;k<works.length;k++){var w=works[k];if(w.groups)w=Object.assign({},w,{groups:w.groups.filter(function(g){return g.n!=='Ferramentas'&&g.n!=='Meu diferencial: agência de bolso';})});
+    var cs=w.col?' style="--wc:'+w.col+'"':'';h+='<div class="acc'+(w.lt?' lt':'')+''+'" '+AC+cs+'><button><div class="cic" style="width:44px;height:44px">'+ico(w.ic||"sparkle",24)+'</div><div style="flex:1"><span style="font-size:14px">'+(w.tg||'')+'</span><b>'+w.t+'</b></div><em>+</em></button><div class="body"><p>'+w.d+'</p>'+subList(w)+(w.u?'<a class="primary cta" '+(w.col?'style="background:'+w.col+'!important;color:#fff!important;border-color:'+w.col+'!important" ':'')+'href="'+w.u+'" target="_blank" rel="noopener">'+ico("phone",20)+'<span>'+w.b+'</span></a>':'')+'</div></div>';first=false;}
+  
   h+='<div class="sp"></div><button class="primary" onclick="go(\'contact\')">Quero um app assim</button><div class="sp"></div>'+starsBox("port")+foot();
   app.innerHTML=h;
 }
 function setFilter(f){state.filter=f;render();}
 
 function vPlans(){
-  var h='<h2>Tenha o seu app</h2><p>Site é cartão de visita. App é atendimento aberto o dia todo.</p>'+
-   '<div class="seg"><button class="'+(state.compare==="site"?"on":"")+'" onclick="setCmp(\'site\')">Site parado</button><button class="'+(state.compare==="app"?"on":"")+'" onclick="setCmp(\'app\')">App</button></div>';
-  if(state.compare==="site"){
-    h+='<div class="card"><ul class="list"><li>Você publica e espera.</li><li>A pessoa lê e vai embora.</li><li>Você não sabe quem passou por ali.</li><li>Mostra o que você diz sobre o seu trabalho.</li><li>Parece com o de muita gente.</li></ul></div>';
-  }else{
-    h+='<div class="card"><ul class="list app"><li>A pessoa usa e volta.</li><li>Fica o contato de quem se interessou.</li><li>Mostra o seu valor na prática, com uma ferramenta útil.</li><li>Fica no celular, com o seu ícone.</li><li>Tem as suas cores e o seu jeito de falar.</li></ul></div>';
-  }
-  h+='<p class="small">Site e app se completam.</p>'+
-   '<h3 style="margin-top:20px">Por que importa para a sua imagem</h3>'+
-   acc("Presença todo dia","Cada vez que abre o app, a pessoa vê a sua marca e o seu jeito.")+
-   acc("Confiança na prática","Uma ferramenta útil mostra o seu cuidado antes da conversa.")+
-   acc("Um lugar só seu","Quem se interessa deixa o contato, e você fala com ela sem depender do algoritmo.")+
-   '<h3 style="margin-top:22px">Escolha o seu app</h3>';
+  var h='<h2>Tenha o seu app</h2><div class="card"><ul class="list app"><li><b>1. A gente conversa.</b> Você conta o que precisa.</li><li><b>2. Eu desenho.</b> Com as suas cores e a sua cara.</li><li><b>3. Você recebe pronto.</b> Abre no celular.</li></ul></div><h3 style="margin-top:22px">Planos</h3><div class="grps">';
   var plans=[
    ["simples","Primeiro app","Para começar",["Um teste ou quiz da sua área","Cadastro de quem se interessar","Botão para o seu WhatsApp","Link e QR Code para divulgar","As suas cores e o seu jeito de falar","Imagem e conteúdo com a Iasmin, a assistente virtual"]],
    ["completo","App Completo","Para se aproximar de quem te segue",["Tudo do Primeiro app","Desafio de 7 dias","Calculadoras ou ferramentas da sua área","Instalação no celular, com o seu ícone","Área só sua, com ideias de posts e calendário"]],
@@ -1171,13 +1160,8 @@ function vPlans(){
    ["medida","Sob medida","Para um projeto maior",["Plataforma pensada para o seu negócio","Conversa para entender o que suas clientes precisam","A gente combina o que entra"]]
   ];
   for(var i=0;i<plans.length;i++){var p=plans[i];
-    h+='<div class="card plan"><h3>'+p[1]+'</h3><span class="small">'+p[2]+'</span><ul class="list app" style="margin-top:8px">';
-    for(var j=0;j<p[3].length;j++){h+='<li>'+p[3][j]+'</li>';}
-    h+='</ul><div class="price">'+(PRICES[p[0]]||"Valor combinado na conversa")+'</div>'+contactBtn("Quero este","Oi, Eve! Quero saber mais sobre o plano "+p[1]+" da CorAge."+(profile.area?" Minha área: "+profile.area+".":""),"primary")+'</div>';}
-  var why='<ul class="gain"><li>'+ico("phone",19)+'<span><b>Sua marca no bolso da cliente.</b> O ícone fica na tela dela.</span></li><li>'+ico("chat",19)+'<span><b>Ela te encontra a qualquer hora.</b> Até quando você dorme.</span></li><li>'+ico("game",19)+'<span><b>Ela volta sozinha.</b> Jogos e lembretes criam hábito.</span></li><li>'+ico("sparkle",19)+'<span><b>Passa confiança.</b> Modernidade e cuidado.</span></li></ul><button class="ghost" style="width:100%;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="go(\'cases\')">'+ico("trophy",20)+' Veja apps que deram certo</button><button class="primary" onclick="go(\'demo\')">Quero o meu app</button>';
-  h+='<h3 style="margin-top:22px">Por que ter um app</h3><div class="grps">'+dg("As vantagens em 4 linhas","#1f4e52",why)+'</div>';
-  h+='<h3 style="margin-top:22px">Como funciona</h3><div class="card"><ul class="list app"><li><b>A gente conversa.</b> Você conta o que as clientes mais pedem.</li><li><b>Eu desenho o app.</b> Leve, com as suas cores e a sua cara.</li><li><b>Você recebe pronto.</b> Abre no celular, sem baixar nada.</li></ul></div>'+
-   '<button class="ghost" onclick="openQR()">Mostrar o QR Code da CorAge</button><div class="sp"></div><button class="ghost" onclick="go(\'contact\')">Deixar meu contato</button>'+foot();
+    h+=dg(p[1],"#6e2539",'<p class="small">'+p[2]+'</p><ul class="list app">'+p[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>');}
+  h+='</div><div class="sp"></div><button class="primary" style="width:100%" onclick="go(\'contact\')">Deixar meu contato</button>'+foot();
   app.innerHTML=h;
 }
 function acc(t,p){return '<div class="acc" onclick="if(event.target.closest(\'button\')&&!event.target.closest(\'.body\'))toggle(this)"><button><div><b>'+t+'</b></div><em>+</em></button><div class="body"><p style="margin:0">'+p+'</p></div></div>';}
@@ -1899,7 +1883,7 @@ function vContact(){
    '<label class="l">O que você procura?</label><p class="small" style="margin:0 0 8px">Não sabe ainda? Sem problema, escolha a última.</p>'+needAcc()+
    '<label class="l" for="fi">Instagram ou site (opcional)</label><input type="text" id="fi" maxlength="80" placeholder="@seuperfil" autocapitalize="none">'+'<label class="l" for="fh">Melhor período para a conversa por Zoom</label><select id="fh"><option>Manhã</option><option>Tarde</option><option>Noite</option></select>'+'<label class="l" for="fm">Quer contar mais? (opcional)</label><textarea id="fm" rows="3"></textarea>'+
    '<label class="chk"><input type="checkbox" id="fc"><span>Concordo em ser contatada pela CorAge para falar sobre o meu app. Uso o seu contato só para isso.</span></label><button class="link" type="button" onclick="go(\'privacy\')" style="margin:-8px 0 12px">Ler a política de privacidade</button><p class="small">Não escreva dados de saúde, documentos ou senhas na mensagem.</p>'+
-   '<div id="fe" style="color:#b3261e;font-weight:600;margin-bottom:10px"></div><button class="primary pulse" onclick="sendForm()">Enviar</button><div style="margin-top:10px;text-align:center">'+contactBtn("Prefere falar agora? Chame no WhatsApp","Oi, Eve! Vi o app da CorAge e quero conversar.","ghost")+'</div>'+foot();
+   '<div id="fe" style="color:#b3261e;font-weight:600;margin-bottom:10px"></div><button class="primary pulse" onclick="sendForm()">Enviar</button><div style="margin-top:10px;text-align:center">'+contactBtn("Prefere falar agora? Chame no WhatsApp","Oi, Eve! Vi o app da CorAge e quero conversar.","ghost")+'</div>'+'<p style="text-align:center;margin:20px 0 0"><button class="link" type="button" onclick="go(\'historia\')">Minha história</button> · <button class="link" type="button" onclick="iaOpen()">Iasmin</button> · <button class="link" type="button" onclick="go(\'presente\')">Presente</button></p>'+foot();
 }
 var NEEDS=["Ter um app para o meu negócio","Organizar o meu atendimento","Atrair mais clientes","Ainda não sei, quero conversar"],needSel=NEEDS[3];
 function needAcc(){
