@@ -69,6 +69,7 @@
   .stores a:active{background:var(--soft)}
   .busca{margin-top:14px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:18px}
   .tab{font-size:17px}
+  .tabs{flex-wrap:wrap}.tabs .tab{flex:1 1 30%}
   .role{font-size:15px;font-weight:600;color:#6a5549;padding:0 10px 10px}
   #img-modal{position:fixed;inset:0;background:rgba(40,25,18,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
   #img-modal.show{display:flex}
@@ -110,6 +111,8 @@
       <button type="button" class="tab on" data-tab="cartela">Cartela</button>
       <button type="button" class="tab" data-tab="comb">Combinações</button>
       <button type="button" class="tab" data-tab="compras">Compras</button>
+      <button type="button" class="tab" data-tab="make">Make</button>
+      <button type="button" class="tab" data-tab="aces">Acessórios</button>
     </div>
 
     <div id="tab-cartela">
@@ -135,6 +138,9 @@
       <div class="grid" id="combo"></div>
       <div class="note" id="combo-note"></div>
     </div>
+
+    <div id="tab-make" hidden></div>
+    <div id="tab-aces" hidden></div>
 
     <div id="tab-compras" hidden>
       <label for="item">O que você procura?</label>
@@ -499,7 +505,7 @@ function render(){
   const neus=NEU[e+"."+s]||[];
   const resto=D.todas.filter(c=>!D.cores.includes(c));
   CUR={key:e+"."+s, D, all:D.todas.concat(neus)};
-  buildBase(); renderCombo(); buildCompras();
+  buildBase(); renderCombo(); buildCompras(); buildMakeAces(e,s);
 
   const total=D.todas.length+neus.length;
   const items=[
@@ -507,7 +513,6 @@ function render(){
     [`Neutros · ${neus.length}`, `<div class="grid">${neus.map(swatch).join("")}</div>`],
     ["Roupas", `<p>${S.roupas}</p>`],
     ["Perto do rosto", `<p>${S.rosto}</p>`],
-    ["Make em tons", `<p>${S.make}</p><div class="note">Para escolher produtos e tons com segurança, fale com a sua consultora de imagem.</div>`],
     ["O que evitar", `<p>${S.evitarTxt}</p><div class="mini">${S.evitar.map(([n,h])=>`<span title="${n}" style="background:${h}"></span>`).join("")}</div>`]
   ];
   $("acc").innerHTML=items.map(([t,b])=>
@@ -523,8 +528,37 @@ function render(){
 
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  ["cartela","comb","compras"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
+  ["cartela","comb","compras","make","aces"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
 }));
+
+/* ===== Make e acessórios por cartela: [batom], [blush], [sombra] ===== */
+const MAKE={
+ "primavera.clara":["nude pêssego:#E8A08A,coral claro:#F4877A,rosa salmão:#EE8F8F","pêssego:#F7B091,coral suave:#F39A8B","champanhe:#EBD3AE,pêssego:#F2BE9A,marrom claro:#B58A68"],
+ "primavera.quente":["coral:#EE6A50,laranja queimado:#D9622E,nude caramelo:#C07F5C","pêssego quente:#EF9A6C,coral:#EC7C62","dourado:#D8AE55,cobre claro:#C27D4E,marrom mel:#9A6838"],
+ "primavera.brilhante":["vermelho coral:#EF3E36,pink vivo:#EC3F7A,coral vibrante:#FF5F55","rosa coral:#F66F78,pink:#EE6294","dourado claro:#E6C66A,turquesa:#18AEB5,marrom quente:#8A5A3C"],
+ "verao.clara":["rosa claro:#E3929F,nude rosado:#C9918F,framboesa suave:#C65F7E","rosa bebê:#F0AFC0,rosa frio:#E595A8","rosa perolado:#E8CCD2,lilás:#BBA6CE,taupe claro:#AD9A98"],
+ "verao.suave":["rosa seco:#B96F7C,malva:#9E6478,nude rosado:#B98280","rosa antigo:#CE8F9B,malva suave:#B8849A","taupe:#9A888A,malva acinzentado:#957B8E,cinza azulado:#7F8B9C"],
+ "verao.fria":["framboesa:#A93463,rosa frio:#C95584,ameixa:#7E3C63","rosa frio:#DB7FA4,malva:#B2759A","cinza prata:#B4BAC4,lavanda:#9C8CC4,ameixa:#6F4A6E"],
+ "outono.suave":["nude terroso:#B0725F,marsala:#8A4553,rosa chá:#BF7F72","terracota suave:#C98366,pêssego queimado:#D29074","bege dourado:#CBAF85,oliva suave:#8B8A5E,marrom suave:#86654E"],
+ "outono.quente":["tijolo:#A6432B,terracota:#B85A38,cobre:#A85F36","terracota:#C26A46,pêssego queimado:#D17F52","cobre:#B26B39,verde oliva:#6B7433,chocolate:#654026"],
+ "outono.profundo":["marsala:#7A2E3A,vermelho tijolo:#8E2F22,marrom avermelhado:#6B332B","terracota escuro:#A45337,cobre:#A8613E","bronze:#8A6232,verde floresta:#3B5236,marrom escuro:#4A2F22"],
+ "inverno.profundo":["vinho:#5E1633,vermelho escuro:#8B1A2B,ameixa:#5A2350","ameixa:#8C4466,vinho rosado:#9E4358","grafite:#3F434B,ameixa escuro:#4A2645,esmeralda escuro:#14503F"],
+ "inverno.frio":["vermelho cereja:#B3122E,fúcsia:#C2185B,vinho frio:#7C1840","rosa frio:#D4678F,framboesa:#B64672","prata:#B2B8C2,azul marinho:#26385F,violeta:#66448F"],
+ "inverno.brilhante":["vermelho puro:#D80F28,pink:#E42873,magenta:#C01478","pink:#EB5C93,fúcsia:#D4468A","prata:#C6CCD6,azul elétrico:#2558E0,preto:#17171B"]
+};
+const ACES={primavera:["Pérolas claras, coral e turquesa","Armação mel, dourada ou coral"],verao:["Pérolas, quartzo rosa e ametista","Armação prata, rosada ou azul acinzentada"],outono:["Âmbar, madeira e pedras terrosas","Armação tartaruga, cobre ou oliva"],inverno:["Cristal, ônix e pedras de cor intensa","Armação preta, prata ou vinho"]};
+function loja(termo,rot,hex){return `<a class="sw" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(termo)}"><div class="chip" style="background:${hex}"></div><div class="nm">${rot}<div class="hx">buscar para comprar</div></div></a>`;}
+function buildMakeAces(e,s){
+  const m=MAKE[e+"."+s], D=SUBS[e][s];
+  $("tab-make").innerHTML=["Batom","Blush","Sombra"].map((t,i)=>`<h2 class="sub">${t}</h2><div class="grid">`+m[i].split(",").map(x=>{const [n,h]=x.split(":");return loja(t.toLowerCase()+" "+n,n,h)}).join("")+`</div>`).join("")
+    +'<div class="note">Use as cores como guia. Confirme o produto e o tom com a sua consultora de imagem ou maquiadora.</div>';
+  const met=METAIS_REC[e+"."+s]||[], HM={"Dourado":"#D4AF55","Dourado envelhecido":"#A8863F","Prata":"#C3C8CF","Ouro branco":"#E4E1D8","Rosé":"#D7A29A","Bronze":"#9C6B3C","Cobre":"#B26A45","Grafite":"#555A63"};
+  const cor=D.cores.slice(0,4);
+  const bloco=(t,termo)=>`<h2 class="sub">${t}</h2><div class="grid">`+cor.map(([n,h])=>loja(termo+" "+palavraCor(h),n,h)).join("")+`</div>`;
+  $("tab-aces").innerHTML='<h2 class="sub">Seus metais</h2><div class="grid">'+met.map(n=>loja("brinco "+n.toLowerCase(),n,HM[n])).join("")+'</div>'
+    +`<div class="note"><b>Pedras:</b> ${ACES[e][0]}.<br><b>Óculos:</b> ${ACES[e][1]}.</div>`
+    +bloco("Lenços","lenço")+bloco("Bolsas","bolsa")+bloco("Sapatos","sapato");
+}
 
 /* ===== Compras: busca nas lojas por nome de cor comum ===== */
 const L={
