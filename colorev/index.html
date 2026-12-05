@@ -597,6 +597,7 @@ function buildEstampas(e,s){
     if(n.startsWith("listras")) return `repeating-linear-gradient(90deg,${a} 0 12px,${b} 12px 20px)`;
     if(n.startsWith("xadrez")) return `repeating-linear-gradient(0deg,${b}88 0 10px,transparent 10px 24px),repeating-linear-gradient(90deg,${b}88 0 10px,${a} 10px 24px)`;
     if(n.startsWith("geom")||n==="étnica") return `repeating-linear-gradient(45deg,${a} 0 14px,${b} 14px 28px)`;
+    if(n==="animal print") return `radial-gradient(ellipse 9px 7px at 30% 35%,#C79A62 45%,#24150F 50% 85%,transparent 90%) 0 0/34px 29px,radial-gradient(ellipse 6px 8px at 70% 70%,#24150F 70%,transparent 75%) 11px 7px/27px 33px,#C79A62`;
     return `radial-gradient(${b} 28%,transparent 30%) 0 0/24px 24px,${a}`;};
   $("tab-est").innerHTML='<h2 class="sub">Suas estampas</h2><div class="grid">'+EST[e].map((n,i)=>loja("roupa estampa "+n+" "+palavraCor(c[i][1]),n,fundo(n,i))).join("")+'</div>'
     +'<div class="note">O desenho é ilustrativo. Prefira estampas com as cores da sua cartela.</div>';
