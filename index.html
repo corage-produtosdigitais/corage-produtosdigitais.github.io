@@ -704,6 +704,7 @@ html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-
 .has{border-top:.5px solid rgba(216,194,154,.4)}
 .hr,.hph .hs .ht i{border-width:.5px}
 main h2::after{height:1px!important}
+html body main h2.mh::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.hph,.hs{animation:none}.hs:first-child{opacity:1}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a237ea8b496d4c9c8ea8725fd11d5b1a"}'></script>
@@ -1040,7 +1041,7 @@ function skipProfile(){ls("cg_seen",1);seen=1;go("home");}
 function vHome(){
   function bn(ic,t,d){return '<div class="hb"><span>'+ico(ic,24)+'</span><div><b>'+t+'</b><small>'+d+'</small></div></div>';}
   var h='<button class="iatop" type="button" onclick="iaOpen()"><s></s><span><b>Oi, eu sou a Iasmin!</b><small>Quer saber sobre os programas e cursos? Me pergunta.</small></span></button><section class="hx">'+(profile.name?'<p class="hk">'+dEsc(profile.name)+', que bom te ver</p>':'<p class="hk">Cursos, programas e palestras</p>')+'<h1>Aprenda a criar sua imagem, sua marca e seu <u>produto digital</u></h1><p class="hp">Para o seu negócio, com leveza.</p>'+
-   '<button class="primary hgo" style="margin-top:14px" onclick="go(\'plans\')">Ver como aprender</button></section>'+
+   '<button class="primary hgo" style="margin-top:14px" onclick="go(\'mentoria\')">Conhecer a mentoria</button></section>'+
    '<h2 style="margin-top:28px">Em três passos</h2>'+bn("sparkle","1. Imagem","Como você se apresenta.")+bn("trophy","2. Marca","O que você comunica e como ser reconhecida.")+bn("phone","3. Produto digital","E-book, curso ou o seu primeiro app, feito por você.")+
    '<button class="primary" style="width:100%;margin-top:8px" onclick="go(\'contact\')">Quero saber das turmas</button>';
   h+=miniFoot();
@@ -1187,14 +1188,20 @@ function vPortfolio(){
 }
 function setFilter(f){state.filter=f;render();}
 
-function mentLista(){window.open(waUrl("Oi, Eve! Quero entrar na lista de interesse da Mentoria CorAge."),"_blank","noopener");}
-function abreMentoria(){if(location.hash!=="#mentoria")return;go("plans");setTimeout(function(){var d=document.getElementById("mentoria");if(d){d.open=true;d.scrollIntoView({block:"start"});window.scrollBy(0,-80);}},300);}
+function vMentoria(){
+  var m=function(n,t,d){return dg(n+". "+t,["#6e2539","#1f4e52","#b8521a","#8a6a2a"][n-1],'<p style="margin:0">'+d+'</p>');};
+  app.innerHTML=back("","home")+'<img src="mentoria-eve.jpg" alt="Eve Cabreira" style="display:block;width:42%;max-width:170px;aspect-ratio:3/4;object-fit:cover;margin:0 auto 18px;border:4px solid #C48B82;border-radius:999px 999px 12px 12px">'+
+   '<h2 class="mh" style="text-align:center">Mentoria CorAge</h2><p style="text-align:center">Sua imagem, sua marca, seu produto digital e seu conteúdo, com leveza.</p><p class="small" style="text-align:center">Programa de capacitação e mentoria, com aulas gravadas e encontros ao vivo.</p><div class="grps">'+
+   m(1,"Imagem","Sua essência, seu rosto, suas cores e seu jeito de vestir.")+m(2,"Marca","A sua marca pessoal.")+m(3,"Produto digital","E-book, curso ou o seu primeiro app, feito por você.")+m(4,"Conteúdo","Posts com a sua cara.")+
+   '</div><div class="sp"></div>'+contactBtn("Quero participar","Oi, Eve! Quero participar da Mentoria CorAge.")+foot();
+}
+function abreMentoria(){if(location.hash==="#mentoria")go("mentoria");}
 window.addEventListener("load",function(){setTimeout(abreMentoria,200);});
 window.addEventListener("hashchange",abreMentoria);
 function vPlans(){
   var li=function(a){return '<ul class="list app">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';};
   app.innerHTML='<h2>Aprenda comigo</h2><p>Aqui você aprende e faz.</p><div class="grps">'+
-   dg("Mentoria CorAge · lista aberta","#6e2539",'<p class="small">Programa de capacitação e mentoria em 4 módulos, com aulas gravadas e encontros ao vivo.</p>'+li(["<b>1. Imagem:</b> sua essência, seu rosto, suas cores e seu jeito de vestir","<b>2. Marca:</b> a sua marca pessoal","<b>3. App:</b> o seu primeiro app","<b>4. Conteúdo:</b> posts com a sua cara"])+'<button class="primary" style="width:100%" onclick="mentLista()">Entrar na lista de interesse</button>').replace('<details ','<details id="mentoria" ')+
+   '<button class="primary" style="width:100%;margin-bottom:6px" onclick="go(\'mentoria\')">Conhecer a Mentoria CorAge</button>'+
    dg("Cursos, aulas e workshops","#1f4e52",li(["Desenvolvimento profissional","Em grupo","Com exercícios práticos"]))+
    dg("Palestras","#8a6a2a",li(["Para grupos e empresas","Em formato de capacitação"]))+
    dg("Clube CorAge no coworking · em breve","#b8521a",li(["Encontros para aprender e praticar juntas","Datas ainda a definir"]))+
@@ -2664,7 +2671,7 @@ function crMetaDraw(){var g=gLoad(),e=document.getElementById("gb");if(!e)return
 function render(){
   var v=state.view;
   app.className="view";
-  if(v==="eve")vEve();else if(v==="home")vHome();else if(v==="profile")vProfile();else if(v==="search")vSearch();else if(v==="mind")vMind();else if(v==="mkt")vMkt();else if(v==="biz")vBiz();else if(v==="mei")vMei();else if(v==="kanban")vKanban();else if(v==="rotina")vRotina();else if(v==="pros")vPros();else if(v==="lab")vLab();else if(v==="semana")vSemana();else if(v==="tutorial"){TUT=0;vTutorial();}else if(v==="historia")vHistoria();else if(v==="oque")vOque();else if(v==="usar")vUsar();else if(v==="plock")vPlock();else if(v==="pratica")vPratica();else if(v==="presente")vPresente();else if(v==="conheca")vConheca();else if(v==="checklist")vChecklist();else if(v==="comercial")vComercial();else if(v==="google")vGoogle();else if(v==="apoio")vApoio();else if(v==="rede")vRede();else if(v==="eventos")vEventos();else if(v==="crm")vCrm();else if(v==="vendas")vVendas();else if(v==="locked")vLocked(state.lk);else if(v==="quiz")vQuiz();else if(v==="match")vMatch();else if(v==="cases")vCases();else if(v==="wheel")vWheel();else if(v==="portfolio")vPortfolio();else if(v==="plans")vPlans();else if(v==="games")vGames();else if(v==="snake")vSnake();else if(v==="maze")vMaze();else if(v==="cross")vCross();else if(v==="contact")vContact();else if(v==="doll")vDoll();else if(v==="feedback")vFeedback();else if(v==="demo")vDemo();else if(v==="privacy")vPrivacy();else if(v==="access")vAccess();
+  if(v==="mentoria")vMentoria();else if(v==="eve")vEve();else if(v==="home")vHome();else if(v==="profile")vProfile();else if(v==="search")vSearch();else if(v==="mind")vMind();else if(v==="mkt")vMkt();else if(v==="biz")vBiz();else if(v==="mei")vMei();else if(v==="kanban")vKanban();else if(v==="rotina")vRotina();else if(v==="pros")vPros();else if(v==="lab")vLab();else if(v==="semana")vSemana();else if(v==="tutorial"){TUT=0;vTutorial();}else if(v==="historia")vHistoria();else if(v==="oque")vOque();else if(v==="usar")vUsar();else if(v==="plock")vPlock();else if(v==="pratica")vPratica();else if(v==="presente")vPresente();else if(v==="conheca")vConheca();else if(v==="checklist")vChecklist();else if(v==="comercial")vComercial();else if(v==="google")vGoogle();else if(v==="apoio")vApoio();else if(v==="rede")vRede();else if(v==="eventos")vEventos();else if(v==="crm")vCrm();else if(v==="vendas")vVendas();else if(v==="locked")vLocked(state.lk);else if(v==="quiz")vQuiz();else if(v==="match")vMatch();else if(v==="cases")vCases();else if(v==="wheel")vWheel();else if(v==="portfolio")vPortfolio();else if(v==="plans")vPlans();else if(v==="games")vGames();else if(v==="snake")vSnake();else if(v==="maze")vMaze();else if(v==="cross")vCross();else if(v==="contact")vContact();else if(v==="doll")vDoll();else if(v==="feedback")vFeedback();else if(v==="demo")vDemo();else if(v==="privacy")vPrivacy();else if(v==="access")vAccess();
   var kids=app.children;for(var i=0;i<kids.length;i++){if(noA){kids[i].style.animation="none";}else{kids[i].style.animationDelay=(i*55)+"ms";}}
   noA=false;
   var tab=(v==="portfolio"||v==="plans")?v:"home";
