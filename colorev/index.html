@@ -6,7 +6,7 @@
 <title>Colorev · Minhas cores</title><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="icon" href="icon-192.png?v=3"><meta name="apple-mobile-web-app-title" content="Colorev"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root{
-    --cream:#F8F2E9; --card:#FFFFFF; --brown:#6B4A3A; --brown-dark:#4A3027;
+    --cream:#F8F2E9; --card:#FFFFFF; --brown:#7A2E3B; --brown-dark:#5E2230;
     --line:#E6DACB; --soft:#EFE5D6; --text:#3B2A22;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -84,8 +84,8 @@
   <header><span class="heart">🤎</span><span class="logo">Colorev</span></header>
   <h1>Minhas cores</h1>
   <p class="lead">Escolha a sua estação e veja suas cores.</p>
-  <a href="metodo-colorev.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#6B4A3A;color:#fff;margin:0 0 18px">Ainda não sei a minha cartela: fazer o teste</a>
-  <a href="cores.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#EFE5D6;color:#4A3027;border:2px solid #6B4A3A;margin:0 0 18px">Tudo sobre cores: cor do ano, esmaltes, cabelo e mais</a>
+  <a href="metodo-colorev.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#7A2E3B;color:#fff;margin:0 0 18px">Ainda não sei a minha cartela: fazer o teste</a>
+  <a href="cores.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#EFE5D6;color:#5E2230;border:2px solid #7A2E3B;margin:0 0 18px">Tudo sobre cores: cor do ano, esmaltes, cabelo e mais</a>
 
   <label for="est">Sua estação</label>
   <select id="est" aria-label="Sua estação">
@@ -130,7 +130,7 @@
         <option value="anal">Suave</option>
         <option value="tri">Equilíbrio</option>
       </select>
-      <div class="wheelwrap"><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Círculo cromático da sua cartela"><g id="rot"></g><polygon points="141,4 159,4 150,20" fill="#4A3027"/><circle id="ctr" cx="150" cy="150" r="34" stroke="#4A3027" stroke-width="3"/></svg></div>
+      <div class="wheelwrap"><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Círculo cromático da sua cartela"><g id="rot"></g><polygon points="141,4 159,4 150,20" fill="#5E2230"/><circle id="ctr" cx="150" cy="150" r="34" stroke="#5E2230" stroke-width="3"/></svg></div>
       <div class="note" style="margin-top:0">Gire o círculo com o dedo ou toque em uma cor para trocar a cor de partida.</div>
       <div class="grid" id="combo"></div>
       <div class="note" id="combo-note"></div>
@@ -147,6 +147,7 @@
     </div>
   </div>
 
+<div id="contato" style="background:#EFE5D6;border-radius:18px;padding:18px;margin:26px 0 0;text-align:center"><b style="font-size:20px;color:#5E2230">Faça sua coloração pessoal com a Eve 🤎</b><a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Vim%20pelo%20Colorev%20e%20quero%20saber%20da%20colora%C3%A7%C3%A3o%20pessoal%20presencial." target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;font-size:18px;font-weight:700;padding:14px;border-radius:14px;margin-top:10px;background:#7A2E3B;color:#fff">Quero presencial</a><a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Vim%20pelo%20Colorev%20e%20quero%20saber%20da%20colora%C3%A7%C3%A3o%20pessoal%20on-line." target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;font-size:18px;font-weight:700;padding:14px;border-radius:14px;margin-top:10px;background:#fff;color:#5E2230;border:2px solid #7A2E3B">Quero on-line</a></div>
   <div class="footer">Suas escolhas ficam salvas neste aparelho.</div>
 </div>
 
@@ -446,12 +447,12 @@ function renderCombo(){
   const sel=new Set(picks);
   list.forEach(([n,h],i)=>{
     const a=hexToHsl(h).h*Math.PI/180, x=cx+R*Math.sin(a), y=cy-R*Math.cos(a), on=sel.has(i);
-    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?13:7}" fill="${h}" stroke="${on?'#4A3027':'#fff'}" stroke-width="${on?3:1.5}"/>`;
+    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?13:7}" fill="${h}" stroke="${on?'#5E2230':'#fff'}" stroke-width="${on?3:1.5}"/>`;
   });
   /* linhas ligando as cores escolhidas */
   const pts=picks.map(i=>{ const a=hexToHsl(list[i][1]).h*Math.PI/180; return [cx+R*Math.sin(a), cy-R*Math.cos(a)]; });
   if(pts.length>1){
-    svg+=`<polyline points="${pts.concat(pts.length>2?[pts[0]]:[]).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#4A3027" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>`;
+    svg+=`<polyline points="${pts.concat(pts.length>2?[pts[0]]:[]).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#5E2230" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>`;
   }
   $("rot").innerHTML=svg;
   $("ctr").setAttribute("fill",base[1]);
@@ -661,8 +662,8 @@ function makeImage(){
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
   const c=cv.getContext("2d");
   c.fillStyle="#F8F2E9"; c.fillRect(0,0,W,H);
-  c.fillStyle="#4A3027"; c.font="700 54px system-ui,Arial,sans-serif"; c.fillText("Minhas cores",pad,pad+60);
-  c.fillStyle="#6B4A3A"; c.font="600 40px system-ui,Arial,sans-serif"; c.fillText(D.nome,pad,pad+120);
+  c.fillStyle="#5E2230"; c.font="700 54px system-ui,Arial,sans-serif"; c.fillText("Minhas cores",pad,pad+60);
+  c.fillStyle="#7A2E3B"; c.font="600 40px system-ui,Arial,sans-serif"; c.fillText(D.nome,pad,pad+120);
   c.fillStyle="#6a5549"; c.font="400 30px system-ui,Arial,sans-serif"; c.fillText(D.frase,pad,pad+166);
   D.cores.forEach(([n,h],i)=>{
     const x=pad+(i%cols)*(cw+gap), y=pad+190+Math.floor(i/cols)*(cellH+gap);
