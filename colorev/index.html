@@ -565,9 +565,12 @@ const CAB={
  "inverno.frio":["preto azulado:#12131C,castanho escuro frio:#2E2422,castanho café frio:#3C2E2B","Ameixa e violeta discretos.","Mel, dourado e cobre."],
  "inverno.brilhante":["preto brilhante:#0E0C0D,castanho escuro:#2B1B16,vermelho cereja escuro:#5E1420","Cereja e violeta com brilho.","Tons apagados e dourados."]
 };
+const NUM={"primavera.clara":"8.3 7.3 8.34","primavera.quente":"7.3 7.4 6.34","primavera.brilhante":"5.3 6.44 4.3","verao.clara":"9.13 9.2 8.1","verao.suave":"6.1 5.1 5.13","verao.fria":"4.1 7.1 4.11","outono.suave":"5.3 6.3 6.13","outono.quente":"6.4 5.34 4.56","outono.profundo":"4.35 3.56 3.0","inverno.profundo":"1.0 2.0 3.62","inverno.frio":"1.1 3.1 4.1","inverno.brilhante":"1.0 3.0 4.66"};
 function buildCabelo(k){
+  const nu=NUM[k].split(" ");
   const [tons,ref,ev]=CAB[k];
-  $("tab-cab").innerHTML='<h2 class="sub">Tons de tintura</h2><div class="grid">'+tons.split(",").map(x=>{const [n,h]=x.split(":");return loja("tintura de cabelo "+n,n,h)}).join("")+'</div>'
+  $("tab-cab").innerHTML='<h2 class="sub">Tons de tintura</h2><div class="grid">'+tons.split(",").map((x,i)=>{const [n,h]=x.split(":");return loja("tintura de cabelo "+nu[i]+" "+n,nu[i]+" · "+n,h)}).join("")+'</div>'
+    +'<div class="note"><b>Como ler o número:</b> antes do ponto é a altura do tom (1 preto, 10 loiro claríssimo). Depois do ponto é o reflexo: em geral, .1 cinza, .2 irisado, .3 dourado, .4 cobre, .5 acaju, .6 vermelho. Muda de marca para marca: confira na embalagem.</div>'
     +`<div class="note"><b>Reflexos:</b> ${ref}<br><b>Evite:</b> ${ev}</div>`
     +'<div class="note">A cor da caixa pode ficar diferente no seu cabelo. Antes de tingir, fale com um cabeleireiro visagista. Se for usar tintura em casa, faça o teste de alergia e de mecha indicado na embalagem.</div>';
 }
