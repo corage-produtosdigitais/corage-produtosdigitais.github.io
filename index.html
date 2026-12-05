@@ -1187,10 +1187,14 @@ function vPortfolio(){
 }
 function setFilter(f){state.filter=f;render();}
 
+function mentLista(){window.open(waUrl("Oi, Eve! Quero entrar na lista de interesse da Mentoria CorAge."),"_blank","noopener");}
+function abreMentoria(){if(location.hash!=="#mentoria")return;go("plans");setTimeout(function(){var d=document.getElementById("mentoria");if(d){d.open=true;d.scrollIntoView({block:"start"});window.scrollBy(0,-80);}},300);}
+window.addEventListener("load",function(){setTimeout(abreMentoria,200);});
+window.addEventListener("hashchange",abreMentoria);
 function vPlans(){
   var li=function(a){return '<ul class="list app">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';};
   app.innerHTML='<h2>Aprenda comigo</h2><p>Aqui você aprende e faz.</p><div class="grps">'+
-   dg("Programa de capacitação e mentoria","#6e2539",'<p class="small">Imagem e presença digital, em encontros.</p>'+li(["Sua imagem","Sua marca","Seu plano de presença digital"]))+
+   dg("Mentoria CorAge · lista aberta","#6e2539",'<p class="small">Programa de capacitação e mentoria em 4 módulos, com aulas gravadas e encontros ao vivo.</p>'+li(["<b>1. Imagem:</b> sua essência, seu rosto, suas cores e seu jeito de vestir","<b>2. Marca:</b> a sua marca pessoal","<b>3. App:</b> o seu primeiro app","<b>4. Conteúdo:</b> posts com a sua cara"])+'<button class="primary" style="width:100%" onclick="mentLista()">Entrar na lista de interesse</button>').replace('<details ','<details id="mentoria" ')+
    dg("Cursos, aulas e workshops","#1f4e52",li(["Desenvolvimento profissional","Em grupo","Com exercícios práticos"]))+
    dg("Palestras","#8a6a2a",li(["Para grupos e empresas","Em formato de capacitação"]))+
    dg("Clube CorAge no coworking · em breve","#b8521a",li(["Encontros para aprender e praticar juntas","Datas ainda a definir"]))+
