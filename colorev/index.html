@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorev · Minhas cores</title><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="icon" href="icon-192.png?v=3"><meta name="apple-mobile-web-app-title" content="Colorev"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root{
+    --cream:#F8F2E9; --card:#FFFFFF; --brown:#6B4A3A; --brown-dark:#4A3027;
+    --line:#E6DACB; --soft:#EFE5D6; --text:#3B2A22;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--cream);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:18px;line-height:1.45}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .logo{font-size:26px;font-weight:700;color:var(--brown-dark);letter-spacing:.2px}
+  .heart{font-size:22px}
+  h1{font-size:24px;line-height:1.2;margin:14px 0 6px;color:var(--brown-dark)}
+  p.lead{margin:0 0 18px;font-size:18px;color:#5b463c}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:18px}
+  select{width:100%;font-size:19px;padding:14px 14px;border-radius:14px;border:2px solid var(--line);
+    background:#fff;color:var(--text);appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--brown) 50%),linear-gradient(135deg,var(--brown) 50%,transparent 50%);
+    background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+  select:focus{outline:3px solid #cdb39d;border-color:var(--brown)}
+  select:disabled{opacity:.55}
+  #result{margin-top:26px}
+  .badge{display:inline-block;background:var(--brown);color:#fff;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
+  .tagline{margin:10px 0 14px;font-size:19px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .sw{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .sw .chip{height:76px}
+  .sw .nm{padding:9px 10px 11px;font-size:17px;font-weight:600;line-height:1.2}
+  .actions{margin:18px 0 8px}
+  button.main{width:100%;font-size:19px;font-weight:700;padding:15px;border-radius:14px;border:0;
+    background:var(--brown);color:#fff;cursor:pointer}
+  button.main:active{background:var(--brown-dark)}
+  .acc{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .item>button{width:100%;text-align:left;background:none;border:0;font-size:19px;font-weight:700;
+    padding:16px;display:flex;justify-content:space-between;align-items:center;color:var(--brown-dark);cursor:pointer}
+  .item>button .ch{transition:transform .2s;font-size:16px}
+  .item.open>button .ch{transform:rotate(180deg)}
+  .body{display:none;padding:0 16px 16px;font-size:18px}
+  .item.open .body{display:block}
+  .mini{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .mini span{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+  .note{margin-top:12px;font-size:16px;color:#6a5549;background:var(--soft);border-radius:12px;padding:10px 12px}
+  .pal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:6px 0 4px}
+  .pal button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.15);padding:0;cursor:pointer}
+  .pal button.on{outline:4px solid var(--brown-dark);outline-offset:2px}
+  .pal .hd{grid-column:1/-1;font-size:16px;font-weight:700;color:#6a5549;margin-top:6px}
+  .pal-sel{font-size:18px;font-weight:700;margin:10px 0 4px;color:var(--brown-dark)}
+  .sw[data-n]{cursor:pointer}
+  .tabs{display:flex;gap:8px;margin:6px 0 16px}
+  .tab{flex:1;font-size:18px;font-weight:700;padding:13px 8px;border-radius:14px;border:2px solid var(--line);
+    background:#fff;color:var(--brown-dark);cursor:pointer}
+  .tab.on{background:var(--brown);border-color:var(--brown);color:#fff}
+  h2.sub{font-size:20px;margin:22px 0 10px;color:var(--brown-dark)}
+  .wheelwrap{margin:18px auto 14px;max-width:320px}
+  .wheelwrap svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  #rot{transform-box:view-box;transform-origin:150px 150px;transition:transform .45s ease}
+  .hx{font-size:14px;font-weight:500;color:#7a6659;margin-top:2px;letter-spacing:.3px}
+  .stores{display:flex;flex-direction:column;gap:10px;margin:16px 0 4px}
+  .stores a{display:block;text-align:center;text-decoration:none;font-size:19px;font-weight:700;padding:15px;
+    border-radius:14px;border:2px solid var(--brown);color:var(--brown-dark);background:#fff}
+  .stores a:active{background:var(--soft)}
+  .busca{margin-top:14px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:18px}
+  .tab{font-size:17px}
+  .role{font-size:15px;font-weight:600;color:#6a5549;padding:0 10px 10px}
+  #img-modal{position:fixed;inset:0;background:rgba(40,25,18,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+  #img-modal.show{display:flex}
+  #img-modal .box{background:#fff;border-radius:18px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+  #img-modal img{width:100%;border-radius:10px;display:block}
+  #img-modal p{margin:10px 0;font-size:17px}
+  .empty{margin-top:26px;background:var(--soft);border-radius:16px;padding:16px;font-size:18px}
+  .footer{margin-top:30px;font-size:15px;color:#7a6659;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="heart">🤎</span><span class="logo">Colorev</span></header>
+  <h1>Minhas cores</h1>
+  <p class="lead">Escolha a sua estação e veja suas cores.</p>
+  <a href="metodo-colorev.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#6B4A3A;color:#fff;margin:0 0 18px">Ainda não sei a minha cartela: fazer o teste</a>
+  <a href="cores.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#EFE5D6;color:#4A3027;border:2px solid #6B4A3A;margin:0 0 18px">Tudo sobre cores: cor do ano, esmaltes, cabelo e mais</a>
+
+  <label for="est">Sua estação</label>
+  <select id="est" aria-label="Sua estação">
+    <option value="">Escolher…</option>
+    <option value="primavera">Primavera</option>
+    <option value="verao">Verão</option>
+    <option value="outono">Outono</option>
+    <option value="inverno">Inverno</option>
+  </select>
+
+  <label for="sub">Seu subtipo</label>
+  <select id="sub" aria-label="Seu subtipo" disabled>
+    <option value="">Primeiro escolha a estação</option>
+  </select>
+
+  <div id="empty" class="empty">Não sabe a sua cartela de cores? Fale com a sua consultora de imagem e descubra a sua paleta e a sua estação.</div>
+
+  <div id="result" hidden>
+    <span class="badge" id="badge"></span>
+    <p class="tagline" id="tagline"></p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="cartela">Cartela</button>
+      <button type="button" class="tab" data-tab="comb">Combinações</button>
+      <button type="button" class="tab" data-tab="compras">Compras</button>
+    </div>
+
+    <div id="tab-cartela">
+      <div class="note" style="margin-top:0;margin-bottom:12px">Toque em uma cor para ver as combinações dela.</div>
+      <div class="grid" id="grid"></div>
+      <div class="actions"><button class="main" id="save">Salvar minha cartela como imagem</button></div>
+      <div class="acc" id="acc"></div>
+    </div>
+
+    <div id="tab-comb" hidden>
+      <label>Toque numa cor da sua cartela</label>
+      <div class="pal" id="pal"></div>
+      <div class="pal-sel" id="palsel"></div>
+      <select id="base" hidden aria-hidden="true"></select>
+      <label for="tipo">Tipo de combinação</label>
+      <select id="tipo" aria-label="Tipo de combinação">
+        <option value="comp">Contraste</option>
+        <option value="anal">Suave</option>
+        <option value="tri">Equilíbrio</option>
+      </select>
+      <div class="wheelwrap"><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Círculo cromático da sua cartela"><g id="rot"></g><polygon points="141,4 159,4 150,20" fill="#4A3027"/><circle id="ctr" cx="150" cy="150" r="34" stroke="#4A3027" stroke-width="3"/></svg></div>
+      <div class="note" style="margin-top:0">Gire o círculo com o dedo ou toque em uma cor para trocar a cor de partida.</div>
+      <div class="grid" id="combo"></div>
+      <div class="note" id="combo-note"></div>
+    </div>
+
+    <div id="tab-compras" hidden>
+      <label for="item">O que você procura?</label>
+      <select id="item" aria-label="O que você procura?"></select>
+      <label for="corbusca" id="lblcor">Em qual cor da sua cartela?</label>
+      <select id="corbusca" aria-label="Cor da cartela"></select>
+      <div class="busca" id="busca"></div>
+      <div class="stores" id="stores"></div>
+      <div class="note" id="comprasnote"></div>
+    </div>
+  </div>
+
+  <div class="footer">Suas escolhas ficam salvas neste aparelho.</div>
+</div>
+
+<div id="img-modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <img id="out" alt="Minha cartela de cores">
+    <p><b>Toque e segure na imagem</b> para salvar na sua galeria.</p>
+    <button class="main" id="close">Fechar</button>
+  </div>
+</div>
+
+<script>
+/* ===== Dados: 4 estações x 12 subtipos ===== */
+const SEASONS = {
+  primavera:{
+    nome:"Primavera",
+    roupas:"Cores limpas, quentes e leves. Tecidos fluidos e um toque vivo no look combinam com você.",
+    rosto:"Dourado, ouro rosé e pérolas claras. Lenço em coral ou pêssego perto do rosto.",
+    make:"Tons de pêssego, coral e damasco. Boca e blush na mesma família.",
+    evitar:[["Preto","#111111"],["Cinza chumbo","#4A4F55"],["Bordô","#5C1F2C"]],
+    evitarTxt:"Preto total, cinza pesado e tons muito apagados."
+  },
+  verao:{
+    nome:"Verão",
+    roupas:"Tons suaves e frios, com ar elegante. Tecidos fluidos e looks tom sobre tom.",
+    rosto:"Prata, ouro branco e pérolas. Lenço em rosa antigo ou azul acinzentado.",
+    make:"Rosas, malvas e frutas vermelhas suaves. Brilho na medida.",
+    evitar:[["Laranja","#E8761D"],["Amarelo forte","#F2C500"],["Marrom quente","#8A5A2B"]],
+    evitarTxt:"Laranja, amarelo forte e marrom quente."
+  },
+  outono:{
+    nome:"Outono",
+    roupas:"Tons terrosos e quentes. Linho, suede e texturas naturais valorizam você.",
+    rosto:"Ouro envelhecido, cobre e madeira. Lenço em mostarda ou verde oliva.",
+    make:"Terracota, tijolo, pêssego queimado e marrons quentes.",
+    evitar:[["Rosa frio","#E26A9C"],["Azul gelo","#BFD8F2"],["Preto puro","#0D0D0D"]],
+    evitarTxt:"Rosa frio, azul gelo e preto puro."
+  },
+  inverno:{
+    nome:"Inverno",
+    roupas:"Contraste forte e cores intensas. Cortes limpos e peças marcantes.",
+    rosto:"Prata, ouro branco e pedras de cor forte. Lenço em preto, branco ou azul royal.",
+    make:"Vinho, pink, vermelho azulado e bordô. A boca é o destaque.",
+    evitar:[["Bege","#D9C3A3"],["Laranja","#E8761D"],["Tons terrosos","#9A6B45"]],
+    evitarTxt:"Tons terrosos, bege e laranja."
+  }
+};
+
+const SUBS = {
+  primavera:{
+    clara:{nome:"Primavera Clara",frase:"Delicada, leve e luminosa.",cores:[
+      ["Pêssego claro","#FFD2B5"],["Coral suave","#FF9E8A"],["Amarelo manteiga","#FBE7A1"],["Verde menta","#B7E4C7"],
+      ["Turquesa claro","#9AD9D3"],["Azul céu","#A9D3F0"],["Rosa salmão","#F6A6A0"],["Bege dourado","#E8CFA3"],
+      ["Marfim","#FFF5E1"],["Lilás suave","#CDB8E6"]]},
+    quente:{nome:"Primavera Quente",frase:"Calorosa, dourada e vibrante.",cores:[
+      ["Coral","#FF7F61"],["Laranja vivo","#F59B3B"],["Dourado","#E5B53C"],["Verde folha","#7DB343"],
+      ["Turquesa","#2FB5A8"],["Camelo","#C79A62"],["Salmão","#F58C73"],["Amarelo sol","#F6D13E"],
+      ["Marfim quente","#FBEBC8"],["Caramelo","#A0683A"]]},
+    brilhante:{nome:"Primavera Brilhante",frase:"Viva, clara e cheia de contraste.",cores:[
+      ["Coral vibrante","#FF5A5F"],["Rosa choque","#F2468C"],["Turquesa vivo","#00B7C3"],["Esmeralda claro","#22B573"],
+      ["Amarelo limão","#F5E026"],["Azul royal","#2F6FDB"],["Laranja","#FF8A1F"],["Violeta","#8E5CD9"],
+      ["Branco puro","#FFFFFF"],["Marinho","#1F3A68"]]}
+  },
+  verao:{
+    clara:{nome:"Verão Claro",frase:"Suave, fresca e delicada.",cores:[
+      ["Rosa bebê","#F5C6D6"],["Lavanda","#D3C6EC"],["Azul bebê","#BBD7F2"],["Menta fria","#C3E8DD"],
+      ["Cinza perolado","#D9DDE3"],["Rosa antigo claro","#E5A9B8"],["Malva","#BFA3C9"],["Azul acinzentado","#9FB7CF"],
+      ["Branco rosado","#FBF3F5"],["Lilás","#B9A5DC"]]},
+    suave:{nome:"Verão Suave",frase:"Delicada, apagadinha e elegante.",cores:[
+      ["Rosa seco","#C98FA0"],["Malva acinzentado","#A58A9E"],["Azul acinzentado","#7F9BB5"],["Verde sálvia","#9CB2A2"],
+      ["Cinza rosado","#B9AAB0"],["Taupe","#9E8E90"],["Azul petróleo suave","#6E8F9B"],["Vinho suave","#8D5A6B"],
+      ["Nude rosado","#D9BFC0"],["Cinza azulado","#8D9AA8"]]},
+    fria:{nome:"Verão Frio",frase:"Fria, elegante e sofisticada.",cores:[
+      ["Rosa frio","#D96A98"],["Azul gelo","#A8CBEA"],["Azul médio","#5E8CC6"],["Lavanda","#A394D1"],
+      ["Verde pinho frio","#5E8F86"],["Cinza azulado","#7D8CA0"],["Framboesa","#B0386F"],["Ameixa","#6F3F6B"],
+      ["Branco azulado","#F2F5FA"],["Azul marinho suave","#3F5578"]]}
+  },
+  outono:{
+    suave:{nome:"Outono Suave",frase:"Acolhedora, natural e delicada.",cores:[
+      ["Terracota suave","#C27B5E"],["Oliva suave","#8F9363"],["Camelo","#BE9A6B"],["Bege","#D9C3A3"],
+      ["Salmão queimado","#D58E73"],["Verde musgo","#6E7A52"],["Mostarda suave","#CDAA4F"],["Marrom suave","#8A6A52"],
+      ["Creme","#F1E6D0"],["Rosa chá","#CFA394"],["Marsala","#8A4553"],["Bordô suave","#7A3B45"]]},
+    quente:{nome:"Outono Quente",frase:"Rica, dourada e terrosa.",cores:[
+      ["Ferrugem","#B7522A"],["Abóbora","#D9782B"],["Mostarda","#D6A021"],["Verde oliva","#6B7B2C"],
+      ["Chocolate","#6A4025"],["Cobre","#B86B3B"],["Caqui","#A89A5A"],["Tomate queimado","#C4472D"],
+      ["Creme dourado","#F0DDB0"],["Verde musgo","#4E6B3A"]]},
+    profundo:{nome:"Outono Profundo",frase:"Intensa, profunda e marcante.",cores:[
+      ["Marsala","#7A2E3A"],["Verde floresta","#2F4A32"],["Marrom escuro","#4A2F22"],["Bordô","#6B1F2B"],
+      ["Verde petróleo","#1F5558"],["Ferrugem profundo","#9A4A22"],["Mostarda escura","#B27D1B"],["Azul petróleo","#1F4650"],
+      ["Creme","#EAD9B8"],["Terra","#7A5233"]]}
+  },
+  inverno:{
+    profundo:{nome:"Inverno Profundo",frase:"Forte, intensa e dramática.",cores:[
+      ["Preto","#1A1A1A"],["Vinho","#5E1633"],["Esmeralda escuro","#0E4D3F"],["Azul marinho","#14284B"],
+      ["Ameixa profunda","#4A1F4F"],["Vermelho escuro","#8B1A2B"],["Branco","#FFFFFF"],["Cinza carvão","#3A3F47"],
+      ["Petróleo escuro","#0F4C5C"],["Magenta escuro","#8A1F5E"]]},
+    frio:{nome:"Inverno Frio",frase:"Fria, nítida e elegante.",cores:[
+      ["Azul royal","#2850B8"],["Fúcsia","#C2185B"],["Verde pinho","#1F6E5A"],["Prata","#A7AEB8"],
+      ["Branco gelo","#F4F7FB"],["Violeta frio","#6A3FA0"],["Vermelho cereja","#B3122E"],["Azul gelo","#BFD8F2"],
+      ["Preto","#1B1F27"],["Rosa frio","#E26A9C"]]},
+    brilhante:{nome:"Inverno Brilhante",frase:"Vibrante, intensa e cheia de brilho.",cores:[
+      ["Vermelho puro","#E0102B"],["Pink","#EE2A7B"],["Azul elétrico","#1D5CFF"],["Esmeralda","#00A86B"],
+      ["Turquesa","#00B8D4"],["Violeta","#7B2FF2"],["Limão frio","#F0EE3A"],["Branco puro","#FFFFFF"],
+      ["Preto","#111111"],["Magenta","#D5128A"]]}
+  }
+};
+const SUB_ORDER = {
+  primavera:[["clara","Clara"],["quente","Quente"],["brilhante","Brilhante"]],
+  verao:[["clara","Clara"],["suave","Suave"],["fria","Fria"]],
+  outono:[["suave","Suave"],["quente","Quente"],["profundo","Profundo"]],
+  inverno:[["profundo","Profundo"],["frio","Frio"],["brilhante","Brilhante"]]
+};
+
+/* Neutros de cada subtipo (troque pelos seus quando tiver as cartelas completas) */
+const NEUTROS = {
+  "primavera.clara":[["Marfim","#FFF5E1"],["Bege claro","#EBD9BC"],["Camelo claro","#CDAE85"],["Cinza quente claro","#CFC8BC"],["Azul marinho suave","#5B6E8C"]],
+  "primavera.quente":[["Creme","#F6E9C9"],["Camelo","#C79A62"],["Caramelo escuro","#8C5A32"],["Cinza areia","#B9AE96"],["Oliva escuro","#5C6330"]],
+  "primavera.brilhante":[["Branco puro","#FFFFFF"],["Marinho","#1F3A68"],["Cinza claro","#D9DCE0"],["Bege claro","#E9D8BE"],["Grafite","#444A55"]],
+  "verao.clara":[["Branco rosado","#FBF3F5"],["Cinza perolado","#D9DDE3"],["Cinza médio","#A4ABB5"],["Taupe claro","#C9BDBF"],["Azul acinzentado","#8FA3BA"]],
+  "verao.suave":[["Cinza rosado","#B9AAB0"],["Taupe","#9E8E90"],["Cinza azulado","#8D9AA8"],["Nude rosado","#D9BFC0"],["Carvão suave","#5A5F6B"]],
+  "verao.fria":[["Branco azulado","#F2F5FA"],["Cinza azulado","#7D8CA0"],["Marinho suave","#3F5578"],["Cinza claro","#CBD2DC"],["Grafite","#3E4552"]],
+  "outono.suave":[["Creme","#F1E6D0"],["Bege","#D9C3A3"],["Camelo","#BE9A6B"],["Marrom suave","#8A6A52"],["Oliva acinzentado","#7E7F5E"]],
+  "outono.quente":[["Creme dourado","#F0DDB0"],["Camelo","#B98A52"],["Chocolate","#6A4025"],["Caqui","#A89A5A"],["Musgo escuro","#3F4F2B"]],
+  "outono.profundo":[["Creme","#EAD9B8"],["Marrom escuro","#4A2F22"],["Terra","#7A5233"],["Verde floresta","#2F4A32"],["Chocolate profundo","#33201A"]],
+  "inverno.profundo":[["Preto","#1A1A1A"],["Cinza carvão","#3A3F47"],["Branco","#FFFFFF"],["Marinho","#14284B"],["Cinza escuro","#5A606B"]],
+  "inverno.frio":[["Branco gelo","#F4F7FB"],["Prata","#A7AEB8"],["Cinza escuro","#4A505C"],["Preto","#1B1F27"],["Marinho","#1F2F55"]],
+  "inverno.brilhante":[["Branco puro","#FFFFFF"],["Preto","#111111"],["Cinza claro","#D4D7DC"],["Cinza chumbo","#4A4F55"],["Marinho","#0F1E4A"]]
+};
+
+/* ===== Geração das 60 cores por subtipo (originais, a partir de matiz, saturação e luminosidade) ===== */
+function hslToHex(h,s,l){
+  h=((h%360)+360)%360; const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l);
+  const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+  return "#"+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+const FAM = {
+  warm:[["Coral",10],["Laranja",26],["Dourado",42],["Amarelo",52],["Oliva",72],["Verde",105],["Verde-água",160],["Turquesa",182],["Vermelho",358],["Marrom",24]],
+  cool:[["Rosa",340],["Pink",328],["Magenta",312],["Violeta",270],["Lilás",252],["Azul",218],["Azul-royal",230],["Petróleo",195],["Esmeralda",155],["Vinho",346]],
+  mix: [["Coral",10],["Laranja",28],["Amarelo",52],["Verde",120],["Turquesa",180],["Azul",215],["Violeta",268],["Pink",330],["Vermelho",358],["Esmeralda",155]]
+};
+/* [saturação, luminosidade] de 4 variações por família */
+const PARAMS = {
+  "primavera.clara":{f:"warm",v:[[.70,.80],[.60,.70],[.75,.62],[.50,.88]]},
+  "primavera.quente":{f:"warm",v:[[.85,.62],[.75,.50],[.60,.40],[.70,.75]]},
+  "primavera.brilhante":{f:"mix",v:[[.95,.55],[.90,.45],[.85,.65],[1.0,.50]]},
+  "verao.clara":{f:"cool",v:[[.45,.85],[.40,.75],[.35,.65],[.30,.90]]},
+  "verao.suave":{f:"cool",v:[[.25,.65],[.22,.55],[.28,.45],[.20,.75]]},
+  "verao.fria":{f:"cool",v:[[.45,.60],[.40,.50],[.50,.40],[.40,.75]]},
+  "outono.suave":{f:"warm",v:[[.35,.65],[.32,.55],[.30,.45],[.38,.75]]},
+  "outono.quente":{f:"warm",v:[[.65,.50],[.60,.40],[.55,.58],[.50,.32]]},
+  "outono.profundo":{f:"warm",v:[[.55,.35],[.50,.28],[.60,.42],[.45,.22]]},
+  "inverno.profundo":{f:"cool",v:[[.70,.30],[.65,.22],[.60,.38],[.75,.45]]},
+  "inverno.frio":{f:"cool",v:[[.65,.50],[.60,.40],[.70,.60],[.55,.30]]},
+  "inverno.brilhante":{f:"cool",v:[[1,.50],[.95,.42],[.90,.58],[1,.35]]}
+};
+function labelFor(s,l,used){
+  const light = l>=.74 ? "claro" : (l<=.4 ? "escuro" : "");
+  const sat = s>=.85 ? "vivo" : (s<=.3 ? "suave" : "");
+  const first = [sat,light].filter(Boolean).join(" ") || "médio";
+  const opts=[first, sat||light||"médio", "intenso", "profundo", "delicado", "forte"];
+  return opts.find(o=>!used.has(o)) || "";
+}
+function dist(a,b){ const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);
+  return Math.hypot((A>>16&255)-(B>>16&255),(A>>8&255)-(B>>8&255),(A&255)-(B&255)); }
+const NEU = {};
+const WARM_N=[["Off-white quente",.93],["Bege",.80],["Taupe quente",.58],["Marrom acinzentado",.34],["Café escuro",.14]];
+const COOL_N=[["Branco frio",.95],["Cinza gelo",.82],["Cinza médio frio",.60],["Grafite azulado",.34],["Preto azulado",.14]];
+Object.keys(SUBS).forEach(e=>Object.keys(SUBS[e]).forEach(s=>{
+  const key=e+"."+s, P=PARAMS[key], D=SUBS[e][s];
+  const all=D.cores.slice();           /* começa pelos 10 destaques */
+  const names=new Set(all.map(c=>c[0]));
+  const near=(hex,th)=>all.some(x=>dist(x[1],hex)<th);
+  /* passadas: matiz original, depois pequenas variações de matiz, até chegar em 50 cores de cor */
+  const ROM=["","II","III","IV","V","VI","VII","VIII","IX"];
+  [0,14,-14,28,-28,7,-7,21,-21].forEach((off,pi)=>{
+    FAM[P.f].forEach(([fam,h])=>{
+      if(all.length>=50) return;
+      const used=new Set();
+      P.v.forEach(([sat,l])=>{
+        if(all.length>=50) return;
+        const hex=hslToHex(h+off,sat,l);
+        if(near(hex,off?10:14)) return;
+        const lab=labelFor(sat,l,used); used.add(lab);
+        let nm=lab?fam+" "+lab:fam;
+        if(pi>0) nm+=" "+ROM[pi];
+        if(names.has(nm)) return;
+        names.add(nm); all.push([nm,hex]);
+      });
+    });
+  });
+  D.todas=all;
+  const warm=(e==="primavera"&&s!=="brilhante")||e==="outono";
+  const tbl=warm?WARM_N:COOL_N, hue=warm?34:215, sat=warm?.16:.09;
+  const more=warm?[["Marfim",.88],["Areia",.70],["Camelo suave",.46],["Marrom médio",.24],["Chocolate",.06]]
+                 :[["Cinza pérola",.88],["Cinza prata",.70],["Cinza ardósia",.46],["Carvão",.24],["Preto",.06]];
+  const neu=NEUTROS[key].slice();
+  tbl.concat(more).forEach(([n,l])=>{
+    if(neu.length>=10) return;
+    const hex=hslToHex(hue,sat,l);
+    if(neu.some(y=>dist(y[1],hex)<9)) return;
+    neu.push([n,hex]);
+  });
+  NEU[key]=neu;
+}));
+
+/* ===== Cor: matiz e círculo ===== */
+function hexToHsl(hex){
+  const n=parseInt(hex.slice(1),16), r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, l=(mx+mn)/2;
+  let h=0, s=0;
+  if(d){
+    s=d/(1-Math.abs(2*l-1));
+    if(mx===r) h=((g-b)/d)%6; else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4;
+    h*=60; if(h<0) h+=360;
+  }
+  return {h,s,l};
+}
+const hueDist=(a,b)=>{ const d=Math.abs(a-b)%360; return d>180?360-d:d; };
+const COMBO_TXT={
+  comp:"Contraste: duas cores opostas no círculo. Use a de partida em maior quantidade e a outra como destaque.",
+  anal:"Suave: cores vizinhas no círculo. Ficam harmoniosas e calmas, ótimas para looks tom sobre tom.",
+  tri:"Equilíbrio: três cores bem distribuídas no círculo. Uma domina, as outras duas completam."
+};
+let CUR=null;
+
+function chromatic(D){ return D.todas.filter(([n,h])=>hexToHsl(h).s>=0.15); }
+
+function buildBase(){
+  const all=CUR.all, nc=CUR.D.todas.length;
+  $("base").innerHTML=all.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+  $("base").value="0";
+  let h='<div class="hd">Cores</div>';
+  all.forEach((c,i)=>{
+    if(i===nc) h+='<div class="hd">Neutros</div>';
+    h+=`<button type="button" data-i="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`;
+  });
+  $("pal").innerHTML=h;
+}
+
+function pickNear(list, hue, used){
+  let best=null, bd=1e9;
+  list.forEach(([n,h],i)=>{
+    if(used.has(i)) return;
+    const d=hueDist(hexToHsl(h).h, hue);
+    if(d<bd){ bd=d; best=i; }
+  });
+  return best;
+}
+
+let ROT=0;
+function renderCombo(){
+  if(!CUR) return;
+  const list=chromatic(CUR.D);
+  const si=parseInt($("base").value||"0",10);
+  const base=CUR.all[si]||CUR.all[0];
+  const bi=list.indexOf(base);                 /* -1 = neutro ou cor muito suave */
+  const tipo=$("tipo").value;
+  let picks=[], bh=hexToHsl(base[1]).h;
+  if(bi>=0){
+    const targets = tipo==="comp"?[bh+180] : tipo==="anal"?[bh-30,bh+30] : [bh+120,bh+240];
+    const used=new Set([bi]); picks=[bi];
+    targets.forEach(t=>{ const i=pickNear(list,((t%360)+360)%360,used); if(i!==null){ used.add(i); picks.push(i); } });
+  } else {
+    /* base neutra: sugere 3 cores de destaque da cartela, bem espalhadas no círculo */
+    const dest=list.map((c,i)=>i).filter(i=>CUR.D.cores.includes(list[i]));
+    const pool=dest.length?dest:list.map((c,i)=>i);
+    picks=[pool[0]];
+    while(picks.length<3 && picks.length<pool.length){
+      let best=null,bd=-1;
+      pool.forEach(i=>{ if(picks.includes(i)) return;
+        const d=Math.min(...picks.map(j=>hueDist(hexToHsl(list[i][1]).h,hexToHsl(list[j][1]).h)));
+        if(d>bd){bd=d;best=i;} });
+      picks.push(best);
+    }
+  }
+  const neutroBase = bi<0;
+  document.querySelectorAll("#pal button").forEach(b=>b.classList.toggle("on",b.dataset.i===String(si)));
+  $("palsel").textContent="Cor escolhida: "+base[0];
+
+  /* neutro de apoio: claro se a base é escura, escuro se a base é clara */
+  const neu=NEU[CUR.key]||[];
+  const bl=hexToHsl(base[1]).l;
+  let nsel=null;
+  if(neu.length){
+    const alvo = bl<0.5 ? 0.88 : 0.38;   /* base escura: neutro claro; base clara/média: neutro médio-escuro (não o mais escuro) */
+    nsel=neu.slice().sort((a,b)=>Math.abs(hexToHsl(a[1]).l-alvo)-Math.abs(hexToHsl(b[1]).l-alvo))[0];
+  }
+
+  /* círculo */
+  const R=108, cx=150, cy=150;
+  let svg="";
+  for(let k=0;k<36;k++){
+    const a0=(k*10-5)*Math.PI/180, a1=(k*10+5)*Math.PI/180, r0=R-18, r1=R+18;
+    const p=(r,a)=>`${(cx+r*Math.sin(a)).toFixed(1)},${(cy-r*Math.cos(a)).toFixed(1)}`;
+    svg+=`<path d="M${p(r0,a0)} L${p(r1,a0)} L${p(r1,a1)} L${p(r0,a1)} Z" fill="hsl(${k*10},60%,78%)" opacity=".55"/>`;
+  }
+  const sel=new Set(picks);
+  list.forEach(([n,h],i)=>{
+    const a=hexToHsl(h).h*Math.PI/180, x=cx+R*Math.sin(a), y=cy-R*Math.cos(a), on=sel.has(i);
+    svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?13:7}" fill="${h}" stroke="${on?'#4A3027':'#fff'}" stroke-width="${on?3:1.5}"/>`;
+  });
+  /* linhas ligando as cores escolhidas */
+  const pts=picks.map(i=>{ const a=hexToHsl(list[i][1]).h*Math.PI/180; return [cx+R*Math.sin(a), cy-R*Math.cos(a)]; });
+  if(pts.length>1){
+    svg+=`<polyline points="${pts.concat(pts.length>2?[pts[0]]:[]).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#4A3027" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>`;
+  }
+  $("rot").innerHTML=svg;
+  $("ctr").setAttribute("fill",base[1]);
+  if(!neutroBase){ const tgt=-bh; let dl=((tgt-ROT)%360+540)%360-180; ROT+=dl; }
+  $("rot").style.transform="rotate("+ROT+"deg)";
+
+  const roles=["Cor de partida","Combina com","Combina com"];
+  const card=(c,r)=>`<div class="sw"><div class="chip" style="background:${c[1]}"></div><div class="nm">${c[0]}</div><div class="role">${r}</div></div>`;
+  $("combo").innerHTML=(neutroBase?card(base,"Cor de partida")+picks.map(i=>card(list[i],"Combina com")).join(""):picks.map((i,k)=>card(list[i],roles[k])).join(""))
+    +(nsel?`<div class="sw"><div class="chip" style="background:${nsel[1]}"></div><div class="nm">${nsel[0]}</div><div class="role">Neutro de apoio</div></div>`:"");
+  $("combo-note").textContent=COMBO_TXT[tipo];
+}
+
+/* ===== Elementos ===== */
+const $ = id => document.getElementById(id);
+const est=$("est"), sub=$("sub"), result=$("result"), empty=$("empty");
+const KEY="colorev:escolha";
+
+function saveChoice(e,s){ try{ localStorage.setItem(KEY, JSON.stringify({e,s})); }catch(_){} }
+function loadChoice(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null"); }catch(_){ return null; } }
+
+function fillSubs(e, keep){
+  sub.innerHTML="";
+  if(!e){
+    sub.disabled=true;
+    sub.innerHTML='<option value="">Primeiro escolha a estação</option>';
+    return;
+  }
+  sub.disabled=false;
+  sub.add(new Option("Escolher…",""));
+  SUB_ORDER[e].forEach(([v,l])=>sub.add(new Option(l,v)));
+  if(keep) sub.value=keep;
+}
+
+function render(){
+  const e=est.value, s=sub.value;
+  if(!e||!s){ result.hidden=true; empty.hidden=false; return; }
+  empty.hidden=true; result.hidden=false;
+  const S=SEASONS[e], D=SUBS[e][s];
+  $("badge").textContent=D.nome;
+  $("tagline").textContent=D.frase;
+  const swatch=([n,h])=>`<div class="sw" data-n="${n}" data-h="${h}"><div class="chip" style="background:${h}"></div><div class="nm">${n}<div class="hx">${h}</div></div></div>`;
+  $("grid").innerHTML=D.cores.map(swatch).join("");
+  const neus=NEU[e+"."+s]||[];
+  const resto=D.todas.filter(c=>!D.cores.includes(c));
+  CUR={key:e+"."+s, D, all:D.todas.concat(neus)};
+  buildBase(); renderCombo(); buildCompras();
+
+  const total=D.todas.length+neus.length;
+  const items=[
+    [`Cartela completa · ${total} cores`, `<div class="grid">${resto.map(swatch).join("")}</div>`],
+    [`Neutros · ${neus.length}`, `<div class="grid">${neus.map(swatch).join("")}</div>`],
+    ["Roupas", `<p>${S.roupas}</p>`],
+    ["Perto do rosto", `<p>${S.rosto}</p>`],
+    ["Make em tons", `<p>${S.make}</p><div class="note">Para escolher produtos e tons com segurança, fale com a sua consultora de imagem.</div>`],
+    ["O que evitar", `<p>${S.evitarTxt}</p><div class="mini">${S.evitar.map(([n,h])=>`<span title="${n}" style="background:${h}"></span>`).join("")}</div>`]
+  ];
+  $("acc").innerHTML=items.map(([t,b])=>
+    `<div class="item"><button type="button" aria-expanded="false"><span>${t}</span><span class="ch">▼</span></button><div class="body">${b}</div></div>`).join("");
+  document.querySelectorAll(".item>button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const item=btn.parentElement, willOpen=!item.classList.contains("open");
+      document.querySelectorAll(".item").forEach(i=>{i.classList.remove("open");i.firstElementChild.setAttribute("aria-expanded","false");});
+      if(willOpen){ item.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+    });
+  });
+}
+
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  ["cartela","comb","compras"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
+}));
+
+/* ===== Compras: busca nas lojas por nome de cor comum ===== */
+const L={
+  roupa:[["C&A","cea.com.br"],["Renner","lojasrenner.com.br"],["Riachuelo","riachuelo.com.br"]],
+  make:[["O Boticário","boticario.com.br"],["Natura","natura.com.br"],["Sephora","sephora.com.br"],["Beleza na Web","belezanaweb.com.br"]],
+  oculos:[["Chilli Beans","chillibeans.com.br"],["Óticas Carol","oticascarol.com.br"],["Óticas Diniz","oticasdiniz.com.br"]],
+  joia:[["Vivara","vivara.com.br"],["Renner","lojasrenner.com.br"],["C&A","cea.com.br"],["Riachuelo","riachuelo.com.br"]]
+};
+/* [grupo, nome, termo de busca, lojas, modo] */
+const ITENS=[
+  ["Roupas","Blusa","blusa","roupa","cor"],["Roupas","Camisa","camisa","roupa","cor"],["Roupas","Camiseta","camiseta","roupa","cor"],
+  ["Roupas","Vestido","vestido","roupa","cor"],["Roupas","Calça","calça","roupa","cor"],["Roupas","Saia","saia","roupa","cor"],
+  ["Roupas","Blazer","blazer","roupa","cor"],["Roupas","Casaco","casaco","roupa","cor"],
+  ["Estampas","Floral","estampa floral","roupa","cor"],["Estampas","Listrada","estampa listrada","roupa","cor"],
+  ["Estampas","Xadrez","estampa xadrez","roupa","cor"],["Estampas","Poá","estampa poá","roupa","cor"],
+  ["Estampas","Animal print","animal print","roupa","cor"],["Estampas","Geométrica","estampa geométrica","roupa","cor"],
+  ["Estampas","Abstrata","estampa abstrata","roupa","cor"],
+  ["Make","Batom","batom","make","cor"],["Make","Blush","blush","make","cor"],["Make","Sombra","sombra","make","cor"],
+  ["Make","Delineador colorido","delineador","make","cor"],["Make","Esmalte","esmalte","make","cor"],
+  ["Lenço","Lenço","lenço","roupa","cor"],["Lenço","Lenço de cabelo","lenço de cabelo","roupa","cor"],
+  ["Óculos","Óculos de sol colorido","óculos de sol","oculos","cor"],["Óculos","Armação de óculos colorida","armação de óculos","oculos","cor"],
+  ["Acessórios coloridos","Brinco colorido","brinco","joia","cor"],["Acessórios coloridos","Colar colorido","colar","joia","cor"],
+  ["Acessórios coloridos","Pulseira colorida","pulseira","joia","cor"],["Acessórios coloridos","Bolsa","bolsa","roupa","cor"],
+  ["Acessórios coloridos","Cinto","cinto","roupa","cor"],["Acessórios coloridos","Sapato","sapato","roupa","cor"],
+  ["Metais","Brinco de metal","brinco","joia","metal"],["Metais","Colar de metal","colar","joia","metal"],
+  ["Metais","Pulseira de metal","pulseira","joia","metal"],["Metais","Anel de metal","anel","joia","metal"],
+  ["Metais","Relógio de metal","relógio","joia","metal"]
+];
+const METAIS_TODOS=["Dourado","Dourado envelhecido","Prata","Ouro branco","Rosé","Bronze","Cobre","Grafite"];
+const METAIS_REC={
+  "primavera.clara":["Dourado","Rosé"],"primavera.quente":["Dourado","Cobre","Bronze"],"primavera.brilhante":["Dourado","Prata"],
+  "verao.clara":["Prata","Rosé","Ouro branco"],"verao.suave":["Rosé","Prata","Ouro branco"],"verao.fria":["Prata","Ouro branco"],
+  "outono.suave":["Dourado envelhecido","Bronze","Rosé"],"outono.quente":["Dourado envelhecido","Cobre","Bronze"],"outono.profundo":["Dourado envelhecido","Bronze","Cobre"],
+  "inverno.profundo":["Prata","Ouro branco","Grafite"],"inverno.frio":["Prata","Ouro branco"],"inverno.brilhante":["Prata","Ouro branco","Dourado"]
+};
+const GRUPOS=["Roupas","Estampas","Make","Lenço","Óculos","Acessórios coloridos","Metais"];
+(function(){
+  $("item").innerHTML=GRUPOS.map(g=>`<optgroup label="${g}">`+ITENS.map((it,i)=>it[0]===g?`<option value="${i}">${it[1]}</option>`:"").join("")+`</optgroup>`).join("");
+})();
+function palavraCor(hex){
+  const {h,s,l}=hexToHsl(hex);
+  if(l>=.93) return "off white";
+  if(l<=.12) return "preto";
+  if(s<.10) return l>.75?"cinza claro":(l>.45?"cinza":"cinza escuro");
+  if(s<.22 && h>=15 && h<=60) return l>.7?"bege":(l>.45?"nude":"marrom");
+  if(h<15||h>=345) return l<.38?"vinho":(l>.72?"rosa claro":"vermelho");
+  if(h<40) return l<.35?"marrom":(l>.75?"pêssego":(l<.5?"terracota":"laranja"));
+  if(h<65) return l<.35?"marrom":(l>.75?"amarelo claro":(l<.55?"mostarda":"amarelo"));
+  if(h<165) return l<.3?"verde escuro":(l>.75?"verde claro":(h<95&&l<.5?"verde oliva":"verde"));
+  if(h<200) return l>.75?"azul claro":(l<.3?"verde petróleo":"turquesa");
+  if(h<255) return l<.3?"azul marinho":(l>.75?"azul claro":"azul");
+  if(h<290) return l>.75?"lilás":"roxo";
+  return l<.32?"vinho":(l>.75?"rosa claro":"rosa");
+}
+function buildCompras(){
+  const D=CUR.D, neus=NEU[CUR.key]||[];
+  CUR.lista=D.todas.concat(neus);
+  fillSegundo();
+  renderCompras();
+}
+function fillSegundo(){
+  const it=ITENS[parseInt($("item").value||"0",10)];
+  if(it[4]==="metal"){
+    const rec=METAIS_REC[CUR.key]||[];
+    const outros=METAIS_TODOS.filter(m=>!rec.includes(m));
+    $("lblcor").textContent="Qual metal?";
+    $("corbusca").innerHTML=rec.map(m=>`<option value="${m}">${m} (combina com você)</option>`).join("")+outros.map(m=>`<option value="${m}">${m}</option>`).join("");
+  } else {
+    $("lblcor").textContent="Em qual cor da sua cartela?";
+    $("corbusca").innerHTML=CUR.lista.map(([n,h],i)=>`<option value="${i}">${n}</option>`).join("");
+  }
+}
+function renderCompras(){
+  if(!CUR||!CUR.lista) return;
+  const it=ITENS[parseInt($("item").value||"0",10)];
+  let palavra;
+  if(it[4]==="metal"){
+    palavra=($("corbusca").value||"dourado").toLowerCase();
+    const rec=METAIS_REC[CUR.key]||[];
+    $("busca").innerHTML=`Buscando por: <b>${it[2]} ${palavra}</b><br><span style="font-size:16px">Metais que combinam com a sua cartela: ${rec.join(", ").toLowerCase()}.</span>`;
+  } else {
+    const c=CUR.lista[parseInt($("corbusca").value||"0",10)]||CUR.lista[0];
+    palavra=palavraCor(c[1]);
+    $("busca").innerHTML=`Buscando por: <b>${it[2]} ${palavra}</b>`;
+  }
+  $("stores").innerHTML=L[it[3]].map(([nome,dom])=>{
+    const q=encodeURIComponent(`${it[2]} ${palavra} site:${dom}`);
+    return `<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Ver na ${nome}</a>`;
+  }).join("");
+  $("comprasnote").textContent = it[3]==="make"
+    ? "Cada pele pede um tom diferente. Use a cor como guia e confirme o produto e o tom com a sua consultora de imagem ou maquiadora."
+    : "As lojas dão nomes próprios às cores. Compare a peça com a sua cartela antes de comprar. Na dúvida, fale com a sua consultora de imagem.";
+}
+$("item").addEventListener("change",()=>{ fillSegundo(); renderCompras(); });
+$("corbusca").addEventListener("change",renderCompras);
+
+/* ===== Girar o círculo ===== */
+(function(){
+  const w=$("wheel"); let drag=false,a0=0,r0=0,moved=false,last=0;
+  const ang=e=>{ const r=w.getBoundingClientRect(); const dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+    return Math.atan2(dx,-dy)*180/Math.PI; };
+  const nearest=h=>{ const list=chromatic(CUR.D); let bi=0,bd=999;
+    list.forEach(([n,x],i)=>{ const d=hueDist(hexToHsl(x).h,h); if(d<bd){bd=d;bi=i;} }); return bi; };
+  w.addEventListener("pointerdown",e=>{ if(!CUR) return; drag=true; moved=false; a0=ang(e); last=a0; r0=ROT;
+    $("rot").style.transition="none"; try{w.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
+  w.addEventListener("pointermove",e=>{ if(!drag) return; const a=ang(e);
+    let d=a-last; d=((d+540)%360)-180; last=a; ROT+=d; if(Math.abs(ROT-r0)>4) moved=true;
+    $("rot").style.transform="rotate("+ROT+"deg)"; });
+  const end=e=>{ if(!drag) return; drag=false; $("rot").style.transition="";
+    let h;
+    if(moved) h=((-ROT)%360+360)%360; else h=(((ang(e)-ROT)%360)+360)%360;
+    $("base").value=String(CUR.all.indexOf(chromatic(CUR.D)[nearest(h)])); renderCombo(); };
+  w.addEventListener("pointerup",end); w.addEventListener("pointercancel",end);
+})();
+$("base").addEventListener("change",renderCombo);
+$("tipo").addEventListener("change",renderCombo);
+$("pal").addEventListener("click",e=>{ const b=e.target.closest("button[data-i]"); if(!b) return;
+  $("base").value=b.dataset.i; renderCombo(); });
+
+$("tab-cartela").addEventListener("click",e=>{ const sw=e.target.closest(".sw[data-n]"); if(!sw||!CUR) return;
+  const i=CUR.all.findIndex(c=>c[0]===sw.dataset.n&&c[1]===sw.dataset.h); if(i<0) return;
+  $("base").value=String(i);
+  document.querySelector('.tab[data-tab="comb"]').click(); renderCombo(); window.scrollTo(0,0); });
+
+est.addEventListener("change",()=>{ fillSubs(est.value); saveChoice(est.value,""); render(); });
+sub.addEventListener("change",()=>{ saveChoice(est.value,sub.value); render(); });
+
+/* ===== Salvar como imagem (abre a imagem para segurar e salvar) ===== */
+function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function makeImage(){
+  const D=SUBS[est.value][sub.value];
+  const W=1080, cols=2, rows=Math.ceil(D.cores.length/cols), pad=64, gap=28;
+  const cw=(W-pad*2-gap)/cols, ch=170, labelH=64, cellH=ch+labelH;
+  const H=pad+190+rows*(cellH+gap)+80;
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const c=cv.getContext("2d");
+  c.fillStyle="#F8F2E9"; c.fillRect(0,0,W,H);
+  c.fillStyle="#4A3027"; c.font="700 54px system-ui,Arial,sans-serif"; c.fillText("Minhas cores",pad,pad+60);
+  c.fillStyle="#6B4A3A"; c.font="600 40px system-ui,Arial,sans-serif"; c.fillText(D.nome,pad,pad+120);
+  c.fillStyle="#6a5549"; c.font="400 30px system-ui,Arial,sans-serif"; c.fillText(D.frase,pad,pad+166);
+  D.cores.forEach(([n,h],i)=>{
+    const x=pad+(i%cols)*(cw+gap), y=pad+190+Math.floor(i/cols)*(cellH+gap);
+    c.save(); roundRect(c,x,y,cw,cellH,22); c.fillStyle="#FFFFFF"; c.fill(); c.clip();
+    c.fillStyle=h; c.fillRect(x,y,cw,ch);
+    c.restore();
+    roundRect(c,x,y,cw,cellH,22); c.strokeStyle="#E6DACB"; c.lineWidth=2; c.stroke();
+    c.fillStyle="#3B2A22"; c.font="600 32px system-ui,Arial,sans-serif"; c.fillText(n,x+20,y+ch+42);
+  });
+  c.fillStyle="#7a6659"; c.font="400 28px system-ui,Arial,sans-serif"; c.fillText("Colorev 🤎",pad,H-40);
+  return cv.toDataURL("image/png");
+}
+$("save").addEventListener("click",()=>{
+  if(!est.value||!sub.value) return;
+  $("out").src=makeImage();
+  $("img-modal").classList.add("show");
+});
+$("close").addEventListener("click",()=>$("img-modal").classList.remove("show"));
+$("img-modal").addEventListener("click",e=>{ if(e.target.id==="img-modal") $("img-modal").classList.remove("show"); });
+
+/* ===== Início: recupera a escolha salva ===== */
+(function init(){
+  const ch=loadChoice();
+  if(ch && ch.e && SUBS[ch.e]){
+    est.value=ch.e; fillSubs(ch.e, ch.s && SUBS[ch.e][ch.s] ? ch.s : "");
+  }
+  render();
+})();
+</script>
+</body>
+</html>
