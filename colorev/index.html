@@ -609,11 +609,16 @@ function buildMakeAces(e,s){
     +'<h2 class="sub">Esmaltes</h2><div class="grid">'+ESM[e+"."+s].split(",").map(x=>{const [n,h]=x.split(":");return loja("esmalte "+n,n,h)}).join("")+'</div>'
     +'<div class="note">Use as cores como guia. Confirme o produto e o tom com a sua consultora de imagem ou maquiadora.</div>';
   const met=METAIS_REC[e+"."+s]||[], HM={"Dourado":"#D4AF55","Dourado envelhecido":"#A8863F","Prata":"#C3C8CF","Ouro branco":"#E4E1D8","Rosé":"#D7A29A","Bronze":"#9C6B3C","Cobre":"#B26A45","Grafite":"#555A63"};
-  const cor=D.cores.slice(0,4), len=D.cores.slice(0,8);
+  const cor=D.cores.slice(0,6), len=D.cores.slice(0,8), neu=NEU[e+"."+s].slice(0,4);
   const bloco=(t,termo,l=cor)=>`<h2 class="sub">${t}</h2><div class="grid">`+l.map(([n,h])=>loja(termo+" "+palavraCor(h),n,h)).join("")+`</div>`;
-  $("tab-aces").innerHTML='<h2 class="sub">Seus metais</h2><div class="grid">'+met.map(n=>loja("brinco "+n.toLowerCase(),n,HM[n])).join("")+'</div>'
+  const sec=t=>`<h2 class="sub" style="background:#7A2E3B;color:#fff;border-radius:12px;padding:10px 14px">${t}</h2>`;
+  $("tab-aces").innerHTML=sec("Perto do rosto")
+    +'<div class="note">O que fica perto do rosto é o que mais influencia. Comece por aqui.</div>'
+    +'<h2 class="sub">Seus metais</h2><div class="grid">'+met.map(n=>loja("brinco "+n.toLowerCase(),n,HM[n])).join("")+'</div>'
     +`<div class="note"><b>Pedras:</b> ${ACES[e][0]}.<br><b>Óculos:</b> ${ACES[e][1]}.</div>`
-    +bloco("Lenços","lenço",len)+bloco("Bolsas","bolsa")+bloco("Sapatos","sapato");
+    +bloco("Brincos coloridos","brinco")+bloco("Colares","colar")+bloco("Armações de óculos","armação de óculos")+bloco("Lenços","lenço",len)+bloco("Tiaras e chapéus","tiara")
+    +sec("Bolsas e sapatos")
+    +bloco("Bolsas na sua cor","bolsa")+bloco("Bolsas neutras","bolsa",neu)+bloco("Sapatos na sua cor","sapato")+bloco("Sapatos neutros","sapato",neu)+bloco("Cintos","cinto",neu);
 }
 
 /* ===== Compras: busca nas lojas por nome de cor comum ===== */
