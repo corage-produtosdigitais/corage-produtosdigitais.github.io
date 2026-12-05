@@ -114,6 +114,7 @@
       <button type="button" class="tab" data-tab="make">Make</button>
       <button type="button" class="tab" data-tab="aces">Acessórios</button>
       <button type="button" class="tab" data-tab="cab">Cabelo</button>
+      <button type="button" class="tab" data-tab="est">Estampas</button>
     </div>
 
     <div id="tab-cartela">
@@ -143,6 +144,7 @@
     <div id="tab-make" hidden></div>
     <div id="tab-aces" hidden></div>
     <div id="tab-cab" hidden></div>
+    <div id="tab-est" hidden></div>
 
     <div id="tab-compras" hidden>
       <label for="item">O que você procura?</label>
@@ -530,7 +532,7 @@ function render(){
 
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  ["cartela","comb","compras","make","aces","cab"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
+  ["cartela","comb","compras","make","aces","cab","est"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
 }));
 
 /* ===== Make e acessórios por cartela: [batom], [blush], [sombra] ===== */
@@ -574,17 +576,43 @@ function buildCabelo(k){
     +`<div class="note"><b>Reflexos:</b> ${ref}<br><b>Evite:</b> ${ev}</div>`
     +'<div class="note">A cor da caixa pode ficar diferente no seu cabelo. Se for usar tintura em casa, faça o teste de alergia e de mecha indicado na embalagem.</div>';
 }
+const ESM={
+ "primavera.clara":"nude pêssego:#EDB49C,coral claro:#F58C7E,rosa salmão:#F29C9C,menta:#B5E2CC",
+ "primavera.quente":"coral:#F26A4B,laranja:#EE8630,nude dourado:#D2A273,turquesa:#2FADA0",
+ "primavera.brilhante":"vermelho coral:#EE3B33,pink:#EC3F80,turquesa vivo:#00AFBB,laranja vivo:#FF7F1F",
+ "verao.clara":"rosa bebê:#F3C3D2,lavanda:#CBBCE6,azul bebê:#B5D0EC,nude rosado:#DDB3B0",
+ "verao.suave":"rosa seco:#BE7F8D,malva:#9C7488,azul acinzentado:#7891AC,taupe:#9C8B8C",
+ "verao.fria":"framboesa:#A93468,rosa frio:#CF5F8E,ameixa:#6C3C68,azul médio:#5682BC",
+ "outono.suave":"terracota suave:#BE785E,marsala:#8A4553,verde oliva:#85885A,caramelo:#B08457",
+ "outono.quente":"tijolo:#A9452B,mostarda:#CB9722,verde oliva:#66752C,chocolate:#684027",
+ "outono.profundo":"marsala:#762C38,verde floresta:#2F4A33,marrom café:#412A1F,verde petróleo:#1F5356",
+ "inverno.profundo":"vinho:#581531,vermelho escuro:#85192A,ameixa:#471D4B,preto:#17171A",
+ "inverno.frio":"vermelho cereja:#AF112D,fúcsia:#BF185A,azul royal:#2850B0,violeta:#653C98",
+ "inverno.brilhante":"vermelho puro:#DC102A,pink:#EA2878,azul elétrico:#1F59F2,esmeralda:#009F68"
+};
+const EST={primavera:["floral miúda","poá","listras finas"],verao:["floral aquarela","listras suaves","xadrez delicado"],outono:["animal print","étnica","xadrez terroso"],inverno:["geométrica","listras marcantes","poá contrastante"]};
+function buildEstampas(e,s){
+  const c=SUBS[e][s].cores;
+  const fundo=(n,i)=>{const a=c[i][1],b=c[(i+4)%c.length][1];
+    if(n.startsWith("listras")) return `repeating-linear-gradient(90deg,${a} 0 12px,${b} 12px 20px)`;
+    if(n.startsWith("xadrez")) return `repeating-linear-gradient(0deg,${b}88 0 10px,transparent 10px 24px),repeating-linear-gradient(90deg,${b}88 0 10px,${a} 10px 24px)`;
+    if(n.startsWith("geom")||n==="étnica") return `repeating-linear-gradient(45deg,${a} 0 14px,${b} 14px 28px)`;
+    return `radial-gradient(${b} 28%,transparent 30%) 0 0/24px 24px,${a}`;};
+  $("tab-est").innerHTML='<h2 class="sub">Suas estampas</h2><div class="grid">'+EST[e].map((n,i)=>loja("roupa estampa "+n+" "+palavraCor(c[i][1]),n,fundo(n,i))).join("")+'</div>'
+    +'<div class="note">O desenho é ilustrativo. Prefira estampas com as cores da sua cartela.</div>';
+}
 function buildMakeAces(e,s){
-  buildCabelo(e+"."+s);
+  buildCabelo(e+"."+s); buildEstampas(e,s);
   const m=MAKE[e+"."+s], D=SUBS[e][s];
   $("tab-make").innerHTML=["Batom","Blush","Sombra"].map((t,i)=>`<h2 class="sub">${t}</h2><div class="grid">`+m[i].split(",").map(x=>{const [n,h]=x.split(":");return loja(t.toLowerCase()+" "+n,n,h)}).join("")+`</div>`).join("")
+    +'<h2 class="sub">Esmaltes</h2><div class="grid">'+ESM[e+"."+s].split(",").map(x=>{const [n,h]=x.split(":");return loja("esmalte "+n,n,h)}).join("")+'</div>'
     +'<div class="note">Use as cores como guia. Confirme o produto e o tom com a sua consultora de imagem ou maquiadora.</div>';
   const met=METAIS_REC[e+"."+s]||[], HM={"Dourado":"#D4AF55","Dourado envelhecido":"#A8863F","Prata":"#C3C8CF","Ouro branco":"#E4E1D8","Rosé":"#D7A29A","Bronze":"#9C6B3C","Cobre":"#B26A45","Grafite":"#555A63"};
-  const cor=D.cores.slice(0,4);
-  const bloco=(t,termo)=>`<h2 class="sub">${t}</h2><div class="grid">`+cor.map(([n,h])=>loja(termo+" "+palavraCor(h),n,h)).join("")+`</div>`;
+  const cor=D.cores.slice(0,4), len=D.cores.slice(0,8);
+  const bloco=(t,termo,l=cor)=>`<h2 class="sub">${t}</h2><div class="grid">`+l.map(([n,h])=>loja(termo+" "+palavraCor(h),n,h)).join("")+`</div>`;
   $("tab-aces").innerHTML='<h2 class="sub">Seus metais</h2><div class="grid">'+met.map(n=>loja("brinco "+n.toLowerCase(),n,HM[n])).join("")+'</div>'
     +`<div class="note"><b>Pedras:</b> ${ACES[e][0]}.<br><b>Óculos:</b> ${ACES[e][1]}.</div>`
-    +bloco("Lenços","lenço")+bloco("Bolsas","bolsa")+bloco("Sapatos","sapato");
+    +bloco("Lenços","lenço",len)+bloco("Bolsas","bolsa")+bloco("Sapatos","sapato");
 }
 
 /* ===== Compras: busca nas lojas por nome de cor comum ===== */
