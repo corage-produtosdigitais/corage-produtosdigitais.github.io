@@ -656,6 +656,23 @@ h2:after{background:linear-gradient(90deg,#6e2539,#b08a57)!important}
 html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-image:linear-gradient(180deg,rgba(138,52,75,.96),rgba(98,28,48,.92))!important;border:1px solid rgba(214,180,120,.85)!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){.ckl:before{animation:none!important;display:none}#app>*,.ckl:after,.tabs:before{animation:none;transition:none}.primary:active,.ghost:active,.ckl:active,.ib:active,.tile:active{transform:none}}
 .hdr .hbtns{display:none!important}
+
+.hx{text-align:center;padding-top:6px}
+.hx .hk{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1f4e52}
+.hx h1{font-size:34px;line-height:1.15;margin:0 0 10px}
+.hx h1 u{text-decoration:none;background:linear-gradient(transparent 68%,rgba(184,150,87,.45) 68%)}
+.hx .hp{margin:0}
+.hph{position:relative;width:190px;height:300px;margin:22px auto;border:7px solid #2b1a1f;border-radius:34px;overflow:hidden;background:#fbf6ee;box-shadow:0 22px 44px rgba(110,37,57,.3),0 0 0 1.5px #b89657;animation:hfl 5s ease-in-out infinite}
+.hs{position:absolute;inset:0;padding:36px 14px;background:linear-gradient(180deg,var(--c) 0 38%,#fbf6ee 38%);opacity:0;animation:hsw 9s infinite}
+.hs:nth-child(2){animation-delay:3s}.hs:nth-child(3){animation-delay:6s}
+.hs em{display:block;font-style:normal;font-weight:700;font-size:21px;color:#fff;height:80px}
+.hs i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--c);background:#fff;border:1px solid #e3d3b4;border-radius:14px;padding:18px 8px;margin-bottom:12px;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+@keyframes hsw{0%{opacity:0;transform:translateX(30px)}5%,33%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateX(-30px)}}
+@keyframes hfl{50%{transform:translateY(-8px)}}
+.hgo{width:100%}
+.hb{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.7);border:1px solid rgba(184,150,87,.45);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.hb>span{flex:none;display:flex;color:#6e2539}.hb b{display:block;color:#6e2539}.hb small{display:block;font-size:14px}
+@media (prefers-reduced-motion:reduce){.hph,.hs{animation:none}.hs:first-child{opacity:1}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a237ea8b496d4c9c8ea8725fd11d5b1a"}'></script>
 </head>
@@ -1005,7 +1022,13 @@ function vHome(){
   function tl(c,ic,t,sub,go2){return '<button class="ckl" style="--c:'+c+';display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin:0 0 10px;padding:14px 16px" onclick="go(\''+go2+'\')"><span style="flex:none;display:flex">'+ico(ic,26)+'</span><span style="flex:1;display:block"><b style="display:block;font-size:18px">'+t+'</b><span style="display:block;font-size:14px;font-weight:400;opacity:.92">'+sub+'</span></span><span style="font-size:20px">→</span></button>';}
   window.OQ_B2=b2;window.OQ_B4=b4;
   var hb=HIST.map(function(p){return '<p style="margin:0 0 10px"><b>'+p[0]+'.</b> '+dEsc(p[1])+'</p>';}).join('');
-  h='<div class="card ia" style="margin-top:18px;text-align:center"><img src="'+EVEIMG+'" alt="Eve Cabreira" style="width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--marsala)"><h1 style="margin:16px 0 6px">'+(profile.name?profile.name+", oi!":"Oi, eu sou a Éve!")+'</h1><p>Crio apps com a sua cara, para o seu trabalho ficar mais leve.</p><button class="primary" style="width:100%" onclick="go(\'portfolio\')">Ver os apps</button><p style="margin:16px 0 0"><button class="link" onclick="go(\'quiz\')">Fazer o Raio-X grátis</button></p></div>';
+  function bn(ic,t,d){return '<div class="hb"><span>'+ico(ic,24)+'</span><div><b>'+t+'</b><small>'+d+'</small></div></div>';}
+  function sc(c,t,x,y){return '<div class="hs" style="--c:'+c+'"><em>'+t+'</em><i>'+x+'</i><i>'+y+'</i></div>';}
+  h='<section class="hx">'+(profile.name?'<p class="hk">'+profile.name+', que bom te ver</p>':'<p class="hk">Plataformas e ferramentas digitais</p>')+'<h1>Seu trabalho no bolso da <u>sua cliente</u></h1><p class="hp">Com o seu nome, as suas cores e o seu jeito.</p>'+
+   '<div class="hph" aria-hidden="true">'+sc('#6e2539','Psicologia','Diário das emoções','Agendar conversa')+sc('#1f4e52','Nutrição','Desafio de 7 dias','Lista de compras')+sc('#a8542a','Beleza','Rotina de cuidados','Antes e depois')+'</div>'+
+   '<button class="primary hgo" onclick="go(\'portfolio\')">Ver o que posso criar para você</button></section>'+
+   '<h2 style="margin-top:28px">O que a sua plataforma faz por você</h2>'+bn("calendar","Devolve o seu tempo","Responde o que se repete.")+bn("chat","Aproxima novas clientes","Guarda o contato de quem se interessou.")+bn("heart","Faz a cliente voltar","Com desafios, lembretes e jogos.")+bn("sparkle","Valoriza a sua marca","O seu ícone na tela do celular dela.")+
+   '<button class="primary" style="width:100%;margin-top:8px" onclick="go(\'quiz\')">Fazer o Raio-X grátis</button>';
   h+=miniFoot();
   app.innerHTML=h;
   setTimeout(function(){var f=document.getElementById("fg");if(f)f.style.strokeDashoffset=off;},150);
