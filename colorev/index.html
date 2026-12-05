@@ -113,6 +113,7 @@
       <button type="button" class="tab" data-tab="compras">Compras</button>
       <button type="button" class="tab" data-tab="make">Make</button>
       <button type="button" class="tab" data-tab="aces">Acessórios</button>
+      <button type="button" class="tab" data-tab="cab">Cabelo</button>
     </div>
 
     <div id="tab-cartela">
@@ -141,6 +142,7 @@
 
     <div id="tab-make" hidden></div>
     <div id="tab-aces" hidden></div>
+    <div id="tab-cab" hidden></div>
 
     <div id="tab-compras" hidden>
       <label for="item">O que você procura?</label>
@@ -528,7 +530,7 @@ function render(){
 
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  ["cartela","comb","compras","make","aces"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
+  ["cartela","comb","compras","make","aces","cab"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
 }));
 
 /* ===== Make e acessórios por cartela: [batom], [blush], [sombra] ===== */
@@ -548,7 +550,29 @@ const MAKE={
 };
 const ACES={primavera:["Pérolas claras, coral e turquesa","Armação mel, dourada ou coral"],verao:["Pérolas, quartzo rosa e ametista","Armação prata, rosada ou azul acinzentada"],outono:["Âmbar, madeira e pedras terrosas","Armação tartaruga, cobre ou oliva"],inverno:["Cristal, ônix e pedras de cor intensa","Armação preta, prata ou vinho"]};
 function loja(termo,rot,hex){return `<a class="sw" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(termo)}"><div class="chip" style="background:${hex}"></div><div class="nm">${rot}<div class="hx">buscar para comprar</div></div></a>`;}
+/* [tons de tintura], reflexos, evitar */
+const CAB={
+ "primavera.clara":["loiro dourado claro:#D9B574,loiro mel:#C49553,loiro morango:#C98A62","Mel e dourado bem claro.","Preto e tons acinzentados."],
+ "primavera.quente":["loiro dourado:#C99A4B,acobreado claro:#BF6B38,castanho caramelo:#8E5A30","Dourado, caramelo e cobre.","Platinado frio e preto azulado."],
+ "primavera.brilhante":["castanho dourado:#6E4524,acobreado vivo:#B4491F,castanho escuro quente:#4A2C1C","Dourado e cobre com brilho.","Tons opacos e acinzentados."],
+ "verao.clara":["loiro bege claro:#CFBB96,loiro pérola:#D6C7AC,loiro claro acinzentado:#B7A585","Bege e pérola.","Acobreados e dourado intenso."],
+ "verao.suave":["loiro escuro acinzentado:#8C7A62,castanho claro acinzentado:#6F5D4E,castanho claro bege:#7E6450","Bege e acinzentado suave.","Cobre vivo e preto."],
+ "verao.fria":["castanho médio frio:#5A463F,loiro acinzentado:#A29278,castanho acinzentado:#52443E","Cinza e pérola.","Dourado e acobreado."],
+ "outono.suave":["castanho claro dourado:#80603F,castanho mel:#93683F,loiro escuro bege:#97794F","Mel suave e caramelo.","Preto e platinado."],
+ "outono.quente":["acobreado:#9C4A24,castanho caramelo:#7C4B28,castanho avermelhado:#6E3022","Cobre, caramelo e ruivo.","Acinzentados e preto azulado."],
+ "outono.profundo":["castanho chocolate:#452A1D,castanho escuro avermelhado:#4A211C,castanho escuro:#33221A","Chocolate, mogno e cobre escuro.","Loiro muito claro e acinzentado."],
+ "inverno.profundo":["preto natural:#17120F,castanho escuríssimo:#251A17,castanho escuro vinho:#3A1721","Vinho e ameixa.","Dourado e acobreado."],
+ "inverno.frio":["preto azulado:#12131C,castanho escuro frio:#2E2422,castanho café frio:#3C2E2B","Ameixa e violeta discretos.","Mel, dourado e cobre."],
+ "inverno.brilhante":["preto brilhante:#0E0C0D,castanho escuro:#2B1B16,vermelho cereja escuro:#5E1420","Cereja e violeta com brilho.","Tons apagados e dourados."]
+};
+function buildCabelo(k){
+  const [tons,ref,ev]=CAB[k];
+  $("tab-cab").innerHTML='<h2 class="sub">Tons de tintura</h2><div class="grid">'+tons.split(",").map(x=>{const [n,h]=x.split(":");return loja("tintura de cabelo "+n,n,h)}).join("")+'</div>'
+    +`<div class="note"><b>Reflexos:</b> ${ref}<br><b>Evite:</b> ${ev}</div>`
+    +'<div class="note">A cor da caixa pode ficar diferente no seu cabelo. Antes de tingir, fale com um cabeleireiro visagista. Se for usar tintura em casa, faça o teste de alergia e de mecha indicado na embalagem.</div>';
+}
 function buildMakeAces(e,s){
+  buildCabelo(e+"."+s);
   const m=MAKE[e+"."+s], D=SUBS[e][s];
   $("tab-make").innerHTML=["Batom","Blush","Sombra"].map((t,i)=>`<h2 class="sub">${t}</h2><div class="grid">`+m[i].split(",").map(x=>{const [n,h]=x.split(":");return loja(t.toLowerCase()+" "+n,n,h)}).join("")+`</div>`).join("")
     +'<div class="note">Use as cores como guia. Confirme o produto e o tom com a sua consultora de imagem ou maquiadora.</div>';
