@@ -152,12 +152,18 @@ function lapis(o){var cw=CW,ch=CH,D=o.getContext("2d",{willReadFrequently:true})
  var e=document.createElement("canvas");e.width=cw;e.height=ch;var ec=e.getContext("2d"),id=ec.createImageData(cw,ch),v;
  for(i=0;i<cw*ch;i++){v=(B[i]-S[i])*7-9;v=v<0?0:v>255?255:v;id.data[i*4+3]=v>110?255:(v>60?(v-60)*5:0);on[i]=id.data[i*4+3]>128?1:0}
  var seen=new Uint8Array(cw*ch),st=new Int32Array(cw*ch);for(i=0;i<cw*ch;i++){if(!on[i]||seen[i])continue;var sp=0,n=0,list=[];st[sp++]=i;seen[i]=1;while(sp){var k=st[--sp];list.push(k);n++;var x=k%cw,y=(k/cw)|0;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=cw||yy>=ch)continue;var q=yy*cw+xx;if(on[q]&&!seen[q]){seen[q]=1;st[sp++]=q}}}if(n<45)for(var j=0;j<list.length;j++)id.data[list[j]*4+3]=0}
+ var m=new Uint8Array(cw*ch);for(i=0;i<cw*ch;i++)m[i]=id.data[i*4+3]>128?1:0;
+ var er=morf(m,cw,ch,3,1),oc=new Uint8Array(cw*ch);for(i=0;i<cw*ch;i++)oc[i]=m[i]&&!er[i]?1:0;oc=morf(oc,cw,ch,2,0);
+ for(i=0;i<cw*ch;i++)id.data[i*4+3]=oc[i]?255:0;
  ec.putImageData(id,0,0);return e}
-function tracoFoto(img,L){var e=lapis(fotoCv(img));lx.save();ovalPath(lx);lx.clip();lx.drawImage(e,CX-RX,CY-RY);lx.restore()}
+function morf(a,w,h,r,min){var t=new Uint8Array(w*h),o=new Uint8Array(w*h),x,y,k,v;for(y=0;y<h;y++)for(x=0;x<w;x++){v=min?1:0;for(k=-r;k<=r;k++){var xx=Math.min(w-1,Math.max(0,x+k)),b=a[y*w+xx];if(min){if(!b){v=0;break}}else if(b){v=1;break}}t[y*w+x]=v}
+ for(y=0;y<h;y++)for(x=0;x<w;x++){v=min?1:0;for(k=-r;k<=r;k++){var yy=Math.min(h-1,Math.max(0,y+k)),b=t[yy*w+x];if(min){if(!b){v=0;break}}else if(b){v=1;break}}o[y*w+x]=v}return o}
+function tracoFoto(img,L){var e=lapis(fotoCv(img));lx.save();ovalPath(lx);lx.clip();lx.drawImage(e,CX-RX,CY-RY);
+ if(L){lx.translate(CX-RX,CY-RY);lx.lineJoin="round";lx.lineCap="round";lx.strokeStyle="#000";lx.lineWidth=4;lx.beginPath();suave(lx,contornoRosto(L),true);lx.stroke()}lx.restore()}
 function moldura(){lx.lineWidth=9;lx.strokeStyle="#000";ovalPath(lx);lx.stroke()}
 var TOK=0;
-function montaLinhas(){var tk=++TOK;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.fillStyle="#fff";ovalPath(lx);lx.fill();lx.restore();moldura();recalcParedes();redesenha();
- if(!FOTO)return;achaRosto(FOTO,function(L){if(tk!==TOK)return;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.fillStyle="#fff";ovalPath(lx);lx.fill();lx.restore();tracoFoto(FOTO,L);moldura();recalcParedes();redesenha()})}
+function montaLinhas(){var tk=++TOK;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.globalCompositeOperation="destination-out";ovalPath(lx);lx.fill();lx.restore();moldura();recalcParedes();redesenha();
+ if(!FOTO)return;achaRosto(FOTO,function(L){if(tk!==TOK)return;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.globalCompositeOperation="destination-out";ovalPath(lx);lx.fill();lx.restore();tracoFoto(FOTO,L);moldura();recalcParedes();redesenha()})}
 /* ---- paredes e preenchimento ---- */
 var par=null;
 function recalcParedes(){var d=lx.getImageData(0,0,W,H).data;par=new Uint8Array(W*H);for(var i=0;i<W*H;i++)par[i]=d[i*4+3]>90?1:0}
