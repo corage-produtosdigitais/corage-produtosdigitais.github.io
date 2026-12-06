@@ -139,6 +139,7 @@
       <div class="note" style="margin-top:0;margin-bottom:12px">Toque em uma cor para ver as combinações dela.</div>
       <div class="grid" id="grid"></div>
       <div class="actions"><button class="main" id="save">Salvar minha cartela como imagem</button></div>
+      <div class="actions"><button class="main" id="story" style="background:#5E2230">Criar meu card para os stories</button></div>
       <div class="acc" id="acc"></div>
     </div>
 
@@ -246,8 +247,10 @@
 <div id="img-modal" role="dialog" aria-modal="true">
   <div class="box">
     <img id="out" alt="Minha cartela de cores">
-    <p><b>Toque e segure na imagem</b> para salvar na sua galeria.</p>
-    <button class="main" id="close">Fechar</button>
+    <p id="outtxt"><b>Toque e segure na imagem</b> para salvar na sua galeria.</p>
+    <button class="main" id="shr" style="display:none">Compartilhar nos stories</button>
+    <a class="main" id="dl" style="display:none;text-decoration:none;text-align:center;box-sizing:border-box;margin-top:8px" download="meu-card-colorev.png">Baixar o card</a>
+    <button class="main" id="close" style="margin-top:8px">Fechar</button>
   </div>
 </div>
 
@@ -880,7 +883,69 @@ function makeImage(){
 }
 $("save").addEventListener("click",()=>{
   if(!est.value||!sub.value) return;
+  $("outtxt").innerHTML="<b>Toque e segure na imagem</b> para salvar na sua galeria.";$("dl").style.display="none";$("shr").style.display="none";
   $("out").src=makeImage();
+  $("img-modal").classList.add("show");
+});
+
+/* ===== Card para os stories (1080x1920) ===== */
+const PERSON={
+  primavera:{pal:["Alegre","Curiosa","Espontânea"],txt:"Você chega trazendo leveza e movimento. As pessoas se sentem animadas perto de você, e a sua energia pede cores vivas e luminosas."},
+  verao:{pal:["Serena","Elegante","Gentil"],txt:"Você tem uma presença calma e refinada. Passa delicadeza e equilíbrio, e brilha em cores suaves, harmoniosas e sem exagero."},
+  outono:{pal:["Acolhedora","Autêntica","Intensa"],txt:"Você abraça quem está por perto. Passa verdade e calor humano, e fica linda em cores ricas, terrosas e cheias de história."},
+  inverno:{pal:["Precisa","Marcante","Decidida"],txt:"Você sabe o que quer e deixa isso claro. Passa clareza e força, e se destaca em cores nítidas, intensas e de contraste."}
+};
+function wrapTxt(c,t,x,y,w,lh){const ws=t.split(" ");let l="";ws.forEach(p=>{const q=l?l+" "+p:p;if(c.measureText(q).width>w&&l){c.fillText(l,x,y);y+=lh;l=p}else l=q});if(l){c.fillText(l,x,y);y+=lh}return y}
+function makeStory(){
+  const e=est.value, D=SUBS[e][sub.value], P=PERSON[e];
+  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const SERIF='Georgia,"Times New Roman",serif', SANS='Poppins,system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
+  const cs=D.cores.slice(0,10);
+  c.fillStyle="#F6EFE6";c.fillRect(0,0,W,H);
+  /* faixa de cores no topo */
+  const fx=["#7A2E3B","#B5654A","#9A7421","#2E5C4D","#3E7C8C","#6B4A8A"];fx.forEach((h,i)=>{c.fillStyle=h;c.fillRect(i*W/6,0,W/6+1,26)});
+  /* círculos suaves ao fundo */
+  c.globalAlpha=.1;[[930,300,260,cs[0]],[110,1500,300,cs[2]||cs[0]],[980,1700,200,cs[4]||cs[0]]].forEach(o=>{c.fillStyle=o[3][1];c.beginPath();c.arc(o[0],o[1],o[2],0,7);c.fill()});c.globalAlpha=1;
+  c.textAlign="center";
+  c.fillStyle="#7A2E3B";c.font="italic 700 64px "+SERIF;c.fillText("colorev",W/2,140);
+  c.fillStyle="#C9A86A";c.fillRect(W/2-80,172,160,6);
+  c.fillStyle="#B5654A";c.font="700 32px "+SANS;c.fillText("M I N H A S   C O R E S",W/2,260);
+  c.fillStyle="#5E2230";c.font="700 118px "+SERIF;
+  const nm=D.nome.split(" ");if(nm.length>1&&c.measureText(D.nome).width>W-120){c.fillText(nm[0],W/2,420);c.fillText(nm.slice(1).join(" "),W/2,540)}else c.fillText(D.nome,W/2,450);
+  const y0=nm.length>1&&c.measureText(D.nome).width>W-120?610:520;
+  c.fillStyle="#6a5549";c.font="400 38px "+SANS;let y=wrapTxt(c,D.frase,W/2,y0,W-200,52);
+  /* pílulas de personalidade */
+  y+=30;c.font="600 36px "+SANS;
+  const pw=P.pal.map(t=>c.measureText(t).width+70),tot=pw.reduce((a,b)=>a+b,0)+24*(pw.length-1);let x=(W-tot)/2;
+  const pc=["#7A2E3B","#2E5C4D","#6B4A8A"];
+  P.pal.forEach((t,i)=>{roundRect(c,x,y,pw[i],76,38);c.fillStyle=pc[i];c.fill();c.fillStyle="#fff";c.textAlign="center";c.fillText(t,x+pw[i]/2,y+51);x+=pw[i]+24});
+  c.fillStyle="#3E2A20";c.font="400 36px "+SANS;y=wrapTxt(c,P.txt,W/2,y+150,W-220,52);
+  /* paleta */
+  y+=70;const cols=5,gap=26,cw=(W-160-gap*(cols-1))/cols;
+  cs.forEach(([n,h],i)=>{const cx=80+(i%cols)*(cw+gap),cy=y+Math.floor(i/cols)*(cw+140);
+    c.save();c.shadowColor="rgba(0,0,0,.22)";c.shadowBlur=18;c.shadowOffsetY=8;c.beginPath();c.arc(cx+cw/2,cy+cw/2,cw/2,0,7);c.fillStyle=h;c.fill();c.restore();
+    c.lineWidth=6;c.strokeStyle="#fff";c.beginPath();c.arc(cx+cw/2,cy+cw/2,cw/2,0,7);c.stroke();
+    c.fillStyle="#3E2A20";c.font="600 27px "+SANS;c.textAlign="center";const pn=n.split(" ");let l1=n,l2="";if(c.measureText(n).width>cw+gap-4&&pn.length>1){const k=Math.ceil(pn.length/2);l1=pn.slice(0,k).join(" ");l2=pn.slice(k).join(" ")}c.fillText(l1,cx+cw/2,cy+cw+42);if(l2)c.fillText(l2,cx+cw/2,cy+cw+74)});
+  /* rodapé */
+  const fy=H-210;c.fillStyle="#5E2230";roundRect(c,60,fy,W-120,150,40);c.fill();
+  c.fillStyle="#fff";c.font="700 38px "+SANS;c.textAlign="center";c.fillText("Descubra as suas cores com a Eve Cabreira",W/2,fy+64);
+  c.fillStyle="#E8D3A0";c.font="400 30px "+SANS;c.fillText("corageprodutosdigitais.com.br/colorev  🤎",W/2,fy+112);
+  return cv;
+}
+$("story").addEventListener("click",()=>{
+  if(!est.value||!sub.value) return;
+  const cv=makeStory(), url=cv.toDataURL("image/png");
+  $("out").src=url;
+  $("outtxt").innerHTML="<b>Pronto!</b> Baixe, compartilhe nos stories ou toque e segure na imagem para salvar.";
+  const dl=$("dl");dl.href=url;dl.style.display="block";
+  const shr=$("shr");
+  cv.toBlob(b=>{
+    const f=new File([b],"meu-card-colorev.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      shr.style.display="block";
+      shr.onclick=()=>navigator.share({files:[f],title:"Minhas cores"}).catch(()=>{});
+    }else shr.style.display="none";
+  },"image/png");
   $("img-modal").classList.add("show");
 });
 $("close").addEventListener("click",()=>$("img-modal").classList.remove("show"));
