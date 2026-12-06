@@ -78,6 +78,17 @@
   #img-modal p{margin:10px 0;font-size:17px}
   .empty{margin-top:26px;background:var(--soft);border-radius:16px;padding:16px;font-size:18px}
   .footer{margin-top:30px;font-size:15px;color:#7a6659;text-align:center}
+  body{background:linear-gradient(180deg,#F6EFE6,#F3E6DE)}
+  h1{font-family:Georgia,serif}
+  .tabs .tab{transition:transform .15s,box-shadow .2s,background .2s}
+  .tabs .tab:active{transform:scale(.95)}
+  .tabs .tab:nth-child(7n+1){border-color:#7A2E3B;color:#7A2E3B}.tabs .tab:nth-child(7n+2){border-color:#B5654A;color:#B5654A}.tabs .tab:nth-child(7n+3){border-color:#2E5C4D;color:#2E5C4D}.tabs .tab:nth-child(7n+4){border-color:#9A7421;color:#9A7421}.tabs .tab:nth-child(7n+5){border-color:#3E7C8C;color:#3E7C8C}.tabs .tab:nth-child(7n+6){border-color:#6B4A8A;color:#6B4A8A}.tabs .tab:nth-child(7n+7){border-color:#A0475B;color:#A0475B}
+  .tabs .tab.on{color:#fff!important;background:linear-gradient(135deg,var(--brown),#B5654A);box-shadow:0 6px 14px rgba(122,46,59,.3)}
+  .sw{transition:transform .15s,box-shadow .2s;border-radius:16px}.sw:active{transform:scale(.96)}.sw:hover{box-shadow:0 8px 18px rgba(62,42,32,.15)}
+  .sw .chip{border-radius:14px;min-height:62px;box-shadow:inset 0 -18px 24px rgba(0,0,0,.08)}
+  button,.btn{transition:transform .15s,filter .2s}button:active{transform:scale(.96)}
+  .faixa{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 0 14px}.faixa i{flex:1}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="trava.js"></script>
 </head>
@@ -85,6 +96,7 @@
 <div class="wrap">
   <header><span class="heart">🤎</span><span class="logo">Colorev</span></header>
   <h1>Minhas cores</h1>
+  <div class="faixa"><i style="background:#7A2E3B"></i><i style="background:#B5654A"></i><i style="background:#9A7421"></i><i style="background:#2E5C4D"></i><i style="background:#3E7C8C"></i><i style="background:#6B4A8A"></i></div>
   <p class="lead">Escolha a sua estação e veja suas cores.</p>
   <a href="metodo-colorev.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#7A2E3B;color:#fff;margin:0 0 18px">Ainda não sei a minha cartela: fazer o teste</a>
   <a href="cores.html" style="display:block;text-decoration:none;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#EFE5D6;color:#5E2230;border:2px solid #7A2E3B;margin:0 0 18px">Tudo sobre cores: cor do ano, esmaltes, cabelo e mais</a>
@@ -553,7 +565,9 @@ const MAKE={
  "inverno.brilhante":["vermelho puro:#D80F28,pink:#E42873,magenta:#C01478","pink:#EB5C93,fúcsia:#D4468A","prata:#C6CCD6,azul elétrico:#2558E0,preto:#17171B"]
 };
 const ACES={primavera:["Pérolas claras, coral e turquesa","Armação mel, dourada ou coral"],verao:["Pérolas, quartzo rosa e ametista","Armação prata, rosada ou azul acinzentada"],outono:["Âmbar, madeira e pedras terrosas","Armação tartaruga, cobre ou oliva"],inverno:["Cristal, ônix e pedras de cor intensa","Armação preta, prata ou vinho"]};
-function loja(termo,rot,hex){return `<a class="sw" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(termo)}"><div class="chip" style="background:${hex}"></div><div class="nm">${rot}<div class="hx">buscar para comprar</div></div></a>`;}
+const ICO={"brinco":'<circle cx="24" cy="10" r="3"/><path d="M24 13v8"/><path d="M24 21c-6 3-8 10-4 15 3 4 8 4 11 0 3-5 0-12-7-15z"/>',"colar":'<path d="M8 10c0 18 8 26 16 26s16-8 16-26"/><circle cx="24" cy="38" r="4"/>',"bolsa":'<rect x="9" y="19" width="30" height="21" rx="4"/><path d="M17 19v-4a7 7 0 0 1 14 0v4"/><path d="M9 27h30"/>',"sapato":'<path d="M6 34V14c4 0 6 3 8 7 3 5 9 7 16 8 6 1 12 1 12 6v1H6z"/><path d="M6 38h36"/>',"lenço":'<path d="M8 12c10 4 22 4 32 0v16c-10 4-22 4-32 0z"/><path d="M14 31l-3 10M34 31l3 10"/>',"óculos":'<circle cx="14" cy="26" r="8"/><circle cx="34" cy="26" r="8"/><path d="M22 26h4M6 24l-2-6M42 24l2-6"/>',"armação":'<circle cx="14" cy="26" r="8"/><circle cx="34" cy="26" r="8"/><path d="M22 26h4M6 24l-2-6M42 24l2-6"/>',"cinto":'<rect x="4" y="19" width="40" height="10" rx="3"/><rect x="19" y="16" width="10" height="16" rx="2"/><path d="M24 22v4"/>',"tiara":'<path d="M6 30c2-14 10-20 18-20s16 6 18 20"/><path d="M6 30h4M38 30h4"/>',"batom":'<rect x="17" y="24" width="14" height="16" rx="2"/><path d="M19 24v-6l5-8 5 8v6"/>',"esmalte":'<rect x="15" y="22" width="18" height="18" rx="5"/><rect x="21" y="9" width="6" height="13" rx="2"/>'};
+function ic(t,c){const k=Object.keys(ICO).find(x=>String(t).toLowerCase().includes(x));return k?`<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="${c||"#fff"}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:8px;bottom:6px;opacity:.9">${ICO[k]}</svg>`:"";}
+function loja(termo,rot,hex){return `<a class="sw" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(termo)}"><div class="chip" style="background:linear-gradient(135deg,${hex},${hex}cc);position:relative">${ic(termo,"rgba(255,255,255,.85)")}</div><div class="nm">${rot}<div class="hx">buscar para comprar</div></div></a>`;}
 /* [tons de tintura], reflexos, evitar */
 const CAB={
  "primavera.clara":["loiro dourado claro:#D9B574,loiro mel:#C49553,loiro morango:#C98A62","Mel e dourado bem claro.","Preto e tons acinzentados."],
