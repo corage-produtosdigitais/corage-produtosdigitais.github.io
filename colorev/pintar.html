@@ -38,6 +38,12 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <p style="margin:8px 0 2px"><b>Mover para cima e para baixo</b></p><input id="my" type="range" min="-1" max="1" step="0.02" value="0" style="width:100%">
 <button class="b s" id="rzaj" style="margin-top:12px">Voltar ao original</button>
 <p style="font-size:16px;margin:8px 0 0">Ao ajustar, o desenho do rosto é refeito. Se você já pintou o rosto, pinte de novo.</p></details>
+<details id="mh"><summary>Cabelo: ajustar o contorno</summary>
+<p style="margin:8px 0 2px"><b>Largura</b></p><input id="hw" type="range" min="0.3" max="1.3" step="0.02" value="0.7" style="width:100%">
+<p style="margin:8px 0 2px"><b>Comprimento</b></p><input id="hl" type="range" min="0" max="1.3" step="0.02" value="0.5" style="width:100%">
+<p style="margin:8px 0 2px"><b>Altura no topo</b></p><input id="ht" type="range" min="0" max="0.7" step="0.02" value="0.25" style="width:100%">
+<label style="display:block;margin:12px 0 4px"><input id="hn" type="checkbox"> Sem contorno de cabelo</label>
+<button class="b s" id="hr" style="margin-top:8px">Voltar ao original</button></details>
 <canvas id="view" width="1080" height="1440"></canvas>
 <p class="nm" id="nm">Toque numa cor</p>
 <div class="pal" id="pal"></div>
@@ -158,10 +164,12 @@ function lapis(o){var cw=CW,ch=CH,D=o.getContext("2d",{willReadFrequently:true})
  ec.putImageData(id,0,0);return e}
 function morf(a,w,h,r,min){var t=new Uint8Array(w*h),o=new Uint8Array(w*h),x,y,k,v;for(y=0;y<h;y++)for(x=0;x<w;x++){v=min?1:0;for(k=-r;k<=r;k++){var xx=Math.min(w-1,Math.max(0,x+k)),b=a[y*w+xx];if(min){if(!b){v=0;break}}else if(b){v=1;break}}t[y*w+x]=v}
  for(y=0;y<h;y++)for(x=0;x<w;x++){v=min?1:0;for(k=-r;k<=r;k++){var yy=Math.min(h-1,Math.max(0,y+k)),b=t[yy*w+x];if(min){if(!b){v=0;break}}else if(b){v=1;break}}o[y*w+x]=v}return o}
+var HA={w:.7,l:.5,t:.25,n:0};try{var _h=JSON.parse(localStorage.getItem("colorevCabelo"));if(_h&&typeof _h.w==="number")HA=_h}catch(e){}
 function tracoFoto(img,L){var e=lapis(fotoCv(img));lx.save();ovalPath(lx);lx.clip();lx.drawImage(e,CX-RX,CY-RY);
  if(L){lx.translate(CX-RX,CY-RY);lx.lineJoin="round";lx.lineCap="round";lx.strokeStyle="#000";
-  var fw=L[16].x-L[0].x,cx=(L[0].x+L[16].x)/2,bro=L.slice(17,27),mB=Math.min.apply(null,bro.map(function(q){return q.y})),ch=L[8].y,tp=mB-(ch-mB)*.55,yE=ch+fw*.5,ym=(tp+ch)/2;
-  var H=[L[4],{x:cx-fw*.7,y:yE},{x:cx-fw*.76,y:ym+fw*.25},{x:cx-fw*.7,y:ym-fw*.2},{x:cx-fw*.5,y:tp-fw*.18},{x:cx,y:tp-fw*.3},{x:cx+fw*.5,y:tp-fw*.18},{x:cx+fw*.7,y:ym-fw*.2},{x:cx+fw*.76,y:ym+fw*.25},{x:cx+fw*.7,y:yE},L[12]];
+  var fw=L[16].x-L[0].x,cx=(L[0].x+L[16].x)/2,bro=L.slice(17,27),mB=Math.min.apply(null,bro.map(function(q){return q.y})),ch=L[8].y,tp=mB-(ch-mB)*.55,yE=ch+fw*HA.l,ym=(tp+ch)/2,w=HA.w,tt=HA.t;
+  if(HA.n){lx.lineWidth=4;lx.beginPath();suave(lx,contornoRosto(L),true);lx.stroke();lx.restore();return}
+  var H=[L[4],{x:cx-fw*w,y:yE},{x:cx-fw*(w+.06),y:ym+fw*.25},{x:cx-fw*w,y:ym-fw*.2},{x:cx-fw*w*.7,y:tp-fw*tt*.7},{x:cx,y:tp-fw*tt*1.2},{x:cx+fw*w*.7,y:tp-fw*tt*.7},{x:cx+fw*w,y:ym-fw*.2},{x:cx+fw*(w+.06),y:ym+fw*.25},{x:cx+fw*w,y:yE},L[12]];
   /* limpa os riscos do cabelo: vira uma area so, facil de pintar */
   lx.save();lx.globalCompositeOperation="destination-out";lx.beginPath();suave(lx,H,false);lx.closePath();lx.fill();lx.restore();
   /* devolve os traços do rosto */
@@ -216,6 +224,11 @@ function aplicaAj(){try{localStorage.setItem("colorevFotoAj",JSON.stringify(AJ))
 $("zm").value=AJ.z;$("mx").value=AJ.x;$("my").value=AJ.y;
 ["zm","mx","my"].forEach(function(id){$(id).onchange=function(){AJ.z=+$("zm").value;AJ.x=+$("mx").value;AJ.y=+$("my").value;aplicaAj()}});
 $("rzaj").onclick=function(){AJ={z:1,x:0,y:0};$("zm").value=1;$("mx").value=0;$("my").value=0;aplicaAj()};
+function hset(){$("hw").value=HA.w;$("hl").value=HA.l;$("ht").value=HA.t;$("hn").checked=!!HA.n}hset();
+function haplica(){try{localStorage.setItem("colorevCabelo",JSON.stringify(HA))}catch(e){}if(FOTO)montaLinhas()}
+[["hw","w"],["hl","l"],["ht","t"]].forEach(function(p){$(p[0]).onchange=function(){HA[p[1]]=+this.value;haplica()}});
+$("hn").onchange=function(){HA.n=this.checked?1:0;haplica()};
+$("hr").onclick=function(){HA={w:.7,l:.5,t:.25,n:0};hset();haplica()};
 $("arq2").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){AJ={z:1,x:0,y:0};$("zm").value=1;$("mx").value=0;$("my").value=0;try{localStorage.setItem("colorevFoto_v1",r.result);localStorage.setItem("colorevFotoAj",JSON.stringify(AJ))}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 $("arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem("colorevFoto_v1",r.result)}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 })();
