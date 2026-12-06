@@ -43,7 +43,7 @@ var K=[
 [/(cabelo|tintura|tinta|loir|morena|mecha|n[uú]mero)/,"Na aba Cabelo você vê tons de tintura com número e a tabela de alturas. Mas tudo depende da estrutura e do estado do seu fio, então procure sempre um cabeleireiro visagista. Com a sua cartela definida, ele acerta muito mais."],
 [/(make|maquiag|batom|blush|sombra|esmalte|unha)/,"Batom, blush, sombra e esmalte ficam na aba Make, em cores da sua cartela. A escolha final do produto e do tom é com a sua maquiadora ou consultora. Quer saber o seu tom ideal? A coloração mostra."],
 [/(roupa|estampa|lenço|lenco|acess|bolsa|sapato|brinco|colar|[oó]culos|joia)/,"Perto do rosto vale mais: brincos, colares, lenços e óculos. Bolsas e sapatos podem ter outra cor. Veja as abas Acessórios e Estampas do app. Com a cartela certa, tudo combina com muito menos esforço."],
-[/(eve|quem|forma|certific|experi|gradua)/,"A Eve é mentora de imagem, posicionamento e marca pessoal, com 8 anos de experiência em consultoria de imagem. Eu sou a assistente virtual dela: ajudo a tirar dúvidas e levo você até ela."],
+[/(eve|quem|forma|certific|experi|gradua)/,"A Eve tem mais de 8 anos de experiência em consultoria de imagem. É formada pelo Studio Immagine, tem formação internacional em psicologia da autoimagem, psicanálise e arteterapia, e base em marketing e personal branding. Eu sou a assistente virtual dela: tiro dúvidas e levo você até ela."],
 [/(obrigad|valeu|legal|gostei|amei)/,"Que bom! 🤎 Se quiser dar o próximo passo, a Eve te espera."]
 ];
 var FALL="Boa pergunta! Eu ajudo com cartela, contraste, make, cabelo, roupas, acessórios, preços e agendamento. Para algo mais pessoal, a Eve responde direto pelo WhatsApp.";
