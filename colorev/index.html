@@ -180,6 +180,7 @@
         <div style="font-size:16px;margin-bottom:10px"><b>Cliente Colorev:</b> 10% de desconto em peças selecionadas.</div>
         <span style="display:block;text-align:center;font-size:18px;font-weight:700;padding:13px;border-radius:14px;background:#EFE5D6;color:#5E2230">Ver a loja (exemplo)</span>
       </div>
+      <div id="parcmais"></div>
       <div style="border:1px solid #E3D3C0;border-radius:16px;padding:14px;background:#fff">
         <span style="font-size:13px;font-weight:700;color:#5E2230;background:#EFE5D6;border-radius:99px;padding:3px 10px">Parceira</span>
         <div style="font-size:20px;font-weight:700;margin:8px 0 2px">Seu espaço aqui</div>
@@ -962,7 +963,7 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)retu
 /* ===== Cupom de desconto das parceiras (gerado no aparelho) ===== */
 (function(){
   /* Para incluir uma parceira: nome, sigla de 3 letras, logo (arquivo na pasta, ex.: "logos/loja.png") e porcentagem. */
-  const PARC=[{nome:"Ateliê Ipê (exemplo)",sigla:"IPE",logo:null,pct:10,exemplo:true}];
+  const PARC=[{nome:"Ateliê Ipê (exemplo)",sigla:"IPE",logo:null,pct:10,exemplo:true},{nome:"Studio Aurora (exemplo)",sigla:"AUR",logo:null,pct:10,exemplo:true},{nome:"Salão Ametista (exemplo)",sigla:"AME",logo:null,pct:10,exemplo:true},{nome:"Nail Lótus (exemplo)",sigla:"LOT",logo:null,pct:10,exemplo:true},{nome:"Ateliê Cor e Alma (exemplo)",sigla:"COR",logo:null,pct:10,exemplo:true}];
   /* Opcional: endereço de envio do Google Formulários para registrar cada cupom. Vazio = não registra. */
   const REGISTRO="";
   const sel=$("cupparc"); sel.innerHTML=PARC.map((x,i)=>`<option value="${i}">${x.nome}</option>`).join("");
@@ -1000,6 +1001,22 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)retu
   function pinta(){ const b=document.getElementById("parcex"); const L=(typeof CUR!=="undefined"&&CUR)?(CUR.lista||CUR.all):null; if(!b||!L) return;
     b.innerHTML=L.slice(0,6).map(c=>`<div style="text-align:center"><div style="width:52px;height:52px;border-radius:12px;background:${c[1]};border:1px solid #0002"></div><div style="font-size:13px;max-width:60px">${c[0]}</div></div>`).join(""); }
   document.querySelector('.tab[data-tab="parc"]').addEventListener("click",()=>setTimeout(pinta,0));
+})();
+</script>
+<script>
+(function(){
+  const X=[
+   {n:"Studio Aurora",t:"Maquiadora",c:"#B5654A",o:"Make para o dia a dia e para eventos, com as cores da sua cartela.",d:"10% na make social"},
+   {n:"Salão Ametista",t:"Cabeleireira e visagista",c:"#6B4A7A",o:"Cor e corte pensados para o seu rosto e o seu contraste.",d:"10% na consulta de imagem do rosto"},
+   {n:"Nail Lótus",t:"Manicure",c:"#2F5D50",o:"Esmaltes e nail art nas cores que valorizam você.",d:"10% na primeira visita"},
+   {n:"Ateliê Cor e Alma",t:"Arteterapeuta",c:"#9A7B2E",o:"Encontros de arteterapia com cores e autoimagem.",d:"10% no primeiro encontro"}];
+  $("parcmais").innerHTML=X.map(x=>`<div style="border:1px solid #E3D3C0;border-radius:16px;padding:14px;background:#fff;margin-bottom:10px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:13px;font-weight:700;color:#5E2230;background:#EFE5D6;border-radius:99px;padding:3px 10px">Parceira</span><span style="font-size:13px;font-weight:700;color:#7A2E3B;background:#F3DDE0;border-radius:99px;padding:3px 10px">Exemplo fictício</span></div>
+    <div style="display:flex;gap:12px;align-items:center;margin:10px 0 6px"><div style="width:64px;height:64px;border-radius:50%;background:${x.c};color:#fff;display:flex;align-items:center;justify-content:center;font:700 30px Georgia,serif;border:3px solid #C9A86A;flex:0 0 auto">${x.n.replace(/^(Studio|Salão|Nail|Ateliê)\s+/,"")[0]}</div>
+    <div><div style="font-size:20px;font-weight:700">${x.n}</div><div style="font-size:16px;color:#6a5a50">${x.t}</div></div></div>
+    <div style="font-size:17px;margin:6px 0">${x.o}</div>
+    <div style="font-size:16px;margin-bottom:10px"><b>Cliente Colorev:</b> ${x.d}.</div>
+    <span style="display:block;text-align:center;font-size:18px;font-weight:700;padding:13px;border-radius:14px;background:#EFE5D6;color:#5E2230">Ver o perfil (exemplo)</span></div>`).join("");
 })();
 </script>
 <script src="iasmin.js"></script>
