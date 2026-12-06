@@ -209,6 +209,7 @@
       <select id="corbusca" aria-label="Cor da cartela"></select>
       <div class="busca" id="busca"></div>
       <div class="stores" id="stores"></div>
+      <div id="estp"></div>
       <div class="note" id="comprasnote"></div>
       <div id="prov" style="margin-top:22px;padding:16px;border-radius:18px;background:#F6EFE6;border:1px solid #E3D3C0">
         <b style="font-size:20px;color:#5E2230">Provador de roupa</b>
@@ -702,7 +703,7 @@ function buildEstampas(e,s){
     if(n.startsWith("geom")||n==="étnica") return `repeating-linear-gradient(45deg,${a} 0 14px,${b} 14px 28px)`;
     const big=n.includes("grandes");return `radial-gradient(${b} 28%,transparent 30%) 0 0/${big?42:24}px ${big?42:24}px,${a}`;};
   $("tab-est").innerHTML='<h2 class="sub">Suas estampas</h2><div class="grid">'+EST[e].map((n,i)=>loja("roupa estampa "+n+" "+palavraCor(K(i)),n.charAt(0).toUpperCase()+n.slice(1),fundo(n,i))).join("")+'</div>'
-    +'<div class="note">O desenho é ilustrativo. Prefira estampas com as cores da sua cartela.</div>';
+    +'<div class="note">O desenho é ilustrativo. Prefira estampas em <b>'+tomDaSua()+'</b> e com as cores da sua cartela.</div>';
 }
 const PIN=(q,r)=>`<a class="btn" style="display:block;text-align:center;text-decoration:none;margin:0 0 8px;background:#EFE5D6;color:#5E2230;border:2px solid #7A2E3B;padding:13px;border-radius:14px;font-weight:700" target="_blank" rel="noopener" href="https://br.pinterest.com/search/pins/?q=${encodeURIComponent(q)}">${r}</a>`;
 function addPins(e,s){
@@ -803,6 +804,8 @@ function fillSegundo(){
     $("corbusca").innerHTML=CUR.lista.map(([n,h],i)=>`<option value="${i}">${n}</option>`).join("");
   }
 }
+const TOM_EST={primavera:"cores vibrantes e quentes",verao:"tons pastéis",outono:"tons terrosos",inverno:"cores vibrantes e frias"};
+function tomDaSua(){return TOM_EST[(CUR&&CUR.key||"").split(".")[0]]||""}
 function renderCompras(){
   if(!CUR||!CUR.lista) return;
   const it=ITENS[parseInt($("item").value||"0",10)];
@@ -816,10 +819,22 @@ function renderCompras(){
     palavra=palavraCor(c[1]);
     $("busca").innerHTML=`Buscando por: <b>${it[2]} ${palavra}</b>`;
   }
+  const tom=tomDaSua(), estamp=it[0]==="Estampas";
+  if(estamp&&tom) $("busca").innerHTML=`Buscando por: <b>${it[2]} em ${tom}</b>`;
   $("stores").innerHTML=L[it[3]].map(([nome,dom])=>{
-    const q=encodeURIComponent(`${it[2]} ${palavra} site:${dom}`);
+    const q=encodeURIComponent(estamp&&tom?`${it[2]} ${tom} ${palavra} site:${dom}`:`${it[2]} ${palavra} site:${dom}`);
     return `<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Ver na ${nome}</a>`;
   }).join("");
+  /* peças estampadas nos tons da estação */
+  const ep=$("estp");
+  if(ep){
+    if(tom&&it[3]==="roupa"&&it[0]==="Roupas"){
+      ep.innerHTML=`<h2 class="sub">${it[1]} estampada</h2><p style="font-size:17px;margin:4px 0 10px">Estampas em <b>${tom}</b>, os tons que mais combinam com você.</p><div class="stores">`
+        +L.roupa.map(([nome,dom])=>`<a href="https://www.google.com/search?q=${encodeURIComponent(`${it[2]} com estampa ${tom} site:${dom}`)}" target="_blank" rel="noopener noreferrer">Ver estampadas na ${nome}</a>`).join("")+`</div>`;
+    } else if(tom&&estamp){
+      ep.innerHTML=`<p style="font-size:17px;margin:8px 0">Dica: nas estampas, escolha sempre <b>${tom}</b>.</p>`;
+    } else ep.innerHTML="";
+  }
   $("comprasnote").textContent = it[3]==="make"
     ? "Cada pele pede um tom diferente. Use a cor como guia e confirme o produto e o tom com a sua consultora de imagem ou maquiadora."
     : "As lojas dão nomes próprios às cores. Compare a peça com a sua cartela antes de comprar. Na dúvida, fale com a sua consultora de imagem.";
