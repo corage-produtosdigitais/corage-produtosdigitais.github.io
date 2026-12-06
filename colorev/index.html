@@ -713,11 +713,18 @@ function addPins(e,s){
   box("tab-est","Fotos de referência",[["looks com estampa "+n,"Ver fotos de looks com estampa"],["estampas "+n,"Ver fotos de estampas"]]);
   box("tab-compras","Fotos de referência",[["looks "+n,"Ver fotos de looks"],["roupas "+n,"Ver fotos de roupas"],["guarda-roupa "+n,"Ver fotos de guarda-roupa"]]);
 }
+const ACAB={
+ primavera:{txt:"brilhante e quente",q:"brilhante quente"},
+ verao:{txt:"opaca (matte) e fria",q:"matte frio"},
+ outono:{txt:"opaca (matte) e quente",q:"matte quente"},
+ inverno:{txt:"intensa, brilhante e fria",q:"intenso brilhante frio"}};
+function acabDaSua(){return ACAB[(CUR&&CUR.key||"").split(".")[0]]||null}
 function buildMakeAces(e,s){
   buildCabelo(e+"."+s); buildEstampas(e,s);
   const m=MAKE[e+"."+s], D=SUBS[e][s];
-  $("tab-make").innerHTML=["Batom","Blush","Sombra"].map((t,i)=>`<h2 class="sub">${t}</h2><div class="grid">`+m[i].split(",").map(x=>{const [n,h]=x.split(":");return loja(t.toLowerCase()+" "+n,n,h)}).join("")+`</div>`).join("")
-    +'<h2 class="sub">Esmaltes</h2><div class="grid">'+ESM[e+"."+s].split(",").map(x=>{const [n,h]=x.split(":");return loja("esmalte "+n,n,h)}).join("")+'</div>'
+  const ac=ACAB[e];
+  $("tab-make").innerHTML=`<div class="note" style="font-size:19px"><b>Sua make:</b> ${ac.txt}.<br>Escolha produtos assim, nos tons abaixo.</div>`+["Batom","Blush","Sombra"].map((t,i)=>`<h2 class="sub">${t}</h2><div class="grid">`+m[i].split(",").map(x=>{const [n,h]=x.split(":");return loja(t.toLowerCase()+" "+ac.q+" "+n,n,h)}).join("")+`</div>`).join("")
+    +'<h2 class="sub">Esmaltes</h2><div class="grid">'+ESM[e+"."+s].split(",").map(x=>{const [n,h]=x.split(":");return loja("esmalte "+ac.q+" "+n,n,h)}).join("")+'</div>'
     +'<div class="note">Use as cores como guia. Confirme o produto e o tom com a sua consultora de imagem ou maquiadora.</div>';
   const met=METAIS_REC[e+"."+s]||[], HM={"Dourado":"#D4AF55","Dourado envelhecido":"#A8863F","Prata":"#C3C8CF","Ouro branco":"#E4E1D8","Rosé":"#D7A29A","Bronze":"#9C6B3C","Cobre":"#B26A45","Grafite":"#555A63"};
   const cor=D.cores.slice(0,6), len=D.cores.slice(0,8), neu=NEU[e+"."+s].slice(0,4);
@@ -821,8 +828,10 @@ function renderCompras(){
   }
   const tom=tomDaSua(), estamp=it[0]==="Estampas";
   if(estamp&&tom) $("busca").innerHTML=`Buscando por: <b>${it[2]} em ${tom}</b>`;
+  const ac=acabDaSua(), isMake=it[0]==="Make"&&ac;
+  if(isMake) $("busca").innerHTML=`Buscando por: <b>${it[2]} ${ac.q} ${palavra}</b>`;
   $("stores").innerHTML=L[it[3]].map(([nome,dom])=>{
-    const q=encodeURIComponent(estamp&&tom?`${it[2]} ${tom} ${palavra} site:${dom}`:`${it[2]} ${palavra} site:${dom}`);
+    const q=encodeURIComponent(estamp&&tom?`${it[2]} ${tom} ${palavra} site:${dom}`:isMake?`${it[2]} ${ac.q} ${palavra} site:${dom}`:`${it[2]} ${palavra} site:${dom}`);
     return `<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Ver na ${nome}</a>`;
   }).join("");
   /* peças estampadas nos tons da estação */
@@ -831,6 +840,8 @@ function renderCompras(){
     if(tom&&it[3]==="roupa"&&it[0]==="Roupas"){
       ep.innerHTML=`<h2 class="sub">${it[1]} estampada</h2><p style="font-size:17px;margin:4px 0 10px">Estampas em <b>${tom}</b>, os tons que mais combinam com você.</p><div class="stores">`
         +L.roupa.map(([nome,dom])=>`<a href="https://www.google.com/search?q=${encodeURIComponent(`${it[2]} com estampa ${tom} site:${dom}`)}" target="_blank" rel="noopener noreferrer">Ver estampadas na ${nome}</a>`).join("")+`</div>`;
+    } else if(isMake){
+      ep.innerHTML=`<p style="font-size:17px;margin:8px 0">Dica: na make, escolha <b>${ac.txt}</b>.</p>`;
     } else if(tom&&estamp){
       ep.innerHTML=`<p style="font-size:17px;margin:8px 0">Dica: nas estampas, escolha sempre <b>${tom}</b>.</p>`;
     } else ep.innerHTML="";
