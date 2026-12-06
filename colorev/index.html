@@ -526,7 +526,7 @@ function render(){
   const neus=NEU[e+"."+s]||[];
   const resto=D.todas.filter(c=>!D.cores.includes(c));
   CUR={key:e+"."+s, D, all:D.todas.concat(neus)};
-  buildBase(); renderCombo(); buildCompras(); buildMakeAces(e,s);
+  buildBase(); renderCombo(); buildCompras(); buildMakeAces(e,s); addPins(e,s);
 
   const total=D.todas.length+neus.length;
   const items=[
@@ -635,6 +635,14 @@ function buildEstampas(e,s){
   $("tab-est").innerHTML='<h2 class="sub">Suas estampas</h2><div class="grid">'+EST[e].map((n,i)=>loja("roupa estampa "+n+" "+palavraCor(K(i)),n.charAt(0).toUpperCase()+n.slice(1),fundo(n,i))).join("")+'</div>'
     +'<div class="note">O desenho é ilustrativo. Prefira estampas com as cores da sua cartela.</div>';
 }
+const PIN=(q,r)=>`<a class="btn" style="display:block;text-align:center;text-decoration:none;margin:0 0 8px;background:#EFE5D6;color:#5E2230;border:2px solid #7A2E3B;padding:13px;border-radius:14px;font-weight:700" target="_blank" rel="noopener" href="https://br.pinterest.com/search/pins/?q=${encodeURIComponent(q)}">${r}</a>`;
+function addPins(e,s){
+  const n=SUBS[e][s].nome.toLowerCase(), box=(id,t,l)=>{const el=$(id);el.querySelectorAll(".pins").forEach(x=>x.remove());el.insertAdjacentHTML("beforeend",`<div class="pins"><h2 class="sub">${t}</h2>`+l.map(x=>PIN(x[0],x[1])).join("")+`</div>`)};
+  box("tab-make","Fotos de referência",[["maquiagem "+n,"Ver fotos de make no Pinterest"],["batom "+n,"Ver fotos de batom"],["blush e sombra "+n,"Ver fotos de blush e sombra"],["esmalte "+n,"Ver fotos de esmalte"]]);
+  box("tab-aces","Fotos de referência",[["brincos e colares "+n,"Ver fotos de brincos e colares"],["óculos "+n,"Ver fotos de óculos"],["lenços "+n,"Ver fotos de lenços"],["bolsas e sapatos "+n,"Ver fotos de bolsas e sapatos"]]);
+  box("tab-est","Fotos de referência",[["looks com estampa "+n,"Ver fotos de looks com estampa"],["estampas "+n,"Ver fotos de estampas"]]);
+  box("tab-compras","Fotos de referência",[["looks "+n,"Ver fotos de looks"],["roupas "+n,"Ver fotos de roupas"],["guarda-roupa "+n,"Ver fotos de guarda-roupa"]]);
+}
 function buildMakeAces(e,s){
   buildCabelo(e+"."+s); buildEstampas(e,s);
   const m=MAKE[e+"."+s], D=SUBS[e][s];
@@ -652,6 +660,7 @@ function buildMakeAces(e,s){
     +bloco("Brincos coloridos","brinco")+bloco("Colares","colar")+bloco("Armações de óculos","armação de óculos")+bloco("Lenços","lenço",len)+bloco("Tiaras e chapéus","tiara")
     +sec("Bolsas e sapatos")
     +bloco("Bolsas na sua cor","bolsa")+bloco("Bolsas neutras","bolsa",neu)+bloco("Sapatos na sua cor","sapato")+bloco("Sapatos neutros","sapato",neu)+bloco("Cintos","cinto",neu);
+  addPins(e,s);
 }
 
 /* ===== Compras: busca nas lojas por nome de cor comum ===== */
