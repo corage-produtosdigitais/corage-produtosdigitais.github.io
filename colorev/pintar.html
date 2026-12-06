@@ -230,17 +230,26 @@ $("bpint").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff"
 $("bpb").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(lineCv,0,0);titulo(x,"Pinte com as cores da sua cartela");entrega(c,"<b>Pronto para imprimir.</b> Baixe, imprima e pinte com lápis ou tinta.")};
 function chaveEst(){var e=(EST||"").toLowerCase();return e.indexOf("prim")===0?"primavera":e.indexOf("ver")===0?"verao":e.indexOf("out")===0?"outono":"inverno"}
 function cardBG(pre){var bi=new Image();bi.onload=function(){cardF(bi,pre)};bi.onerror=function(){cardF(null,pre)};bi.src="fundos/"+chaveEst()+".jpg"}
-$("bcard").onclick=function(){cardBG(false)};
+$("bcard").onclick=function(){if(!FOTO){$("arq2").click();return}cardBG(false)};
+$("cardprev").onclick=function(){if(!FOTO)$("arq2").click()};$("cardprev").style.cursor="pointer";
 var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true)},120)}
-var OVAL={outono:[540,589,339,433],primavera:[526,652,292,370],verao:[545,652,283,370],inverno:[553,625,277,351]};
-function cardF(BG,pre){var o0=[CX,CY,RX,RY];if(BG){var ov=OVAL[chaveEst()]||OVAL.outono;CX=ov[0];CY=ov[1];RX=ov[2];RY=ov[3]}var c=mk(),x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,H);if(BG)x.drawImage(BG,0,0,W,H);
- var fx=["#7A2E3B","#B5654A","#9A7421","#2E5C4D","#3E7C8C","#6B4A8A"];fx.forEach(function(h,i){x.fillStyle=h;x.fillRect(i*W/6,0,W/6+1,16)});
+var SPEC={outono:{k:"cap",cx:540,t:196,b:1088,w:574,ty:1262,dy:1318,fy:1374},
+ primavera:{k:"ell",cx:526,cy:652,rx:292,ry:370,ty:1232,dy:1284,fy:1328},verao:{k:"ell",cx:545,cy:652,rx:283,ry:370,ty:1232,dy:1284,fy:1328},inverno:{k:"ell",cx:553,cy:625,rx:277,ry:351,ty:1232,dy:1284,fy:1328},
+ base:{k:"ell",cx:540,cy:690,rx:330,ry:430,ty:1320,dy:1362,fy:1416}};
+function formaPath(c,S,pad){pad=pad||0;c.beginPath();if(S.k==="cap"){var l=S.cx-S.w/2-pad,r=S.cx+S.w/2+pad,t=S.t-pad,b=S.b+pad,q=(r-l)/2;c.moveTo(l,t+q);c.arc(S.cx,t+q,q,Math.PI,0);c.lineTo(r,b-q);c.arc(S.cx,b-q,q,0,Math.PI);c.closePath()}else c.ellipse(S.cx,S.cy,S.rx+pad,S.ry+pad,0,0,7)}
+function boxS(S){return S.k==="cap"?[S.cx-S.w/2,S.t,S.w,S.b-S.t]:[S.cx-S.rx,S.cy-S.ry,S.rx*2,S.ry*2]}
+function cardF(BG,pre){var S=BG?(SPEC[chaveEst()]||SPEC.outono):SPEC.base,HH=BG?Math.round(W*BG.naturalHeight/BG.naturalWidth):H;
+ var c=document.createElement("canvas");c.width=W;c.height=HH;var x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,HH);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,HH);if(BG)x.drawImage(BG,0,0,W,HH);
+ var fx=["#7A2E3B","#B5654A","#9A7421","#2E5C4D","#3E7C8C","#6B4A8A"];fx.forEach(function(h,i){x.fillStyle=h;x.fillRect(i*W/6,0,W/6+1,14)});
  if(!BG)desenha(x,FORMAS,"cor");
- x.save();ovalPath(x,14);x.fillStyle="#C9A86A";x.fill();ovalPath(x,5);x.fillStyle="#fff";x.fill();ovalPath(x);x.clip();
- if(FOTO){var d=cover(FOTO,RX*2,RY*2);x.drawImage(FOTO,CX-RX+d[0],CY-RY+d[1],d[2],d[3])}else{x.fillStyle=CORES[0][1];x.fillRect(0,0,W,H)}x.restore();
- x.textAlign="center";x.fillStyle="#5E2230";x.font="700 62px Georgia,serif";x.fillText(NOME,W/2,BG?(chaveEst()==="outono"?1190:1232):1320);
- var n=Math.min(8,CORES.length),gp=62,x0=W/2-(n-1)*gp/2;CORES.slice(0,n).forEach(function(q,i){x.beginPath();x.arc(x0+i*gp,BG?(chaveEst()==="outono"?1246:1284):1362,22,0,7);x.fillStyle=q[1];x.fill();x.lineWidth=4;x.strokeStyle="#fff";x.stroke()});
- x.fillStyle="#6a5549";x.font="400 28px system-ui,Arial,sans-serif";x.fillText("Descubra suas cores com a Eve · corageprodutosdigitais.com.br/colorev",W/2,BG?(chaveEst()==="outono"?1306:1328):1416);CX=o0[0];CY=o0[1];RX=o0[2];RY=o0[3];
+ var bx=boxS(S);x.save();formaPath(x,S,14);x.fillStyle="#C9A86A";x.fill();formaPath(x,S,5);x.fillStyle="#fff";x.fill();formaPath(x,S,0);x.clip();
+ if(FOTO){var d=cover(FOTO,bx[2],bx[3]);x.drawImage(FOTO,bx[0]+d[0],bx[1]+d[1],d[2],d[3])}
+ else{x.fillStyle="#F1E8DA";x.fillRect(bx[0],bx[1],bx[2],bx[3]);var mx=bx[0]+bx[2]/2,my=bx[1]+bx[3]/2-30;x.strokeStyle="#B89A63";x.lineWidth=7;x.lineJoin="round";x.beginPath();x.rect(mx-60,my-34,120,84);x.stroke();x.beginPath();x.arc(mx,my+8,24,0,7);x.stroke();x.beginPath();x.moveTo(mx-24,my-34);x.lineTo(mx-14,my-52);x.lineTo(mx+14,my-52);x.lineTo(mx+24,my-34);x.stroke();
+  x.fillStyle="#5E2230";x.textAlign="center";x.font="600 38px system-ui,Arial,sans-serif";x.fillText("Toque aqui para",mx,my+130);x.fillText("colocar a sua foto",mx,my+180)}
+ x.restore();
+ x.textAlign="center";x.fillStyle="#5E2230";x.font="700 64px Georgia,serif";x.fillText(NOME,W/2,S.ty);
+ var n=Math.min(8,CORES.length),gp=62,x0=W/2-(n-1)*gp/2;CORES.slice(0,n).forEach(function(q,i){x.beginPath();x.arc(x0+i*gp,S.dy,22,0,7);x.fillStyle=q[1];x.fill();x.lineWidth=4;x.strokeStyle="#fff";x.stroke()});
+ x.fillStyle="#6a5549";x.font="400 25px system-ui,Arial,sans-serif";x.fillText("Descubra suas cores com a Eve · corageprodutosdigitais.com.br/colorev",W/2,S.fy);
  if(pre){$("cardprev").src=c.toDataURL("image/jpeg",.9);return}entrega(c,"<b>Seu card está pronto!</b> Baixe ou compartilhe nos stories.")}
 $("fecha").onclick=function(){$("modal").classList.remove("show")};
 $("modal").onclick=function(e){if(e.target.id==="modal")$("modal").classList.remove("show")};
