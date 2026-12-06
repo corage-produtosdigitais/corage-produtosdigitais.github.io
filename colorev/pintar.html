@@ -23,13 +23,19 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 #modal.show{display:flex}#modal .box{background:#fff;border-radius:18px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
 #modal img{width:100%;border-radius:10px;display:block}
 #aviso{background:#FFF7EA;border:2px solid #E3D3C0;border-radius:14px;padding:12px 14px;margin:0 0 12px;display:none}
+/* pintura digital desligada: desenhos vem do Gemini */
+#view,#nm,#pal,.duo,#bpint,#bpb,#mh,#garq,#gvolta,#gmsg,label[for=garq]{display:none!important}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.gal figure{margin:0;background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:8px;text-align:center}.gal img{width:100%;border-radius:8px;display:block}.gal a{display:block;margin-top:8px;font-weight:700;color:#7A2E3B;font-size:17px}
+.cart{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cart span{display:flex;align-items:center;gap:6px;font-size:16px}.cart i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9c9b5;display:inline-block}
 </style></head><body>
 <script src="trava.js"></script>
 <div class="w">
 <span class="logo">colorev</span>
 <div class="faixa"><i style="background:#7A2E3B"></i><i style="background:#B5654A"></i><i style="background:#9A7421"></i><i style="background:#2E5C4D"></i><i style="background:#3E7C8C"></i><i style="background:#6B4A8A"></i></div>
 <h1 id="tt">Pinte as suas cores</h1>
-<p id="sub">Escolha uma cor e toque no desenho para pintar. Respire fundo e vá no seu ritmo.</p>
+<p id="sub">Escolha um desenho, imprima e pinte à mão com as cores da sua cartela. Respire fundo e vá no seu ritmo.</p>
+<h2 style="font-size:20px;color:#5E2230;margin:14px 0 4px" id="gt">Desenhos de outono</h2><div class="gal" id="gal"></div><p id="galv" style="font-size:17px"></p>
+<p style="margin:12px 0 4px"><b>As suas cores</b></p><div class="cart" id="cart"></div>
 <div id="aviso">Ainda não tenho a sua foto. <label style="text-decoration:underline;font-weight:700;color:#7A2E3B;cursor:pointer">Escolher uma foto<input id="arq" type="file" accept="image/*" style="display:none"></label>. Ela fica só no seu celular.</div>
 <details id="mf"><summary>Minha foto: trocar e ajustar</summary>
 <label class="b s" style="margin:10px 0;cursor:pointer">Trocar a foto<input id="arq2" type="file" accept="image/*" style="display:none"></label>
@@ -44,12 +50,12 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <p style="margin:8px 0 2px"><b>Altura no topo</b></p><input id="ht" type="range" min="0" max="0.7" step="0.02" value="0.25" style="width:100%">
 <label style="display:block;margin:12px 0 4px"><input id="hn" type="checkbox"> Desenhar contorno do cabelo</label>
 <button class="b s" id="hr" style="margin-top:8px">Voltar ao original</button></details>
-<details id="mg"><summary>Quero um desenho mais bonito (Gemini)</summary>
+<details id="mg" open><summary>Criar o meu desenho com a minha foto (Gemini)</summary>
 <p style="margin:8px 0">Passo a passo, bem rápido. O Gemini é grátis: crie a sua conta com o Gmail.</p>
 <p style="margin:8px 0 4px"><b>1.</b> Copie o comando</p><button class="b s" id="gcp">Copiar o comando</button>
 <p style="margin:12px 0 4px"><b>2.</b> Abra o Gemini, anexe a sua foto e cole o comando</p><a class="b s" id="gab" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Abrir o Gemini</a>
-<p style="margin:12px 0 4px"><b>3.</b> Salve a imagem que ele criar e coloque aqui</p>
-<label class="b s" style="display:block;text-align:center;cursor:pointer">Colocar o desenho<input id="garq" type="file" accept="image/*" style="display:none"></label>
+<p style="margin:12px 0 4px"><b>3.</b> Salve a imagem que ele criar, imprima e pinte com lápis ou tinta</p>
+<label class="b s" style="display:none">Colocar o desenho<input id="garq" type="file" accept="image/*" style="display:none"></label>
 <button class="b s" id="gvolta" style="margin-top:10px">Voltar ao desenho automático</button>
 <p id="gmsg" style="font-size:16px;margin:8px 0 0"></p></details>
 <canvas id="view" width="1080" height="1440"></canvas>
@@ -70,7 +76,7 @@ var $=function(i){return document.getElementById(i)};
 var W=1080,H=1440,CX=540,CY=690,RX=330,RY=430;
 var DAT={};try{DAT=JSON.parse(localStorage.getItem("colorevPintar")||"{}")}catch(e){}
 var EST=DAT.est||"primavera",NOME=DAT.nome||"Minhas cores",CORES=(DAT.cores&&DAT.cores.length?DAT.cores:[["Coral","#FF7F6B"],["Verde","#6BBF8A"],["Amarelo","#F4C542"],["Azul","#4FA3D1"],["Lilás","#B79BE0"]]),TODAS=(DAT.todas&&DAT.todas.length?DAT.todas:CORES);
-$("tt").textContent="Pinte: "+NOME;
+$("tt").textContent="Para pintar: "+NOME;
 var view=$("view"),vx=view.getContext("2d");
 function mk(){var c=document.createElement("canvas");c.width=W;c.height=H;return c}
 var lineCv=mk(),paintCv=mk(),lx=lineCv.getContext("2d"),px=paintCv.getContext("2d");
@@ -261,6 +267,15 @@ function importaGem(u){var im=new Image();im.onload=function(){var c=document.cr
  im.onerror=function(){$("gmsg").textContent="Não consegui abrir essa imagem."};im.src=u}
 $("garq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importaGem(r.result)};r.readAsDataURL(f)};
 $("gvolta").onclick=function(){$("gmsg").textContent="";montaLinhas()};
+
+/* galeria de desenhos feitos no Gemini */
+(function(){var gal=$("gal"),v=$("galv"),ct=$("cart");
+ (CORES||[]).forEach(function(c){var sp=document.createElement("span");sp.innerHTML='<i style="background:'+c[1]+'"></i>'+c[0];ct.appendChild(sp)});
+ fetch("desenhos/lista.json").then(function(r){return r.json()}).then(function(L){
+  if(!L.length){v.textContent="Os desenhos de outono estão chegando. Enquanto isso, crie o seu com a sua foto logo abaixo.";return}
+  L.forEach(function(d){var f=document.createElement("figure"),i=new Image();i.src="desenhos/"+d.arquivo;i.alt=d.titulo||"Desenho para pintar";f.appendChild(i);
+   var a=document.createElement("a");a.href="desenhos/"+d.arquivo;a.download=d.arquivo;a.textContent="Baixar e imprimir";f.appendChild(a);gal.appendChild(f)})
+ }).catch(function(){v.textContent="Os desenhos de outono estão chegando. Enquanto isso, crie o seu com a sua foto logo abaixo."})})();
 $("arq2").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){AJ={z:1,x:0,y:0};$("zm").value=1;$("mx").value=0;$("my").value=0;try{localStorage.setItem("colorevFoto_v1",r.result);localStorage.setItem("colorevFotoAj",JSON.stringify(AJ))}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 $("arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem("colorevFoto_v1",r.result)}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 })();
