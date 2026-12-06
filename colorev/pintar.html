@@ -64,7 +64,7 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <div class="duo"><button class="b s" id="desf">Desfazer</button><button class="b s" id="limpa">Limpar tudo</button></div>
 <button class="b" id="bpint">Baixar pintado</button>
 <button class="b s" id="bpb">Baixar para pintar no papel (preto e branco)</button>
-<button class="b s" id="bcard">Card colorido com o meu rosto</button>
+<button class="b" id="bcard">Card colorido com o meu rosto</button>
 <details><summary>Para que serve pintar?</summary><p style="margin-top:8px">Pintar devagar com as suas cores ajuda a acalmar e a se familiarizar com elas. É um exercício leve de arteterapia: não existe certo ou errado. Imprima a versão em preto e branco e pinte com lápis ou tinta, se preferir.</p></details>
 <a class="b s" href="index.html">Voltar para as minhas cores</a>
 </div>
@@ -227,15 +227,17 @@ function titulo(c,sub){c.textAlign="center";c.fillStyle="#5E2230";c.font="700 56
 function entrega(cv,txt){var u=cv.toDataURL("image/png");$("out").src=u;$("otxt").innerHTML=txt;$("dl").href=u;cv.toBlob(function(b){var f=new File([b],"colorev.png",{type:"image/png"}),s=$("shr");if(navigator.canShare&&navigator.canShare({files:[f]})){s.style.display="block";s.onclick=function(){navigator.share({files:[f],title:"Colorev"}).catch(function(){})}}else s.style.display="none"},"image/png");$("modal").classList.add("show")}
 $("bpint").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(paintCv,0,0);x.drawImage(lineCv,0,0);titulo(x,"Pintado por mim com as cores do Colorev");entrega(c,"<b>Ficou lindo!</b> Baixe ou compartilhe nos stories.")};
 $("bpb").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(lineCv,0,0);titulo(x,"Pinte com as cores da sua cartela");entrega(c,"<b>Pronto para imprimir.</b> Baixe, imprima e pinte com lápis ou tinta.")};
-$("bcard").onclick=function(){var c=mk(),x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,H);
+function chaveEst(){var e=(EST||"").toLowerCase();return e.indexOf("prim")===0?"primavera":e.indexOf("ver")===0?"verao":e.indexOf("out")===0?"outono":"inverno"}
+$("bcard").onclick=function(){var bi=new Image();bi.onload=function(){cardF(bi)};bi.onerror=function(){cardF(null)};bi.src="fundos/"+chaveEst()+".png"};
+function cardF(BG){var c=mk(),x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,H);if(BG)x.drawImage(BG,0,0,W,H);
  var fx=["#7A2E3B","#B5654A","#9A7421","#2E5C4D","#3E7C8C","#6B4A8A"];fx.forEach(function(h,i){x.fillStyle=h;x.fillRect(i*W/6,0,W/6+1,16)});
- desenha(x,FORMAS,"cor");
+ if(!BG)desenha(x,FORMAS,"cor");
  x.save();ovalPath(x,14);x.fillStyle="#C9A86A";x.fill();ovalPath(x,5);x.fillStyle="#fff";x.fill();ovalPath(x);x.clip();
  if(FOTO){var d=cover(FOTO,RX*2,RY*2);x.drawImage(FOTO,CX-RX+d[0],CY-RY+d[1],d[2],d[3])}else{x.fillStyle=CORES[0][1];x.fillRect(0,0,W,H)}x.restore();
  x.textAlign="center";x.fillStyle="#5E2230";x.font="700 62px Georgia,serif";x.fillText(NOME,W/2,1320);
  var n=Math.min(8,CORES.length),gp=62,x0=W/2-(n-1)*gp/2;CORES.slice(0,n).forEach(function(q,i){x.beginPath();x.arc(x0+i*gp,1362,22,0,7);x.fillStyle=q[1];x.fill();x.lineWidth=4;x.strokeStyle="#fff";x.stroke()});
  x.fillStyle="#6a5549";x.font="400 28px system-ui,Arial,sans-serif";x.fillText("Descubra suas cores com a Eve · corageprodutosdigitais.com.br/colorev",W/2,1416);
- entrega(c,"<b>Seu card está pronto!</b> Baixe ou compartilhe nos stories.")};
+ entrega(c,"<b>Seu card está pronto!</b> Baixe ou compartilhe nos stories.")}
 $("fecha").onclick=function(){$("modal").classList.remove("show")};
 $("modal").onclick=function(e){if(e.target.id==="modal")$("modal").classList.remove("show")};
 /* ---- foto ---- */
