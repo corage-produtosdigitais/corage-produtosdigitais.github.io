@@ -159,7 +159,16 @@ function lapis(o){var cw=CW,ch=CH,D=o.getContext("2d",{willReadFrequently:true})
 function morf(a,w,h,r,min){var t=new Uint8Array(w*h),o=new Uint8Array(w*h),x,y,k,v;for(y=0;y<h;y++)for(x=0;x<w;x++){v=min?1:0;for(k=-r;k<=r;k++){var xx=Math.min(w-1,Math.max(0,x+k)),b=a[y*w+xx];if(min){if(!b){v=0;break}}else if(b){v=1;break}}t[y*w+x]=v}
  for(y=0;y<h;y++)for(x=0;x<w;x++){v=min?1:0;for(k=-r;k<=r;k++){var yy=Math.min(h-1,Math.max(0,y+k)),b=t[yy*w+x];if(min){if(!b){v=0;break}}else if(b){v=1;break}}o[y*w+x]=v}return o}
 function tracoFoto(img,L){var e=lapis(fotoCv(img));lx.save();ovalPath(lx);lx.clip();lx.drawImage(e,CX-RX,CY-RY);
- if(L){lx.translate(CX-RX,CY-RY);lx.lineJoin="round";lx.lineCap="round";lx.strokeStyle="#000";lx.lineWidth=4;lx.beginPath();suave(lx,contornoRosto(L),true);lx.stroke()}lx.restore()}
+ if(L){lx.translate(CX-RX,CY-RY);lx.lineJoin="round";lx.lineCap="round";lx.strokeStyle="#000";
+  var fw=L[16].x-L[0].x,cx=(L[0].x+L[16].x)/2,bro=L.slice(17,27),mB=Math.min.apply(null,bro.map(function(q){return q.y})),ch=L[8].y,tp=mB-(ch-mB)*.55,yE=ch+fw*.5,ym=(tp+ch)/2;
+  var H=[L[4],{x:cx-fw*.7,y:yE},{x:cx-fw*.76,y:ym+fw*.25},{x:cx-fw*.7,y:ym-fw*.2},{x:cx-fw*.5,y:tp-fw*.18},{x:cx,y:tp-fw*.3},{x:cx+fw*.5,y:tp-fw*.18},{x:cx+fw*.7,y:ym-fw*.2},{x:cx+fw*.76,y:ym+fw*.25},{x:cx+fw*.7,y:yE},L[12]];
+  /* limpa os riscos do cabelo: vira uma area so, facil de pintar */
+  lx.save();lx.globalCompositeOperation="destination-out";lx.beginPath();suave(lx,H,false);lx.closePath();lx.fill();lx.restore();
+  /* devolve os traços do rosto */
+  lx.save();lx.beginPath();suave(lx,contornoRosto(L),true);lx.clip();lx.drawImage(e,0,0);lx.restore();
+  lx.lineWidth=4;lx.beginPath();suave(lx,contornoRosto(L),true);lx.stroke();
+  lx.lineWidth=4.5;lx.beginPath();suave(lx,H,false);lx.stroke()}
+ lx.restore()}
 function moldura(){lx.lineWidth=9;lx.strokeStyle="#000";ovalPath(lx);lx.stroke()}
 var TOK=0;
 function montaLinhas(){var tk=++TOK;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.globalCompositeOperation="destination-out";ovalPath(lx);lx.fill();lx.restore();moldura();recalcParedes();redesenha();
