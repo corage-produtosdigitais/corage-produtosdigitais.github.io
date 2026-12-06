@@ -168,10 +168,22 @@
       <div style="background:#5E2230;color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:19px;font-weight:700">Clientes das parceiras ganham desconto na coloração pessoal com a Eve</div>
       <a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Vim%20de%20uma%20parceira%20e%20quero%20o%20meu%20desconto%20na%20colora%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:#5E2230;border:2px solid #5E2230;margin-top:10px">Quero o meu desconto</a>
       <p style="font-size:17px;margin:16px 0 8px"><b>Parceiras</b></p><div style="font-size:16px;margin-bottom:8px">Lojas, maquiadoras, cabeleireiras, visagistas, manicures e arteterapeutas.</div>
+      <div style="border:1px solid #E3D3C0;border-radius:16px;padding:14px;background:#fff;margin-bottom:10px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:13px;font-weight:700;color:#5E2230;background:#EFE5D6;border-radius:99px;padding:3px 10px">Parceira</span><span style="font-size:13px;font-weight:700;color:#7A2E3B;background:#F3DDE0;border-radius:99px;padding:3px 10px">Exemplo fictício</span></div>
+        <div style="display:flex;gap:12px;align-items:center;margin:10px 0 6px">
+          <div style="width:64px;height:64px;border-radius:50%;background:#5E2230;color:#fff;display:flex;align-items:center;justify-content:center;font:700 30px Georgia,serif;border:3px solid #C9A86A;flex:0 0 auto">I</div>
+          <div><div style="font-size:20px;font-weight:700">Ateliê Ipê</div><div style="font-size:16px;color:#6a5a50">Moda feminina e acessórios</div></div>
+        </div>
+        <div style="font-size:17px;margin:6px 0"><b>Peças nas suas cores</b></div>
+        <div id="parcex" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div style="font-size:15px;color:#6a5a50;margin:8px 0">Cores aproximadas. Compare com a sua cartela antes de comprar.</div>
+        <div style="font-size:16px;margin-bottom:10px"><b>Cliente Colorev:</b> 10% de desconto em peças selecionadas.</div>
+        <span style="display:block;text-align:center;font-size:18px;font-weight:700;padding:13px;border-radius:14px;background:#EFE5D6;color:#5E2230">Ver a loja (exemplo)</span>
+      </div>
       <div style="border:1px solid #E3D3C0;border-radius:16px;padding:14px;background:#fff">
         <span style="font-size:13px;font-weight:700;color:#5E2230;background:#EFE5D6;border-radius:99px;padding:3px 10px">Parceira</span>
         <div style="font-size:20px;font-weight:700;margin:8px 0 2px">Seu espaço aqui</div>
-        <div style="font-size:16px;color:#6a5a50;margin-bottom:10px">Loja, make, cabelo, unhas, visagismo ou arteterapia. As clientes do Colorev veem o seu trabalho na hora de escolher.</div>
+        <div style="font-size:16px;color:#6a5a50;margin-bottom:10px">Loja, make, cabelo, unhas, imagem ou arteterapia. As clientes do Colorev veem o seu trabalho na hora de escolher.</div>
         <a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Quero%20ser%20parceira%20do%20Colorev." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;font-size:18px;font-weight:700;padding:13px;border-radius:14px;background:#5E2230;color:#fff">Quero ser parceira</a>
       </div>
       <div id="cupom" style="margin-top:16px;padding:16px;border-radius:18px;background:#F6EFE6;border:1px solid #E3D3C0">
@@ -950,7 +962,7 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)retu
 /* ===== Cupom de desconto das parceiras (gerado no aparelho) ===== */
 (function(){
   /* Para incluir uma parceira: nome, sigla de 3 letras, logo (arquivo na pasta, ex.: "logos/loja.png") e porcentagem. */
-  const PARC=[{nome:"Parceira Exemplo",sigla:"EXE",logo:null,pct:10,exemplo:true}];
+  const PARC=[{nome:"Ateliê Ipê (exemplo)",sigla:"IPE",logo:null,pct:10,exemplo:true}];
   /* Opcional: endereço de envio do Google Formulários para registrar cada cupom. Vazio = não registra. */
   const REGISTRO="";
   const sel=$("cupparc"); sel.innerHTML=PARC.map((x,i)=>`<option value="${i}">${x.nome}</option>`).join("");
@@ -981,6 +993,13 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)retu
     if(REGISTRO){ try{ fetch(REGISTRO,{method:"POST",mode:"no-cors",body:new URLSearchParams({cupom:cod,parceira:x.nome})}); }catch(e){} }
     if(x.logo){ const im=new Image(); im.onload=()=>desenha(x,cod,im); im.onerror=()=>desenha(x,cod,null); im.src=x.logo; } else desenha(x,cod,null);
   });
+})();
+</script>
+<script>
+(function(){
+  function pinta(){ const b=document.getElementById("parcex"); const L=(typeof CUR!=="undefined"&&CUR)?(CUR.lista||CUR.all):null; if(!b||!L) return;
+    b.innerHTML=L.slice(0,6).map(c=>`<div style="text-align:center"><div style="width:52px;height:52px;border-radius:12px;background:${c[1]};border:1px solid #0002"></div><div style="font-size:13px;max-width:60px">${c[0]}</div></div>`).join(""); }
+  document.querySelector('.tab[data-tab="parc"]').addEventListener("click",()=>setTimeout(pinta,0));
 })();
 </script>
 <script src="iasmin.js"></script>
