@@ -174,6 +174,17 @@
         <div style="font-size:16px;color:#6a5a50;margin-bottom:10px">Loja, make, cabelo, unhas, visagismo ou arteterapia. As clientes do Colorev veem o seu trabalho na hora de escolher.</div>
         <a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Quero%20ser%20parceira%20do%20Colorev." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;font-size:18px;font-weight:700;padding:13px;border-radius:14px;background:#5E2230;color:#fff">Quero ser parceira</a>
       </div>
+      <div id="cupom" style="margin-top:16px;padding:16px;border-radius:18px;background:#F6EFE6;border:1px solid #E3D3C0">
+        <b style="font-size:20px;color:#5E2230">Seu cupom de desconto</b>
+        <p style="font-size:17px;margin:6px 0 10px">Escolha quem te indicou e gere o seu cupom. Cada cupom tem um código só seu.</p>
+        <select id="cupparc" aria-label="Quem te indicou?"></select>
+        <button type="button" id="cupgera" style="width:100%;margin-top:10px;font-size:19px;font-weight:700;padding:15px;border-radius:14px;border:0;background:#5E2230;color:#fff">Gerar meu cupom</button>
+        <div id="cupout" hidden>
+          <canvas id="cupcv" style="width:100%;border-radius:14px;margin-top:12px"></canvas>
+          <a id="cupbaixa" download="cupom-colorev.png" style="display:block;text-align:center;text-decoration:none;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:#5E2230;border:2px solid #5E2230;margin-top:10px">Baixar o cupom</a>
+          <div style="font-size:16px;margin-top:8px">Envie o cupom para a Eve no WhatsApp ao agendar. Uso único, válido por 30 dias.</div>
+        </div>
+      </div>
       <p class="note" style="margin-top:12px">Todas as parceiras são identificadas como "Parceira". As cores das peças são sempre aproximadas: compare com a sua cartela antes de comprar.</p>
     </div>
     <div id="tab-compras" hidden>
@@ -933,6 +944,43 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)retu
       try{ localStorage.setItem(K,u); m.textContent="Guardado neste aparelho."; }catch(e){ m.textContent="Mostrei aqui, mas não deu para guardar."; } };
     im.src=URL.createObjectURL(f); });
   $("provlimpa").addEventListener("click",()=>{ try{localStorage.removeItem(K);}catch(e){} $("provout").hidden=true; $("provimg").removeAttribute("src"); m.textContent="Apagado."; });
+})();
+</script>
+<script>
+/* ===== Cupom de desconto das parceiras (gerado no aparelho) ===== */
+(function(){
+  /* Para incluir uma parceira: nome, sigla de 3 letras, logo (arquivo na pasta, ex.: "logos/loja.png") e porcentagem. */
+  const PARC=[{nome:"Parceira Exemplo",sigla:"EXE",logo:null,pct:10,exemplo:true}];
+  /* Opcional: endereço de envio do Google Formulários para registrar cada cupom. Vazio = não registra. */
+  const REGISTRO="";
+  const sel=$("cupparc"); sel.innerHTML=PARC.map((x,i)=>`<option value="${i}">${x.nome}</option>`).join("");
+  function codigo(sig){ const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789", b=new Uint8Array(4); crypto.getRandomValues(b);
+    return "COLOREV-"+sig+"-"+Array.from(b).map(v=>A[v%A.length]).join(""); }
+  function desenha(x,cod,logoImg){
+    const cv=$("cupcv"), c=cv.getContext("2d"); cv.width=1080; cv.height=1350;
+    c.fillStyle="#F6EFE6"; c.fillRect(0,0,1080,1350);
+    c.fillStyle="#5E2230"; c.fillRect(0,0,1080,230);
+    c.fillStyle="#fff"; c.textAlign="center"; c.font="700 84px Georgia,serif"; c.fillText("Colorev",540,130);
+    c.font="34px Georgia,serif"; c.fillText("Cupom de desconto",540,190);
+    c.save(); c.beginPath(); c.arc(540,420,130,0,Math.PI*2); c.closePath(); c.fillStyle="#fff"; c.fill(); c.clip();
+    if(logoImg){ const k=Math.min(260/logoImg.width,260/logoImg.height); c.drawImage(logoImg,540-logoImg.width*k/2,420-logoImg.height*k/2,logoImg.width*k,logoImg.height*k); }
+    else { c.fillStyle="#5E2230"; c.font="700 140px Georgia,serif"; c.fillText(x.nome.trim()[0].toUpperCase(),540,470); }
+    c.restore(); c.strokeStyle="#C9A86A"; c.lineWidth=6; c.beginPath(); c.arc(540,420,130,0,Math.PI*2); c.stroke();
+    c.fillStyle="#3E2A20"; c.font="700 54px Georgia,serif"; c.fillText(x.nome,540,630);
+    c.fillStyle="#5E2230"; c.font="700 190px Georgia,serif"; c.fillText(x.pct+"%",540,830);
+    c.fillStyle="#3E2A20"; c.font="44px Georgia,serif"; c.fillText("de desconto na coloração pessoal",540,905); c.fillText("com a Eve",540,965);
+    c.setLineDash([16,12]); c.strokeStyle="#5E2230"; c.lineWidth=4; c.strokeRect(120,1040,840,130); c.setLineDash([]);
+    c.fillStyle="#5E2230"; c.font="700 60px 'Courier New',monospace"; c.fillText(cod,540,1127);
+    const v=new Date(Date.now()+30*864e5).toLocaleDateString("pt-BR");
+    c.fillStyle="#6a5a50"; c.font="34px Georgia,serif"; c.fillText("Uso único. Válido até "+v,540,1245);
+    if(x.exemplo){ c.fillStyle="#7A2E3B"; c.font="700 34px Georgia,serif"; c.fillText("CUPOM DE EXEMPLO, SEM VALOR",540,1305); }
+    $("cupbaixa").href=cv.toDataURL("image/png"); $("cupout").hidden=false;
+  }
+  $("cupgera").addEventListener("click",()=>{
+    const x=PARC[parseInt(sel.value||"0",10)]||PARC[0]; const cod=(x.exemplo?"TESTE-":"")+codigo(x.sigla).replace("COLOREV-","COLOREV-");
+    if(REGISTRO){ try{ fetch(REGISTRO,{method:"POST",mode:"no-cors",body:new URLSearchParams({cupom:cod,parceira:x.nome})}); }catch(e){} }
+    if(x.logo){ const im=new Image(); im.onload=()=>desenha(x,cod,im); im.onerror=()=>desenha(x,cod,null); im.src=x.logo; } else desenha(x,cod,null);
+  });
 })();
 </script>
 <script src="iasmin.js"></script>
