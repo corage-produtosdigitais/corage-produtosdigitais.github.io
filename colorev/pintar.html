@@ -24,7 +24,7 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 #modal img{width:100%;border-radius:10px;display:block}
 #aviso{background:#FFF7EA;border:2px solid #E3D3C0;border-radius:14px;padding:12px 14px;margin:0 0 12px;display:none}
 /* pintura digital desligada: desenhos vem do Gemini */
-#view,#nm,#pal,.duo,#bpint,#bpb,#mh,#garq,#gvolta,#gmsg,label[for=garq]{display:none!important}
+#view,#nm,#pal,.duo,#bpint,#bpb,#mh,#garq,#gvolta,label[for=garq]{display:none!important}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.gal figure{margin:0;background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:8px;text-align:center}.gal img{width:100%;border-radius:8px;display:block}.gal a{display:block;margin-top:8px;font-weight:700;color:#7A2E3B;font-size:17px}
 .cart{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cart span{display:flex;align-items:center;gap:6px;font-size:16px}.cart i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9c9b5;display:inline-block}
 </style></head><body>
@@ -52,7 +52,7 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <button class="b s" id="hr" style="margin-top:8px">Voltar ao original</button></details>
 <details id="mg" open><summary>Criar o meu desenho com a minha foto (Gemini)</summary>
 <p style="margin:8px 0">Passo a passo, bem rápido. O Gemini é grátis: crie a sua conta com o Gmail.</p>
-<p style="margin:8px 0 4px"><b>1.</b> Copie o comando</p><button class="b s" id="gcp">Copiar o comando</button>
+<p style="margin:8px 0 4px"><b>1.</b> Escolha e copie o comando</p><button class="b s" id="gcp">Copiar: card colorido com o meu rosto</button><button class="b s" id="gcp2" style="margin-top:8px">Copiar: desenho para pintar</button>
 <p style="margin:12px 0 4px"><b>2.</b> Abra o Gemini, anexe a sua foto e cole o comando</p><a class="b s" id="gab" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Abrir o Gemini</a>
 <p style="margin:12px 0 4px"><b>3.</b> Salve a imagem que ele criar, imprima e pinte com lápis ou tinta</p>
 <label class="b s" style="display:none">Colocar o desenho<input id="garq" type="file" accept="image/*" style="display:none"></label>
@@ -255,10 +255,14 @@ $("hr").onclick=function(){HA={w:.7,l:.5,t:.25,n:1};hset();haplica()};
 
 /* ---- desenho do Gemini ---- */
 function temaGem(){var e=(EST||"").toLowerCase();if(e.indexOf("prim")===0)return"flores variadas, botões, folhas e galhinhos florais";if(e.indexOf("ver")===0)return"girassóis, flores tropicais, sol, folhas de palmeira e conchas";if(e.indexOf("out")===0)return"folhas secas de vários formatos, bolotas, galhos e estrelas de folhas";return"flocos de neve diferentes, galhos com folhas finas, estrelas e cristais"}
-function comandoGem(){return"Crie um desenho para colorir (arteterapia), em formato vertical 3:4, só com linhas pretas finas e contínuas sobre fundo totalmente branco, sem cinza, sem sombra e sem texto. Todas as formas devem ser bem fechadas, para dar para pintar por dentro. Use a foto que anexei: desenhe o rosto da pessoa em traço de lápis fiel à foto (cabelo, olhos, boca, sobrancelhas, óculos se tiver), dentro de um oval com borda grossa. Em volta do oval, desenhe muitos elementos bem detalhados e preenchidos, com linhas finas como uma tatuagem botânica: "+temaGem()+". Espalhe os elementos sem se tocar e sem sobrepor."}
-$("gcp").onclick=function(){var t=comandoGem(),m=$("gmsg");function ok(){m.textContent="Comando copiado! Agora toque em Abrir o Gemini."}
+function nomeGem(){return NOME&&NOME!=="Minhas cores"?NOME:"Outono Suave"}
+function comandoGem(tipo){var tema=temaGem(),nome=nomeGem();
+ if(tipo==="pintar")return"Formato e proporção: desenho vertical 3:4 para colorir (arteterapia), só com linhas pretas finas e contínuas sobre fundo totalmente branco, sem cinza, sem sombra e sem preenchimento de cor. Retrato central: a pessoa da foto anexada, em traço de lápis fiel ao rosto, cabelo, olhos, boca, sobrancelhas e óculos se tiver, dentro de uma moldura oval vertical com borda preta grossa. Todas as formas bem fechadas, para dar para pintar por dentro. Elementos orgânicos: ao redor do oval e espalhados pelas laterais e cantos, ilustrações botânicas delicadas em linha fina, como uma tatuagem: "+tema+". Os elementos ficam bem definidos, preenchendo a página, espaçados, sem se amontoar, sem encostar no rosto e sem sobrepor. Tipografia inferior, centralizada: o título \""+nome+"\" em fonte serifada elegante e, logo abaixo, em fonte sem serifa pequena: \"Pinte com as cores da sua cartela\".";
+ return"Formato e proporção: card vertical para stories, proporção 3:4, estilo editorial elegante, delicado e orgânico, sem excessos. Fundo: creme claro (#FCF9F2), limpo e suave, com textura sutil de papel. Retrato central: a pessoa da foto anexada, mantendo rosto, expressão e feições 100% fiéis à foto, ao centro dentro de uma moldura oval vertical com borda dourada fina (#C5A059). Nada cobre o rosto. Elementos orgânicos: ao redor do oval e espalhados pelas laterais e cantos, ilustrações botânicas delicadas em linha fina marrom (#4A3225): "+tema+". Os elementos ficam bem definidos, espaçados, sem se amontoar e sem encostar no rosto, criando respiro visual. Tipografia inferior, centralizada sobre o fundo creme: o título \""+nome+"\" em fonte serifada elegante (estilo Lora) na cor marrom-vinho (#581825) e, logo abaixo, em fonte sem serifa limpa (estilo Poppins), menor e discreta, em marrom escuro: \"Descubra suas cores com a Eve\"."}
+function copiaGem(tipo){var t=comandoGem(tipo),m=$("gmsg");function ok(){m.textContent="Comando copiado! Agora toque em Abrir o Gemini."}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
- function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy");ok()}catch(e){m.textContent="Não consegui copiar."}document.body.removeChild(a)}};
+ function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy");ok()}catch(e){m.textContent="Não consegui copiar."}document.body.removeChild(a)}}
+$("gcp").onclick=function(){copiaGem("card")};$("gcp2").onclick=function(){copiaGem("pintar")};
 function importaGem(u){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,W,H);
   var sc=Math.min(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
   var d=x.getImageData(0,0,W,H).data,m=new Uint8Array(W*H),i,g;for(i=0;i<W*H;i++){g=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];m[i]=g<165?1:0}
