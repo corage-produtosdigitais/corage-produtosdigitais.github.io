@@ -133,6 +133,7 @@
       <button type="button" class="tab" data-tab="aces">Acessórios</button>
       <button type="button" class="tab" data-tab="cab">Cabelo</button>
       <button type="button" class="tab" data-tab="est">Estampas</button>
+      <button type="button" class="tab" data-tab="livros">Livros</button>
     </div>
 
     <div id="tab-cartela">
@@ -159,19 +160,31 @@
       <div class="note" style="margin-top:0">Gire o círculo com o dedo ou toque em uma cor para trocar a cor de partida.</div>
       <div class="grid" id="combo"></div>
       <div class="note" id="combo-note"></div>
-      <div style="margin-top:18px;padding:16px;border-radius:18px;background:#FBF6EE;border:1.5px solid #B5654A;display:flex;gap:14px;align-items:center">
-        <img src="livros/capa-alem-do-preto-e-branco.png" alt="Capa do ebook Além do Preto e Branco" width="84" style="border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none">
-        <div><div style="font-size:15px;letter-spacing:.08em;color:#B5654A;font-weight:700">BÔNUS</div>
-        <div style="font-size:20px;font-weight:700;color:#7A2E3B;margin:2px 0 6px">Além do Preto e Branco</div>
-        <div style="font-size:17px;margin-bottom:10px">Combinações de cores para o dia a dia, com fotos.</div>
-        <a href="livros/alem-do-preto-e-branco.pdf" download style="display:inline-block;text-decoration:none;font-size:18px;font-weight:700;padding:12px 18px;border-radius:14px;background:#7A2E3B;color:#fff;border:2px solid #C5A059">Baixar o ebook (PDF)</a></div>
-      </div>
     </div>
 
     <div id="tab-make" hidden></div>
     <div id="tab-aces" hidden></div>
     <div id="tab-cab" hidden></div>
     <div id="tab-est" hidden></div>
+    <div id="tab-livros" hidden>
+      <style>
+        .estante{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin:6px 0 4px}
+        .lv{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding-bottom:16px}
+        .lv:after{content:"";position:absolute;left:-8px;right:-8px;bottom:0;height:10px;border-radius:3px;background:linear-gradient(#8A5A44,#5A3A2B);box-shadow:0 5px 8px rgba(74,50,37,.25)}
+        .lv img{width:88%;max-width:170px;aspect-ratio:5/7;object-fit:contain;background:#FBF6EE;border-radius:4px 8px 8px 4px;box-shadow:-3px 0 0 rgba(0,0,0,.18) inset,0 6px 12px rgba(74,50,37,.3);display:block}
+        .lv b{font-size:17px;color:#7A2E3B;margin:12px 0 2px;line-height:1.2;min-height:41px}
+        .lv span{font-size:15px;color:#6b5547;margin-bottom:10px;min-height:38px}
+        .lv a{display:block;width:100%;box-sizing:border-box;text-decoration:none;font-size:16px;font-weight:700;padding:11px 8px;border-radius:12px;background:#7A2E3B;color:#fff}
+      </style>
+      <div class="note" style="font-size:19px"><b>Sua estante</b><br>Toque em baixar e guarde no seu aparelho.</div>
+      <div class="estante">
+        <div class="lv"><img src="livros/capa-alem-do-preto-e-branco.jpg" alt="Capa do ebook Além do Preto e Branco"><b>Além do Preto e Branco</b><span>Ebook · bônus</span><a href="livros/alem-do-preto-e-branco.pdf" download>Baixar</a></div>
+        <div class="lv"><img src="livros/capa-livro-outono.jpg" alt="Capa do livro de colorir de outono"><b>Livro de colorir: Outono</b><span>8 desenhos para pintar</span><a href="livros/livro-outono.pdf" download>Baixar</a></div>
+        <div class="lv"><img src="livros/capa-livro-primavera.jpg" alt="Capa do livro de colorir de primavera"><b>Livro de colorir: Primavera</b><span>8 desenhos para pintar</span><a href="livros/livro-primavera.pdf" download>Baixar</a></div>
+        <div class="lv"><img src="livros/capa-livro-verao.jpg" alt="Capa do livro de colorir de verão"><b>Livro de colorir: Verão</b><span>8 desenhos para pintar</span><a href="livros/livro-verao.pdf" download>Baixar</a></div>
+        <div class="lv"><img src="livros/capa-livro-inverno.jpg" alt="Capa do livro de colorir de inverno"><b>Livro de colorir: Inverno</b><span>8 desenhos para pintar</span><a href="livros/livro-inverno.pdf" download>Baixar</a></div>
+      </div>
+    </div>
 
     <div id="tab-parc" hidden>
       <div style="background:#5E2230;color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:19px;font-weight:700">Clientes das parceiras ganham desconto na coloração pessoal com a Eve</div>
@@ -626,7 +639,7 @@ function render(){
 
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  ["cartela","comb","compras","parc","make","aces","cab","est"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
+  ["cartela","comb","compras","parc","make","aces","cab","est","livros"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
 }));
 
 /* ===== Make e acessórios por cartela: [batom], [blush], [sombra] ===== */
