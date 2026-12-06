@@ -234,7 +234,7 @@ $("bcard").onclick=function(){if(!FOTO){$("arq2").click();return}cardBG(false)};
 $("cardprev").onclick=function(){if(!FOTO)$("arq2").click()};$("cardprev").style.cursor="pointer";
 var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true)},120)}
 var SPEC={outono:{k:"cap",cx:540,t:196,b:1088,w:574,ty:1262,dy:1318,fy:1374},
- primavera:{k:"cap",cx:540,t:305,b:1178,w:586,ty:1318,dy:1372,fy:1426},verao:{k:"ell",cx:545,cy:652,rx:283,ry:370,ty:1232,dy:1284,fy:1328},inverno:{k:"ell",cx:553,cy:625,rx:277,ry:351,ty:1232,dy:1284,fy:1328},
+ primavera:{k:"cap",cx:540,t:305,b:1178,w:586,ty:1318,dy:1372,fy:1426},verao:{k:"cap",cx:540,t:299,b:1173,w:587,ty:1315,dy:1369,fy:1423},inverno:{k:"ell",cx:553,cy:625,rx:277,ry:351,ty:1232,dy:1284,fy:1328},
  base:{k:"ell",cx:540,cy:690,rx:330,ry:430,ty:1320,dy:1362,fy:1416}};
 function formaPath(c,S,pad){pad=pad||0;c.beginPath();if(S.k==="cap"){var l=S.cx-S.w/2-pad,r=S.cx+S.w/2+pad,t=S.t-pad,b=S.b+pad,q=(r-l)/2;c.moveTo(l,t+q);c.arc(S.cx,t+q,q,Math.PI,0);c.lineTo(r,b-q);c.arc(S.cx,b-q,q,0,Math.PI);c.closePath()}else c.ellipse(S.cx,S.cy,S.rx+pad,S.ry+pad,0,0,7)}
 function boxS(S){return S.k==="cap"?[S.cx-S.w/2,S.t,S.w,S.b-S.t]:[S.cx-S.rx,S.cy-S.ry,S.rx*2,S.ry*2]}
