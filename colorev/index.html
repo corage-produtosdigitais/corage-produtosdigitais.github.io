@@ -718,6 +718,11 @@ const ACAB={
  verao:{txt:"opaca (matte) e fria",q:"matte frio"},
  outono:{txt:"opaca (matte) e quente",q:"matte quente"},
  inverno:{txt:"intensa, brilhante e fria",q:"intenso brilhante frio"}};
+const ROSTO={primavera:{len:"cores vibrantes e quentes, tecido leve e com brilho",lq:"vibrante quente",br:"cores vibrantes e quentes, dourado brilhante",bq:"vibrante quente dourado brilhante"},
+verao:{len:"tons pastéis, tecido leve e fosco",lq:"pastel suave",br:"tons pastéis, acabamento fosco e frio (prata, pérola)",bq:"pastel fosco prata"},
+outono:{len:"tons terrosos, tecido fosco e macio",lq:"terroso fosco",br:"tons terrosos, acabamento fosco e quente (dourado envelhecido)",bq:"terroso fosco dourado envelhecido"},
+inverno:{len:"cores vibrantes e frias, tecido com brilho (cetim)",lq:"vibrante frio cetim",br:"cores vibrantes e frias, acabamento brilhante (prata, cristal)",bq:"vibrante frio brilhante prata"}};
+function rostoDaSua(){return ROSTO[(CUR&&CUR.key||"").split(".")[0]]||null}
 function acabDaSua(){return ACAB[(CUR&&CUR.key||"").split(".")[0]]||null}
 function buildMakeAces(e,s){
   buildCabelo(e+"."+s); buildEstampas(e,s);
@@ -728,10 +733,10 @@ function buildMakeAces(e,s){
     +'<div class="note">Use as cores como guia. Confirme o produto e o tom com a sua consultora de imagem ou maquiadora.</div>';
   const met=METAIS_REC[e+"."+s]||[], HM={"Dourado":"#D4AF55","Dourado envelhecido":"#A8863F","Prata":"#C3C8CF","Ouro branco":"#E4E1D8","Rosé":"#D7A29A","Bronze":"#9C6B3C","Cobre":"#B26A45","Grafite":"#555A63"};
   const cor=D.cores.slice(0,6), len=D.cores.slice(0,8), neu=NEU[e+"."+s].slice(0,4);
-  const bloco=(t,termo,l=cor)=>`<h2 class="sub">${t}</h2><div class="grid">`+l.map(([n,h])=>loja(termo+" "+palavraCor(h),n,h)).join("")+`</div>`;
+  const RR=rostoDaSua(), bloco=(t,termo,l=cor)=>`<h2 class="sub">${t}</h2><div class="grid">`+l.map(([n,h])=>loja(termo+(RR&&termo==="brinco"?" "+RR.bq:RR&&termo==="lenço"?" "+RR.lq:"")+" "+palavraCor(h),n,h)).join("")+`</div>`;
   const sec=t=>`<h2 class="sub" style="background:#7A2E3B;color:#fff;border-radius:12px;padding:10px 14px">${t}</h2>`;
   $("tab-aces").innerHTML=sec("Perto do rosto")
-    +'<div class="note">O que fica perto do rosto é o que mais influencia. Comece por aqui.</div>'
+    +'<div class="note">O que fica perto do rosto é o que mais influencia. Comece por aqui.</div>'+(rostoDaSua()?`<div class="note" style="font-size:19px"><b>Brincos:</b> ${rostoDaSua().br}.<br><b>Lenços:</b> ${rostoDaSua().len}.</div>`:"")
     +'<h2 class="sub">Seus metais</h2><div class="grid">'+met.map(n=>loja("brinco "+n.toLowerCase(),n,HM[n])).join("")+'</div>'
     +`<div class="note"><b>Pedras:</b> ${ACES[e][0]}.<br><b>Óculos:</b> ${ACES[e][1]}.</div>`
     +bloco("Brincos coloridos","brinco")+bloco("Colares","colar")+bloco("Armações de óculos","armação de óculos")+bloco("Lenços","lenço",len)+bloco("Tiaras e chapéus","tiara")
@@ -829,9 +834,11 @@ function renderCompras(){
   const tom=tomDaSua(), estamp=it[0]==="Estampas";
   if(estamp&&tom) $("busca").innerHTML=`Buscando por: <b>${it[2]} em ${tom}</b>`;
   const ac=acabDaSua(), isMake=it[0]==="Make"&&ac;
+  const ro=rostoDaSua(), isRosto=ro&&(it[0]==="Lenço"||it[2]==="brinco"), rq=isRosto?(it[0]==="Lenço"?ro.lq:ro.bq):"";
+  if(isRosto) $("busca").innerHTML=`Buscando por: <b>${it[2]} ${rq} ${palavra}</b>`;
   if(isMake) $("busca").innerHTML=`Buscando por: <b>${it[2]} ${ac.q} ${palavra}</b>`;
   $("stores").innerHTML=L[it[3]].map(([nome,dom])=>{
-    const q=encodeURIComponent(estamp&&tom?`${it[2]} ${tom} ${palavra} site:${dom}`:isMake?`${it[2]} ${ac.q} ${palavra} site:${dom}`:`${it[2]} ${palavra} site:${dom}`);
+    const q=encodeURIComponent(estamp&&tom?`${it[2]} ${tom} ${palavra} site:${dom}`:isRosto?`${it[2]} ${rq} ${palavra} site:${dom}`:isMake?`${it[2]} ${ac.q} ${palavra} site:${dom}`:`${it[2]} ${palavra} site:${dom}`);
     return `<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Ver na ${nome}</a>`;
   }).join("");
   /* peças estampadas nos tons da estação */
@@ -842,6 +849,8 @@ function renderCompras(){
         +L.roupa.map(([nome,dom])=>`<a href="https://www.google.com/search?q=${encodeURIComponent(`${it[2]} com estampa ${tom} site:${dom}`)}" target="_blank" rel="noopener noreferrer">Ver estampadas na ${nome}</a>`).join("")+`</div>`;
     } else if(isMake){
       ep.innerHTML=`<p style="font-size:17px;margin:8px 0">Dica: na make, escolha <b>${ac.txt}</b>.</p>`;
+    } else if(isRosto){
+      ep.innerHTML=`<p style="font-size:17px;margin:8px 0">Dica: ${it[0]==="Lenço"?"nos lenços":"nos brincos"}, escolha <b>${it[0]==="Lenço"?ro.len:ro.br}</b>.</p>`;
     } else if(tom&&estamp){
       ep.innerHTML=`<p style="font-size:17px;margin:8px 0">Dica: nas estampas, escolha sempre <b>${tom}</b>.</p>`;
     } else ep.innerHTML="";
