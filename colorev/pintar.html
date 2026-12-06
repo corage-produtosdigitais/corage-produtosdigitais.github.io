@@ -233,7 +233,7 @@ function chaveEst(){var e=(EST||"").toLowerCase();return e.indexOf("prim")===0?"
 function cardBG(pre){var bi=new Image();bi.onload=function(){cardF(bi,pre)};bi.onerror=function(){cardF(null,pre)};bi.src="fundos/"+chaveEst()+".jpg"}
 $("bcard").onclick=function(){if(!FOTO){$("arq2").click();return}cardBG(false)};
 $("cardprev").onclick=function(){if(!FOTO)$("arq2").click()};$("cardprev").style.cursor="pointer";
-var LIVROS={outono:"livros/livro-outono.pdf",primavera:"livros/livro-primavera.pdf"};function mostraLivro(){var a=$("blivro"),u=LIVROS[chaveEst()];if(!a)return;if(u){a.href=u;a.textContent="Baixar o livro de colorir de "+chaveEst()+" (PDF)";a.style.display="block"}else a.style.display="none"}
+var LIVROS={outono:"livros/livro-outono.pdf",primavera:"livros/livro-primavera.pdf",verao:"livros/livro-verao.pdf"};function mostraLivro(){var a=$("blivro"),u=LIVROS[chaveEst()];if(!a)return;if(u){a.href=u;a.textContent="Baixar o livro de colorir de "+chaveEst()+" (PDF)";a.style.display="block"}else a.style.display="none"}
 var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true);mostraLivro()},120)}
 var SPEC={outono:{k:"cap",cx:540,t:196,b:1088,w:574,ty:1262,dy:1318,fy:1374},
  primavera:{k:"cap",cx:540,t:305,b:1178,w:586,ty:1318,dy:1372,fy:1426},verao:{k:"cap",cx:540,t:299,b:1173,w:587,ty:1315,dy:1369,fy:1423},inverno:{k:"cap",cx:540,t:298,b:1173,w:593,ty:1315,dy:1369,fy:1423},
