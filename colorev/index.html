@@ -171,6 +171,23 @@
       <div class="busca" id="busca"></div>
       <div class="stores" id="stores"></div>
       <div class="note" id="comprasnote"></div>
+      <div id="prov" style="margin-top:22px;padding:16px;border-radius:18px;background:#F6EFE6;border:1px solid #E3D3C0">
+        <b style="font-size:20px;color:#5E2230">Provador de roupa</b>
+        <p style="font-size:17px;margin:6px 0 12px">Veja como a peça fica em você, antes de comprar. É de graça e leva 3 passos.</p>
+        <div style="font-size:18px;margin:8px 0 4px"><b>1.</b> Copie o comando</div>
+        <button type="button" id="provcopia" style="width:100%;font-size:19px;font-weight:700;padding:15px;border-radius:14px;border:0;background:#5E2230;color:#fff">Copiar comando</button>
+        <div style="font-size:18px;margin:14px 0 4px"><b>2.</b> Abra o Gemini</div>
+        <div style="font-size:16px;margin-bottom:6px">Entre com o seu Gmail (crie a conta grátis se precisar). Anexe a sua selfie e a foto da peça, cole o comando e envie.</div>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:#5E2230;border:2px solid #5E2230">Abrir o Gemini</a>
+        <div style="font-size:18px;margin:14px 0 4px"><b>3.</b> Guarde aqui o resultado</div>
+        <div style="font-size:16px;margin-bottom:6px">Salve a imagem no celular e escolha ela abaixo, para ficar guardada no app.</div>
+        <label for="fprov" style="display:block;text-align:center;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:#5E2230;border:2px solid #5E2230">Escolher a imagem</label>
+        <input type="file" id="fprov" accept="image/*" style="display:none">
+        <div id="provout" hidden><img id="provimg" alt="Resultado do provador" style="width:100%;border-radius:14px;margin-top:12px">
+          <div style="font-size:16px;margin-top:6px">Imagem de apoio, não é a peça real. O caimento e a cor podem mudar.</div>
+          <button type="button" id="provlimpa" style="margin-top:8px;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #5E2230;background:#fff;color:#5E2230">Apagar</button></div>
+        <div id="provmsg" style="font-size:16px;margin-top:8px"></div>
+      </div>
       <div id="peca" style="margin-top:22px;padding:16px;border-radius:18px;background:#F6EFE6;border:1px solid #E3D3C0">
         <b style="font-size:20px;color:#5E2230">Descubra a cor da peça</b>
         <p style="font-size:17px;margin:6px 0 12px">Tire uma foto da peça ou envie um print. O app mostra a cor mais próxima da sua cartela.</p>
@@ -883,6 +900,26 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)retu
       cx.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(im.src); $("pecaout").hidden=false; pega(cv.width/2,cv.height/2); };
     im.src=URL.createObjectURL(file); });
   cv.addEventListener("click",e=>{ const r=cv.getBoundingClientRect(); pega((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height); });
+})();
+</script>
+<script>
+/* ===== Provador de roupa (comando para o Gemini, sem custo) ===== */
+(function(){
+  const CMD="Crie uma imagem realista mostrando a pessoa da primeira foto (minha selfie) vestindo a peça de roupa da segunda foto. Mantenha o meu rosto, o meu cabelo e o meu tom de pele exatamente como estão. Mantenha a cor, o tecido e o modelo da peça iguais aos da foto. Fundo simples e claro, luz suave, corpo inteiro ou da cintura para cima. Não escreva nenhum texto na imagem. Use somente a minha foto e a foto da peça que enviei.";
+  const K="colorevProvador", m=$("provmsg");
+  $("provcopia").addEventListener("click",async()=>{
+    try{ await navigator.clipboard.writeText(CMD); m.textContent="Comando copiado. Agora abra o Gemini."; }
+    catch(e){ const t=document.createElement("textarea"); t.value=CMD; document.body.appendChild(t); t.select(); try{document.execCommand("copy"); m.textContent="Comando copiado. Agora abra o Gemini.";}catch(_){m.textContent="Não consegui copiar. Tente de novo.";} t.remove(); }
+  });
+  function mostra(u){ $("provimg").src=u; $("provout").hidden=false; }
+  try{ const u=localStorage.getItem(K); if(u) mostra(u); }catch(e){}
+  $("fprov").addEventListener("change",()=>{ const f=$("fprov").files[0]; if(!f) return; const im=new Image();
+    im.onload=()=>{ const k=Math.min(1,640/Math.max(im.width,im.height)), c=document.createElement("canvas");
+      c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      const u=c.toDataURL("image/jpeg",.8); URL.revokeObjectURL(im.src); mostra(u);
+      try{ localStorage.setItem(K,u); m.textContent="Guardado neste aparelho."; }catch(e){ m.textContent="Mostrei aqui, mas não deu para guardar."; } };
+    im.src=URL.createObjectURL(f); });
+  $("provlimpa").addEventListener("click",()=>{ try{localStorage.removeItem(K);}catch(e){} $("provout").hidden=true; $("provimg").removeAttribute("src"); m.textContent="Apagado."; });
 })();
 </script>
 <script src="iasmin.js"></script>
