@@ -34,7 +34,9 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <div class="faixa"><i style="background:#7A2E3B"></i><i style="background:#B5654A"></i><i style="background:#9A7421"></i><i style="background:#2E5C4D"></i><i style="background:#3E7C8C"></i><i style="background:#6B4A8A"></i></div>
 <h1 id="tt">Pinte as suas cores</h1>
 <p id="sub">Escolha um desenho, imprima e pinte à mão com as cores da sua cartela. Respire fundo e vá no seu ritmo.</p>
-<h2 style="font-size:20px;color:#5E2230;margin:14px 0 4px" id="gt">Desenhos de outono</h2><div class="gal" id="gal"></div><p id="galv" style="font-size:17px"></p>
+<img id="cardprev" alt="Meu card Colorev" style="width:100%;display:block;border-radius:16px;border:3px solid #C9A86A;margin:10px 0;background:#fff">
+<button class="b" id="bcard">Baixar ou compartilhar o meu card</button>
+<h2 style="font-size:20px;color:#5E2230;margin:18px 0 4px" id="gt">Desenhos para pintar</h2><div class="gal" id="gal"></div><p id="galv" style="font-size:17px"></p>
 <p style="margin:12px 0 4px"><b>As suas cores</b></p><div class="cart" id="cart"></div>
 <div id="aviso">Ainda não tenho a sua foto. <label style="text-decoration:underline;font-weight:700;color:#7A2E3B;cursor:pointer">Escolher uma foto<input id="arq" type="file" accept="image/*" style="display:none"></label>. Ela fica só no seu celular.</div>
 <details id="mf"><summary>Minha foto: trocar e ajustar</summary>
@@ -64,7 +66,6 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <div class="duo"><button class="b s" id="desf">Desfazer</button><button class="b s" id="limpa">Limpar tudo</button></div>
 <button class="b" id="bpint">Baixar pintado</button>
 <button class="b s" id="bpb">Baixar para pintar no papel (preto e branco)</button>
-<button class="b" id="bcard">Card colorido com o meu rosto</button>
 <details><summary>Para que serve pintar?</summary><p style="margin-top:8px">Pintar devagar com as suas cores ajuda a acalmar e a se familiarizar com elas. É um exercício leve de arteterapia: não existe certo ou errado. Imprima a versão em preto e branco e pinte com lápis ou tinta, se preferir.</p></details>
 <a class="b s" href="index.html">Voltar para as minhas cores</a>
 </div>
@@ -202,7 +203,7 @@ function tracoFoto(img,L){var e=lapis(fotoCv(img));lx.save();ovalPath(lx);lx.cli
  lx.restore()}
 function moldura(){lx.lineWidth=9;lx.strokeStyle="#000";ovalPath(lx);lx.stroke()}
 var TOK=0;
-function montaLinhas(){var tk=++TOK;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.globalCompositeOperation="destination-out";ovalPath(lx);lx.fill();lx.restore();moldura();recalcParedes();redesenha();
+function montaLinhas(){var tk=++TOK;if(typeof prevCard==="function")prevCard();lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.globalCompositeOperation="destination-out";ovalPath(lx);lx.fill();lx.restore();moldura();recalcParedes();redesenha();
  if(!FOTO)return;achaRosto(FOTO,function(L){if(tk!==TOK)return;lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");lx.save();lx.globalCompositeOperation="destination-out";ovalPath(lx);lx.fill();lx.restore();tracoFoto(FOTO,L);moldura();recalcParedes();redesenha()})}
 /* ---- paredes e preenchimento ---- */
 var par=null;
@@ -228,9 +229,11 @@ function entrega(cv,txt){var u=cv.toDataURL("image/png");$("out").src=u;$("otxt"
 $("bpint").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(paintCv,0,0);x.drawImage(lineCv,0,0);titulo(x,"Pintado por mim com as cores do Colorev");entrega(c,"<b>Ficou lindo!</b> Baixe ou compartilhe nos stories.")};
 $("bpb").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(lineCv,0,0);titulo(x,"Pinte com as cores da sua cartela");entrega(c,"<b>Pronto para imprimir.</b> Baixe, imprima e pinte com lápis ou tinta.")};
 function chaveEst(){var e=(EST||"").toLowerCase();return e.indexOf("prim")===0?"primavera":e.indexOf("ver")===0?"verao":e.indexOf("out")===0?"outono":"inverno"}
-$("bcard").onclick=function(){var bi=new Image();bi.onload=function(){cardF(bi)};bi.onerror=function(){cardF(null)};bi.src="fundos/"+chaveEst()+".jpg"};
+function cardBG(pre){var bi=new Image();bi.onload=function(){cardF(bi,pre)};bi.onerror=function(){cardF(null,pre)};bi.src="fundos/"+chaveEst()+".jpg"}
+$("bcard").onclick=function(){cardBG(false)};
+var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true)},120)}
 var OVAL={outono:[540,589,339,433],primavera:[526,652,292,370],verao:[545,652,283,370],inverno:[553,625,277,351]};
-function cardF(BG){var o0=[CX,CY,RX,RY];if(BG){var ov=OVAL[chaveEst()]||OVAL.outono;CX=ov[0];CY=ov[1];RX=ov[2];RY=ov[3]}var c=mk(),x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,H);if(BG)x.drawImage(BG,0,0,W,H);
+function cardF(BG,pre){var o0=[CX,CY,RX,RY];if(BG){var ov=OVAL[chaveEst()]||OVAL.outono;CX=ov[0];CY=ov[1];RX=ov[2];RY=ov[3]}var c=mk(),x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,H);if(BG)x.drawImage(BG,0,0,W,H);
  var fx=["#7A2E3B","#B5654A","#9A7421","#2E5C4D","#3E7C8C","#6B4A8A"];fx.forEach(function(h,i){x.fillStyle=h;x.fillRect(i*W/6,0,W/6+1,16)});
  if(!BG)desenha(x,FORMAS,"cor");
  x.save();ovalPath(x,14);x.fillStyle="#C9A86A";x.fill();ovalPath(x,5);x.fillStyle="#fff";x.fill();ovalPath(x);x.clip();
@@ -238,7 +241,7 @@ function cardF(BG){var o0=[CX,CY,RX,RY];if(BG){var ov=OVAL[chaveEst()]||OVAL.out
  x.textAlign="center";x.fillStyle="#5E2230";x.font="700 62px Georgia,serif";x.fillText(NOME,W/2,BG?(chaveEst()==="outono"?1190:1232):1320);
  var n=Math.min(8,CORES.length),gp=62,x0=W/2-(n-1)*gp/2;CORES.slice(0,n).forEach(function(q,i){x.beginPath();x.arc(x0+i*gp,BG?(chaveEst()==="outono"?1246:1284):1362,22,0,7);x.fillStyle=q[1];x.fill();x.lineWidth=4;x.strokeStyle="#fff";x.stroke()});
  x.fillStyle="#6a5549";x.font="400 28px system-ui,Arial,sans-serif";x.fillText("Descubra suas cores com a Eve · corageprodutosdigitais.com.br/colorev",W/2,BG?(chaveEst()==="outono"?1306:1328):1416);CX=o0[0];CY=o0[1];RX=o0[2];RY=o0[3];
- entrega(c,"<b>Seu card está pronto!</b> Baixe ou compartilhe nos stories.")}
+ if(pre){$("cardprev").src=c.toDataURL("image/jpeg",.9);return}entrega(c,"<b>Seu card está pronto!</b> Baixe ou compartilhe nos stories.")}
 $("fecha").onclick=function(){$("modal").classList.remove("show")};
 $("modal").onclick=function(e){if(e.target.id==="modal")$("modal").classList.remove("show")};
 /* ---- foto ---- */
