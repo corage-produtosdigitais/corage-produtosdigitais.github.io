@@ -287,5 +287,6 @@ document.getElementById("sig").innerHTML=S.map(function(s){return'<p style="marg
 <script>
 document.addEventListener("click",function(e){var h=e.target.closest(".pt small");if(!h)return;var m=h.textContent.match(/#[0-9A-Fa-f]{6}/);if(!m)return;try{navigator.clipboard.writeText(m[0])}catch(x){}var t=h.textContent;h.textContent="Copiado!";setTimeout(function(){h.textContent=t},1200)});
 </script>
+<script src="iasmin.js"></script>
 </body>
 </html>

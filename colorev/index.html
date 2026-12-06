@@ -821,5 +821,6 @@ $("img-modal").addEventListener("click",e=>{ if(e.target.id==="img-modal") $("im
 })();
 document.addEventListener("click",e=>{const h=e.target.closest(".hx");if(!h)return;const m=h.textContent.match(/#[0-9A-Fa-f]{6}/);if(!m)return;e.preventDefault();e.stopPropagation();const t=h.textContent;try{navigator.clipboard.writeText(m[0])}catch(x){}h.textContent="Copiado! "+m[0];setTimeout(()=>h.textContent=t,1400)},true);
 </script>
+<script src="iasmin.js"></script>
 </body>
 </html>
