@@ -128,6 +128,7 @@
       <button type="button" class="tab on" data-tab="cartela">Cartela</button>
       <button type="button" class="tab" data-tab="comb">Combinações</button>
       <button type="button" class="tab" data-tab="compras">Compras</button>
+      <button type="button" class="tab" data-tab="parc">Parceiras</button>
       <button type="button" class="tab" data-tab="make">Make</button>
       <button type="button" class="tab" data-tab="aces">Acessórios</button>
       <button type="button" class="tab" data-tab="cab">Cabelo</button>
@@ -163,6 +164,18 @@
     <div id="tab-cab" hidden></div>
     <div id="tab-est" hidden></div>
 
+    <div id="tab-parc" hidden>
+      <div style="background:#5E2230;color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:19px;font-weight:700">Clientes das lojas parceiras ganham desconto na coloração pessoal com a Eve</div>
+      <a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Vim%20de%20uma%20loja%20parceira%20e%20quero%20o%20meu%20desconto%20na%20colora%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;font-size:19px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:#5E2230;border:2px solid #5E2230;margin-top:10px">Quero o meu desconto</a>
+      <p style="font-size:17px;margin:16px 0 8px"><b>Lojas parceiras</b></p>
+      <div style="border:1px solid #E3D3C0;border-radius:16px;padding:14px;background:#fff">
+        <span style="font-size:13px;font-weight:700;color:#5E2230;background:#EFE5D6;border-radius:99px;padding:3px 10px">Parceira</span>
+        <div style="font-size:20px;font-weight:700;margin:8px 0 2px">Sua loja aqui</div>
+        <div style="font-size:16px;color:#6a5a50;margin-bottom:10px">Roupas, acessórios, joias, óticas, make ou cabelo. As clientes do Colorev veem a sua loja na hora de comprar.</div>
+        <a href="https://wa.me/5511981004617?text=Oi%2C%20Eve%21%20Quero%20ser%20loja%20parceira%20do%20Colorev." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;font-size:18px;font-weight:700;padding:13px;border-radius:14px;background:#5E2230;color:#fff">Quero ser parceira</a>
+      </div>
+      <p class="note" style="margin-top:12px">Lojas parceiras são identificadas como "Parceira". As cores das peças são sempre aproximadas: compare com a sua cartela antes de comprar.</p>
+    </div>
     <div id="tab-compras" hidden>
       <label for="item">O que você procura?</label>
       <select id="item" aria-label="O que você procura?"></select>
@@ -577,7 +590,7 @@ function render(){
 
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  ["cartela","comb","compras","make","aces","cab","est"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
+  ["cartela","comb","compras","parc","make","aces","cab","est"].forEach(n=>{ $("tab-"+n).hidden = t.dataset.tab!==n; });
 }));
 
 /* ===== Make e acessórios por cartela: [batom], [blush], [sombra] ===== */
