@@ -27,6 +27,11 @@ var BOT='<svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="i
 var CTA_AG=['Quero agendar a minha coloração',"Oi, Eve! A Iasmin me indicou. Quero agendar a minha coloração pessoal."];
 function ctas(extra){var h='<div class="cta"><a href="'+wa(CTA_AG[1])+'" target="_blank" rel="noopener">Agendar com a Eve no WhatsApp</a>'+(extra||'<a class="s" href="curso.html">Ver a Experiência Colorev</a>')+'</div>';return h}
 var K=[
+[/(prepar|sem make|levar|o que usar na)/,"Vá sem make, sem base e sem autobronzeador, com roupa confortável e sem gola alta. Se tiver tinta no cabelo, avise a Eve. Luz natural ajuda bastante."],
+[/(dura[çc]|demora|quanto tempo|horas)/,"Em geral a análise leva de 1h30 a 2 horas. A Eve combina com você a duração do seu atendimento."],
+[/(filtro|intelig|tiktok|funciona mesmo|confi[aá]vel|precis)/,"Apps e filtros ajudam a brincar, mas não substituem a análise: o que importa é como a cor reflete no seu rosto, e a tela mostra isso mal. O teste grátis é um primeiro passo, e a Eve confirma ao vivo."],
+[/(muda|mudar|envelhec|grisalh|bronze)/,"A base costuma ficar. O que muda é o cabelo e a pele (sol, idade), e a Eve ajusta a sua análise se algo mudar muito."],
+[/(trocar|guarda-roupa|jogar fora|fora da (minha )?cartela|preto|branco)/,"Não precisa trocar tudo. Comece pelas cores perto do rosto e deixe as de fora para calça, sapato e bolsa. Cada cartela tem versões de preto e branco."],
 [/(oi|ola|olá|bom dia|boa tarde|boa noite|^e ai|tudo bem)/,"Oi! Que bom ter você aqui 🤎 Eu sou a Iasmin, assistente virtual de coloração pessoal da Eve. Posso te ajudar com cartela, make, cabelo, roupas e acessórios."],
 [/(pre[cç]o|valor|quanto|custa|pagar|parcel)/,"A Experiência Colorev inclui a sua coloração pessoal com a Eve, o acesso ao app e o curso de cores.\n\nOn-line: R$ 397 (depois R$ 497)\nPresencial: R$ 597 (depois R$ 797)\n\nO preço de lançamento vale para as 5 primeiras vagas."],
 [/(agend|marcar|hor[aá]rio|vaga|reserv|quando)/,"Para agendar é só chamar a Eve no WhatsApp. Ela combina data e horário com você, em até 60 dias depois da compra. Hoje ainda temos vagas no preço de lançamento."],
