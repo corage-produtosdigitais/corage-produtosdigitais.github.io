@@ -36,7 +36,7 @@ input:focus,select:focus{outline:none;border-color:var(--mar)}
 .card b{color:var(--mar)}
 .card div{margin:0 0 6px;font-size:17px}
 .stack{display:grid;gap:10px}
-.mcard{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:#fff;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.mcard.dest{border-color:var(--mar);box-shadow:0 4px 14px rgba(122,46,59,.22);background:#fbf3f1}.mcard.ok{opacity:.8}.mnum{flex:none;width:38px;height:38px;border-radius:50%;background:var(--mar);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}.mtxt{flex:1;display:flex;flex-direction:column}.mtxt b{font-size:19px}.mtxt small{font-size:15px;color:var(--soft)}.mseta{font-size:28px;color:var(--mar)}.ilus{display:flex;justify-content:center;margin:0 0 14px}.ilus svg{width:100%;max-width:260px;height:auto;background:#fff;border:2px solid var(--line);border-radius:20px}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:#fff;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.mcard.dest{border-color:var(--mar);box-shadow:0 4px 14px rgba(122,46,59,.22);background:#fbf3f1}.mcard.ok{opacity:.8}.mnum{flex:none;width:38px;height:38px;border-radius:50%;background:var(--mar);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}.mtxt{flex:1;display:flex;flex-direction:column}.mtxt b{font-size:19px}.mtxt small{font-size:15px;color:var(--soft)}.mseta{font-size:28px;color:var(--mar)}.ilus{display:flex;justify-content:center;margin:0 0 14px}.ilus img{width:100%;max-width:340px;height:auto;border:2px solid var(--line);border-radius:20px;display:block}.ilus svg{width:100%;max-width:260px;height:auto;background:#fff;border:2px solid var(--line);border-radius:20px}
 .ilus .st{fill:none;stroke:#7A2E3B;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ilus .fi{fill:#f0d9d2;stroke:#7A2E3B;stroke-width:3}.ilus .ac{fill:#c9a24a}.ilus .bl{fill:#cfe3ef;stroke:#7A2E3B;stroke-width:3}
 @keyframes pulso{0%,100%{opacity:.35}50%{opacity:1}}@keyframes sobe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes gira{to{transform:rotate(360deg)}}@keyframes cai{0%{transform:translateY(-6px);opacity:0}60%{opacity:1}100%{transform:translateY(14px);opacity:0}}
 .a1{animation:pulso 1.6s infinite}.a2{animation:sobe 1.8s ease-in-out infinite}.a3{animation:cai 1.6s infinite}.a3b{animation:cai 1.6s .5s infinite}
@@ -107,7 +107,7 @@ function inicio(){
  $("#tela").innerHTML='<h1>Método Colorev</h1><p>Cinco passos, do seu jeito. Leva uns 8 minutos.</p>'
   +'<button type="button" class="btn pri" id="go" style="width:100%;margin:0 0 14px">'+(todos?"Ver o último passo":nenhum?"Começar o passo a passo":"Continuar: passo "+prox)+'</button>'
   +'<div class="stack">'+[1,2,3,4,5].map(card).join("")+'</div>'
-  +'<details class="menu-oculto" style="margin:14px 0"><summary style="font-size:18px"><b>Mais para você</b></summary><div class="menu-oculto-corpo stack" style="padding:10px 0">'+ex(0,"Como tirar a foto","11 dicas rápidas","guia")+ex(0,"Entenda as cores","Contraste, intensidade e profundidade","aprende")+ex(0,"Separe estes itens","Batons, blusinhas, brincos e mais","itens")+ex(0,"Como será a sua análise","Os passos que a Eve segue","resultado")+'</div></details>'
+  +'<details class="menu-oculto" style="margin:14px 0"><summary style="font-size:18px"><b>Mais para você</b></summary><div class="menu-oculto-corpo stack" style="padding:10px 0">'+ex(0,"Como tirar a foto","11 dicas rápidas e guia em PDF","guia")+ex(0,"Entenda as cores","Contraste, intensidade e profundidade","aprende")+ex(0,"Separe estes itens","Batons, blusinhas, brincos e mais","itens")+ex(0,"Como será a sua análise","Os passos que a Eve segue","resultado")+'</div></details>'
   +'<p class="aviso">Suas respostas ficam salvas só no seu celular e só vão para a Eve se você tocar em enviar.</p><button class="pular" id="aeve">Área da Eve</button>';
  $("#aeve").onclick=eve;
  $("#go").onclick=function(){vaiPasso(todos?5:prox)};
@@ -629,14 +629,15 @@ var IL=[
  /*10*/'<rect class="bl" x="92" y="30" width="76" height="140" rx="12"/><path class="st" d="M122 70l-8 18h14l-8 18"/><path class="st a1" d="M60 50l140 120M200 50L60 170" style="stroke:#c0392b"/>',
  /*11*/'<path class="st a2" d="M40 100l180-60-60 140-30-50z"/><path class="st" d="M130 130l90-90"/>'
 ];
-function svgIl(n){return '<div class="ilus"><svg viewBox="0 0 260 200" aria-hidden="true">'+IL[n]+'</svg></div>'}
+var FOTOS={1:'luz',2:'luz',3:'rosto',4:'rosto',5:'rosto',6:'rosto',8:'camera',9:'foco'};
+function svgIl(n){if(FOTOS[n])return '<div class="ilus"><img src="guia/'+FOTOS[n]+'.jpg" alt="" loading="lazy"></div>';return '<div class="ilus"><svg viewBox="0 0 260 200" aria-hidden="true">'+IL[n]+'</svg></div>'}
 var g=0;
 function guia(){
  $("#topo").style.display="block";
  var ult=g===G.length-1;
  $("#barra").style.width=Math.round((g+1)/G.length*100)+"%";
  $("#cnt").textContent="Guia da foto · passo "+(g+1)+" de "+G.length;
- $("#tela").innerHTML=svgIl(g)+'<h2>'+esc(G[g][0])+'</h2><p>'+esc(G[g][1])+'</p><div class="nav">'+(g>0?'<button class="btn sec" id="gv">Voltar</button>':'')+'<button class="btn pri" id="gp">'+(ult?"Tirar a foto agora":"Próximo")+'</button></div>'+(ult?'<button class="pular" id="gc">Já tenho a foto, concluir</button>':'');
+ $("#tela").innerHTML=svgIl(g)+'<h2>'+esc(G[g][0])+'</h2><p>'+esc(G[g][1])+'</p><div class="nav">'+(g>0?'<button class="btn sec" id="gv">Voltar</button>':'')+'<button class="btn pri" id="gp">'+(ult?"Tirar a foto agora":"Próximo")+'</button></div>'+(ult?'<button class="pular" id="gc">Já tenho a foto, concluir</button>':'')+'<p style="text-align:center;margin:16px 0 0"><a class="pular" href="guia/guia-da-foto.pdf" download style="display:inline-block;text-decoration:underline">Baixar o guia da foto em PDF</a></p>';
  if($("#gv"))$("#gv").onclick=function(){g--;guia();window.scrollTo(0,0)};
  $("#gp").onclick=function(){if(!ult){g++;guia();window.scrollTo(0,0)}else camera()};
  if($("#gc"))$("#gc").onclick=function(){A.__guiaFim=1;save();inicio()};
