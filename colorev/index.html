@@ -48,8 +48,9 @@
   .mini{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
   .mini span{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
   .note{margin-top:12px;font-size:16px;color:#6a5549;background:var(--soft);border-radius:12px;padding:10px 12px}
-  .pal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:6px 0 4px}
-  .pal button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.15);padding:0;cursor:pointer}
+  .pal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+  .pal button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:0;cursor:pointer;overflow:hidden;text-align:left;box-shadow:0 3px 8px rgba(62,42,32,.1)}
+  .pal button i{display:block;height:58px}.pal button b{display:block;font-size:13.5px;padding:6px 7px 0;color:var(--ink);line-height:1.2}.pal button small{display:block;font:600 11.5px ui-monospace,Menlo,monospace;color:#7A6556;padding:2px 7px 7px}
   .pal button.on{outline:4px solid var(--brown-dark);outline-offset:2px}
   .pal .hd{grid-column:1/-1;font-size:16px;font-weight:700;color:#6a5549;margin-top:6px}
   .pal-sel{font-size:18px;font-weight:700;margin:10px 0 4px;color:var(--brown-dark)}
@@ -85,8 +86,10 @@
   .tabs .tab:nth-child(7n+1){border-color:#7A2E3B;color:#7A2E3B}.tabs .tab:nth-child(7n+2){border-color:#B5654A;color:#B5654A}.tabs .tab:nth-child(7n+3){border-color:#2E5C4D;color:#2E5C4D}.tabs .tab:nth-child(7n+4){border-color:#9A7421;color:#9A7421}.tabs .tab:nth-child(7n+5){border-color:#3E7C8C;color:#3E7C8C}.tabs .tab:nth-child(7n+6){border-color:#6B4A8A;color:#6B4A8A}.tabs .tab:nth-child(7n+7){border-color:#A0475B;color:#A0475B}
   .tabs .tab.on{color:#fff!important;background:linear-gradient(135deg,var(--brown),#B5654A);box-shadow:0 6px 14px rgba(122,46,59,.3)}
   .sw{transition:transform .15s,box-shadow .2s;border-radius:16px}.sw:active{transform:scale(.96)}.sw:hover{box-shadow:0 8px 18px rgba(62,42,32,.15)}
+  .sw .hx{font:600 12.5px ui-monospace,Menlo,monospace;letter-spacing:.3px}
   .sw .chip{border-radius:14px;min-height:62px;box-shadow:inset 0 -18px 24px rgba(0,0,0,.08)}
   button,.btn{transition:transform .15s,filter .2s}button:active{transform:scale(.96)}
+  .pal2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .faixa{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 0 14px}.faixa i{flex:1}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -406,7 +409,7 @@ function buildBase(){
   let h='<div class="hd">Cores</div>';
   all.forEach((c,i)=>{
     if(i===nc) h+='<div class="hd">Neutros</div>';
-    h+=`<button type="button" data-i="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`;
+    h+=`<button type="button" data-i="${i}" aria-label="${c[0]}"><i style="background:${c[1]}"></i><b>${c[0]}</b><small>${c[1].toUpperCase()}</small></button>`;
   });
   $("pal").innerHTML=h;
 }
@@ -484,9 +487,9 @@ function renderCombo(){
   $("rot").style.transform="rotate("+ROT+"deg)";
 
   const roles=["Cor de partida","Combina com","Combina com"];
-  const card=(c,r)=>`<div class="sw"><div class="chip" style="background:${c[1]}"></div><div class="nm">${c[0]}</div><div class="role">${r}</div></div>`;
+  const card=(c,r)=>`<div class="sw"><div class="chip" style="background:${c[1]}"></div><div class="nm">${c[0]}</div><div class="hx">${c[1].toUpperCase()}</div><div class="role">${r}</div></div>`;
   $("combo").innerHTML=(neutroBase?card(base,"Cor de partida")+picks.map(i=>card(list[i],"Combina com")).join(""):picks.map((i,k)=>card(list[i],roles[k])).join(""))
-    +(nsel?`<div class="sw"><div class="chip" style="background:${nsel[1]}"></div><div class="nm">${nsel[0]}</div><div class="role">Neutro de apoio</div></div>`:"");
+    +(nsel?`<div class="sw"><div class="chip" style="background:${nsel[1]}"></div><div class="nm">${nsel[0]}</div><div class="hx">${nsel[1].toUpperCase()}</div><div class="role">Neutro de apoio</div></div>`:"");
   $("combo-note").textContent=COMBO_TXT[tipo];
 }
 
@@ -567,7 +570,7 @@ const MAKE={
 const ACES={primavera:["Pérolas claras, coral e turquesa","Armação mel, dourada ou coral"],verao:["Pérolas, quartzo rosa e ametista","Armação prata, rosada ou azul acinzentada"],outono:["Âmbar, madeira e pedras terrosas","Armação tartaruga, cobre ou oliva"],inverno:["Cristal, ônix e pedras de cor intensa","Armação preta, prata ou vinho"]};
 const ICO={"brinco":'<circle cx="24" cy="10" r="3"/><path d="M24 13v8"/><path d="M24 21c-6 3-8 10-4 15 3 4 8 4 11 0 3-5 0-12-7-15z"/>',"colar":'<path d="M8 10c0 18 8 26 16 26s16-8 16-26"/><circle cx="24" cy="38" r="4"/>',"bolsa":'<rect x="9" y="19" width="30" height="21" rx="4"/><path d="M17 19v-4a7 7 0 0 1 14 0v4"/><path d="M9 27h30"/>',"sapato":'<path d="M6 34V14c4 0 6 3 8 7 3 5 9 7 16 8 6 1 12 1 12 6v1H6z"/><path d="M6 38h36"/>',"lenço":'<path d="M8 12c10 4 22 4 32 0v16c-10 4-22 4-32 0z"/><path d="M14 31l-3 10M34 31l3 10"/>',"óculos":'<circle cx="14" cy="26" r="8"/><circle cx="34" cy="26" r="8"/><path d="M22 26h4M6 24l-2-6M42 24l2-6"/>',"armação":'<circle cx="14" cy="26" r="8"/><circle cx="34" cy="26" r="8"/><path d="M22 26h4M6 24l-2-6M42 24l2-6"/>',"cinto":'<rect x="4" y="19" width="40" height="10" rx="3"/><rect x="19" y="16" width="10" height="16" rx="2"/><path d="M24 22v4"/>',"tiara":'<path d="M6 30c2-14 10-20 18-20s16 6 18 20"/><path d="M6 30h4M38 30h4"/>',"batom":'<rect x="17" y="24" width="14" height="16" rx="2"/><path d="M19 24v-6l5-8 5 8v6"/>',"esmalte":'<rect x="15" y="22" width="18" height="18" rx="5"/><rect x="21" y="9" width="6" height="13" rx="2"/>'};
 function ic(t,c){const k=Object.keys(ICO).find(x=>String(t).toLowerCase().includes(x));return k?`<svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="${c||"#fff"}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:8px;bottom:6px;opacity:.9">${ICO[k]}</svg>`:"";}
-function loja(termo,rot,hex){return `<a class="sw" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(termo)}"><div class="chip" style="background:linear-gradient(135deg,${hex},${hex}cc);position:relative">${ic(termo,"rgba(255,255,255,.85)")}</div><div class="nm">${rot}<div class="hx">buscar para comprar</div></div></a>`;}
+function loja(termo,rot,hex){return `<a class="sw" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${encodeURIComponent(termo)}"><div class="chip" style="background:linear-gradient(135deg,${hex},${hex}cc);position:relative">${ic(termo,"rgba(255,255,255,.85)")}</div><div class="nm">${rot}<div class="hx">${hex.toUpperCase()} · comprar</div></div></a>`;}
 /* [tons de tintura], reflexos, evitar */
 const CAB={
  "primavera.clara":["loiro dourado claro:#D9B574,loiro mel:#C49553,loiro morango:#C98A62","Mel e dourado bem claro.","Preto e tons acinzentados."],
@@ -584,10 +587,12 @@ const CAB={
  "inverno.brilhante":["preto brilhante:#0E0C0D,castanho escuro:#2B1B16,vermelho cereja escuro:#5E1420","Cereja e violeta com brilho.","Tons apagados e dourados."]
 };
 const NUM={"primavera.clara":"8.3 7.3 8.34","primavera.quente":"7.3 7.4 6.34","primavera.brilhante":"5.3 6.44 4.3","verao.clara":"9.13 9.2 8.1","verao.suave":"6.1 5.1 5.13","verao.fria":"4.1 7.1 4.11","outono.suave":"5.3 6.3 6.13","outono.quente":"6.4 5.34 4.56","outono.profundo":"4.35 3.56 3.0","inverno.profundo":"1.0 2.0 3.62","inverno.frio":"1.1 3.1 4.1","inverno.brilhante":"1.0 3.0 4.66"};
+const ALT=[["1","Preto","#1A1411"],["2","Castanho muito escuro","#2A1D16"],["3","Castanho escuro","#3E2A1E"],["4","Castanho","#55391F"],["5","Castanho claro","#6E4A2B"],["6","Louro escuro","#8A6238"],["7","Louro","#A67C47"],["8","Louro claro","#C19A5E"],["9","Louro muito claro","#D8BC85"],["10","Louro claríssimo","#E9D6A8"]],REF=[[".1","Cinza","#A9A9A6"],[".2","Irisado","#8E7BA6"],[".3","Dourado","#C9A24A"],[".4","Cobre","#B4642F"],[".5","Acaju","#7E2F2A"],[".6","Vermelho","#B0262B"]];
 function buildCabelo(k){
   const nu=NUM[k].split(" ");
   const [tons,ref,ev]=CAB[k];
   $("tab-cab").innerHTML='<div style="background:#7A2E3B;color:#fff;border-radius:14px;padding:14px;margin:0 0 12px;text-align:center;font-weight:700;font-size:19px">⚠️ Tudo depende da estrutura e do estado atual do seu cabelo. Procure um cabeleireiro visagista para ter mais certeza.</div><h2 class="sub">Tons de tintura</h2><div class="grid">'+tons.split(",").map((x,i)=>{const [n,h]=x.split(":");return loja("tintura de cabelo "+nu[i]+" "+n,nu[i]+" · "+n,h)}).join("")+'</div>'
+    +'<h2 class="sub">Tabela de números</h2><p class="mini" style="margin:0 0 8px">Altura do tom (antes do ponto) e reflexo (depois do ponto).</p><div class="pal2">'+ALT.map(x=>`<div class="sw"><div class="chip" style="background:${x[2]};height:50px"></div><div class="nm">Nº ${x[0]}<div class="hx">${x[1]}</div></div></div>`).join("")+REF.map(x=>`<div class="sw"><div class="chip" style="background:${x[2]};height:50px"></div><div class="nm">${x[0]}<div class="hx">${x[1]}</div></div></div>`).join("")+'</div>'
     +'<div class="note"><b>Como ler o número:</b> antes do ponto é a altura do tom (1 preto, 10 loiro claríssimo). Depois do ponto é o reflexo: em geral, .1 cinza, .2 irisado, .3 dourado, .4 cobre, .5 acaju, .6 vermelho. Muda de marca para marca: confira na embalagem.</div>'
     +`<div class="note"><b>Reflexos:</b> ${ref}<br><b>Evite:</b> ${ev}</div>`
     +'<div class="note">A cor da caixa pode ficar diferente no seu cabelo. Se for usar tintura em casa, faça o teste de alergia e de mecha indicado na embalagem.</div>';
