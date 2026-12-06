@@ -33,11 +33,11 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <span class="logo">colorev</span>
 <div class="faixa"><i style="background:#7A2E3B"></i><i style="background:#B5654A"></i><i style="background:#9A7421"></i><i style="background:#2E5C4D"></i><i style="background:#3E7C8C"></i><i style="background:#6B4A8A"></i></div>
 <h1 id="tt">Pinte as suas cores</h1>
-<p id="sub">Escolha um desenho, imprima e pinte à mão com as cores da sua cartela. Respire fundo e vá no seu ritmo.</p>
+<p id="sub">Baixe o livro de colorir, imprima e pinte à mão com as cores da sua cartela. Respire fundo e vá no seu ritmo.</p>
 <img id="cardprev" alt="Meu card Colorev" style="width:100%;display:block;border-radius:16px;border:3px solid #C9A86A;margin:10px 0;background:#fff">
 <button class="b" id="bcard">Baixar ou compartilhar o meu card</button>
 <a class="b" id="blivro" href="#" download style="display:none;background:#fff;color:#7A2E3B;border:2px solid #C5A059">Baixar o livro de colorir (PDF)</a>
-<h2 style="font-size:20px;color:#5E2230;margin:18px 0 4px" id="gt">Desenhos para pintar</h2><div class="gal" id="gal"></div><p id="galv" style="font-size:17px"></p>
+
 <p style="margin:12px 0 4px"><b>As suas cores</b></p><div class="cart" id="cart"></div>
 <div id="aviso">Ainda não tenho a sua foto. <label style="text-decoration:underline;font-weight:700;color:#7A2E3B;cursor:pointer">Escolher uma foto<input id="arq" type="file" accept="image/*" style="display:none"></label>. Ela fica só no seu celular.</div>
 <details id="mf"><summary>Minha foto: trocar e ajustar</summary>
@@ -53,14 +53,7 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <p style="margin:8px 0 2px"><b>Altura no topo</b></p><input id="ht" type="range" min="0" max="0.7" step="0.02" value="0.25" style="width:100%">
 <label style="display:block;margin:12px 0 4px"><input id="hn" type="checkbox"> Desenhar contorno do cabelo</label>
 <button class="b s" id="hr" style="margin-top:8px">Voltar ao original</button></details>
-<details id="mg" open><summary>Criar o meu desenho com a minha foto (Gemini)</summary>
-<p style="margin:8px 0">Passo a passo, bem rápido. O Gemini é grátis: crie a sua conta com o Gmail.</p>
-<p style="margin:8px 0 4px"><b>1.</b> Escolha e copie o comando</p><button class="b s" id="gcp">Copiar: card colorido com o meu rosto</button><button class="b s" id="gcp2" style="margin-top:8px">Copiar: desenho para pintar</button>
-<p style="margin:12px 0 4px"><b>2.</b> Abra o Gemini, anexe a sua foto e cole o comando</p><a class="b s" id="gab" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Abrir o Gemini</a>
-<p style="margin:12px 0 4px"><b>3.</b> Salve a imagem que ele criar, imprima e pinte com lápis ou tinta</p>
-<label class="b s" style="display:none">Colocar o desenho<input id="garq" type="file" accept="image/*" style="display:none"></label>
-<button class="b s" id="gvolta" style="margin-top:10px">Voltar ao desenho automático</button>
-<p id="gmsg" style="font-size:16px;margin:8px 0 0"></p></details>
+
 <canvas id="view" width="1080" height="1440"></canvas>
 <p class="nm" id="nm">Toque numa cor</p>
 <div class="pal" id="pal"></div>
@@ -233,7 +226,7 @@ function chaveEst(){var e=(EST||"").toLowerCase();return e.indexOf("prim")===0?"
 function cardBG(pre){var bi=new Image();bi.onload=function(){cardF(bi,pre)};bi.onerror=function(){cardF(null,pre)};bi.src="fundos/"+chaveEst()+".jpg"}
 $("bcard").onclick=function(){if(!FOTO){$("arq2").click();return}cardBG(false)};
 $("cardprev").onclick=function(){if(!FOTO)$("arq2").click()};$("cardprev").style.cursor="pointer";
-var LIVROS={outono:"livros/livro-outono.pdf",primavera:"livros/livro-primavera.pdf",verao:"livros/livro-verao.pdf",inverno:"livros/livro-inverno.pdf"};function mostraLivro(){var a=$("blivro"),u=LIVROS[chaveEst()];if(!a)return;if(u){a.href=u;a.textContent="Baixar o livro de colorir de "+chaveEst()+" (PDF)";a.style.display="block"}else a.style.display="none"}
+var LIVROS={outono:"livros/livro-outono.pdf",primavera:"livros/livro-primavera.pdf",verao:"livros/livro-verao.pdf",inverno:"livros/livro-inverno.pdf"};function mostraLivro(){var a=$("blivro"),u=LIVROS[chaveEst()];if(!a)return;if(u){a.href=u;a.textContent="Baixar o livro de colorir de "+(chaveEst()==="verao"?"verão":chaveEst())+" (PDF)";a.style.display="block"}else a.style.display="none"}
 var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true);mostraLivro()},120)}
 var SPEC={outono:{k:"cap",cx:540,t:196,b:1088,w:574,ty:1262,dy:1318,fy:1374},
  primavera:{k:"cap",cx:540,t:305,b:1178,w:586,ty:1318,dy:1372,fy:1426},verao:{k:"cap",cx:540,t:299,b:1173,w:587,ty:1315,dy:1369,fy:1423},inverno:{k:"cap",cx:540,t:298,b:1173,w:593,ty:1315,dy:1369,fy:1423},
@@ -271,32 +264,8 @@ $("hn").onchange=function(){HA.n=this.checked?0:1;haplica()};
 $("hr").onclick=function(){HA={w:.7,l:.5,t:.25,n:1};hset();haplica()};
 
 /* ---- desenho do Gemini ---- */
-function temaGem(){var e=(EST||"").toLowerCase();if(e.indexOf("prim")===0)return"flores variadas, botões, folhas e galhinhos florais";if(e.indexOf("ver")===0)return"girassóis, flores tropicais, sol, folhas de palmeira e conchas";if(e.indexOf("out")===0)return"folhas secas de vários formatos, bolotas, galhos e estrelas de folhas";return"flocos de neve diferentes, galhos com folhas finas, estrelas e cristais"}
-function nomeGem(){return NOME&&NOME!=="Minhas cores"?NOME:"Outono Suave"}
-function comandoGem(tipo){var tema=temaGem(),nome=nomeGem();
- if(tipo==="pintar")return"Formato e proporção: desenho vertical 3:4 para colorir (arteterapia), só com linhas pretas finas e contínuas sobre fundo totalmente branco, sem cinza, sem sombra e sem preenchimento de cor. Retrato central: a pessoa da foto anexada, em traço de lápis fiel ao rosto, cabelo, olhos, boca, sobrancelhas e óculos se tiver, dentro de uma moldura oval vertical com borda preta grossa. Todas as formas bem fechadas, para dar para pintar por dentro. Elementos orgânicos: ao redor do oval e espalhados pelas laterais e cantos, ilustrações botânicas delicadas em linha fina, como uma tatuagem: "+tema+". Os elementos ficam bem definidos, preenchendo a página, espaçados, sem se amontoar, sem encostar no rosto e sem sobrepor. Tipografia inferior, centralizada: o título \""+nome+"\" em fonte serifada elegante e, logo abaixo, em fonte sem serifa pequena: \"Pinte com as cores da sua cartela\".";
- return"Formato e proporção: card vertical para stories, proporção 3:4, estilo editorial elegante, delicado e orgânico, sem excessos. Fundo: creme claro (#FCF9F2), limpo e suave, com textura sutil de papel. Retrato central: a pessoa da foto anexada, mantendo rosto, expressão e feições 100% fiéis à foto, ao centro dentro de uma moldura oval vertical com borda dourada fina (#C5A059). Nada cobre o rosto. Elementos orgânicos: ao redor do oval e espalhados pelas laterais e cantos, ilustrações botânicas delicadas em linha fina marrom (#4A3225): "+tema+". Os elementos ficam bem definidos, espaçados, sem se amontoar e sem encostar no rosto, criando respiro visual. Tipografia inferior, centralizada sobre o fundo creme: o título \""+nome+"\" em fonte serifada elegante (estilo Lora) na cor marrom-vinho (#581825) e, logo abaixo, em fonte sem serifa limpa (estilo Poppins), menor e discreta, em marrom escuro: \"Descubra suas cores com a Eve\"."}
-function copiaGem(tipo){var t=comandoGem(tipo),m=$("gmsg");function ok(){m.textContent="Comando copiado! Agora toque em Abrir o Gemini."}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
- function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy");ok()}catch(e){m.textContent="Não consegui copiar."}document.body.removeChild(a)}}
-$("gcp").onclick=function(){copiaGem("card")};$("gcp2").onclick=function(){copiaGem("pintar")};
-function importaGem(u){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,W,H);
-  var sc=Math.min(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
-  var d=x.getImageData(0,0,W,H).data,m=new Uint8Array(W*H),i,g;for(i=0;i<W*H;i++){g=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];m[i]=g<165?1:0}
-  m=morf(m,W,H,1,0);var o=lx.createImageData(W,H);for(i=0;i<W*H;i++)if(m[i])o.data[i*4+3]=255;
-  lx.clearRect(0,0,W,H);lx.putImageData(o,0,0);px.clearRect(0,0,W,H);pilha=[];recalcParedes();redesenha();$("gmsg").textContent="Pronto! Escolha uma cor e toque no desenho para pintar."};
- im.onerror=function(){$("gmsg").textContent="Não consegui abrir essa imagem."};im.src=u}
-$("garq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importaGem(r.result)};r.readAsDataURL(f)};
-$("gvolta").onclick=function(){$("gmsg").textContent="";montaLinhas()};
-
-/* galeria de desenhos feitos no Gemini */
-(function(){var gal=$("gal"),v=$("galv"),ct=$("cart");
- (CORES||[]).forEach(function(c){var sp=document.createElement("span");sp.innerHTML='<i style="background:'+c[1]+'"></i>'+c[0];ct.appendChild(sp)});
- fetch("desenhos/lista.json").then(function(r){return r.json()}).then(function(L){
-  if(!L.length){v.textContent="Os desenhos de outono estão chegando. Enquanto isso, crie o seu com a sua foto logo abaixo.";return}
-  L.forEach(function(d){var f=document.createElement("figure"),i=new Image();i.src="desenhos/"+d.arquivo;i.alt=d.titulo||"Desenho para pintar";f.appendChild(i);
-   var a=document.createElement("a");a.href="desenhos/"+d.arquivo;a.download=d.arquivo;a.textContent="Baixar e imprimir";f.appendChild(a);gal.appendChild(f)})
- }).catch(function(){v.textContent="Os desenhos de outono estão chegando. Enquanto isso, crie o seu com a sua foto logo abaixo."})})();
+/* cores da cartela */
+(function(){var ct=$("cart");(CORES||[]).forEach(function(c){var sp=document.createElement("span");sp.innerHTML='<i style="background:'+c[1]+'"></i>'+c[0];ct.appendChild(sp)})})();
 $("arq2").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){AJ={z:1,x:0,y:0};$("zm").value=1;$("mx").value=0;$("my").value=0;try{localStorage.setItem("colorevFoto_v1",r.result);localStorage.setItem("colorevFotoAj",JSON.stringify(AJ))}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 $("arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem("colorevFoto_v1",r.result)}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 })();
