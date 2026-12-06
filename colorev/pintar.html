@@ -36,6 +36,7 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <p id="sub">Escolha um desenho, imprima e pinte à mão com as cores da sua cartela. Respire fundo e vá no seu ritmo.</p>
 <img id="cardprev" alt="Meu card Colorev" style="width:100%;display:block;border-radius:16px;border:3px solid #C9A86A;margin:10px 0;background:#fff">
 <button class="b" id="bcard">Baixar ou compartilhar o meu card</button>
+<a class="b" id="blivro" href="#" download style="display:none;background:#fff;color:#7A2E3B;border:2px solid #C5A059">Baixar o livro de colorir (PDF)</a>
 <h2 style="font-size:20px;color:#5E2230;margin:18px 0 4px" id="gt">Desenhos para pintar</h2><div class="gal" id="gal"></div><p id="galv" style="font-size:17px"></p>
 <p style="margin:12px 0 4px"><b>As suas cores</b></p><div class="cart" id="cart"></div>
 <div id="aviso">Ainda não tenho a sua foto. <label style="text-decoration:underline;font-weight:700;color:#7A2E3B;cursor:pointer">Escolher uma foto<input id="arq" type="file" accept="image/*" style="display:none"></label>. Ela fica só no seu celular.</div>
@@ -232,7 +233,8 @@ function chaveEst(){var e=(EST||"").toLowerCase();return e.indexOf("prim")===0?"
 function cardBG(pre){var bi=new Image();bi.onload=function(){cardF(bi,pre)};bi.onerror=function(){cardF(null,pre)};bi.src="fundos/"+chaveEst()+".jpg"}
 $("bcard").onclick=function(){if(!FOTO){$("arq2").click();return}cardBG(false)};
 $("cardprev").onclick=function(){if(!FOTO)$("arq2").click()};$("cardprev").style.cursor="pointer";
-var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true)},120)}
+var LIVROS={outono:"livros/livro-outono.pdf"};function mostraLivro(){var a=$("blivro"),u=LIVROS[chaveEst()];if(!a)return;if(u){a.href=u;a.textContent="Baixar o livro de colorir de "+chaveEst()+" (PDF)";a.style.display="block"}else a.style.display="none"}
+var _pt=0;function prevCard(){clearTimeout(_pt);_pt=setTimeout(function(){cardBG(true);mostraLivro()},120)}
 var SPEC={outono:{k:"cap",cx:540,t:196,b:1088,w:574,ty:1262,dy:1318,fy:1374},
  primavera:{k:"cap",cx:540,t:305,b:1178,w:586,ty:1318,dy:1372,fy:1426},verao:{k:"cap",cx:540,t:299,b:1173,w:587,ty:1315,dy:1369,fy:1423},inverno:{k:"cap",cx:540,t:298,b:1173,w:593,ty:1315,dy:1369,fy:1423},
  base:{k:"ell",cx:540,cy:690,rx:330,ry:430,ty:1320,dy:1362,fy:1416}};
