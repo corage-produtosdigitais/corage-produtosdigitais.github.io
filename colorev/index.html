@@ -140,6 +140,7 @@
       <div class="grid" id="grid"></div>
       <div class="actions"><button class="main" id="save">Salvar minha cartela como imagem</button></div>
       <div class="actions"><button class="main" id="story" style="background:#5E2230">Criar meu card para os stories</button></div>
+      <div class="actions"><button class="main" id="pint" style="background:#EFE5D6;color:#5E2230;border:2px solid #7A2E3B">Pintar as minhas cores (arteterapia)</button></div>
       <div class="acc" id="acc"></div>
     </div>
 
@@ -932,6 +933,12 @@ function makeStory(){
   c.fillStyle="#E8D3A0";c.font="400 30px "+SANS;c.fillText("corageprodutosdigitais.com.br/colorev  🤎",W/2,fy+112);
   return cv;
 }
+$("pint").addEventListener("click",()=>{
+  if(!est.value||!sub.value) return;
+  const D=SUBS[est.value][sub.value];
+  try{localStorage.setItem("colorevPintar",JSON.stringify({est:est.value,nome:D.nome,cores:D.cores,todas:D.todas}))}catch(e){}
+  location.href="pintar.html";
+});
 $("story").addEventListener("click",()=>{
   if(!est.value||!sub.value) return;
   const cv=makeStory(), url=cv.toDataURL("image/png");

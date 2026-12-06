@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinte as suas cores · Colorev</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6EFE6;color:#3B2A22;font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.logo{font:italic 700 28px Georgia,serif;color:#7A2E3B}
+h1{font:700 26px/1.2 Georgia,serif;color:#5E2230;margin:10px 0 6px}
+p{margin:0 0 12px}
+.faixa{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 12px}.faixa i{flex:1}
+#view{width:100%;display:block;border-radius:18px;border:3px solid #C9A86A;background:#fff;touch-action:manipulation}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.sw{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);padding:0;cursor:pointer}
+.sw.on{outline:4px solid #7A2E3B;outline-offset:2px}
+.nm{font-size:17px;margin:0 0 6px;min-height:26px}
+button.b,a.b{display:block;width:100%;padding:15px;border-radius:14px;font:700 18px system-ui,sans-serif;margin:10px 0;border:0;background:#7A2E3B;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+button.b.s,a.b.s{background:#EFE5D6;color:#5E2230;border:2px solid #7A2E3B}
+.duo{display:flex;gap:10px}.duo .b{margin:10px 0}
+details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px 14px;margin:14px 0}summary{font-weight:700;color:#5E2230}
+#modal{position:fixed;inset:0;background:rgba(40,25,18,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal.show{display:flex}#modal .box{background:#fff;border-radius:18px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+#modal img{width:100%;border-radius:10px;display:block}
+#aviso{background:#FFF7EA;border:2px solid #E3D3C0;border-radius:14px;padding:12px 14px;margin:0 0 12px;display:none}
+</style></head><body>
+<script src="trava.js"></script>
+<div class="w">
+<span class="logo">colorev</span>
+<div class="faixa"><i style="background:#7A2E3B"></i><i style="background:#B5654A"></i><i style="background:#9A7421"></i><i style="background:#2E5C4D"></i><i style="background:#3E7C8C"></i><i style="background:#6B4A8A"></i></div>
+<h1 id="tt">Pinte as suas cores</h1>
+<p id="sub">Escolha uma cor e toque no desenho para pintar. Respire fundo e vá no seu ritmo.</p>
+<div id="aviso">Ainda não tenho a sua foto. <label style="text-decoration:underline;font-weight:700;color:#7A2E3B;cursor:pointer">Escolher uma foto<input id="arq" type="file" accept="image/*" style="display:none"></label>. Ela fica só no seu celular.</div>
+<canvas id="view" width="1080" height="1440"></canvas>
+<p class="nm" id="nm">Toque numa cor</p>
+<div class="pal" id="pal"></div>
+<div class="duo"><button class="b s" id="desf">Desfazer</button><button class="b s" id="limpa">Limpar tudo</button></div>
+<button class="b" id="bpint">Baixar pintado</button>
+<button class="b s" id="bpb">Baixar para pintar no papel (preto e branco)</button>
+<button class="b s" id="bcard">Card colorido com o meu rosto</button>
+<details><summary>Para que serve pintar?</summary><p style="margin-top:8px">Pintar devagar com as suas cores ajuda a acalmar e a se familiarizar com elas. É um exercício leve de arteterapia: não existe certo ou errado. Imprima a versão em preto e branco e pinte com lápis ou tinta, se preferir.</p></details>
+<a class="b s" href="index.html">Voltar para as minhas cores</a>
+</div>
+<div id="modal"><div class="box"><img id="out" alt="Meu card Colorev"><p id="otxt"><b>Pronto!</b> Baixe ou toque e segure na imagem para salvar.</p>
+<button class="b" id="shr" style="display:none">Compartilhar</button><a class="b" id="dl" download="colorev.png">Baixar</a><button class="b s" id="fecha">Fechar</button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var W=1080,H=1440,CX=540,CY=690,RX=330,RY=430;
+var DAT={};try{DAT=JSON.parse(localStorage.getItem("colorevPintar")||"{}")}catch(e){}
+var EST=DAT.est||"primavera",NOME=DAT.nome||"Minhas cores",CORES=(DAT.cores&&DAT.cores.length?DAT.cores:[["Coral","#FF7F6B"],["Verde","#6BBF8A"],["Amarelo","#F4C542"],["Azul","#4FA3D1"],["Lilás","#B79BE0"]]),TODAS=(DAT.todas&&DAT.todas.length?DAT.todas:CORES);
+$("tt").textContent="Pinte: "+NOME;
+var view=$("view"),vx=view.getContext("2d");
+function mk(){var c=document.createElement("canvas");c.width=W;c.height=H;return c}
+var lineCv=mk(),paintCv=mk(),lx=lineCv.getContext("2d"),px=paintCv.getContext("2d");
+/* ---- aleatório fixo ---- */
+function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* ---- formas ---- */
+function place(local,x,y,deg){var P=new Path2D();P.addPath(local,new DOMMatrix().translate(x,y).rotate(deg));return P}
+function flower(x,y,s,deg){var out=[],n=8;for(var k=0;k<n;k++){var a=k*2*Math.PI/n,L=new Path2D();L.ellipse(Math.cos(a)*s*.55,Math.sin(a)*s*.55,s*.46,s*.22,a,0,7);out.push({p:place(L,x,y,deg),f:1})}var C=new Path2D();C.arc(0,0,s*.3,0,7);out.push({p:place(C,x,y,deg),f:1});return out}
+function leaf(x,y,s,deg){s*=1.3;var L=new Path2D();L.moveTo(0,0);L.quadraticCurveTo(s*.5,-s*.42,s,0);L.quadraticCurveTo(s*.5,s*.42,0,0);var V=new Path2D();V.moveTo(0,0);V.lineTo(s*.88,0);return[{p:place(L,x,y,deg),f:1},{p:place(V,x,y,deg),f:0}]}
+function maple(x,y,s,deg){var L=new Path2D();var RR=[1,.55,.78,.5];for(var k=0;k<20;k++){var a=-Math.PI/2+k*Math.PI/10,r=s*RR[k%4];k?L.lineTo(Math.cos(a)*r,Math.sin(a)*r):L.moveTo(Math.cos(a)*r,Math.sin(a)*r)}L.closePath();var V=new Path2D();for(var k=0;k<20;k+=4){var a=-Math.PI/2+k*Math.PI/10;V.moveTo(0,0);V.lineTo(Math.cos(a)*s*.7,Math.sin(a)*s*.7)}V.moveTo(0,s*.5);V.lineTo(0,s*1.2);return[{p:place(L,x,y,deg),f:1},{p:place(V,x,y,deg),f:0}]}
+function sun(x,y,s,deg){var out=[],n=12;for(var k=0;k<n;k++){var a=k*2*Math.PI/n,L=new Path2D();L.moveTo(Math.cos(a-.12)*s*.62,Math.sin(a-.12)*s*.62);L.lineTo(Math.cos(a)*s,Math.sin(a)*s);L.lineTo(Math.cos(a+.12)*s*.62,Math.sin(a+.12)*s*.62);L.closePath();out.push({p:place(L,x,y,deg),f:1})}var C=new Path2D();C.arc(0,0,s*.52,0,7);out.push({p:place(C,x,y,deg),f:1});return out}
+function shell(x,y,s,deg){var L=new Path2D();L.moveTo(0,s*.6);L.arc(0,s*.6,s*1.1,Math.PI*1.15,Math.PI*1.85);L.closePath();var V=new Path2D();for(var k=0;k<5;k++){var a=Math.PI*(1.15+k*.175);V.moveTo(0,s*.6);V.lineTo(Math.cos(a)*s*1.1,s*.6+Math.sin(a)*s*1.1)}return[{p:place(L,x,y,deg),f:1},{p:place(V,x,y,deg),f:0}]}
+function star(x,y,s,deg){var L=new Path2D();for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,r=k%2?s*.45:s;k?L.lineTo(Math.cos(a)*r,Math.sin(a)*r):L.moveTo(Math.cos(a)*r,Math.sin(a)*r)}L.closePath();return[{p:place(L,x,y,deg),f:1}]}
+function crystal(x,y,s,deg){var out=[];[1,.55].forEach(function(f){var L=new Path2D();for(var k=0;k<6;k++){var a=k*Math.PI/3;k?L.lineTo(Math.cos(a)*s*f,Math.sin(a)*s*f):L.moveTo(Math.cos(a)*s*f,Math.sin(a)*s*f)}L.closePath();out.push({p:place(L,x,y,deg),f:1})});var V=new Path2D();for(var k=0;k<6;k++){var a=k*Math.PI/3;V.moveTo(Math.cos(a)*s*.55,Math.sin(a)*s*.55);V.lineTo(Math.cos(a)*s,Math.sin(a)*s)}out.push({p:place(V,x,y,deg),f:0});return out}
+function bubble(x,y,s,deg){var A=new Path2D();A.arc(0,0,s*.8,0,7);var B=new Path2D();B.arc(-s*.25,-s*.25,s*.22,0,7);return[{p:place(A,x,y,deg),f:1},{p:place(B,x,y,deg),f:1}]}
+var SET={primavera:[flower,flower,leaf,flower,leaf],verao:[sun,shell,star,bubble,shell],outono:[maple,leaf,maple,leaf,maple],inverno:[crystal,star,bubble,crystal,star]};
+var POS=[[130,170,115],[340,115,70],[540,95,85],[750,120,70],[950,170,115],[100,470,90],[985,490,95],[95,810,105],[985,850,90],[135,1130,110],[945,1140,115],[300,1190,55],[780,1190,55]];
+function motivos(){var r=rnd(7),fn=SET[EST]||SET.primavera,out=[];POS.forEach(function(q,i){var f=fn[i%fn.length];out=out.concat(f(q[0],q[1],q[2]*(.9+r()*.25),Math.floor(r()*360)))});return out}
+var FORMAS=motivos();
+function desenha(ctx,fs,modo){var n=0,pal=CORES;fs.forEach(function(s){if(modo==="cor"&&s.f){ctx.fillStyle=pal[n++%pal.length][1];ctx.fill(s.p)}ctx.lineJoin="round";ctx.lineCap="round";ctx.lineWidth=modo==="cor"?3:5;ctx.strokeStyle=modo==="cor"?"rgba(70,45,35,.6)":"#000";ctx.stroke(s.p)})}
+/* ---- foto -> traço ---- */
+var FOTO=null;
+function cover(img,w,h){var s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;return[(w-dw)/2,(h-dh)/2,dw,dh]}
+function ovalPath(c,pad){c.beginPath();c.ellipse(CX,CY,RX+(pad||0),RY+(pad||0),0,0,7)}
+function tracoFoto(img){var cw=Math.round(RX*2),ch=Math.round(RY*2);var o=document.createElement("canvas");o.width=cw;o.height=ch;var c=o.getContext("2d",{willReadFrequently:true});var d=cover(img,cw,ch);c.drawImage(img,d[0],d[1],d[2],d[3]);var D=c.getImageData(0,0,cw,ch).data,g=new Float32Array(cw*ch);for(var i=0;i<cw*ch;i++)g[i]=255*Math.pow((.299*D[i*4]+.587*D[i*4+1]+.114*D[i*4+2])/255,.55);
+ var b=new Float32Array(cw*ch);for(var y=1;y<ch-1;y++)for(var x=1;x<cw-1;x++){var k=y*cw+x;b[k]=(g[k]*4+g[k-1]*2+g[k+1]*2+g[k-cw]*2+g[k+cw]*2+g[k-cw-1]+g[k-cw+1]+g[k+cw-1]+g[k+cw+1])/16}
+ var m=new Float32Array(cw*ch),hist=new Uint32Array(600);for(var y=1;y<ch-1;y++)for(var x=1;x<cw-1;x++){var k=y*cw+x,gx=-b[k-cw-1]-2*b[k-1]-b[k+cw-1]+b[k-cw+1]+2*b[k+1]+b[k+cw+1],gy=-b[k-cw-1]-2*b[k-cw]-b[k-cw+1]+b[k+cw-1]+2*b[k+cw]+b[k+cw+1],v=Math.sqrt(gx*gx+gy*gy);m[k]=v;hist[Math.min(599,v|0)]++}
+ var tot=(cw-2)*(ch-2),acc=0,th=20;for(var t=599;t>=0;t--){acc+=hist[t];if(acc>tot*.07){th=Math.max(10,t);break}}
+ var e=document.createElement("canvas");e.width=cw;e.height=ch;var ec=e.getContext("2d"),id=ec.createImageData(cw,ch);for(var i=0;i<cw*ch;i++){if(m[i]>=th){id.data[i*4+3]=255;if(i+1<cw*ch)id.data[(i+1)*4+3]=255;if(i+cw<cw*ch)id.data[(i+cw)*4+3]=255}}ec.putImageData(id,0,0);
+ lx.save();ovalPath(lx);lx.clip();lx.imageSmoothingEnabled=true;lx.drawImage(e,CX-RX,CY-RY,RX*2,RY*2);lx.restore()}
+function moldura(){lx.lineWidth=9;lx.strokeStyle="#000";ovalPath(lx);lx.stroke()}
+function montaLinhas(){lx.clearRect(0,0,W,H);desenha(lx,FORMAS,"linha");if(FOTO)tracoFoto(FOTO);moldura();recalcParedes();redesenha()}
+/* ---- paredes e preenchimento ---- */
+var par=null;
+function recalcParedes(){var d=lx.getImageData(0,0,W,H).data;par=new Uint8Array(W*H);for(var i=0;i<W*H;i++)par[i]=d[i*4+3]>90?1:0}
+function redesenha(){vx.fillStyle="#fff";vx.fillRect(0,0,W,H);vx.drawImage(paintCv,0,0);vx.drawImage(lineCv,0,0)}
+var pilha=[],cor="#7A2E3B",corNome="";
+function hex(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+function enche(x0,y0){if(!par)return;x0|=0;y0|=0;if(x0<0||y0<0||x0>=W||y0>=H)return;if(par[y0*W+x0])return;
+ pilha.push(px.getImageData(0,0,W,H));if(pilha.length>8)pilha.shift();
+ var img=px.getImageData(0,0,W,H),d=img.data,c=hex(cor),vis=new Uint8Array(W*H),st=[x0+y0*W];
+ while(st.length){var k=st.pop();if(vis[k]||par[k])continue;var y=(k/W)|0,x=k-y*W,l=x,r=x;while(l>0&&!par[y*W+l-1]&&!vis[y*W+l-1])l--;while(r<W-1&&!par[y*W+r+1]&&!vis[y*W+r+1])r++;
+  for(var i=l;i<=r;i++){var q=y*W+i;vis[q]=1;d[q*4]=c[0];d[q*4+1]=c[1];d[q*4+2]=c[2];d[q*4+3]=255;if(y>0&&!par[q-W]&&!vis[q-W])st.push(q-W);if(y<H-1&&!par[q+W]&&!vis[q+W])st.push(q+W)}}
+ /* cobre a borda dos traços para não ficar fresta branca */
+ px.putImageData(img,0,0);redesenha()}
+view.addEventListener("click",function(e){var r=view.getBoundingClientRect();enche((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)});
+/* ---- paleta ---- */
+(function(){var a=TODAS.slice(0,24),p=$("pal");a.forEach(function(q,i){var b=document.createElement("button");b.className="sw"+(i===0?" on":"");b.style.background=q[1];b.setAttribute("aria-label",q[0]);b.onclick=function(){cor=q[1];corNome=q[0];$("nm").textContent=q[0];[].forEach.call(p.children,function(x){x.classList.remove("on")});b.classList.add("on")};p.appendChild(b)});cor=a[0][1];$("nm").textContent=a[0][0]})();
+$("desf").onclick=function(){var s=pilha.pop();if(s){px.putImageData(s,0,0);redesenha()}};
+$("limpa").onclick=function(){pilha=[];px.clearRect(0,0,W,H);redesenha()};
+/* ---- exportar ---- */
+function titulo(c,sub){c.textAlign="center";c.fillStyle="#5E2230";c.font="700 56px Georgia,serif";c.fillText(NOME,W/2,1320);c.fillStyle="#6a5549";c.font="400 32px system-ui,Arial,sans-serif";c.fillText(sub,W/2,1372)}
+function entrega(cv,txt){var u=cv.toDataURL("image/png");$("out").src=u;$("otxt").innerHTML=txt;$("dl").href=u;cv.toBlob(function(b){var f=new File([b],"colorev.png",{type:"image/png"}),s=$("shr");if(navigator.canShare&&navigator.canShare({files:[f]})){s.style.display="block";s.onclick=function(){navigator.share({files:[f],title:"Colorev"}).catch(function(){})}}else s.style.display="none"},"image/png");$("modal").classList.add("show")}
+$("bpint").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(paintCv,0,0);x.drawImage(lineCv,0,0);titulo(x,"Pintado por mim com as cores do Colorev");entrega(c,"<b>Ficou lindo!</b> Baixe ou compartilhe nos stories.")};
+$("bpb").onclick=function(){var c=mk(),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(lineCv,0,0);titulo(x,"Pinte com as cores da sua cartela");entrega(c,"<b>Pronto para imprimir.</b> Baixe, imprima e pinte com lápis ou tinta.")};
+$("bcard").onclick=function(){var c=mk(),x=c.getContext("2d");var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#FBF6EE");g.addColorStop(1,"#EFE3D2");x.fillStyle=g;x.fillRect(0,0,W,H);
+ var fx=["#7A2E3B","#B5654A","#9A7421","#2E5C4D","#3E7C8C","#6B4A8A"];fx.forEach(function(h,i){x.fillStyle=h;x.fillRect(i*W/6,0,W/6+1,16)});
+ desenha(x,FORMAS,"cor");
+ x.save();ovalPath(x,14);x.fillStyle="#C9A86A";x.fill();ovalPath(x,5);x.fillStyle="#fff";x.fill();ovalPath(x);x.clip();
+ if(FOTO){var d=cover(FOTO,RX*2,RY*2);x.drawImage(FOTO,CX-RX+d[0],CY-RY+d[1],d[2],d[3])}else{x.fillStyle=CORES[0][1];x.fillRect(0,0,W,H)}x.restore();
+ x.textAlign="center";x.fillStyle="#5E2230";x.font="700 62px Georgia,serif";x.fillText(NOME,W/2,1320);
+ var n=Math.min(8,CORES.length),gp=62,x0=W/2-(n-1)*gp/2;CORES.slice(0,n).forEach(function(q,i){x.beginPath();x.arc(x0+i*gp,1362,22,0,7);x.fillStyle=q[1];x.fill();x.lineWidth=4;x.strokeStyle="#fff";x.stroke()});
+ x.fillStyle="#6a5549";x.font="400 28px system-ui,Arial,sans-serif";x.fillText("Descubra suas cores com a Eve · corageprodutosdigitais.com.br/colorev",W/2,1416);
+ entrega(c,"<b>Seu card está pronto!</b> Baixe ou compartilhe nos stories.")};
+$("fecha").onclick=function(){$("modal").classList.remove("show")};
+$("modal").onclick=function(e){if(e.target.id==="modal")$("modal").classList.remove("show")};
+/* ---- foto ---- */
+function carregaFoto(u){var im=new Image();im.onload=function(){FOTO=im;$("aviso").style.display="none";montaLinhas()};im.onerror=function(){montaLinhas()};im.src=u}
+var F="";try{F=localStorage.getItem("colorevFoto_v1")||""}catch(e){}
+if(F)carregaFoto(F);else{$("aviso").style.display="block";montaLinhas()}
+$("arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem("colorevFoto_v1",r.result)}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
+})();
+</script></body></html>
