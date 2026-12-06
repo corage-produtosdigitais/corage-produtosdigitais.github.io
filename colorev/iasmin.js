@@ -1,12 +1,12 @@
 (function(){
 var WA="https://wa.me/5511981004617?text=";
 function wa(t){return WA+encodeURIComponent(t)}
-var CSS='#iasmin{position:fixed;right:14px;bottom:14px;z-index:99999;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#3E2A20}'
-+'#iasmin .fab{width:74px;height:74px;border:0;border-radius:50%;padding:0;cursor:pointer;background:linear-gradient(145deg,#fff,#EBDDD0);box-shadow:0 8px 22px rgba(62,42,32,.3);position:relative;transition:transform .15s}'
+var CSS='#iasmin{position:fixed;right:10px;top:10px;z-index:99999;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#3E2A20}'
++'#iasmin .fab{width:64px;height:64px;border:0;border-radius:50%;padding:0;cursor:pointer;background:linear-gradient(145deg,#fff,#EBDDD0);box-shadow:0 8px 22px rgba(62,42,32,.3);position:relative;transition:transform .15s}'
 +'#iasmin .fab:active{transform:scale(.93)}#iasmin .fab svg{width:100%;height:100%;animation:iaCor 9s linear infinite,iaFlut 3.2s ease-in-out infinite}'
-+'#iasmin .tag{position:absolute;right:80px;bottom:18px;background:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;box-shadow:0 6px 16px rgba(62,42,32,.2);font-weight:600;font-size:14.5px;white-space:nowrap;animation:iaFlut 3.2s ease-in-out infinite}'
++'#iasmin .tag{position:absolute;right:70px;top:14px;background:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;box-shadow:0 6px 16px rgba(62,42,32,.2);font-weight:600;font-size:14.5px;white-space:nowrap;animation:iaFlut 3.2s ease-in-out infinite}'
 +'@keyframes iaCor{to{filter:hue-rotate(360deg)}}@keyframes iaFlut{50%{transform:translateY(-4px)}}'
-+'#iasmin .box{display:none;position:fixed;right:10px;left:10px;bottom:10px;max-width:420px;margin-left:auto;height:min(78vh,620px);background:#FFFBF5;border-radius:22px;box-shadow:0 14px 40px rgba(62,42,32,.4);overflow:hidden;flex-direction:column}'
++'#iasmin .box{display:none;position:fixed;right:10px;left:10px;top:10px;max-width:420px;margin-left:auto;height:min(78vh,620px);background:#FFFBF5;border-radius:22px;box-shadow:0 14px 40px rgba(62,42,32,.4);overflow:hidden;flex-direction:column}'
 +'#iasmin.open .box{display:flex}#iasmin.open .fab,#iasmin.open .tag{display:none}'
 +'#iasmin header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,#7A2E3B,#B5654A);color:#fff}'
 +'#iasmin header svg{width:46px;height:46px;background:#fff3;border-radius:50%;animation:iaCor 9s linear infinite}#iasmin header b{display:block;font-size:17px}#iasmin header small{opacity:.9}'
