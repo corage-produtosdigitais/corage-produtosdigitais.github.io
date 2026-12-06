@@ -44,6 +44,14 @@ details{background:#fff;border:2px solid #E3D3C0;border-radius:14px;padding:12px
 <p style="margin:8px 0 2px"><b>Altura no topo</b></p><input id="ht" type="range" min="0" max="0.7" step="0.02" value="0.25" style="width:100%">
 <label style="display:block;margin:12px 0 4px"><input id="hn" type="checkbox"> Desenhar contorno do cabelo</label>
 <button class="b s" id="hr" style="margin-top:8px">Voltar ao original</button></details>
+<details id="mg"><summary>Quero um desenho mais bonito (Gemini)</summary>
+<p style="margin:8px 0">Passo a passo, bem rápido. O Gemini é grátis: crie a sua conta com o Gmail.</p>
+<p style="margin:8px 0 4px"><b>1.</b> Copie o comando</p><button class="b s" id="gcp">Copiar o comando</button>
+<p style="margin:12px 0 4px"><b>2.</b> Abra o Gemini, anexe a sua foto e cole o comando</p><a class="b s" id="gab" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Abrir o Gemini</a>
+<p style="margin:12px 0 4px"><b>3.</b> Salve a imagem que ele criar e coloque aqui</p>
+<label class="b s" style="display:block;text-align:center;cursor:pointer">Colocar o desenho<input id="garq" type="file" accept="image/*" style="display:none"></label>
+<button class="b s" id="gvolta" style="margin-top:10px">Voltar ao desenho automático</button>
+<p id="gmsg" style="font-size:16px;margin:8px 0 0"></p></details>
 <canvas id="view" width="1080" height="1440"></canvas>
 <p class="nm" id="nm">Toque numa cor</p>
 <div class="pal" id="pal"></div>
@@ -238,6 +246,21 @@ function haplica(){try{localStorage.setItem("colorevCabelo",JSON.stringify(HA))}
 [["hw","w"],["hl","l"],["ht","t"]].forEach(function(p){$(p[0]).onchange=function(){HA[p[1]]=+this.value;haplica()}});
 $("hn").onchange=function(){HA.n=this.checked?0:1;haplica()};
 $("hr").onclick=function(){HA={w:.7,l:.5,t:.25,n:1};hset();haplica()};
+
+/* ---- desenho do Gemini ---- */
+function temaGem(){var e=(EST||"").toLowerCase();if(e.indexOf("prim")===0)return"flores variadas, botões, folhas e galhinhos florais";if(e.indexOf("ver")===0)return"girassóis, flores tropicais, sol, folhas de palmeira e conchas";if(e.indexOf("out")===0)return"folhas secas de vários formatos, bolotas, galhos e estrelas de folhas";return"flocos de neve diferentes, galhos com folhas finas, estrelas e cristais"}
+function comandoGem(){return"Crie um desenho para colorir (arteterapia), em formato vertical 3:4, só com linhas pretas finas e contínuas sobre fundo totalmente branco, sem cinza, sem sombra e sem texto. Todas as formas devem ser bem fechadas, para dar para pintar por dentro. Use a foto que anexei: desenhe o rosto da pessoa em traço de lápis fiel à foto (cabelo, olhos, boca, sobrancelhas, óculos se tiver), dentro de um oval com borda grossa. Em volta do oval, desenhe muitos elementos bem detalhados e preenchidos, com linhas finas como uma tatuagem botânica: "+temaGem()+". Espalhe os elementos sem se tocar e sem sobrepor."}
+$("gcp").onclick=function(){var t=comandoGem(),m=$("gmsg");function ok(){m.textContent="Comando copiado! Agora toque em Abrir o Gemini."}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
+ function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy");ok()}catch(e){m.textContent="Não consegui copiar."}document.body.removeChild(a)}};
+function importaGem(u){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,W,H);
+  var sc=Math.min(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+  var d=x.getImageData(0,0,W,H).data,m=new Uint8Array(W*H),i,g;for(i=0;i<W*H;i++){g=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];m[i]=g<165?1:0}
+  m=morf(m,W,H,1,0);var o=lx.createImageData(W,H);for(i=0;i<W*H;i++)if(m[i])o.data[i*4+3]=255;
+  lx.clearRect(0,0,W,H);lx.putImageData(o,0,0);px.clearRect(0,0,W,H);pilha=[];recalcParedes();redesenha();$("gmsg").textContent="Pronto! Escolha uma cor e toque no desenho para pintar."};
+ im.onerror=function(){$("gmsg").textContent="Não consegui abrir essa imagem."};im.src=u}
+$("garq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importaGem(r.result)};r.readAsDataURL(f)};
+$("gvolta").onclick=function(){$("gmsg").textContent="";montaLinhas()};
 $("arq2").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){AJ={z:1,x:0,y:0};$("zm").value=1;$("mx").value=0;$("my").value=0;try{localStorage.setItem("colorevFoto_v1",r.result);localStorage.setItem("colorevFotoAj",JSON.stringify(AJ))}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 $("arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem("colorevFoto_v1",r.result)}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 })();
