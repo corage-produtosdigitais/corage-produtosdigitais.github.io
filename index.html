@@ -675,6 +675,7 @@ html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-
 @keyframes hsw{0%{opacity:0;transform:translateX(30px)}5%,33%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateX(-30px)}}
 @keyframes hfl{50%{transform:translateY(-8px)}}
 .hgo{width:100%}
+.dp{margin:0 0 10px;padding:16px 18px;background:rgba(255,255,255,.7);border:1px solid rgba(184,150,87,.45);border-radius:18px;text-align:left}.dp blockquote{margin:0 0 8px;font-size:16px;line-height:1.5;color:#2b1b20}.dp figcaption b{display:block;color:#6e2539;font-size:15px}.dp figcaption small{display:block;font-size:13.5px;color:#6b5a5f}
 .hb{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.7);border:1px solid rgba(184,150,87,.45);border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .hb>span{flex:none;display:flex;color:#6e2539}.hb b{display:block;color:#6e2539}.hb small{display:block;font-size:14px}
 
@@ -1043,9 +1044,11 @@ function skipProfile(){ls("cg_seen",1);seen=1;go("home");}
 /* ---------- telas ---------- */
 function vHome(){
   function bn(ic,t,d){return '<div class="hb"><span>'+ico(ic,24)+'</span><div><b>'+t+'</b><small>'+d+'</small></div></div>';}
-  var h='<button class="iatop" type="button" onclick="iaOpen()"><s></s><span><b>Oi, eu sou a Iasmin!</b><small>Quer saber sobre os programas e cursos? Me pergunta.</small></span></button><section class="hx">'+(profile.name?'<p class="hk">'+dEsc(profile.name)+', que bom te ver</p>':'<p class="hk">Cursos, programas e palestras</p>')+'<h1>Aprenda a criar sua imagem, sua marca e seu <u>produto digital</u></h1><p class="hp">Para o seu negócio, com leveza.</p>'+
+  function dp(q,n,r){return '<figure class="dp"><blockquote>“'+q+'”</blockquote><figcaption><b>'+n+'</b><small>'+r+'</small></figcaption></figure>';}
+  var depo='<h2 style="margin-top:28px">O que dizem as clientes</h2>'+dp("É notável o cuidado em criar esta ferramenta personalizada tanto para minha vida pessoal quanto para meu trabalho.","Cibele","Consultoria financeira")+dp("Estou amando o meu aplicativo.","Keila","Psicóloga")+dp("Que coisa mais linda, que capricho! Eu amei tudo.","Ana Paula","Nutricionista");
+    var h='<button class="iatop" type="button" onclick="iaOpen()"><s></s><span><b>Oi, eu sou a Iasmin!</b><small>Quer saber sobre os programas e cursos? Me pergunta.</small></span></button><section class="hx">'+(profile.name?'<p class="hk">'+dEsc(profile.name)+', que bom te ver</p>':'<p class="hk">Cursos, programas e palestras</p>')+'<h1>Aprenda a criar sua imagem, sua marca e seu <u>produto digital</u></h1><p class="hp">Para o seu negócio, com leveza.</p>'+
    '<button class="primary hgo" style="margin-top:14px" onclick="go(\'mentoria\')">Conhecer a mentoria</button></section>'+
-   '<button class="hfree" type="button" onclick="go(\'presente\')"><span>'+ico("coin",26)+'</span><div><b>Ferramentas grátis</b><small>Gestão do negócio, MEI, Google grátis e eventos em SP.</small></div></button>'+'<h2 style="margin-top:28px">Em três passos</h2>'+bn("sparkle","1. Imagem","Como você se apresenta.")+bn("trophy","2. Marca","O que você comunica e como ser reconhecida.")+bn("phone","3. Produto digital","E-book, curso ou o seu primeiro app, feito por você.")+
+   '<button class="hfree" type="button" onclick="go(\'presente\')"><span>'+ico("coin",26)+'</span><div><b>Ferramentas grátis</b><small>Gestão do negócio, MEI, Google grátis e eventos em SP.</small></div></button>'+'<h2 style="margin-top:28px">Em três passos</h2>'+bn("sparkle","1. Imagem","Como você se apresenta.")+bn("trophy","2. Marca","O que você comunica e como ser reconhecida.")+bn("phone","3. Produto digital","E-book, curso ou o seu primeiro app, feito por você.")+depo+
    '<button class="primary" style="width:100%;margin-top:8px" onclick="go(\'contact\')">Quero saber das turmas</button>';
   h+=miniFoot();
   app.innerHTML=h;
