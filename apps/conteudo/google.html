@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Google</title>
+<title>Métricas</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -11,6 +11,7 @@ p.s{margin:0 0 12px;color:#756D70;font-size:15px}
 .aviso{border-radius:20px;padding:16px 18px;margin:12px 0 4px;border:1px solid #D9D4D2;background:#FBFAF9}
 .aviso.alerta{background:linear-gradient(180deg,#7A2E3B,#5f2230);color:#fff;border-color:#C9A96E}
 .aviso b{display:block;font-size:17px;margin-bottom:2px}
+.aviso em{display:block;font-style:normal;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;opacity:.75;margin-bottom:4px}
 .aviso span{font-size:14.5px;opacity:.92}
 button.b{width:100%;margin-top:12px;font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:12px;border:0;border-radius:999px;background:#7A2E3B;color:#fff;cursor:pointer}
 .aviso.alerta button.b{background:#E8C98A;color:#2B2527}
@@ -31,28 +32,37 @@ details[open] summary:after{content:"\2013"}
 .ck small{display:block;color:#756D70;font-size:13.5px}
 h3{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#756D70;margin:22px 0 0;font-weight:500}
 </style></head><body><div class="w">
-<h2>Google</h2>
-<p class="s">Tudo do Google da CorAge em um só lugar.</p>
+<h2>Métricas</h2>
+<p class="s">Google e Instagram da CorAge em um só lugar. O ideal é conferir uma vez por semana.</p>
 
-<div class="aviso" id="aviso"><b id="av-t">Carregando…</b><span id="av-s"></span><button type="button" class="b" id="visto">Já conferi hoje</button></div>
+<div class="aviso" id="av-g"><em>Google</em><b></b><span></span><button type="button" class="b">Já conferi hoje</button></div>
+<div class="aviso" id="av-i"><em>Instagram</em><b></b><span></span><button type="button" class="b">Já conferi hoje</button></div>
 
-<h3>Abrir</h3>
+<h3>Google</h3>
 <a class="l" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fcorageprodutosdigitais.com.br%2F" target="_blank" rel="noopener"><span><b>Métricas do site</b><small>Search Console: cliques, buscas e páginas no Google</small></span><i>›</i></a>
 <a class="l" href="https://business.google.com" target="_blank" rel="noopener"><span><b>Perfil da Empresa</b><small>Como a CorAge aparece na busca e no Maps</small></span><i>›</i></a>
 <a class="l" href="https://www.google.com/search?q=site%3Acorageprodutosdigitais.com.br" target="_blank" rel="noopener"><span><b>O site já está no Google?</b><small>Se aparecer resultado, já foi indexado</small></span><i>›</i></a>
-<a class="l" href="https://www.google.com/search?q=CorAge+Produtos+Digitais" target="_blank" rel="noopener"><span><b>Buscar o nome da CorAge</b><small>Veja o que aparece para quem pesquisa você</small></span><i>›</i></a>
+
+<h3>Instagram</h3>
+<a class="l" href="https://www.instagram.com/accounts/insights/" target="_blank" rel="noopener"><span><b>Métricas do Instagram</b><small>No celular: Perfil, Painel profissional, Ver tudo</small></span><i>›</i></a>
 
 <h3>O que olhar</h3>
-<details name="g"><summary>Como ler as métricas</summary><div class="in">
-<p><b>Cliques:</b> quantas pessoas entraram no seu site vindo do Google.</p>
-<p><b>Impressões:</b> quantas vezes o seu site apareceu para alguém. Se sobe, o Google está mostrando você.</p>
+<details name="g"><summary>Google: como ler</summary><div class="in">
+<p><b>Cliques:</b> quantas pessoas entraram no site vindo do Google.</p>
+<p><b>Impressões:</b> quantas vezes o site apareceu para alguém. Se sobe, o Google está mostrando você.</p>
 <p><b>Páginas indexadas:</b> quantas páginas o Google já leu. Em Páginas, procure "Indexada".</p>
-<p>No começo os números são zero. É normal. O site novo leva de alguns dias a algumas semanas para aparecer.</p>
+<p>No começo os números são zero. É normal. Um site novo leva de alguns dias a algumas semanas para aparecer.</p>
 </div></details>
-<details name="g"><summary>O que fazer quando conferir</summary><div class="in">
-<p>1. Abra "Métricas do site" e olhe Desempenho.</p>
-<p>2. Veja as buscas que trouxeram gente. Use essas palavras nos seus posts e no site.</p>
-<p>3. Se algo pedir atenção (aviso vermelho), me chame no Claude com um print.</p>
+<details name="g"><summary>Instagram: como ler</summary><div class="in">
+<p><b>Alcance:</b> quantas pessoas diferentes viram seu conteúdo.</p>
+<p><b>Salvamentos e compartilhamentos:</b> valem mais que curtidas. Mostram que o conteúdo ajudou.</p>
+<p><b>Visitas ao perfil e cliques no link:</b> mostram quem ficou curioso e foi para o site ou para o direct.</p>
+<p><b>Seguidores novos:</b> veja em qual dia chegaram e o que você postou naquele dia.</p>
+</div></details>
+<details name="g"><summary>O que fazer depois de conferir</summary><div class="in">
+<p>1. Veja qual post teve mais salvamentos ou compartilhamentos e faça outro parecido.</p>
+<p>2. No Google, veja as buscas que trouxeram gente e use essas palavras nos posts e no site.</p>
+<p>3. Se algo parecer estranho, tire um print e me mande no Claude.</p>
 </div></details>
 
 <h3>Minha lista</h3>
@@ -60,17 +70,18 @@ h3{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#756D70;ma
 </div>
 <script>
 (function(){
-var KU="corage_google_ultimo",KL="corage_google_lista";
-function lerU(){try{return parseInt(localStorage.getItem(KU)||"0",10)||0}catch(e){return 0}}
-function dias(){var u=lerU();return u?Math.floor((Date.now()-u)/86400000):null}
-function aviso(){
-  var d=dias(),a=document.getElementById("aviso"),t=document.getElementById("av-t"),s=document.getElementById("av-s"),b=document.getElementById("visto");
+var KL="corage_google_lista";
+var R=[{id:"av-g",k:"corage_google_ultimo"},{id:"av-i",k:"corage_insta_ultimo"}];
+function lerU(k){try{return parseInt(localStorage.getItem(k)||"0",10)||0}catch(e){return 0}}
+function dias(k){var u=lerU(k);return u?Math.floor((Date.now()-u)/86400000):null}
+function aviso(r){
+  var d=dias(r.k),a=document.getElementById(r.id),t=a.querySelector("b"),s=a.querySelector("span"),b=a.querySelector("button");
   if(d===null){a.className="aviso alerta";t.textContent="Confira as métricas toda semana";s.textContent="Você ainda não marcou nenhuma conferida. Abra as métricas e depois toque no botão.";b.textContent="Já conferi hoje"}
-  else if(d>=7){a.className="aviso alerta";t.textContent="Faz "+d+" dias que você não confere";s.textContent="Abra as métricas do site e veja como está.";b.textContent="Já conferi hoje"}
+  else if(d>=7){a.className="aviso alerta";t.textContent="Faz "+d+" dias que você não confere";s.textContent="Abra as métricas e veja como está.";b.textContent="Já conferi hoje"}
   else if(d===0){a.className="aviso";t.textContent="Conferido hoje";s.textContent="Próxima conferida: daqui a 7 dias.";b.textContent="Conferi de novo"}
   else{a.className="aviso";t.textContent="Última conferida: há "+d+(d===1?" dia":" dias");s.textContent="Falta pouco para a próxima. O ideal é uma vez por semana.";b.textContent="Já conferi hoje"}
 }
-document.getElementById("visto").addEventListener("click",function(){try{localStorage.setItem(KU,String(Date.now()))}catch(e){}aviso()});
+R.forEach(function(r){document.getElementById(r.id).querySelector("button").addEventListener("click",function(){try{localStorage.setItem(r.k,String(Date.now()))}catch(e){}aviso(r)});aviso(r)});
 var ITENS=[
  ["Site validado no Search Console","Feito em 07/12",1],
  ["Mapa do site enviado","Feito em 07/12",1],
@@ -78,7 +89,7 @@ var ITENS=[
  ["Criar o Perfil da Empresa no Google","business.google.com, com a conta da CorAge",0],
  ["Confirmar o Perfil por código","Por SMS, ligação ou e-mail",0],
  ["Pedir a primeira avaliação a uma cliente","Avaliações aumentam a confiança",0],
- ["Conferir as métricas depois de 7 dias","Marque a conferida no botão lá em cima",0]
+ ["Conferir as métricas depois de 7 dias","Marque a conferida no cartão lá em cima",0]
 ];
 function est(){try{return JSON.parse(localStorage.getItem(KL)||"{}")}catch(e){return{}}}
 function lista(){
@@ -89,7 +100,7 @@ function lista(){
 document.getElementById("lista").addEventListener("change",function(ev){var c=ev.target;if(!c.getAttribute("data-i"))return;var e=est();e[c.getAttribute("data-i")]=c.checked?1:0;try{localStorage.setItem(KL,JSON.stringify(e))}catch(er){}});
 var dts=document.querySelectorAll("details");
 dts.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)dts.forEach(function(o){if(o!==d)o.open=false})})});
-aviso();lista();
+lista();
 })();
 </script>
 </body></html>
