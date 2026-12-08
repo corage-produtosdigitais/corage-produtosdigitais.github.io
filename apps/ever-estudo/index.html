@@ -1050,6 +1050,53 @@ var NOTAS_PRONTAS = {
   salvar();
 })();
 
+/* gravar o som de uma aba do computador (Chrome/Edge) e salvar em áudio WAV */
+var GA = null;
+function gravarAba(st, btn){
+  if(GA){ finalizaAba(st, btn, true); return; }
+  if(!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)){ st.textContent='Este botão só funciona no computador, no Chrome ou no Edge.'; return; }
+  navigator.mediaDevices.getDisplayMedia({video:true, audio:true}).then(function(stream){
+    var at = stream.getAudioTracks();
+    if(!at.length){ stream.getTracks().forEach(function(t){t.stop();}); st.textContent='Sem som. Tente de novo e marque a caixa "Compartilhar áudio da aba" (ou "do sistema").'; return; }
+    var AC = window.AudioContext || window.webkitAudioContext, ctx;
+    try{ ctx = new AC({sampleRate:16000}); }catch(e){ ctx = new AC(); }
+    var src = ctx.createMediaStreamSource(new MediaStream(at));
+    var proc = ctx.createScriptProcessor(4096,1,1), mute = ctx.createGain(); mute.gain.value = 0;
+    GA = {stream:stream, ctx:ctx, src:src, proc:proc, mute:mute, chunks:[], n:0, parte:1, ini:Date.now(), rate:ctx.sampleRate};
+    proc.onaudioprocess = function(e){
+      if(!GA) return;
+      var d = e.inputBuffer.getChannelData(0), c = new Int16Array(d.length);
+      for(var i=0;i<d.length;i++){ var v = Math.max(-1, Math.min(1, d[i])); c[i] = v<0 ? v*32768 : v*32767; }
+      GA.chunks.push(c); GA.n += c.length;
+      if(GA.n >= GA.rate*60*85){ salvaWav(GA.chunks, GA.rate, 'aula-parte-'+GA.parte+'.wav'); GA.parte++; GA.chunks=[]; GA.n=0; }
+    };
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    at[0].addEventListener('ended', function(){ if(GA) finalizaAba(st, btn, false); });
+    GA.tm = setInterval(function(){ if(!GA) return; var m = Math.floor((Date.now()-GA.ini)/60000); st.textContent = 'Gravando o som da aula: '+m+' min. Toque em Parar quando a aula acabar.'; }, 1000);
+    btn.textContent = 'Parar e salvar o áudio';
+    st.textContent = 'Gravando o som da aula. Deixe esta aba aberta e toque em Parar no fim.';
+  }).catch(function(){ st.textContent='Não foi liberado. Toque no botão de novo e escolha a aba da aula.'; });
+}
+function finalizaAba(st, btn, manual){
+  var g = GA; if(!g) return; GA = null;
+  clearInterval(g.tm);
+  try{ g.proc.disconnect(); g.src.disconnect(); g.mute.disconnect(); }catch(e){}
+  try{ g.stream.getTracks().forEach(function(t){t.stop();}); }catch(e){}
+  try{ g.ctx.close(); }catch(e){}
+  btn.textContent = 'Gravar o som da aula';
+  if(g.n > 0 || g.parte === 1){ salvaWav(g.chunks, g.rate, g.parte>1 ? 'aula-parte-'+g.parte+'.wav' : 'aula.wav'); }
+  st.textContent = 'Pronto! O arquivo de áudio foi salvo no computador (pasta Downloads). Envie no NotebookLM para transcrever e resumir.';
+}
+function salvaWav(chunks, rate, nome){
+  var n = 0; chunks.forEach(function(c){ n += c.length; });
+  var buf = new ArrayBuffer(44 + n*2), v = new DataView(buf);
+  function w(o, t){ for(var i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); }
+  w(0,'RIFF'); v.setUint32(4, 36+n*2, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+  var o = 44; chunks.forEach(function(c){ for(var i=0;i<c.length;i++){ v.setInt16(o, c[i], true); o += 2; } });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf],{type:'audio/wav'})); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 1000);
+}
 function pedidoAula(n){
   return 'Você é minha assistente de estudos. Leia a transcrição da aula abaixo e responda em português do Brasil, com palavras simples e frases curtas, EXATAMENTE neste formato, sem texto antes nem depois:\n\n'
   + 'RESUMO:\n(até 6 linhas)\n\nINSIGHTS:\n- (de 5 a 8 frases curtas, uma ideia por linha)\n\nREFERÊNCIAS:\n- (pessoas, livros, empresas, dados ou links citados na aula; se não houver, escreva: nenhuma)\n\n'
@@ -1266,6 +1313,11 @@ function renderNotaAberta(v, n){
   bg.addEventListener('click', function(){ copiarTexto('Transcreva em português do Brasil, palavra por palavra, o conteúdo do áudio, vídeo ou imagens que anexei. Não resuma e não invente nada. Se um trecho estiver inaudível, escreva [inaudível].', function(ok){ m0.style.display='block'; m0.textContent = ok ? 'Copiado! Abra o Gemini, anexe o áudio, vídeo ou foto, cole o pedido e envie. Depois copie a resposta e cole aqui embaixo.' : 'Não consegui copiar sozinho.'; }); });
   a.appendChild(h('div',{class:'row',style:'margin:8px 0'},[bg, h('a',{class:'btn suave',href:'https://gemini.google.com/app',target:'_blank',rel:'noopener',text:'Abrir o Gemini'})]));
   a.appendChild(m0);
+  var sg = h('p',{class:'aviso',style:'margin-top:8px',text:'No computador (Chrome ou Edge): grave o som da aula, salve o áudio e envie no NotebookLM, que transcreve e resume. Passo a passo: toque no botão, escolha a aba da aula e marque "Compartilhar áudio da aba".'});
+  var bga = h('button',{class:'btn verde',type:'button',text:'Gravar o som da aula'});
+  bga.addEventListener('click', function(){ gravarAba(sg, bga); });
+  a.appendChild(h('div',{class:'row',style:'margin:8px 0'},[bga, h('a',{class:'btn suave',href:'https://notebooklm.google.com',target:'_blank',rel:'noopener',text:'Abrir o NotebookLM'})]));
+  a.appendChild(sg);
   a.appendChild(st); a.appendChild(h('div',{style:'height:8px'})); a.appendChild(tr);
   a.appendChild(h('div',{class:'passo'},[h('b',{text:'2'}),'Copie o pedido e abra o Gemini']));
   var m2 = h('p',{class:'aviso',style:'display:none'});
