@@ -1067,7 +1067,13 @@ function gravarVoz(n, ta, st, bt, rot){
     for(var i=e.resultIndex;i<e.results.length;i++){ var t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t+' '; else ino+=t; }
     ta.value = base+fin+ino; n.transc = ta.value; salvar();
   };
-  r.onerror = function(){ st.textContent='Não consegui ouvir. Veja se o microfone está liberado.'; };
+  r.onerror = function(e){
+    var c=(e&&e.error)||'';
+    if(c==='no-speech'){ st.textContent='Não ouvi nada ainda. Fale mais perto ou use o plano B abaixo.'; return; }
+    GRAV=false; bt.textContent=rot;
+    if(c==='not-allowed'||c==='service-not-allowed') st.textContent='O microfone está bloqueado. No iPhone: Ajustes > Safari > Microfone e Ditado > permitir. Plano B: toque na caixa e use o microfone do teclado, ou grave no app Gravador e peça ao Gemini para transcrever o áudio.';
+    else st.textContent='Não consegui ouvir ('+(c||'erro')+'). Plano B: toque na caixa e use o microfone do teclado para ditar, ou grave a aula no Gravador e envie o áudio ao Gemini pedindo a transcrição.';
+  };
   r.onend = function(){ if(GRAV){ base = ta.value+' '; fin=''; try{ r.start(); }catch(e){ GRAV=false; bt.textContent=rot; } } };
   try{ r.start(); bt.textContent='Parar'; st.textContent='Ouvindo… fale perto do microfone.'; }catch(e){ GRAV=false; st.textContent='Não deu para começar.'; }
 }
