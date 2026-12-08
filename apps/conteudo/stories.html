@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stories</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#2B2527;font-size:15px;line-height:1.5;background:transparent}
+.w{padding:4px 0 24px}
+h2{font-size:21px;margin:4px 0 4px;color:#7A2E3B;font-weight:600}
+p.s{margin:0 0 12px;color:#756D70;font-size:14px}
+label{display:block;font-size:13px;font-weight:500;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #D9D4D2;border-radius:14px;background:#fff;color:#2B2527}
+textarea{min-height:66px;resize:vertical}
+input[type=color]{padding:2px;height:44px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+details{background:#FBFAF9;border:1px solid #D9D4D2;border-radius:18px;margin-top:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;color:#7A2E3B;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;font-weight:400}
+details[open] summary:after{content:"–"}
+.in{padding:0 16px 16px}
+.prev{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory;margin-top:14px}
+.prev canvas{flex:0 0 56%;max-width:240px;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 6px 18px rgba(43,37,39,.18)}
+button.b{width:100%;margin-top:14px;font:inherit;font-weight:600;font-size:16px;padding:15px;border:0;border-radius:999px;background:#7A2E3B;color:#fff;cursor:pointer}
+button.c{font:inherit;font-weight:500;font-size:13.5px;padding:8px 14px;border:1px solid #7A2E3B;border-radius:999px;background:#fff;color:#7A2E3B;cursor:pointer;margin-top:8px}
+.small{font-size:12.5px;color:#756D70;margin-top:6px}
+.ide{background:#fff;border:1px solid #E6E1DF;border-radius:16px;padding:12px 14px;margin-top:10px;white-space:pre-line}
+.ide b{display:block;color:#7A2E3B;font-size:13px;margin-bottom:4px}
+</style></head><body><div class="w">
+<h2>Stories</h2>
+<p class="s">Telas verticais prontas para baixar e ideias de interação. Use *asteriscos* para destacar uma palavra.</p>
+<label>Marca</label>
+<select id="marca"><option value="corage">CorAge (cores e ícone)</option><option value="outra">Outra marca (escolha as cores)</option></select>
+<div id="cores" style="display:none"><div class="row"><div><label>Cor 1 (escura)</label><input type="color" id="c1" value="#6E2539"></div><div><label>Cor 2 (escura)</label><input type="color" id="c2" value="#1F4E54"></div><div><label>Fundo claro</label><input type="color" id="c3" value="#F6EFE4"></div></div></div>
+<label>Seu @</label>
+<input id="hd" value="@corage.produtosdigitais" autocapitalize="none">
+
+<details open id="d1"><summary>Sequência de 4 stories</summary><div class="in">
+<p class="s">Gancho, conteúdo, pergunta e convite. Troque os textos e baixe.</p>
+<div id="sl"></div>
+<div class="prev" id="prev"></div>
+<button class="b" id="baixar" type="button">Baixar os 4 stories</button>
+<p class="small" id="msg"></p>
+</div></details>
+
+<details id="d2"><summary>Uma tela só</summary><div class="in">
+<label>Frase</label><textarea id="u-t">Sua marca não precisa de *pressa.*</textarea>
+<label>Como destacar a palavra</label>
+<select id="u-d"><option value="cor">Palavra em cor</option><option value="marca">Marca-texto</option><option value="linha">Sublinhado</option><option value="sem">Sem destaque</option></select>
+<label>Fundo</label>
+<select id="u-f"><option value="0">Cor 1</option><option value="1">Cor 2</option><option value="2">Claro</option></select>
+<div class="prev" id="uprev"></div>
+<button class="b" id="ubaixar" type="button">Baixar esta tela</button>
+</div></details>
+
+<details id="d3"><summary>Ideias de interação</summary><div class="in">
+<p class="s">Textos prontos para enquete, caixinha e quiz. Escreva o assunto e copie.</p>
+<label>Assunto (ex.: marca pessoal, cores, app)</label>
+<input id="ass" value="marca pessoal">
+<div id="ides"></div>
+</div></details>
+</div>
+<script>
+var W=1080,H=1920,ACD='#E8C98A',ACL='#8A6420';
+var st={logo:null};
+var MOD=[
+ ["Tom leve",["Você sabia?","Sua marca fala *por você.*","Mesmo quando você está em silêncio."],["Hoje eu conto","O que mudou para mim:","Parei de copiar e comecei a mostrar *quem eu sou.* Ficou mais leve e mais fácil de vender."],["Sua vez","Você já pensou na *sua imagem?*","Sim|Ainda não"],["Quer ir além?","Vamos *juntas.*","Chame no direct","Falar comigo"]],
+ ["Dica rápida",["Dica de hoje","3 passos para uma marca *mais clara.*",""],["Passo a passo","1. Escolha 3 palavras\n2. Escolha 2 cores\n3. Repita em tudo","Simples assim."],["E você?","Qual passo é o *mais difícil?*","Palavras|Cores"],["Quer ajuda?","Eu te mostro *como.*","Toque no link","Link no perfil"]]
+];
+var S=[];
+var BG=["a","c","b","a"];
+function carregar(i){S=MOD[i][1].length?null:null}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var ST=[];
+function carr(i){var m=MOD[i];ST=[{l:m[1][0],t:m[1][1],x:m[1][2]},{l:m[2][0],t:m[2][1],x:m[2][2]},{l:m[3][0],t:m[3][1],x:m[3][2]},{l:m[4][0],t:m[4][1],x:m[4][2],b:m[4][3]}]}
+carr(0);
+function montar(){
+ var h='<label>Modelo</label><select id="mod">'+MOD.map(function(m,i){return'<option value="'+i+'">'+m[0]+'</option>'}).join("")+'</select>';
+ var nm=["Story 1 (gancho)","Story 2 (conteúdo)","Story 3 (pergunta)","Story 4 (convite)"];
+ ST.forEach(function(s,i){
+  h+='<details'+(i===0?' open':'')+'><summary>'+nm[i]+'</summary><div class="in"><label>Frase pequena em cima</label><input data-i="'+i+'" data-k="l" value="'+esc(s.l)+'"><label>Título</label><textarea data-i="'+i+'" data-k="t">'+esc(s.t)+'</textarea><label>'+(i===2?'Duas opções (separe com |)':'Texto')+'</label><textarea data-i="'+i+'" data-k="x">'+esc(s.x)+'</textarea>'+(i===3?'<label>Texto do botão</label><input data-i="3" data-k="b" value="'+esc(s.b)+'">':'')+'</div></details>';
+ });
+ var el=document.getElementById("sl");el.innerHTML=h;
+ var ds=el.querySelectorAll("details");ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+ document.getElementById("mod").addEventListener("change",function(){carr(+this.value);montar();draw()});
+}
+document.getElementById("sl").addEventListener("input",function(e){var t=e.target,i=t.getAttribute("data-i");if(i==null)return;ST[+i][t.getAttribute("data-k")]=t.value;draw()});
+document.getElementById("marca").addEventListener("change",function(){document.getElementById("cores").style.display=this.value==="outra"?"":"none";draw()});
+["c1","c2","c3","hd","u-t","u-d","u-f"].forEach(function(id){document.getElementById(id).addEventListener("input",draw);document.getElementById(id).addEventListener("change",draw)});
+function tema(){if(document.getElementById("marca").value==="corage")return{a:"#6E2539",b:"#1F4E54",c:"#F6EFE4",logo:true};return{a:document.getElementById("c1").value,b:document.getElementById("c2").value,c:document.getElementById("c3").value,logo:false}}
+function toks(txt){var out=[],hl=false;String(txt).split("\n").forEach(function(par,pi){if(pi)out.push({br:1});par.split(/(\*)/).forEach(function(p){if(p==="*"){hl=!hl;return}p.split(/\s+/).forEach(function(w){if(w)out.push({w:w,hl:hl})})})});return out}
+function quebrar(ctx,txt,font,maxW){ctx.font=font;var sp=ctx.measureText(" ").width,lines=[],ln=[],wd=0;toks(txt).forEach(function(t){if(t.br){lines.push(ln);ln=[];wd=0;return}var w=ctx.measureText(t.w).width;if(ln.length&&wd+sp+w>maxW){lines.push(ln);ln=[];wd=0}ln.push({w:t.w,hl:t.hl,mw:w});wd+=(ln.length>1?sp:0)+w});lines.push(ln);return lines}
+function lum(h){h=h.replace("#","");return(.2126*parseInt(h.substr(0,2),16)+.7152*parseInt(h.substr(2,2),16)+.0722*parseInt(h.substr(4,2),16))/255}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function linhas(ctx,x,y,lines,font,lh,cn,ch,modo,bgc){ctx.font=font;ctx.textBaseline="top";var sp=ctx.measureText(" ").width,fs=parseInt(font.match(/(\d+)px/)[1],10);lines.forEach(function(l,k){var cx=x,yy=y+k*lh;l.forEach(function(w){var hl=w.hl&&modo!=="sem";if(hl&&modo==="marca"){ctx.fillStyle=ch;rr(ctx,cx-10,yy-2,w.mw+20,fs*1.12,fs*.18);ctx.fill();ctx.fillStyle=lum(ch)>.5?"#2B1A1F":"#FFFFFF"}else if(hl&&modo==="linha"){ctx.fillStyle=ch;ctx.fillRect(cx,yy+fs*1.02,w.mw,Math.max(4,fs*.08));ctx.fillStyle=cn}else ctx.fillStyle=hl?ch:cn;ctx.font=font;ctx.fillText(w.w,cx,yy);cx+=w.mw+sp})})}
+(function(){var i=new Image();i.onload=function(){st.logo=i;draw()};i.src="../../icon-192.png"})();
+function rodape(ctx,th,tx,ac){var hd=document.getElementById("hd").value,fy=H-250,fx=80;if(th.logo&&st.logo){ctx.save();rr(ctx,80,fy-32,64,64,16);ctx.clip();ctx.drawImage(st.logo,80,fy-32,64,64);ctx.restore();fx=162}ctx.font="400 28px Poppins";ctx.fillStyle=ac;ctx.textBaseline="middle";try{ctx.letterSpacing="2px"}catch(e){}ctx.fillText(hd,fx,fy);try{ctx.letterSpacing="0px"}catch(e){}}
+function fundoDe(th,k){return k==="a"?th.a:k==="b"?th.b:th.c}
+function slide(cv,i){
+ var ctx=cv.getContext("2d");cv.width=W;cv.height=H;var th=tema(),s=ST[i],k=BG[i],bg=fundoDe(th,k),claro=k==="c",tx=claro?th.b:th.c,ac=claro?ACL:ACD,hl=claro?th.a:ACD;
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ var maxW=W-160,bl=[];
+ bl.push({h:30,d:function(y){ctx.font="500 30px Poppins";ctx.fillStyle=ac;ctx.textBaseline="top";try{ctx.letterSpacing="6px"}catch(e){}ctx.fillText(String(s.l||"").toUpperCase(),80,y);try{ctx.letterSpacing="0px"}catch(e){}}});
+ bl.push({h:32});
+ var tf="800 84px Poppins",tl=quebrar(ctx,s.t,tf,maxW);
+ bl.push({h:tl.length*94,d:function(y){linhas(ctx,80,y,tl,tf,94,tx,hl,"cor")}});
+ if(i===2){
+  var op=String(s.x||"").split("|").slice(0,2);bl.push({h:50});
+  op.forEach(function(o){bl.push({h:110,d:function(y){ctx.fillStyle=claro?th.b:"rgba(246,239,228,.12)";rr(ctx,80,y,maxW,104,52);ctx.fill();ctx.strokeStyle=ACD;ctx.lineWidth=3;rr(ctx,81,y+1,maxW-2,102,51);ctx.stroke();ctx.fillStyle=th.c;ctx.font="600 42px Poppins";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(o.trim(),W/2,y+54);ctx.textAlign="left"}});bl.push({h:24})});
+ }else{
+  var xf="300 44px Poppins",xl=quebrar(ctx,s.x,xf,maxW);
+  if(String(s.x||"").trim()){bl.push({h:30});bl.push({h:xl.length*64,d:function(y){linhas(ctx,80,y,xl,xf,64,tx,hl,"cor")}})}
+  if(i===3){ctx.font="600 42px Poppins";var bw=ctx.measureText(s.b||"").width+120;bl.push({h:44});bl.push({h:100,d:function(y){ctx.fillStyle=ACD;rr(ctx,80,y,bw,100,50);ctx.fill();ctx.fillStyle=th.b;ctx.font="600 42px Poppins";ctx.textBaseline="middle";ctx.fillText(s.b||"",140,y+52)}})}
+ }
+ var tot=bl.reduce(function(a,b){return a+b.h},0),y=Math.max(250,250+((H-250-340)-tot)/2);
+ bl.forEach(function(b){if(b.d)b.d(y);y+=b.h});
+ rodape(ctx,th,tx,ac);
+}
+function unica(cv){
+ var ctx=cv.getContext("2d");cv.width=W;cv.height=H;var th=tema(),k=+document.getElementById("u-f").value,bg=[th.a,th.b,th.c][k],claro=k===2,tx=claro?th.b:th.c,ac=claro?ACL:ACD,hl=claro?th.a:ACD,modo=document.getElementById("u-d").value;
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ var f="800 100px Poppins",L=quebrar(ctx,document.getElementById("u-t").value,f,W-160),h=L.length*112,y=Math.max(250,(H-h)/2-40);
+ linhas(ctx,80,y,L,f,112,tx,hl,modo);rodape(ctx,th,tx,ac);
+}
+var prev=document.getElementById("prev"),cvs=[],uprev=document.getElementById("uprev"),uc=document.createElement("canvas");uprev.appendChild(uc);
+for(var q=0;q<4;q++){var c=document.createElement("canvas");c.width=W;c.height=H;prev.appendChild(c);cvs.push(c)}
+var tmr=null;
+function draw(){clearTimeout(tmr);tmr=setTimeout(function(){Promise.all([300,500,600,800].map(function(w){return document.fonts.load(w+" 40px Poppins")})).catch(function(){}).then(function(){cvs.forEach(function(c,i){slide(c,i)});unica(uc);ideias()})},120)}
+function enviar(fs,msg,ok){if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs}).then(function(){msg.textContent="Pronto. Escolha 'Salvar imagens'."}).catch(function(){msg.textContent=""});return}fs.forEach(function(f,i){setTimeout(function(){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},i*500)});msg.textContent=ok}
+function blobs(cs,pre){return Promise.all(cs.map(function(c,i){return new Promise(function(r){c.toBlob(function(b){r(new File([b],pre+(i+1)+".png",{type:"image/png"}))},"image/png")})}))}
+document.getElementById("baixar").addEventListener("click",function(){var m=document.getElementById("msg");m.textContent="Preparando...";blobs(cvs,"story-").then(function(fs){enviar(fs,m,"Os 4 stories foram baixados.")})});
+document.getElementById("ubaixar").addEventListener("click",function(){blobs([uc],"story-unico-").then(function(fs){enviar(fs,document.createElement("p"),"")})});
+function ideias(){
+ var a=document.getElementById("ass").value.trim()||"o seu assunto";
+ var L=[["Enquete","Você já pensou em "+a+" no seu dia a dia?\nSim | Ainda não"],
+ ["Enquete de escolha","O que você quer aprender sobre "+a+"?\nComeçar do zero | Melhorar o que tenho"],
+ ["Caixinha de perguntas","Qual a sua maior dúvida sobre "+a+"? Eu respondo nos próximos stories."],
+ ["Quiz","Verdadeiro ou falso: "+a+" é só para quem já tem muitos seguidores.\nVerdadeiro | Falso (a resposta no próximo story)"],
+ ["Termômetro","Quanto você gosta de falar sobre "+a+"? Deslize o emoji."],
+ ["Sequência de bastidores","1. Mostre onde você trabalha hoje\n2. Conte um erro que você cometeu com "+a+"\n3. Mostre o que mudou\n4. Faça uma pergunta com caixinha"]];
+ document.getElementById("ides").innerHTML=L.map(function(x,i){return'<div class="ide"><b>'+x[0]+'</b>'+esc(x[1])+'<br><button type="button" class="c" data-cp="'+i+'">Copiar</button></div>'}).join("");
+ document.getElementById("ides")._L=L;
+}
+document.getElementById("ides").addEventListener("click",function(e){var b=e.target.closest("[data-cp]");if(!b)return;var t=this._L[+b.getAttribute("data-cp")][1];function ok(){b.textContent="Copiado"}try{navigator.clipboard.writeText(t).then(ok)}catch(x){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(y){}ta.remove()}});
+document.getElementById("ass").addEventListener("input",ideias);
+["d1","d2","d3"].forEach(function(id){var d=document.getElementById(id);d.addEventListener("toggle",function(){if(d.open)["d1","d2","d3"].forEach(function(o){if(o!==id)document.getElementById(o).open=false})})});
+montar();draw();
+</script></body></html>
