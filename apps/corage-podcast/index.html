@@ -109,8 +109,12 @@ EPISODIOS.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(e){
 });
 E.insertAdjacentHTML("beforeend",'<div class="soon">Novos episódios em breve.</div>');
 var vistos={};
+// Mini currículo: para somar, acrescente bio:"texto curto" no objeto da convidada (ex.: KEILA.bio="...").
+var APPS={"Keila Dias Magalhães":"../psi.keila/","Sil Negretti":"../psi.silnegreti/","Cibele Lucena":"../../cl.consultoriafinanceira/"};
 EPISODIOS.forEach(function(e){e.convidadas.forEach(function(g){if(vistos[g.nome])return;vistos[g.nome]=1;
- C.insertAdjacentHTML("beforeend",'<div class="card g"><div class="av">'+ini(g.nome)+'</div><div><b>'+esc(g.nome)+'</b><span>'+esc(g.profissao)+'</span><br>'+(g.insta?'<a href="https://www.instagram.com/'+esc(g.insta)+'/" target="_blank" rel="noopener">@'+esc(g.insta)+'</a>':'')+'</div></div>');});
+ var app=g.app||APPS[g.nome],eps=EPISODIOS.filter(function(x){return x.convidadas.some(function(c){return c.nome===g.nome;});}).map(function(x){return x.n;}),mm=[];
+ SHORTS.forEach(function(x,i){if(x.quem===g.nome)mm.push(i+1);});
+ C.insertAdjacentHTML("beforeend",'<div class="card g"><div class="av">'+ini(g.nome)+'</div><div><b>'+esc(g.nome)+'</b><span>'+esc(g.profissao)+'</span>'+(g.bio?'<p style="margin:6px 0">'+esc(g.bio)+'</p>':'')+'<small style="display:block;margin:4px 0">No podcast: '+eps.map(function(n){return '<a href="#ep'+n+'">ep. '+n+'</a>';}).join(", ")+'</small>'+(g.insta?'<a href="https://www.instagram.com/'+esc(g.insta)+'/" target="_blank" rel="noopener">@'+esc(g.insta)+'</a>':'')+((app||mm.length)?'<div style="margin-top:8px">'+(app?'<a class="btn" href="'+esc(app)+'" target="_blank" rel="noopener">Ver o app dela</a> ':'')+(mm.length?'<a class="btn o" href="#short'+mm[0]+'">Melhores momentos ('+mm.length+')</a>':'')+'</div>':'')+'</div></div>');});
 });
 
 // Áudio offline: para ativar em um episódio, ponha o arquivo em apps/corage-podcast/audio/epN.mp3 e acrescente audio:"audio/epN.mp3" no episódio.
