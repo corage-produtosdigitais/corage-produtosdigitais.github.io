@@ -49,10 +49,11 @@ footer a{color:#E3B77E}
 <p>Conversas leves sobre marca pessoal e coragem de empreender. Com a Eve.</p>
 <a class="btn" href="https://www.youtube.com/@CorAge.podcast?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal</a>
 </div>
-<div class="tabs"><button id="t1" class="on">Episódios</button><button id="t2">Convidadas</button></div>
+<div class="tabs"><button id="t1" class="on">Episódios</button><button id="t2">Convidadas</button><button id="t3" hidden>Shorts</button></div>
 <main>
 <section id="eps"></section>
 <section id="cvs" hidden></section>
+<section id="shs" hidden></section>
 <div class="cta">
 <p>Quer contar a sua história no podcast?</p>
 <a class="btn o" href="https://ig.me/m/eve.imagememarca" target="_blank" rel="noopener">Quero ser convidada</a>
@@ -74,6 +75,11 @@ var CIBELE={nome:"Cibele Lucena",profissao:"Consultora financeira",insta:"cl.con
 var ALES={nome:"Ales Porto",profissao:"Psicóloga social",insta:"psi.alessandraporto"};
 var MALU={nome:"Malu",profissao:"Psicóloga",insta:"casulo.existencial"};
 var CRIS={nome:"Cristiane Santana",profissao:"Psicóloga",insta:"crissantana.psi"};
+
+// SHORTS: cortes curtos para quem não quer ver o episódio inteiro. Para somar um, copie uma linha e preencha.
+// Exemplo: {titulo:"O que é autoestima de verdade",quem:"Keila Dias Magalhães",ep:1,link:"https://youtube.com/shorts/XXXXXXXXXXX"},
+var SHORTS=[
+];
 var EPISODIOS=[
 {n:1,titulo:"Por que tantas mulheres não têm autoestima?",data:"12 fev. 2026",
  resumo:"Autoestima feminina além da superfície: crenças da infância, comparação, padrões estéticos e como reconstruir a percepção sobre si.",
@@ -124,9 +130,15 @@ function epUrl(n){return location.origin+location.pathname.replace(/index\.html$
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-share]");if(!b)return;var n=+b.getAttribute("data-share"),e=EPISODIOS.filter(function(x){return x.n===n;})[0];if(!e)return;var url=epUrl(n),txt="Olha esse episódio do CorAge Podcast: "+e.titulo;
  if(navigator.share){navigator.share({title:e.titulo,text:txt,url:url}).catch(function(){});return;}
  window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener");});
-function irEp(){var h=location.hash.match(/^#ep(\d+)$/);if(!h)return;var c=document.getElementById("ep"+h[1]);if(!c)return;aba(1);setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});c.style.boxShadow="0 0 0 3px #E3B77E";},200);}
+function irEp(){var sh=location.hash.match(/^#short(\d+)$/);if(sh){var cs=document.getElementById("short"+sh[1]);if(cs){aba(3);setTimeout(function(){cs.scrollIntoView({behavior:"smooth",block:"start"});cs.style.boxShadow="0 0 0 3px #E3B77E";},200);}return;}var h=location.hash.match(/^#ep(\d+)$/);if(!h)return;var c=document.getElementById("ep"+h[1]);if(!c)return;aba(1);setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});c.style.boxShadow="0 0 0 3px #E3B77E";},200);}
 window.addEventListener("hashchange",irEp);
-function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";}
-document.getElementById("t1").onclick=function(){aba(1)};document.getElementById("t2").onclick=function(){aba(2)};
+
+function ytId(u){var m=String(u||"").match(/(?:shorts\/|youtu\.be\/|v=)([\w-]{11})/);return m?m[1]:"";}
+var SH=document.getElementById("shs");
+if(SHORTS.length){document.getElementById("t3").hidden=false;SH.insertAdjacentHTML("beforeend",'<p class="soon" style="text-align:left">Trechos curtos, só o que importa. Para ver o episódio inteiro, volte em Episódios.</p>');
+SHORTS.forEach(function(x,i){var id=ytId(x.link),ep=x.ep?EPISODIOS.filter(function(e){return e.n===x.ep;})[0]:null;SH.insertAdjacentHTML("beforeend",'<div class="card" id="short'+(i+1)+'">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="Capa do short" loading="lazy">':'')+'<div class="b"><div class="tag">Short'+(x.quem?' · '+esc(x.quem):'')+'</div><h2>'+esc(x.titulo)+'</h2>'+(ep?'<p>Do episódio '+ep.n+': '+esc(ep.titulo)+'</p>':'')+'<a class="btn" href="'+esc(x.link)+'" target="_blank" rel="noopener">Assistir o short</a><button type="button" class="btn o" data-shshare="'+(i+1)+'" style="margin-left:8px">Compartilhar</button></div></div>');});}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-shshare]");if(!b)return;var i=+b.getAttribute("data-shshare"),x=SHORTS[i-1];if(!x)return;var url=location.origin+location.pathname.replace(/index\.html$/,"")+"#short"+i,txt="Olha esse trecho do CorAge Podcast: "+x.titulo;if(navigator.share){navigator.share({title:x.titulo,text:txt,url:url}).catch(function(){});return;}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener");});
+function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;SH.hidden=a!=3;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";document.getElementById("t3").className=a==3?"on":"";}
+document.getElementById("t1").onclick=function(){aba(1)};document.getElementById("t2").onclick=function(){aba(2)};document.getElementById("t3").onclick=function(){aba(3)};
 irEp();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
