@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cortes do CorAge Podcast</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.55 Poppins,system-ui,sans-serif;background:#1F4E54;color:#F6EDE0;padding:20px 16px 50px}
+main{max-width:640px;margin:auto}
+h1{font-size:25px;line-height:1.2;margin:6px 0 4px}
+.sub{opacity:.9;font-size:16px;margin-bottom:14px}
+a.v{color:#E3B77E;font-weight:600;font-size:16px}
+.s{background:#2A5C63;border-radius:20px;padding:16px;margin:14px 0}
+.s h2{font-size:19px;margin-bottom:8px;color:#E3B77E}
+.n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#E3B77E;color:#1F4E54;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-right:8px}
+select,textarea,input[type=file]{width:100%;font:17px Poppins;padding:12px;border-radius:14px;border:2px solid #E3B77E;background:#F6EDE0;color:#1F4E54}
+textarea{min-height:140px;resize:vertical}
+button.b{display:block;width:100%;font:600 17px Poppins;padding:14px;border-radius:999px;border:0;background:#E3B77E;color:#1F4E54;margin-top:10px}
+button.b.o{background:none;border:2px solid #E3B77E;color:#E3B77E}
+details{margin-top:10px;font-size:16px}summary{color:#E3B77E;font-weight:600;padding:6px 0}
+details p,details li{opacity:.95;margin:4px 0}details ol{padding-left:22px}
+.msg{font-size:16px;margin-top:8px;color:#E3B77E;min-height:22px}
+progress{width:100%;height:14px;margin-top:10px}
+</style></head><body><main>
+<a class="v" href="./">← Voltar ao app</a>
+<h1>Cortes e insights</h1>
+<p class="sub">Escolha o episódio, traga o texto da conversa e peça ao Gemini os melhores trechos.</p>
+
+<div class="s"><h2><span class="n">1</span>Episódio</h2>
+<select id="ep"></select></div>
+
+<div class="s"><h2><span class="n">2</span>Texto da conversa</h2>
+<textarea id="tx" placeholder="Cole aqui a transcrição do episódio"></textarea>
+<details><summary>Como pegar a transcrição no YouTube</summary>
+<ol><li>Abra o episódio no YouTube.</li><li>Toque em <b>mais</b>, na descrição.</li><li>Role até <b>Mostrar transcrição</b> e toque.</li><li>Copie o texto (com os minutos) e cole aqui.</li></ol></details>
+<details><summary>Ou transcrever um vídeo pelo celular</summary>
+<p>Funciona melhor com vídeos curtos (até uns 10 minutos). Use Wi-Fi: na primeira vez baixa um modelo de uns 40 MB. Pode demorar, deixe a tela aberta.</p>
+<input type="file" id="arq" accept="audio/*,video/*" style="margin-top:8px">
+<button class="b o" id="bt">Transcrever</button>
+<progress id="pg" hidden></progress>
+<div class="msg" id="m2"></div></details></div>
+
+<div class="s"><h2><span class="n">3</span>Pedir ao Gemini</h2>
+<p style="font-size:16px;opacity:.95">O app copia o comando pronto. Depois é só colar no Gemini e enviar.</p>
+<button class="b" id="cp">Copiar comando e abrir o Gemini</button>
+<div class="msg" id="m3"></div></div>
+
+<div class="s"><h2><span class="n">4</span>Resposta do Gemini</h2>
+<textarea id="rs" placeholder="Cole aqui a resposta para ficar salva neste episódio"></textarea>
+<button class="b" id="sv">Salvar</button>
+<button class="b o" id="cr">Copiar resposta</button>
+<div class="msg" id="m4"></div>
+<details><summary>E agora, como corto o vídeo?</summary>
+<p>Use os tempos de início e fim da resposta. No Edits (do Instagram) importe o vídeo do episódio e corte nesses minutos. Depois use o título e a legenda sugeridos.</p></details></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v);}catch(e){return"";}}
+fetch("index.html").then(function(r){return r.text()}).then(function(t){
+ var re=/\{n:(\d+),titulo:"([^"]+)"/g,m,a=[];while((m=re.exec(t)))a.push([+m[1],m[2]]);
+ a.sort(function(x,y){return y[0]-x[0]});
+ $("ep").innerHTML=a.map(function(x){return '<option value="'+x[0]+'">Ep. '+x[0]+' · '+x[1]+'</option>'}).join("");
+ carrega();
+});
+function carrega(){var n=$("ep").value;$("tx").value=ls("cg_tx_"+n);$("rs").value=ls("cg_rs_"+n);}
+$("ep").onchange=carrega;
+$("tx").oninput=function(){ls("cg_tx_"+$("ep").value,$("tx").value)};
+function titulo(){var o=$("ep").options[$("ep").selectedIndex];return o?o.text:"";}
+function prompt_(){return "Você é editora de vídeos para Instagram. Abaixo está a transcrição do episódio \""+titulo()+"\" do CorAge Podcast, em português.\n\nFaça, em linguagem simples e leve:\n\n1) PRINCIPAIS INSIGHTS: as 5 ideias mais fortes, cada uma em 1 frase curta.\n\n2) MELHORES CORTES: indique de 3 a 5 trechos de 30 a 60 segundos, com início e fim no formato mm:ss (use os minutos da transcrição). Para cada corte, dê: um título gancho de até 8 palavras, a frase de abertura e uma legenda curta de 2 linhas com 3 hashtags (cada hashtag com o símbolo # na frente).\n\nSe a transcrição não tiver minutos, diga isso e indique os trechos pelas frases iniciais e finais.\n\nTRANSCRIÇÃO:\n"+$("tx").value;}
+$("cp").onclick=function(){
+ if(!$("tx").value.trim()){$("m3").textContent="Cole primeiro o texto da conversa (passo 2).";return;}
+ var t=prompt_();
+ var ok=function(){$("m3").textContent="Comando copiado! Cole no Gemini e envie.";window.open("https://gemini.google.com/app","_blank");};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb(t,ok)});}else fb(t,ok);
+};
+function fb(t,ok){var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");ok();}catch(e){$("m3").textContent="Não consegui copiar. Segure e copie o texto do passo 2.";}x.remove();}
+$("sv").onclick=function(){ls("cg_rs_"+$("ep").value,$("rs").value);$("m4").textContent="Salvo neste aparelho.";};
+$("cr").onclick=function(){var v=$("rs").value;if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){$("m4").textContent="Copiado!"});};
+function mmss(s){s=Math.floor(s);var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+$("bt").onclick=async function(){
+ var f=$("arq").files[0];if(!f){$("m2").textContent="Escolha primeiro um vídeo ou áudio.";return;}
+ $("bt").disabled=true;$("pg").hidden=false;$("m2").textContent="Preparando o áudio...";
+ try{
+  var buf=await f.arrayBuffer();
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx=new AC({sampleRate:16000});
+  var au=await ctx.decodeAudioData(buf);
+  var ch=au.getChannelData(0);
+  $("m2").textContent="Baixando o modelo (só na primeira vez)...";
+  var tf=await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
+  tf.env.allowLocalModels=false;
+  var asr=await tf.pipeline("automatic-speech-recognition","Xenova/whisper-tiny");
+  $("m2").textContent="Transcrevendo... pode demorar, deixe a tela aberta.";
+  var out=await asr(ch,{language:"portuguese",task:"transcribe",chunk_length_s:30,stride_length_s:5,return_timestamps:true});
+  var txt=(out.chunks||[]).map(function(c){return "["+mmss(c.timestamp[0])+"] "+c.text.trim();}).join("\n")||out.text;
+  $("tx").value=txt;ls("cg_tx_"+$("ep").value,txt);
+  $("m2").textContent="Pronto! Confira o texto acima e siga para o passo 3.";
+ }catch(e){$("m2").textContent="Não deu certo no celular. Use a transcrição do YouTube (passo 2).";}
+ $("bt").disabled=false;$("pg").hidden=true;
+};
+document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)document.querySelectorAll("details").forEach(function(o){if(o!==d)o.open=false;});});});
+</script></body></html>
