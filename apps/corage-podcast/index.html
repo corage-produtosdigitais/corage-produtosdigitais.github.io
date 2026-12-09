@@ -57,6 +57,7 @@ var ADILENE={nome:"Adilene Carvalho",profissao:"Psicóloga",insta:"psicoadilenec
 var KEYCE={nome:"Keyce Muskat",profissao:"Social media",insta:"keycemuskat"};
 var SIL={nome:"Sil Negretti",profissao:"Psicóloga",insta:"psi.silnegreti"};
 var KELLY={nome:"Kelly Platero",profissao:"Esteticista",insta:"kellyplateror"};
+var CATARINA={nome:"Catarina Montenegro",profissao:"Bióloga e empreendedora",insta:"asloucasporpapelaria"};
 var EPISODIOS=[
 {n:1,titulo:"Por que tantas mulheres não têm autoestima?",data:"12 fev. 2026",
  resumo:"Autoestima feminina além da superfície: crenças da infância, comparação, padrões estéticos e como reconstruir a percepção sobre si.",
@@ -67,7 +68,8 @@ var EPISODIOS=[
 {n:3,titulo:"Comportamento, marketing e cores: o que faz alguém confiar em você nas redes",data:"17 mar. 2026",
  resumo:"Marketing, comportamento humano e o poder das cores na presença digital e na marca pessoal, para se mostrar nas redes com mais verdade, leveza e intenção.",
  capa:"ep3.jpg",link:"https://youtu.be/BZ2VjHlPQgs",convidadas:[KEYCE]},
-{n:4,titulo:"Burnout feminino: o cansaço que rouba sua autoestima",data:"31 mar. 2026",resumo:"Os sinais silenciosos do burnout, a desconexão com a própria imagem, o impacto da rotina na autoestima e como retomar o autocuidado de forma realista.",capa:"ep4.jpg",link:"https://youtu.be/ZA0lbkjJ-UI",convidadas:[SIL,KELLY]}
+{n:4,titulo:"Burnout feminino: o cansaço que rouba sua autoestima",data:"31 mar. 2026",resumo:"Os sinais silenciosos do burnout, a desconexão com a própria imagem, o impacto da rotina na autoestima e como retomar o autocuidado de forma realista.",capa:"ep4.jpg",link:"https://youtu.be/ZA0lbkjJ-UI",convidadas:[SIL,KELLY]},
+{n:5,titulo:"Arte também pode ser descanso e talvez você esteja esquecendo disso",data:"15 abr. 2026",resumo:"Arte & Terapia: como pequenas doses de colagem e criatividade aliviam o cansaço do dia a dia, sem pressão por perfeição.",capa:"ep5.jpg",link:"https://youtu.be/5YHqFUuglrU",convidadas:[CATARINA]}
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
