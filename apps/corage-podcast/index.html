@@ -8,18 +8,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{font:18px/1.55 Poppins,system-ui,sans-serif;background:#1F4E54;color:#F6EDE0;padding-bottom:40px}
-.top{text-align:center;padding:34px 20px 18px}
+body{font:18px/1.55 Poppins,system-ui,sans-serif;background:#1F4E54 radial-gradient(120% 60% at 50% 0,#2E6E75 0,#1F4E54 60%) no-repeat;background-attachment:fixed;color:#F6EDE0;padding-bottom:120px;-webkit-tap-highlight-color:transparent}
+.top{text-align:center;padding:34px 20px 18px;position:relative}.top img{box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .top img{width:92px;height:92px;border-radius:50%}
 h1{font-size:26px;line-height:1.2;margin:12px 0 6px}
 .top p{font-size:17px;opacity:.9}
-.btn{display:inline-block;background:#E3B77E;color:#1F4E54;font-weight:600;border-radius:999px;padding:12px 22px;text-decoration:none;margin-top:14px;font-size:17px}
-.btn.o{background:none;border:2px solid #E3B77E;color:#E3B77E;margin-top:10px;padding:9px 18px;font-size:16px}
-.tabs{display:flex;gap:8px;padding:8px 16px;position:sticky;top:0;background:#1F4E54;z-index:2}
-.tabs button{flex:1;font:600 15px Poppins;padding:12px 6px;border-radius:999px;border:2px solid #E3B77E;background:none;color:#E3B77E}
-.tabs button.on{background:#E3B77E;color:#1F4E54}
+.btn{display:inline-block;background:#E3B77E;color:#1F4E54;font-weight:600;border-radius:999px;padding:12px 22px;text-decoration:none;margin-top:14px;font-size:17px;box-shadow:0 4px 0 #B88E55,0 8px 18px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s,background .2s;cursor:pointer;user-select:none}.btn:active{transform:translateY(4px) scale(.98);box-shadow:0 0 0 #B88E55,inset 0 3px 8px rgba(0,0,0,.28)}
+.btn.o{background:rgba(227,183,126,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid rgba(227,183,126,.8);color:#E3B77E;margin-top:10px;padding:9px 18px;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.22)}.btn.o:active{box-shadow:inset 0 3px 8px rgba(0,0,0,.3);background:rgba(227,183,126,.28)}
+.tabs{display:flex;gap:4px;padding:6px;position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 24px),500px);z-index:10;border-radius:999px;background:rgba(20,52,57,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(227,183,126,.4);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px/1.15 Poppins;padding:8px 4px;border-radius:999px;border:0;background:none;color:#E3B77E;transition:transform .12s,background .2s,color .2s}
+.tabs button[hidden]{display:none}.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button:active{transform:scale(.92)}.tabs button.on{background:rgba(227,183,126,.92);color:#1F4E54;box-shadow:inset 0 2px 6px rgba(0,0,0,.18)}
+.snd{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,183,126,.5);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#E3B77E;display:flex;align-items:center;justify-content:center;padding:0}.snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.snd:active{transform:scale(.9)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main section{animation:in .35s ease both}.card{animation:in .45s ease both}.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:860px){main{max-width:1020px}#eps,#cvs,#shs{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}#eps[hidden],#cvs[hidden],#shs[hidden]{display:none}#eps .card,#cvs .card,#shs .card{margin:0}.soon,#shs>p{grid-column:1/-1}}
 main{padding:8px 16px;max-width:640px;margin:auto}
-.card{background:#2A5C63;border-radius:20px;overflow:hidden;margin:14px 0}
+.card{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(227,183,126,.22);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:22px;overflow:hidden;margin:14px 0}
 .card img{width:100%;display:block}
 .card .b{padding:16px}
 .tag{font-size:14px;color:#E3B77E;font-weight:600;letter-spacing:1px;text-transform:uppercase}
@@ -45,12 +51,13 @@ footer a{color:#E3B77E}
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <div class="top">
+<button type="button" class="snd" id="snd" aria-label="Som"></button>
 <img src="logo.png" alt="CorAge Podcast">
 <h1>CorAge Podcast</h1>
 <p>Conversas leves sobre marca pessoal e coragem de empreender. Com a Eve.</p>
 <a class="btn" href="https://www.youtube.com/@CorAge.podcast?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no canal</a>
 </div>
-<div class="tabs"><button id="t1" class="on">Episódios</button><button id="t2">Convidadas</button><button id="t3" hidden>Melhores momentos</button></div>
+<nav class="tabs" aria-label="Menu"><button id="t1" class="on"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Episódios</button><button id="t2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 010 5.8M18 14.3c1.8.8 3 2.6 3 5.7"/></svg>Convidadas</button><button id="t3" hidden><svg viewBox="0 0 24 24"><path d="M12 3l2.1 5.4L20 9l-4.4 3.9L17 19l-5-3-5 3 1.4-6.1L4 9l5.9-.6z"/></svg>Momentos</button></nav>
 <main>
 <section id="eps"></section>
 <section id="cvs" hidden></section>
@@ -148,7 +155,16 @@ var SH=document.getElementById("shs");
 if(SHORTS.length){document.getElementById("t3").hidden=false;SH.insertAdjacentHTML("beforeend",'<p class="soon" style="text-align:left">Os melhores momentos de cada conversa, para ver rapidinho. Para o episódio inteiro, volte em Episódios.</p>');
 SHORTS.forEach(function(x,i){var id=ytId(x.link),ep=x.ep?EPISODIOS.filter(function(e){return e.n===x.ep;})[0]:null;SH.insertAdjacentHTML("beforeend",'<div class="card" id="short'+(i+1)+'">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="Capa do melhor momento" loading="lazy">':'')+'<div class="b"><div class="tag">Melhor momento'+(x.quem?' · '+esc(x.quem):'')+'</div><h2>'+esc(x.titulo)+'</h2>'+(ep?'<p>Do episódio '+ep.n+': '+esc(ep.titulo)+'</p>':'')+'<a class="btn" href="'+esc(x.link)+'" target="_blank" rel="noopener">Assistir este momento</a><button type="button" class="btn o" data-shshare="'+(i+1)+'" style="margin-left:8px">Compartilhar</button></div></div>');});}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-shshare]");if(!b)return;var i=+b.getAttribute("data-shshare"),x=SHORTS[i-1];if(!x)return;var url=location.origin+location.pathname.replace(/index\.html$/,"")+"#short"+i,txt="Olha esse melhor momento do CorAge Podcast: "+x.titulo;if(navigator.share){navigator.share({title:x.titulo,text:txt,url:url}).catch(function(){});return;}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener");});
-function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;SH.hidden=a!=3;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";document.getElementById("t3").className=a==3?"on":"";}
-document.getElementById("t1").onclick=function(){aba(1)};document.getElementById("t2").onclick=function(){aba(2)};document.getElementById("t3").onclick=function(){aba(3)};
+var SOM=(function(){try{return localStorage.getItem("cp_som")!=="0";}catch(x){return true;}})(),AC=null;
+function tom(f,d,v,t0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(t0||0);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(x){}}
+function plim(){if(!SOM)return;tom(988,.18,.05,0);tom(1480,.28,.045,.09);}
+function toque(){if(!SOM)return;tom(740,.09,.035,0);}
+function vib(){try{if(SOM&&navigator.vibrate)navigator.vibrate(8);}catch(x){}}
+var SN=document.getElementById("snd");
+function sndUI(){SN.setAttribute("aria-label",SOM?"Som ligado. Toque para desligar":"Som desligado. Toque para ligar");SN.innerHTML=SOM?'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 019-5.2M18 11v5l1.5 2H8M10 20a2 2 0 004 0M4 4l16 16"/></svg>';}
+sndUI();SN.onclick=function(){SOM=!SOM;try{localStorage.setItem("cp_som",SOM?"1":"0");}catch(x){}sndUI();if(SOM)plim();};
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".btn,[data-a]");if(t){toque();vib();}},true);
+function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;SH.hidden=a!=3;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";document.getElementById("t3").className=a==3?"on":"";var sc=[document.getElementById("eps"),C,SH][a-1];sc.style.animation="none";void sc.offsetWidth;sc.style.animation="";if(window.scrollY>260)window.scrollTo({top:document.querySelector("main").offsetTop-8,behavior:"smooth"});}
+document.getElementById("t1").onclick=function(){plim();vib();aba(1)};document.getElementById("t2").onclick=function(){plim();vib();aba(2)};document.getElementById("t3").onclick=function(){plim();vib();aba(3)};
 irEp();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
