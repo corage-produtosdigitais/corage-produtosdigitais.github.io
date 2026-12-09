@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CorAge Podcast, por Eve | Episódios e convidadas</title>
 <meta name="description" content="Conversas leves com psicólogas, terapeutas e empreendedoras sobre marca pessoal, presença digital e coragem. Veja os episódios e conheça as convidadas.">
-<meta name="theme-color" content="#1F4E54">
+<meta name="theme-color" content="#FBF3E4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,27 @@ body{background:linear-gradient(180deg,#7A2B40 0,#5E2235 300px,#2E6C74 780px,#27
 .tabs button{color:rgba(110,37,57,.78)}
 .tabs button.on{background:rgba(110,37,57,.12);color:#6E2539;font-weight:600}
 .card{background:rgba(255,255,255,.11);border-color:rgba(246,237,224,.2)}
+/* v4: claro, translúcido e dourado */
+.card img.av{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;display:block}
+body{background:linear-gradient(180deg,#FBF3E4 0,#F5E8D2 50%,#EEDBBC 100%) no-repeat;background-color:#F5E8D2;color:#3F3431}
+.top{background:radial-gradient(70% 90% at 50% 0,rgba(227,183,126,.45),rgba(227,183,126,0) 70%)}
+.top img{box-shadow:0 8px 26px rgba(184,142,85,.45);border:2px solid rgba(184,142,85,.7)}
+h1{color:#6E2539}.top p{color:#5A4A44;opacity:1}
+.btn,.btn.o,.btn.s,.g a.btn,.g a.btn.o,.mm a.btn{background:transparent;color:#6E2539;border:1.5px solid #B88E55;box-shadow:none}
+.btn:not(.o){background:rgba(227,183,126,.3);border-color:#B88E55}
+.btn:active,.btn.o:active{background:rgba(227,183,126,.5);box-shadow:none}
+.card{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(184,142,85,.5);box-shadow:0 8px 24px rgba(184,142,85,.16)}
+.card h2,.g b,.mm b{color:#6E2539}.card p,.g span,.card .b p{color:#3F3431;opacity:1}
+.tag{color:#8A6420}
+.g a{color:#6E2539}
+.av{width:72px;height:72px;background:rgba(227,183,126,.4);color:#6E2539;border:2px solid #B88E55;font-size:24px}img.av{object-fit:cover;background:#fff}
+.soon,.cta p{color:#5A4A44;opacity:1}
+footer,footer a{color:#5A4A44}
+.tabs{background:rgba(251,243,228,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(184,142,85,.55)}
+.tabs button{color:rgba(110,37,57,.8)}
+.tabs button.on{background:rgba(227,183,126,.4);color:#6E2539}
+.snd{border:1px solid #B88E55;color:#6E2539}
+.off .bar{background:rgba(110,37,57,.15)}.off .bar i{background:#B88E55}.off small{color:#5A4A44}
 </style><link rel="canonical" href="https://corageprodutosdigitais.com.br/apps/corage-podcast/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PodcastSeries", "name": "CorAge Podcast", "url": "https://corageprodutosdigitais.com.br/apps/corage-podcast/", "description": "Conversas leves com psicólogas, terapeutas e empreendedoras sobre marca pessoal, presença digital e coragem.", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Eve Cabreira"}, "sameAs": ["https://www.youtube.com/@CorAge.podcast"]}</script>
 <meta property="og:type" content="website">
@@ -104,6 +125,8 @@ var ALES={nome:"Ales Porto",profissao:"Psicóloga social",insta:"psi.alessandrap
 var MALU={nome:"Malu",profissao:"Psicóloga",insta:"casulo.existencial"};
 var CRIS={nome:"Cristiane Santana",profissao:"Psicóloga",insta:"crissantana.psi"};
 
+// FOTO da convidada: ponha o arquivo em apps/corage-podcast/convidadas/ e escreva, por exemplo, ADILENE.foto="convidadas/adilene.jpg";
+KEILA.foto="convidadas/keila.jpg";SIL.foto="convidadas/sil.jpg";CIBELE.foto="convidadas/cibele.jpg";
 // MINI CURRÍCULO: texto curto de cada convidada, tirado do app dela. Quem não tem bio mostra uma frase sobre o episódio.
 KEILA.bio="Psicóloga e neuropsicóloga em São Paulo. Atende adultos e adolescentes, online e presencialmente: terapia individual, terapia de casal, avaliação neuropsicológica e palestras. Formação: FMU, pós em TCC (PUC) e neuropsicóloga pelo HC-FMUSP.";
 SIL.bio="Psicóloga clínica com abordagem junguiana. Atende presencialmente ou online, em psicoterapia para adolescentes, adultos e idosos, com foco no autoconhecimento, no ritmo de cada pessoa.";
@@ -151,7 +174,7 @@ var APPS={"Keila Dias Magalhães":"../psi.keila/","Sil Negretti":"../psi.silnegr
 EPISODIOS.forEach(function(e){e.convidadas.forEach(function(g){if(vistos[g.nome])return;vistos[g.nome]=1;
  var app=g.app||APPS[g.nome],eps=EPISODIOS.filter(function(x){return x.convidadas.some(function(c){return c.nome===g.nome;});}).map(function(x){return x.n;}),mm=[];
  SHORTS.forEach(function(x,i){if(x.quem===g.nome)mm.push(i+1);});
- C.insertAdjacentHTML("beforeend",'<div class="card g"><div class="av">'+ini(g.nome)+'</div><div><b>'+esc(g.nome)+'</b><span>'+esc(g.profissao)+'</span>'+'<p style="margin:6px 0">'+(g.bio?esc(g.bio):'Conversou com a Eve no episódio '+eps[0]+': “'+esc(EPISODIOS.filter(function(x){return x.n===eps[0];})[0].titulo)+'”.')+'</p>'+'<small style="display:block;margin:4px 0">No podcast: '+eps.map(function(n){return '<a href="#ep'+n+'">ep. '+n+'</a>';}).join(", ")+'</small>'+(g.insta?'<a href="https://www.instagram.com/'+esc(g.insta)+'/" target="_blank" rel="noopener">@'+esc(g.insta)+'</a>':'')+(app?'<div class="ac">'+(app?'<a class="btn" href="'+esc(app)+'" target="_blank" rel="noopener">Ver o app dela</a>':'')+'</div>':'')+'</div></div>');});
+ C.insertAdjacentHTML("beforeend",'<div class="card g">'+(g.foto?'<img class="av" src="'+esc(g.foto)+'" alt="Foto de '+esc(g.nome)+'" loading="lazy">':'<div class="av">'+ini(g.nome)+'</div>')+'<div><b>'+esc(g.nome)+'</b><span>'+esc(g.profissao)+'</span>'+'<p style="margin:6px 0">'+(g.bio?esc(g.bio):'Conversou com a Eve no episódio '+eps[0]+': “'+esc(EPISODIOS.filter(function(x){return x.n===eps[0];})[0].titulo)+'”.')+'</p>'+'<small style="display:block;margin:4px 0">No podcast: '+eps.map(function(n){return '<a href="#ep'+n+'">ep. '+n+'</a>';}).join(", ")+'</small>'+(g.insta?'<a href="https://www.instagram.com/'+esc(g.insta)+'/" target="_blank" rel="noopener">@'+esc(g.insta)+'</a>':'')+(app?'<div class="ac">'+(app?'<a class="btn" href="'+esc(app)+'" target="_blank" rel="noopener">Ver o app dela</a>':'')+'</div>':'')+'</div></div>');});
 });
 
 // Áudio offline: para ativar em um episódio, ponha o arquivo em apps/corage-podcast/audio/epN.mp3 e acrescente audio:"audio/epN.mp3" no episódio.
