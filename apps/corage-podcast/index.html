@@ -52,22 +52,27 @@ footer a{color:#E3B77E}
 <footer>Feito por Eve, imagem e marca<br><a href="https://corageprodutosdigitais.com.br/" target="_blank" rel="noopener">Corage produtos digitais</a> · <a href="https://www.instagram.com/eve.imagememarca/" target="_blank" rel="noopener">@eve.imagememarca</a></footer>
 <script>
 // Para somar um episódio: copie um bloco e preencha. A convidada pode ter mais de um episódio.
+var KEILA={nome:"Keila Dias Magalhães",profissao:"Psicóloga",insta:"psi.keiladiasmagalhaes"};
+var ADILENE={nome:"Adilene Carvalho",profissao:"Psicóloga",insta:"psicoadilenecarvalho"};
 var EPISODIOS=[
 {n:1,titulo:"Por que tantas mulheres não têm autoestima?",data:"12 fev. 2026",
  resumo:"Autoestima feminina além da superfície: crenças da infância, comparação, padrões estéticos e como reconstruir a percepção sobre si.",
- capa:"ep1.jpg",link:"https://youtu.be/vbJ5bVzejZc",
- convidada:"Keila Dias Magalhães",profissao:"Psicóloga",insta:"psi.keiladiasmagalhaes"}
+ capa:"ep1.jpg",link:"https://youtu.be/vbJ5bVzejZc",convidadas:[KEILA]},
+{n:2,titulo:"Pensamentos que sabotam sua leveza",data:"27 fev. 2026",
+ resumo:"Cansaço e sobrecarga podem não ser falta de força, e sim autossabotagem emocional. Uma conversa sobre autoestima e psicologia feminina.",
+ capa:"ep2.jpg",link:"https://youtu.be/BZ2VjHlPQgs",convidadas:[KEILA,ADILENE]}
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var E=document.getElementById("eps"),C=document.getElementById("cvs");
 EPISODIOS.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(e){
- E.insertAdjacentHTML("beforeend",'<div class="card">'+(e.capa?'<img src="'+esc(e.capa)+'" alt="Capa do episódio '+e.n+'">':'')+'<div class="b"><div class="tag">Episódio '+e.n+' · '+esc(e.data)+'</div><h2>'+esc(e.titulo)+'</h2><p>'+esc(e.resumo)+'</p><p style="margin-top:8px"><b>Com '+esc(e.convidada)+'</b>, '+esc(e.profissao).toLowerCase()+'</p>'+(e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">Assistir no YouTube</a>':'')+'</div></div>');
+ var nomes=e.convidadas.map(function(g){return g.nome;}).join(" e ");
+ E.insertAdjacentHTML("beforeend",'<div class="card">'+(e.capa?'<img src="'+esc(e.capa)+'" alt="Capa do episódio '+e.n+'">':'')+'<div class="b"><div class="tag">Episódio '+e.n+' · '+esc(e.data)+'</div><h2>'+esc(e.titulo)+'</h2><p>'+esc(e.resumo)+'</p><p style="margin-top:8px"><b>Com '+esc(nomes)+'</b></p>'+(e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">Assistir no YouTube</a>':'')+'</div></div>');
 });
 E.insertAdjacentHTML("beforeend",'<div class="soon">Novos episódios em breve.</div>');
 var vistos={};
-EPISODIOS.forEach(function(e){if(vistos[e.convidada])return;vistos[e.convidada]=1;
- C.insertAdjacentHTML("beforeend",'<div class="card g"><div class="av">'+ini(e.convidada)+'</div><div><b>'+esc(e.convidada)+'</b><span>'+esc(e.profissao)+'</span><br>'+(e.insta?'<a href="https://www.instagram.com/'+esc(e.insta)+'/" target="_blank" rel="noopener">@'+esc(e.insta)+'</a>':'')+'</div></div>');
+EPISODIOS.forEach(function(e){e.convidadas.forEach(function(g){if(vistos[g.nome])return;vistos[g.nome]=1;
+ C.insertAdjacentHTML("beforeend",'<div class="card g"><div class="av">'+ini(g.nome)+'</div><div><b>'+esc(g.nome)+'</b><span>'+esc(g.profissao)+'</span><br>'+(g.insta?'<a href="https://www.instagram.com/'+esc(g.insta)+'/" target="_blank" rel="noopener">@'+esc(g.insta)+'</a>':'')+'</div></div>');});
 });
 function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";}
 document.getElementById("t1").onclick=function(){aba(1)};document.getElementById("t2").onclick=function(){aba(2)};
