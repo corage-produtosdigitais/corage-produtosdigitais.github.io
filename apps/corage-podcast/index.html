@@ -70,6 +70,7 @@ var ARIANE={nome:"Ariane Totti",profissao:"Psicóloga e psicodramatista",insta:"
 var ISRAEL={nome:"Israel Lima",profissao:"Escritor",insta:"israellima_oficial"};
 var LAIS={nome:"Lais Barros Felix",profissao:"Marketing",insta:"_laisbfelix"};
 var CIBELE={nome:"Cibele Lucena",profissao:"Consultora financeira",insta:"cl.consultoriafinanceira"};
+var CRIS={nome:"Cristiane Santana",profissao:"Psicóloga",insta:"crissantana.psi"};
 var EPISODIOS=[
 {n:1,titulo:"Por que tantas mulheres não têm autoestima?",data:"12 fev. 2026",
  resumo:"Autoestima feminina além da superfície: crenças da infância, comparação, padrões estéticos e como reconstruir a percepção sobre si.",
@@ -85,7 +86,8 @@ var EPISODIOS=[
 {n:6,titulo:"Autoconhecimento, bem-estar e espiritualidade",data:"30 abr. 2026",resumo:"Autoconhecimento e autenticidade no dia a dia: como sair do piloto automático, dar mais sentido à vida e usar ferramentas de transformação. Também fala de psicologia feminina, maternidade e sincronicidade.",capa:"ep6.jpg",link:"https://youtu.be/xC-vJ3HwDhw",convidadas:[ARIANE]},
 {n:7,titulo:"O que ninguém vê pela janela da dor: trauma, silêncio e reconstrução emocional",data:"23 mai. 2026",resumo:"Uma conversa sobre dor emocional, memórias, silêncios e reconstrução, com histórias e reflexões sobre os sinais emocionais que passam despercebidos. Um episódio do Maio Laranja.",capa:"ep7.jpg",link:"https://youtu.be/CUjaecjBRfg",convidadas:[ISRAEL,KEILA]},
 {n:8,titulo:"Empreender pode ser leve?",data:"24 mai. 2026",resumo:"É possível ter um negócio de sucesso sem abrir mão da paz mental e da vida pessoal? Marketing e finanças juntos: como alinhar vendas e gestão financeira, organizar as contas, atrair os clientes certos e fazer o dinheiro render.",capa:"ep8.jpg",link:"https://youtu.be/U-z0AI2wtZ8",convidadas:[LAIS,CIBELE]},
-{n:9,titulo:"As máscaras sociais e a nossa autoimagem",data:"9 jun. 2026",resumo:"Uma conversa sobre as máscaras que usamos em sociedade e como elas se relacionam com a forma como nos vemos, a nossa autoimagem.",capa:"ep9.jpg",link:"https://youtu.be/rSHdpKh-drY",convidadas:[ADILENE]}
+{n:9,titulo:"As máscaras sociais e a nossa autoimagem",data:"9 jun. 2026",resumo:"Uma conversa sobre as máscaras que usamos em sociedade e como elas se relacionam com a forma como nos vemos, a nossa autoimagem.",capa:"ep9.jpg",link:"https://youtu.be/rSHdpKh-drY",convidadas:[ADILENE]},
+{n:10,titulo:"Do RH à Psicologia: a coragem de recomeçar",data:"15 jul. 2026",resumo:"Do mercado financeiro e do RH à psicologia: uma conversa sobre guardar um sonho até a hora certa, mais humanização no trabalho, limites, autoestima e viver com mais leveza.",capa:"ep10.jpg",link:"https://youtu.be/8QBYUM59mvM",convidadas:[CRIS]}
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
