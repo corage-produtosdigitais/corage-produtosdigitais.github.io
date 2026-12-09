@@ -67,6 +67,7 @@ var SIL={nome:"Sil Negretti",profissao:"Psicóloga",insta:"psi.silnegreti"};
 var KELLY={nome:"Kelly Platero",profissao:"Esteticista",insta:"kellyplateror"};
 var CATARINA={nome:"Catarina Montenegro",profissao:"Bióloga e empreendedora",insta:"asloucasporpapelaria"};
 var ARIANE={nome:"Ariane Totti",profissao:"Psicóloga e psicodramatista",insta:"ariane_totti_psi"};
+var ISRAEL={nome:"Israel Lima",profissao:"Escritor",insta:"israellima_oficial"};
 var EPISODIOS=[
 {n:1,titulo:"Por que tantas mulheres não têm autoestima?",data:"12 fev. 2026",
  resumo:"Autoestima feminina além da superfície: crenças da infância, comparação, padrões estéticos e como reconstruir a percepção sobre si.",
@@ -79,7 +80,8 @@ var EPISODIOS=[
  capa:"ep3.jpg",link:"https://youtu.be/BZ2VjHlPQgs",convidadas:[KEYCE]},
 {n:4,titulo:"Burnout feminino: o cansaço que rouba sua autoestima",data:"31 mar. 2026",resumo:"Os sinais silenciosos do burnout, a desconexão com a própria imagem, o impacto da rotina na autoestima e como retomar o autocuidado de forma realista.",capa:"ep4.jpg",link:"https://youtu.be/ZA0lbkjJ-UI",convidadas:[SIL,KELLY]},
 {n:5,titulo:"Arte também pode ser descanso e talvez você esteja esquecendo disso",data:"15 abr. 2026",resumo:"Arte & Terapia: como pequenas doses de colagem e criatividade aliviam o cansaço do dia a dia, sem pressão por perfeição.",capa:"ep5.jpg",link:"https://youtu.be/5YHqFUuglrU",convidadas:[CATARINA]},
-{n:6,titulo:"Autoconhecimento, bem-estar e espiritualidade",data:"30 abr. 2026",resumo:"Autoconhecimento e autenticidade no dia a dia: como sair do piloto automático, dar mais sentido à vida e usar ferramentas de transformação. Também fala de psicologia feminina, maternidade e sincronicidade.",capa:"ep6.jpg",link:"https://youtu.be/xC-vJ3HwDhw",convidadas:[ARIANE]}
+{n:6,titulo:"Autoconhecimento, bem-estar e espiritualidade",data:"30 abr. 2026",resumo:"Autoconhecimento e autenticidade no dia a dia: como sair do piloto automático, dar mais sentido à vida e usar ferramentas de transformação. Também fala de psicologia feminina, maternidade e sincronicidade.",capa:"ep6.jpg",link:"https://youtu.be/xC-vJ3HwDhw",convidadas:[ARIANE]},
+{n:7,titulo:"O que ninguém vê pela janela da dor: trauma, silêncio e reconstrução emocional",data:"23 mai. 2026",resumo:"Uma conversa sobre dor emocional, memórias, silêncios e reconstrução, com histórias e reflexões sobre os sinais emocionais que passam despercebidos. Um episódio do Maio Laranja.",capa:"ep7.jpg",link:"https://youtu.be/CUjaecjBRfg",convidadas:[ISRAEL,KEILA]}
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
