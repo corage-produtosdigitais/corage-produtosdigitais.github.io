@@ -31,6 +31,7 @@ main{padding:8px 16px;max-width:640px;margin:auto}
 .g a{color:#E3B77E;font-weight:600;font-size:16px;display:inline-block;margin-top:4px}
 .soon{text-align:center;opacity:.85;font-size:16px;padding:10px}
 .cta{text-align:center;padding:18px 16px}
+.off{margin-top:12px}.off .bar{height:10px;border-radius:99px;background:rgba(246,237,224,.2);overflow:hidden;margin:8px 0}.off .bar i{display:block;height:100%;width:0;background:#E3B77E;transition:width .3s}.off audio{width:100%;margin-top:8px}.off small{opacity:.85;font-size:14px;display:block;margin-top:4px}.btn.s{background:#E3B77E;color:#1F4E54;border:0;font:600 16px Poppins;cursor:pointer}
 footer{text-align:center;font-size:14px;opacity:.8;padding:20px 16px;line-height:1.7}
 footer a{color:#E3B77E}
 </style><link rel="canonical" href="https://corageprodutosdigitais.com.br/apps/corage-podcast/">
@@ -98,13 +99,26 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 var E=document.getElementById("eps"),C=document.getElementById("cvs");
 EPISODIOS.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(e){
  var nomes=e.convidadas.map(function(g){return g.nome;}).join(" e ");
- E.insertAdjacentHTML("beforeend",'<div class="card">'+(e.capa?'<img src="'+esc(e.capa)+'" alt="Capa do episódio '+e.n+'">':'')+'<div class="b"><div class="tag">Episódio '+e.n+' · '+esc(e.data)+'</div><h2>'+esc(e.titulo)+'</h2><p>'+esc(e.resumo)+'</p><p style="margin-top:8px"><b>Com '+esc(nomes)+'</b></p>'+(e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">Assistir no YouTube</a>':'')+'</div></div>');
+ E.insertAdjacentHTML("beforeend",'<div class="card">'+(e.capa?'<img src="'+esc(e.capa)+'" alt="Capa do episódio '+e.n+'">':'')+'<div class="b"><div class="tag">Episódio '+e.n+' · '+esc(e.data)+'</div><h2>'+esc(e.titulo)+'</h2><p>'+esc(e.resumo)+'</p><p style="margin-top:8px"><b>Com '+esc(nomes)+'</b></p>'+(e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">Assistir no YouTube</a>':'')+(e.audio?'<div class="off" id="off'+e.n+'"></div>':'')+'</div></div>');if(e.audio)offUI(e);
 });
 E.insertAdjacentHTML("beforeend",'<div class="soon">Novos episódios em breve.</div>');
 var vistos={};
 EPISODIOS.forEach(function(e){e.convidadas.forEach(function(g){if(vistos[g.nome])return;vistos[g.nome]=1;
  C.insertAdjacentHTML("beforeend",'<div class="card g"><div class="av">'+ini(g.nome)+'</div><div><b>'+esc(g.nome)+'</b><span>'+esc(g.profissao)+'</span><br>'+(g.insta?'<a href="https://www.instagram.com/'+esc(g.insta)+'/" target="_blank" rel="noopener">@'+esc(g.insta)+'</a>':'')+'</div></div>');});
 });
+
+// Áudio offline: para ativar em um episódio, ponha o arquivo em apps/corage-podcast/audio/epN.mp3 e acrescente audio:"audio/epN.mp3" no episódio.
+var OFFC="corage-audio";
+function offKey(e){return new URL(e.audio,location.href).href;}
+function offTem(e){return window.caches?caches.open(OFFC).then(function(c){return c.match(offKey(e));}).then(function(r){return !!r;}):Promise.resolve(false);}
+function offUI(e){var box=document.getElementById("off"+e.n);if(!box)return;offTem(e).then(function(tem){
+ box.innerHTML=(tem?'<button class="btn s" data-a="tocar">Ouvir offline</button> <button class="btn o" data-a="tirar">Remover do celular</button><small>Baixado: toca sem internet.</small>':'<button class="btn s" data-a="baixar">Baixar para ouvir offline</button><small>Só o áudio. Use o Wi-Fi.</small>')+'<div class="pl"></div>';
+ box.onclick=function(ev){var a=ev.target.getAttribute&&ev.target.getAttribute("data-a");if(!a)return;if(a==="baixar")offBaixar(e,box);else if(a==="tocar")offTocar(e,box);else if(a==="tirar"){caches.open(OFFC).then(function(c){return c.delete(offKey(e));}).then(function(){offUI(e);});}};});}
+function offBaixar(e,box){var pl=box.querySelector(".pl");pl.innerHTML='<div class="bar"><i></i></div><small>Baixando... 0%</small>';var i=pl.querySelector("i"),sm=pl.querySelector("small");try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(x){}
+ fetch(offKey(e)).then(function(r){if(!r.ok)throw new Error("http");var tot=+r.headers.get("content-length")||0,got=0,parts=[],rd=r.body&&r.body.getReader();if(!rd)return r.blob();return(function lp(){return rd.read().then(function(x){if(x.done)return new Blob(parts,{type:"audio/mpeg"});parts.push(x.value);got+=x.value.length;if(tot){var p=Math.round(got/tot*100);i.style.width=p+"%";sm.textContent="Baixando... "+p+"%";}else sm.textContent="Baixando... "+Math.round(got/1048576)+" MB";return lp();});})();})
+ .then(function(b){return caches.open(OFFC).then(function(c){return c.put(offKey(e),new Response(b,{headers:{"Content-Type":"audio/mpeg"}}));});}).then(function(){offUI(e);})
+ .catch(function(){pl.innerHTML='<small>Não deu para baixar. Confira a internet e tente de novo.</small>';});}
+function offTocar(e,box){var pl=box.querySelector(".pl");caches.open(OFFC).then(function(c){return c.match(offKey(e));}).then(function(r){return r?r.blob():null;}).then(function(b){if(!b){pl.innerHTML='<small>Não achei o arquivo. Baixe de novo.</small>';return;}pl.innerHTML='<audio controls autoplay src="'+URL.createObjectURL(b)+'"></audio>';});}
 function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";}
 document.getElementById("t1").onclick=function(){aba(1)};document.getElementById("t2").onclick=function(){aba(2)};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
