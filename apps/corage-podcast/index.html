@@ -55,6 +55,8 @@ footer a{color:#E3B77E}
 var KEILA={nome:"Keila Dias Magalhães",profissao:"Psicóloga",insta:"psi.keiladiasmagalhaes"};
 var ADILENE={nome:"Adilene Carvalho",profissao:"Psicóloga",insta:"psicoadilenecarvalho"};
 var KEYCE={nome:"Keyce Muskat",profissao:"Social media",insta:"keycemuskat"};
+var SIL={nome:"Sil Negretti",profissao:"Psicóloga",insta:"psi.silnegreti"};
+var KELLY={nome:"Kelly Platero",profissao:"Esteticista",insta:"kellyplateror"};
 var EPISODIOS=[
 {n:1,titulo:"Por que tantas mulheres não têm autoestima?",data:"12 fev. 2026",
  resumo:"Autoestima feminina além da superfície: crenças da infância, comparação, padrões estéticos e como reconstruir a percepção sobre si.",
@@ -64,7 +66,8 @@ var EPISODIOS=[
  capa:"ep2.jpg",link:"https://youtu.be/yug0pMJf0ZM",convidadas:[KEILA,ADILENE]},
 {n:3,titulo:"Comportamento, marketing e cores: o que faz alguém confiar em você nas redes",data:"17 mar. 2026",
  resumo:"Marketing, comportamento humano e o poder das cores na presença digital e na marca pessoal, para se mostrar nas redes com mais verdade, leveza e intenção.",
- capa:"ep3.jpg",link:"https://youtu.be/BZ2VjHlPQgs",convidadas:[KEYCE]}
+ capa:"ep3.jpg",link:"https://youtu.be/BZ2VjHlPQgs",convidadas:[KEYCE]},
+{n:4,titulo:"Burnout feminino: o cansaço que rouba sua autoestima",data:"31 mar. 2026",resumo:"Os sinais silenciosos do burnout, a desconexão com a própria imagem, o impacto da rotina na autoestima e como retomar o autocuidado de forma realista.",capa:"ep4.jpg",link:"https://youtu.be/ZA0lbkjJ-UI",convidadas:[SIL,KELLY]}
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
