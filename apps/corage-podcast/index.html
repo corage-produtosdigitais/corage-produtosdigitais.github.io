@@ -107,7 +107,7 @@ EPISODIOS.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(e){
  var nomes=e.convidadas.map(function(g){return g.nome;}).join(" e ");
  E.insertAdjacentHTML("beforeend",'<div class="card" id="ep'+e.n+'">'+(e.capa?'<img src="'+esc(e.capa)+'" alt="Capa do episódio '+e.n+'">':'')+'<div class="b"><div class="tag">Episódio '+e.n+' · '+esc(e.data)+'</div><h2>'+esc(e.titulo)+'</h2><p>'+esc(e.resumo)+'</p><p style="margin-top:8px"><b>Com '+esc(nomes)+'</b></p>'+(e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">Assistir no YouTube</a>':'')+'<button type="button" class="btn o" data-share="'+e.n+'" style="margin-left:8px">Compartilhar</button>'+(e.audio?'<div class="off" id="off'+e.n+'"></div>':'')+'</div></div>');if(e.audio)offUI(e);
 });
-E.insertAdjacentHTML("beforeend",'<div class="soon">Novos episódios em breve.</div>');
+E.insertAdjacentHTML("beforeend",'<div class="soon">Novos episódios em breve.<br><a class="btn o" href="https://www.instagram.com/podleve_cast/" target="_blank" rel="noopener" style="margin-top:10px">Siga o podcast no Instagram @podleve_cast</a></div>');
 var vistos={};
 // Mini currículo: para somar, acrescente bio:"texto curto" no objeto da convidada (ex.: KEILA.bio="...").
 var APPS={"Keila Dias Magalhães":"../psi.keila/","Sil Negretti":"../psi.silnegreti/","Cibele Lucena":"../../cl.consultoriafinanceira/"};
