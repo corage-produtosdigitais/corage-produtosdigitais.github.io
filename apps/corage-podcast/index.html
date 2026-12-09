@@ -61,7 +61,7 @@ footer a{color:#F6EDE0}
 <meta property="og:url" content="https://corageprodutosdigitais.com.br/apps/corage-podcast/">
 <meta property="og:title" content="CorAge Podcast, por Eve">
 <meta property="og:description" content="Episódios e convidadas: conversas leves sobre marca pessoal, presença digital e coragem.">
-<meta property="og:image" content="https://corageprodutosdigitais.com.br/apps/corage-podcast/ep5.jpg">
+<meta property="og:image" content="https://corageprodutosdigitais.com.br/apps/corage-podcast/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <div class="top">
@@ -161,7 +161,7 @@ function offBaixar(e,box){var pl=box.querySelector(".pl");pl.innerHTML='<div cla
  .catch(function(){pl.innerHTML='<small>Não deu para baixar. Confira a internet e tente de novo.</small>';});}
 function offTocar(e,box){var pl=box.querySelector(".pl");caches.open(OFFC).then(function(c){return c.match(offKey(e));}).then(function(r){return r?r.blob():null;}).then(function(b){if(!b){pl.innerHTML='<small>Não achei o arquivo. Baixe de novo.</small>';return;}pl.innerHTML='<audio controls autoplay src="'+URL.createObjectURL(b)+'"></audio>';});}
 
-function epUrl(n){return location.origin+location.pathname.replace(/index\.html$/,"")+"#ep"+n;}
+function epUrl(n){return location.origin+location.pathname.replace(/index\.html$/,"")+"ep/"+n+"/";}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-share]");if(!b)return;var n=+b.getAttribute("data-share"),e=EPISODIOS.filter(function(x){return x.n===n;})[0];if(!e)return;var url=epUrl(n),txt="Olha esse episódio do CorAge Podcast: "+e.titulo;
  if(navigator.share){navigator.share({title:e.titulo,text:txt,url:url}).catch(function(){});return;}
  window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener");});
