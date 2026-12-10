@@ -269,4 +269,4 @@ $("hr").onclick=function(){HA={w:.7,l:.5,t:.25,n:1};hset();haplica()};
 $("arq2").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){AJ={z:1,x:0,y:0};$("zm").value=1;$("mx").value=0;$("my").value=0;try{localStorage.setItem("colorevFoto_v1",r.result);localStorage.setItem("colorevFotoAj",JSON.stringify(AJ))}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 $("arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem("colorevFoto_v1",r.result)}catch(e){}carregaFoto(r.result)};r.readAsDataURL(f)};
 })();
-</script></body></html>
+</script><script src="leve.js"></script></body></html>
