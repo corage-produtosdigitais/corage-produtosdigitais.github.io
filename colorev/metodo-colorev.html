@@ -101,7 +101,7 @@ function vaiPasso(n){window.scrollTo(0,0);if(n===1)camera();else if(n===2)contra
 function inicio(){
  i=-1;$("#topo").style.display="none";
  var f=feitos(),prox=proxPasso(),todos=f.every(Boolean),nenhum=!f.some(Boolean);
- var T=[["Sua foto",f[0]?(A.__foto?"Pronta":"Pulada"):"Com a folha branca · 1 min"],["Seu contraste",f[1]?"Feito":"O app analisa a sua foto · 1 min"],["Teste de cores",f[2]?"Respondido":(nresp()?nresp()+" de "+Q.length+" respostas":"20 perguntas rápidas · 3 min")],["Cartelas no seu rosto",f[3]?"Feito":"Compare e escolha · 1 min"],["Enviar para a Eve",f[4]?"Enviado":"Respostas e foto, pelo WhatsApp"]];
+ var T=[["Sua foto",f[0]?(A.__foto?"Pronta":"Pulada"):"Uma foto sua · 1 min"],["Seu contraste",f[1]?"Feito":"O app analisa a sua foto · 1 min"],["Teste de cores",f[2]?"Respondido":(nresp()?nresp()+" de "+Q.length+" respostas":"20 perguntas rápidas · 3 min")],["Cartelas no seu rosto",f[3]?"Feito":"Compare e escolha · 1 min"],["Enviar para a Eve",f[4]?"Enviado":"Respostas e foto, pelo WhatsApp"]];
  function card(n){var ok=f[n-1];return '<button type="button" class="mcard'+(n===prox&&!todos?" dest":"")+(ok?" ok":"")+'" data-m="p'+n+'"><span class="mnum">'+(ok?"✓":n)+'</span><span class="mtxt"><b>'+T[n-1][0]+'</b><small>'+T[n-1][1]+'</small></span><span class="mseta">›</span></button>'}
  var ex=function(c,t,sb,m){return '<button type="button" class="mcard" data-m="'+m+'"><span class="mnum" style="background:#c9a24a">+</span><span class="mtxt"><b>'+t+'</b><small>'+sb+'</small></span><span class="mseta">›</span></button>'};
  $("#tela").innerHTML='<h1>Método Colorev</h1><p>Cinco passos, do seu jeito. Leva uns 8 minutos.</p>'
@@ -180,15 +180,16 @@ function contraste(){
  $("#topo").style.display="none";
  var C=A.__contr||{};
  var F=[["pele","Pele"],["cabelo","Cabelo"],["olhos","Olhos"]];
- var h=passos(2)+'<h2>A sua linha de contraste</h2><p class="dica">Para cada um, toque no tom que mais se parece com o seu. 1 é bem claro e 10 é bem escuro.</p><div id="ctimg"></div>';
+ var temF=false;try{temF=!!localStorage.getItem("colorevFoto_v1")}catch(e){}
+ var h=passos(2)+'<h2>A sua linha de contraste</h2><p class="dica">1 é bem claro e 10 é bem escuro.</p><div id="ctimg"></div><details class="menu-oculto" style="margin:10px 0"'+(temF?'':' open')+'><summary style="font-size:18px"><b>Ajustar o número à mão</b></summary><div class="menu-oculto-corpo">';
  F.forEach(function(f){h+='<p style="margin:14px 0 8px"><b>'+f[1]+'</b></p><div class="ctrow" data-f="'+f[0]+'">';for(var n=1;n<=10;n++)h+='<button type="button" class="ctb'+(C[f[0]]===n?" on":"")+'" data-n="'+n+'" style="background:'+cinza(n)+';color:'+(n>5?"#fff":"#222")+'">'+n+'</button>';h+='</div>'});
- h+='<div id="ctres"></div><div class="nav"><button class="btn sec" id="cv2">Voltar ao início</button></div><button class="pular" id="cpl">Pular este passo</button><button class="pular" id="ctfoto">Ver uma foto minha em preto e branco</button><input type="file" id="ctf" accept="image/*" style="display:none">';
+ h+='</div></details><div id="ctres"></div><div class="nav"><button class="btn sec" id="cv2">Voltar ao início</button></div><button class="pular" id="cpl">Pular este passo</button><button class="pular" id="ctfoto">Colocar a minha foto</button>';
  $("#tela").innerHTML=h;
  function res(){
   var a=C.pele,b=C.cabelo,c=C.olhos,r=$("#ctres");
   if(!r)return;
   if(!(a&&b&&c)){r.innerHTML="";return}
-  var mx=Math.max(a,b,c),mn=Math.min(a,b,c),d=mx-mn,k=d<=1?"baixo":d<=3?"mb":d<=4?"medio":d<=6?"ma":"alto",sub="";
+  var mx=Math.max(a,b,c),mn=Math.min(a,b,c),d=mx-mn,k=d<=1?"baixo":d<=3?"mb":d<=5?"medio":d<=6?"ma":"alto",sub="";
   A.__contr=C;save();
   r.innerHTML='<div class="card" style="margin-top:16px;border-color:var(--mar)"><p style="margin:0 0 8px"><b style="font-size:20px">'+CT[k][0]+sub+'</b></p><div style="display:flex;gap:6px;margin:0 0 10px">'+[a,b,c].map(function(n,i){return'<div style="flex:1;text-align:center"><div style="height:44px;border-radius:10px;background:'+cinza(n)+';border:2px solid var(--line)"></div><span style="font-size:16px">'+["Pele","Cabelo","Olhos"][i]+' '+n+'</span></div>'}).join("")+'</div><div style="font-size:17px;margin:0 0 8px">'+CT[k][1]+'</div><div class="dica" style="font-size:16px;margin:0">É uma pista. A Eve confirma o seu contraste na análise.</div></div>'+metalHtml()+tendHtml(a,b,c)+'<button type="button" class="btn pri" id="cnx" style="width:100%;margin-top:14px">Continuar</button>';
   var tb=$("#cnx");if(tb)tb.onclick=function(){A.__c2=1;save();vaiPasso(proxPasso())};
@@ -238,23 +239,10 @@ function contraste(){
  function analisa(img,cb){
   var W=360,H=480,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,W,H);
   var D=x.getImageData(0,0,W,H).data,out={};
-  /* balanço de branco: a folha branca fica na faixa de baixo da foto */
-  (function(){var R=[],G=[],B=[],L=[];for(var yy=372;yy<450;yy+=2)for(var xx=70;xx<290;xx+=2){var k=(yy*W+xx)*4;R.push(D[k]);G.push(D[k+1]);B.push(D[k+2]);L.push(.299*D[k]+.587*D[k+1]+.114*D[k+2])}
-   var mr=med(R),mg=med(G),mb=med(B),ml=med(L),sd=0,n=L.length;for(var i=0;i<n;i++)sd+=(L[i]-ml)*(L[i]-ml);sd=Math.sqrt(sd/n);
-   var mx=Math.max(mr,mg,mb),mn=Math.min(mr,mg,mb);
-   if(ml>140&&ml<250&&sd<22&&(mx-mn)/mx<.4){var m=(mr+mg+mb)/3,gr=[m/mr,m/mg,m/mb].map(function(v){return Math.max(.6,Math.min(1.7,v))});
-    for(var j=0;j<D.length;j+=4){D[j]=Math.min(255,D[j]*gr[0]);D[j+1]=Math.min(255,D[j+1]*gr[1]);D[j+2]=Math.min(255,D[j+2]*gr[2])}out.branco=1}})();
   function pix(f){var o={L:[],R:[],G:[],B:[]};f(function(xx,yy){xx=Math.round(xx);yy=Math.round(yy);if(xx<0||yy<0||xx>=W||yy>=H)return;var k=(yy*W+xx)*4;o.R.push(D[k]);o.G.push(D[k+1]);o.B.push(D[k+2]);o.L.push(.299*D[k]+.587*D[k+1]+.114*D[k+2])});return o}
   function disc(cx,cy,r){return pix(function(add){for(var yy=cy-r;yy<=cy+r;yy++)for(var xx=cx-r;xx<=cx+r;xx++)if((xx-cx)*(xx-cx)+(yy-cy)*(yy-cy)<=r*r)add(xx,yy)})}
   function rect(x0,y0,x1,y1){return pix(function(add){for(var yy=Math.max(0,y0);yy<Math.min(H,y1);yy++)for(var xx=Math.max(0,x0);xx<Math.min(W,x1);xx++)add(xx,yy)})}
-  function fixo(){
-   var cx=180,cy=186,rx=100,ry=138;
-   var pl=[].concat(rect(cx-.35*rx,cy-.7*ry,cx+.35*rx,cy-.45*ry).L,rect(cx-.7*rx,cy+.15*ry,cx-.35*rx,cy+.4*ry).L,rect(cx+.35*rx,cy+.15*ry,cx+.7*rx,cy+.4*ry).L);
-   var mp=med(pl);if(mp!=null)out.pele=nivel(mp);
-   var bg=med([].concat(rect(2,H-60,60,H-4).L,rect(W-60,H-60,W-4,H-4).L)),mh=med(rect(cx-.5*rx,6,cx+.5*rx,cy-ry-6).L);
-   if(mh!=null&&bg!=null&&Math.abs(mh-bg)>14&&mp!=null&&Math.abs(mh-mp)>14)out.cabelo=nivel(mh);
-   cb(out);
-  }
+  function fixo(){cb(out)}
   function comRosto(P){
    function d2(a,b){return Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y))}
    var fw=d2(P[0],P[16]),bx=(P[19].x+P[24].x)/2,by=(P[19].y+P[24].y)/2,fh=P[8].y-by;
@@ -263,19 +251,19 @@ function contraste(){
    var pa=[disc((P[2].x+P[31].x)/2,(P[2].y+P[31].y)/2,rr),disc((P[14].x+P[35].x)/2,(P[14].y+P[35].y)/2,rr),disc(bx,by-.28*fh,Math.max(3,Math.round(.06*fw)))];
    var ls=[],hs=[],cs=[];
    pa.forEach(function(q){if(q.L.length<8)return;var l=med(q.L);ls.push(l);var lb=lab(med(q.R),med(q.G),med(q.B));hs.push(Math.atan2(lb[2],lb[1])*180/Math.PI);cs.push(Math.sqrt(lb[1]*lb[1]+lb[2]*lb[2]))});
-   var mp=med(ls);if(mp!=null)out.pele=nivel(mp);
+   var mp=med(ls);out.pts={};if(mp!=null){out.pele=nivel(mp);out.pts.pele=[(P[2].x+P[31].x)/2,(P[2].y+P[31].y)/2]}
    var ch=med(cs),hh=med(hs);
    if(out.branco&&ch!=null&&ch>10){out.h=Math.round(hh);out.tom=hh>62?"q":hh<54?"f":""}
    /* olhos */
    var ol=[];
    [[36,37,41,39],[42,43,47,45]].forEach(function(e){var pt=[P[e[0]],P[e[1]],P[e[2]],P[e[3]]],ex=0,ey=0;for(var i=36+(e[0]-36);i<e[0]+6;i++){ex+=P[i].x;ey+=P[i].y}ex/=6;ey/=6;
     var w=d2(P[e[0]],P[e[3]]),ab=d2(P[e[0]+1],P[e[0]+5])/w;if(w<8||ab<.15)return;
-    var q=disc(ex,ey,Math.max(2,Math.round(.2*w))).L;if(q.length<6)return;q.sort(function(p,q2){return p-q2});q=q.slice(0,Math.ceil(q.length*.75));ol.push(nivel(med(q)))});
-   if(ol.length)out.olhos=Math.round(ol.reduce(function(p,q){return p+q},0)/ol.length);
+    var q=disc(ex,ey,Math.max(2,Math.round(.2*w))).L;if(q.length<6)return;q.sort(function(p,q2){return p-q2});q=q.slice(Math.floor(q.length*.25),Math.ceil(q.length*.9));ol.push(nivel(med(q)))});
+   if(ol.length){out.olhos=Math.round(ol.reduce(function(p,q){return p+q},0)/ol.length);out.pts.olhos=[(P[42].x+P[45].x)/2,(P[43].y+P[47].y)/2]}
    /* cabelo: faixa acima da testa, lado mais escuro */
    var y0=Math.max(0,by-.9*fh),y1=by-.45*fh;
    if(y1-y0>12){var hb=rect(bx-.4*fw,y0,bx+.4*fw,y1).L,mh=perc(hb,.25),bg=med([].concat(rect(0,0,24,70).L,rect(W-24,0,W,70).L));
-    if(mh!=null&&bg!=null&&mp!=null&&Math.abs(mh-bg)>14&&Math.abs(mh-mp)>14)out.cabelo=nivel(mh)}
+    if(mh!=null&&bg!=null&&mp!=null&&Math.abs(mh-bg)>14&&Math.abs(mh-mp)>14){out.cabelo=nivel(mh);var hy=(y0+y1)/2,melhor=999;for(var hx=bx-.4*fw;hx<=bx+.4*fw;hx+=4){var q1=disc(Math.round(hx),Math.round(hy),3).L;if(q1.length&&Math.abs(med(q1)-mh)<melhor){melhor=Math.abs(med(q1)-mh);out.pts.cabelo=[hx,hy]}}}}
    out.rosto=1;cb(out);
   }
   carregaFace(function(ok){
@@ -289,23 +277,47 @@ function contraste(){
   });
  }
  function setVal(f,n){C[f]=n;var row=document.querySelector('.ctrow[data-f="'+f+'"]');if(row)row.querySelectorAll(".ctb").forEach(function(b){b.classList.toggle("on",+b.dataset.n===n)})}
- function mostra(u,auto){
-  var esc10="";for(var n=1;n<=10;n++)esc10+='<span style="flex:1;height:30px;background:'+cinza(n)+';color:'+(n>5?"#fff":"#222")+';font-size:17px;font-weight:700;text-align:center;line-height:30px">'+n+'</span>';
-  $("#ctimg").innerHTML='<div class="cam" style="margin-top:12px;margin-bottom:0"><img src="'+u+'" style="filter:grayscale(1);transform:none" alt="Sua foto em preto e branco"></div><div style="display:flex;margin:0 0 10px;border-radius:0 0 12px 12px;overflow:hidden">'+esc10+'</div><p class="dica" id="ctdica">Em preto e branco fica mais fácil ver o claro e o escuro. A foto não sai do seu celular.</p>';
-  if(!auto||(C.pele&&C.cabelo&&C.olhos))return;
-  $("#ctdica").textContent="Analisando a sua foto…";
-  var im=new Image();im.onload=function(){analisa(im,function(r){if(!$("#ctres"))return;var t=[];["pele","cabelo","olhos"].forEach(function(k){if(r[k]&&!C[k]){setVal(k,r[k]);t.push(k)}});
-   if(r.tom){A.__fotoTom=r.tom}else{delete A.__fotoTom}
-   try{localStorage.setItem("colorevAnalise_v1",JSON.stringify({pele:r.pele,cabelo:r.cabelo,olhos:r.olhos,h:r.h,branco:!!r.branco,rosto:!!r.rosto}))}catch(e){}
-   res();
-   var nm=t.length>1?t.slice(0,-1).join(", ")+" e "+t[t.length-1]:t[0];
-   var msg=t.length?"Escolhi pela foto: "+nm+". Confira e ajuste o que quiser. É uma estimativa, a Eve confirma na análise.":"Em preto e branco fica mais fácil ver o claro e o escuro. Toque nos tons abaixo.";
-   if(!r.rosto)msg+=" Não achei o seu rosto direito, então confira com atenção.";
-   if(!r.branco)msg+=" Sem a folha branca na foto, a precisão é menor.";
-   $("#ctdica").textContent=msg})};im.src=u;
+ var base=null,pts={},sel="";
+ var NOMES={cabelo:"Cabelo",olhos:"Olhos",pele:"Pele"};
+ function falta(){return["cabelo","olhos","pele"].filter(function(k){return!C[k]})[0]||""}
+ function desenha(){
+  var cv=$("#ctcv");if(!cv||!base)return;var x=cv.getContext("2d");x.putImageData(base,0,0);
+  ["cabelo","olhos","pele"].forEach(function(k){var p=pts[k];if(!p||!C[k])return;var bx=34,by=p[1];
+   x.setLineDash([6,5]);x.strokeStyle="#c0392b";x.lineWidth=2.5;x.beginPath();x.moveTo(bx,by);x.lineTo(p[0],p[1]);x.stroke();x.setLineDash([]);
+   x.fillStyle=cinza(C[k]);x.beginPath();x.arc(bx,by,21,0,7);x.fill();x.strokeStyle=k===sel?"#c9a24a":"#fff";x.lineWidth=k===sel?5:2;x.stroke();
+   x.fillStyle=C[k]>5?"#fff":"#222";x.font="700 22px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(C[k],bx,by+1)});
  }
+ function botoes(){
+  document.querySelectorAll(".ptb").forEach(function(b){var k=b.dataset.f,on=k===sel;b.innerHTML=NOMES[k]+'<br><b>'+(C[k]||"?")+'</b>';b.style.borderColor=on?"var(--mar)":"var(--line)";b.style.background=on?"#fff7ea":"#fff"});
+  var d=$("#ctdica");if(d&&base)d.textContent=sel?"Agora toque na foto, em cima: "+NOMES[sel].toLowerCase()+".":"Pronto! Se algum ponto saiu errado, toque no nome e depois na foto.";
+  desenha();
+ }
+ function escolhe(k){sel=k;botoes()}
+ function mostra(u,auto){
+  var esc10="";for(var n=10;n>=1;n--)esc10+='<span style="flex:1;display:flex;align-items:center;justify-content:center;background:'+cinza(n)+';color:'+(n>5?"#fff":"#222")+';font-weight:700;font-size:15px">'+n+'</span>';
+  $("#ctimg").innerHTML='<div style="display:flex;margin:12px 0 8px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><canvas id="ctcv" width="360" height="480" style="flex:1;min-width:0;display:block;height:auto;touch-action:manipulation" aria-label="Sua foto em preto e branco"></canvas><div style="width:34px;display:flex;flex-direction:column">'+esc10+'</div></div><div style="display:flex;gap:8px;margin:0 0 8px">'+["cabelo","olhos","pele"].map(function(k){return'<button type="button" class="ptb" data-f="'+k+'" style="flex:1;font-family:inherit;font-size:17px;padding:8px 4px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer"></button>'}).join("")+'</div><p class="dica" id="ctdica">Abrindo a sua foto…</p><button type="button" class="pular" id="ctoutra">Trocar a foto</button>';
+  $("#ctoutra").onclick=camera;
+  document.querySelectorAll(".ptb").forEach(function(b){b.onclick=function(){escolhe(b.dataset.f)}});
+  var im=new Image();im.onload=function(){
+   var cv=$("#ctcv");if(!cv)return;var x=cv.getContext("2d",{willReadFrequently:true}),r=Math.max(360/im.width,480/im.height),dw=im.width*r,dh=im.height*r;x.drawImage(im,(360-dw)/2,(480-dh)/2,dw,dh);
+   base=x.getImageData(0,0,360,480);var D=base.data;for(var i=0;i<D.length;i+=4){D[i]=D[i+1]=D[i+2]=lum(D,i)}x.putImageData(base,0,0);
+   try{var g=JSON.parse(localStorage.getItem("colorevAnalise_v1")||"{}");if(g.pts)pts=g.pts}catch(e){}
+   cv.onclick=function(ev){if(!sel){return}var q=cv.getBoundingClientRect(),px=Math.round((ev.clientX-q.left)*360/q.width),py=Math.round((ev.clientY-q.top)*480/q.height),L=[];
+    for(var yy=py-5;yy<=py+5;yy++)for(var xx=px-5;xx<=px+5;xx++)if(xx>=0&&yy>=0&&xx<360&&yy<480)L.push(base.data[(yy*360+xx)*4]);
+    if(!L.length)return;L.sort(function(a,b){return a-b});pts[sel]=[px,py];setVal(sel,nivel(L[Math.floor(L.length/2)]));
+    try{var g=JSON.parse(localStorage.getItem("colorevAnalise_v1")||"{}");g.pts=pts;localStorage.setItem("colorevAnalise_v1",JSON.stringify(g))}catch(e){}
+    A.__contr=C;save();sel=falta();botoes();res()};
+   if(C.pele&&C.cabelo&&C.olhos){botoes();return}
+   $("#ctdica").textContent="Analisando a sua foto…";
+   analisa(im,function(r){if(!$("#ctcv"))return;["pele","cabelo","olhos"].forEach(function(k){if(r[k]&&!C[k]){setVal(k,r[k]);if(r.pts&&r.pts[k])pts[k]=r.pts[k]}});
+    delete A.__fotoTom;
+    try{localStorage.setItem("colorevAnalise_v1",JSON.stringify({pele:r.pele,cabelo:r.cabelo,olhos:r.olhos,rosto:!!r.rosto,pts:pts}))}catch(e){}
+    A.__contr=C;save();sel=falta();botoes();res()});
+  };im.src=u;
+ }
+ document.querySelectorAll(".ctrow .ctb").forEach(function(b){b.addEventListener("click",function(){if(base){sel=falta();botoes()}})});
  if(FOTO){$("#ctfoto").style.display="none";mostra(FOTO,true)}
- else{$("#ctfoto").onclick=function(){$("#ctf").click()};$("#ctf").onchange=function(){var f=this.files&&this.files[0];if(!f)return;mostra(URL.createObjectURL(f),false)}}
+ else{$("#ctfoto").onclick=camera}
 }
 
 var SZ=[
@@ -323,7 +335,7 @@ var SZ=[
  ["pvv","Primavera Brilhante","Quente","Muito intensa","Média","Cores quentes e bem vivas, cheias de energia. Pedem cor forte e luminosa.",["#ff5a1f","#ffd400","#00b36b","#00a3e0","#ff2d78","#7a2ec9"]]
 ];
 function szGet(id){for(var k=0;k<SZ.length;k++)if(SZ[k][0]===id)return SZ[k];return null}
-function ctKey(a,b,c){var d=Math.max(a,b,c)-Math.min(a,b,c);return d<=1?"baixo":d<=3?"mb":d<=4?"medio":d<=6?"ma":"alto"}
+function ctKey(a,b,c){var d=Math.max(a,b,c)-Math.min(a,b,c);return d<=1?"baixo":d<=3?"mb":d<=5?"medio":d<=6?"ma":"alto"}
 var CART=(function(){
 const SUBS = {
   primavera:{
@@ -503,7 +515,7 @@ function comparar(){
  var ids=t.l.map(idPorNome).filter(function(x){return x&&cartela(x)});
  var h=passos(4)+'<h2>Compare no seu rosto</h2><p class="dica">Veja cada cartela ao redor da sua foto. Toque na que deixa a sua pele mais viva e o seu rosto mais descansado.</p>';
  if(!tem)h+='<div class="card"><p style="margin:0 0 10px">Para comparar, falta o seu contraste.</p><button class="btn sec" id="cct">Fazer o contraste</button></div>';
- else if(!F)h+='<div class="card"><p style="margin:0 0 10px">Para comparar, falta a sua foto.</p><button class="btn sec" id="cft">Tirar a minha foto</button></div>';
+ else if(!F)h+='<div class="card"><p style="margin:0 0 10px">Para comparar, falta a sua foto.</p><button class="btn sec" id="cft">Colocar a minha foto</button></div>';
  else ids.forEach(function(id){var cr=cartela(id),on=A.__fav===id;h+='<div class="card"'+(on?' style="border-color:var(--mar)"':'')+'><p style="margin:0 0 8px;font-size:20px"><b>'+esc(szGet(id)[1])+'</b></p>'+rosto(cr.todas.concat(cr.neu).map(function(c){return c[1]}).sort(function(a,b){return hue(a)-hue(b)}),240)+'<button type="button" class="chip fav'+(on?' on':'')+'" data-id="'+id+'" style="width:100%">'+(on?'✓ Esta valoriza mais':'Esta valoriza mais')+'</button></div>'});
  if(F&&A.__fav&&ids.indexOf(A.__fav)>=0){h+='<div class="card" style="background:#fff7ea"><p style="margin:0 0 6px;font-size:20px"><b>Sua pista: '+esc(szGet(A.__fav)[1])+'</b></p><p style="margin:0">É só uma pista. A Eve confirma a sua cartela na análise.</p></div>'}
  h+='<div class="nav"><button class="btn sec" id="cvv">Voltar</button><button class="btn pri" id="ccn">Continuar</button></div>';
@@ -637,58 +649,31 @@ function guia(){
  var ult=g===G.length-1;
  $("#barra").style.width=Math.round((g+1)/G.length*100)+"%";
  $("#cnt").textContent="Guia da foto · passo "+(g+1)+" de "+G.length;
- $("#tela").innerHTML=svgIl(g)+'<h2>'+esc(G[g][0])+'</h2><p>'+esc(G[g][1])+'</p><div class="nav">'+(g>0?'<button class="btn sec" id="gv">Voltar</button>':'')+'<button class="btn pri" id="gp">'+(ult?"Tirar a foto agora":"Próximo")+'</button></div>'+(ult?'<button class="pular" id="gc">Já tenho a foto, concluir</button>':'')+'<p style="text-align:center;margin:16px 0 0"><a class="pular" href="guia/guia-da-foto.pdf" download style="display:inline-block;text-decoration:underline">Baixar o guia da foto em PDF</a></p>';
+ $("#tela").innerHTML=svgIl(g)+'<h2>'+esc(G[g][0])+'</h2><p>'+esc(G[g][1])+'</p><div class="nav">'+(g>0?'<button class="btn sec" id="gv">Voltar</button>':'')+'<button class="btn pri" id="gp">'+(ult?"Colocar a minha foto":"Próximo")+'</button></div>'+(ult?'<button class="pular" id="gc">Já tenho a foto, concluir</button>':'')+'<p style="text-align:center;margin:16px 0 0"><a class="pular" href="guia/guia-da-foto.pdf" download style="display:inline-block;text-decoration:underline">Baixar o guia da foto em PDF</a></p>';
  if($("#gv"))$("#gv").onclick=function(){g--;guia();window.scrollTo(0,0)};
  $("#gp").onclick=function(){if(!ult){g++;guia();window.scrollTo(0,0)}else camera()};
  if($("#gc"))$("#gc").onclick=function(){A.__guiaFim=1;save();inicio()};
 }
-var stream=null,tmr=null,foto=null,semFolha=false;
-function temFolha(img){var c=document.createElement("canvas");c.width=360;c.height=480;var x=c.getContext("2d",{willReadFrequently:true}),r=Math.max(360/img.width,480/img.height),dw=img.width*r,dh=img.height*r;x.drawImage(img,(360-dw)/2,(480-dh)/2,dw,dh);var d=x.getImageData(70,372,220,78).data,L=[],mx=[0,0,0];for(var i=0;i<d.length;i+=16){L.push(.299*d[i]+.587*d[i+1]+.114*d[i+2]);mx[0]+=d[i];mx[1]+=d[i+1];mx[2]+=d[i+2]}var n=L.length,m=0,sd=0;L.forEach(function(v){m+=v});m/=n;L.forEach(function(v){sd+=(v-m)*(v-m)});sd=Math.sqrt(sd/n);var hi=Math.max(mx[0],mx[1],mx[2])/n,lo=Math.min(mx[0],mx[1],mx[2])/n;return m>140&&m<250&&sd<22&&(hi-lo)/hi<.4}
-function paraCam(){if(tmr){clearInterval(tmr);tmr=null}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+var foto=null;
 function camera(){
- foto=null;semFolha=false;
  $("#topo").style.display="none";
- $("#tela").innerHTML=passos(1)+'<h2>Tire a sua foto</h2><p class="dica">Encaixe o rosto no oval e segure uma folha branca embaixo do queixo, no retângulo. A foto só é guardada se você escolher.</p><div class="cam"><video id="vid" autoplay playsinline muted></video><div id="zf" style="position:absolute;left:15%;right:15%;top:75%;height:20%;border:3px dashed #fff;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:17px;line-height:1.2;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none">Folha branca aqui</div><svg viewBox="0 0 300 400" preserveAspectRatio="none"><path fill-rule="evenodd" fill="rgba(0,0,0,.45)" d="M0 0h300v400H0z M150 40c-52 0-84 50-84 110s32 120 84 120 84-60 84-120S202 40 150 40z"/><ellipse cx="150" cy="155" rx="84" ry="115" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/></svg></div><div class="stat" id="stat">Abrindo a câmera…</div><div class="stat" id="stat2" style="margin-top:6px"></div><details class="menu-oculto" style="margin:12px 0"><summary style="font-size:18px"><b>Qual a importância do branco?</b></summary><div class="menu-oculto-corpo" style="font-size:17px;line-height:1.55;padding:6px 0 4px">O celular muda as cores sem avisar. Com luz amarelada, tudo fica alaranjado. Com luz branca fria, tudo fica azulado.<br><br>Na fotografia, isso se corrige com o <b>balanço de branco</b>: a câmera usa algo branco como referência para saber qual é o branco de verdade.<br><br>Com a folha ao lado do rosto, o app faz a mesma coisa e enxerga o tom da sua pele sem a cor da luz atrapalhando.<br><br>Serve qualquer coisa branca: folha de papel, caderno, toalha ou camiseta. Sem ela a análise funciona do mesmo jeito, só fica menos precisa.</div></details><div class="nav"><button class="btn sec" id="cv">Voltar</button><button class="btn pri" id="cb" disabled>Tirar foto</button></div><button class="pular" id="sf">Estou sem folha branca</button><button class="pular" id="pf">Agora não: seguir sem foto</button>';
- $("#cv").onclick=function(){paraCam();inicio()};
- $("#pf").onclick=function(){paraCam();A.__pulou=1;save();vaiPasso(2)};
- $("#sf").onclick=function(){semFolha=!semFolha;$("#zf").style.display=semFolha?"none":"flex";this.textContent=semFolha?"Vou usar a folha branca":"Estou sem folha branca";var s2=$("#stat2");if(s2){s2.className="stat";s2.textContent=semFolha?"Sem folha: a análise funciona, mas fica menos precisa.":""}};
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("#stat").className="stat no";$("#stat").textContent="Sua câmera não abriu por aqui. Tire a foto no celular e mande pelo WhatsApp.";return}
- navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:1706}},audio:false}).then(function(st){
-  stream=st;var v=$("#vid");v.srcObject=st;
-  var cv=document.createElement("canvas");cv.width=48;cv.height=64;var cx=cv.getContext("2d",{willReadFrequently:true});
-  tmr=setInterval(function(){
-   if(!v.videoWidth)return;
-   cx.drawImage(v,0,0,48,64);var d=cx.getImageData(0,0,48,64).data,L=0,R=0,nL=0,nR=0,T=0,nT=0;
-   for(var y=12;y<54;y++)for(var x=10;x<38;x++){var k=(y*48+x)*4,l=.299*d[k]+.587*d[k+1]+.114*d[k+2];if(x<24){L+=l;nL++}else{R+=l;nR++}}
-   L/=nL;R/=nR;var m=(L+R)/2,dif=Math.abs(L-R)/Math.max(m,1),b=$("#cb"),st=$("#stat");if(!st)return;
-   var msg,ok=false;
-   if(m<70)msg="Pouca luz. Vá para perto de uma janela ou acenda a luz branca.";
-   else if(m>205)msg="Luz demais. Afaste-se do sol direto ou diminua a luz.";
-   else if(dif>.2)msg="A luz está mais forte de um lado. Vire de frente para a luz.";
-   else{msg="Luz boa! Pode tirar a foto.";ok=true}
-   st.className="stat "+(ok?"ok":"no");st.textContent=(ok?"✓ ":"")+msg;if(b)b.disabled=false;
-   var s2=$("#stat2");if(s2&&!semFolha){var Z=0,Z2=0,nz=0;for(var y2=50;y2<59;y2++)for(var x2=10;x2<38;x2++){var k2=(y2*48+x2)*4,l2=.299*d[k2]+.587*d[k2+1]+.114*d[k2+2];Z+=l2;Z2+=l2*l2;nz++}Z/=nz;var sdz=Math.sqrt(Math.max(0,Z2/nz-Z*Z)),fo=Z>140&&Z<250&&sdz<22;s2.className="stat "+(fo?"ok":"no");s2.textContent=fo?"✓ Folha branca encontrada.":"Segure a folha branca dentro do retângulo."}
-  },500);
-  $("#cb").disabled=false;
-  $("#cb").onclick=function(){
-   var v2=$("#vid"),c=document.createElement("canvas");c.width=v2.videoWidth;c.height=v2.videoHeight;var x=c.getContext("2d");x.translate(c.width,0);x.scale(-1,1);x.drawImage(v2,0,0);
-   c.toBlob(function(bl){foto=bl;paraCam();revisa(URL.createObjectURL(bl))},"image/jpeg",.92);
-  };
- }).catch(function(){var st=$("#stat");if(st){st.className="stat no";st.textContent="Não consegui abrir a câmera. Permita o uso da câmera no navegador ou tire a foto direto no celular."}});
-}
-function revisa(url){
- $("#tela").innerHTML=passos(1)+'<h2>Ficou boa?</h2><p class="dica">Rosto inteiro, nítido e sem sombra. Se não, é só refazer.</p><div class="cam"><img src="'+url+'" alt="Sua foto"></div><div class="stat" id="fl"></div><div class="stack"><button class="btn pri" id="ok2">Usar esta foto</button><button class="btn sec" id="re">Refazer</button></div>';
- $("#re").onclick=camera;
- if(!semFolha){var im0=new Image();im0.onload=function(){var f0=$("#fl");if(!f0)return;var ok0=temFolha(im0);f0.className="stat "+(ok0?"ok":"no");f0.textContent=ok0?"✓ Folha branca encontrada. A análise fica mais precisa.":"Não achei a folha branca. Se quiser mais precisão, toque em Refazer e segure a folha no retângulo."};im0.src=url}
- $("#ok2").onclick=function(){
-  A.__guiaFim=1;A.__foto=1;delete A.__contr;delete A.__fotoTom;save();
-  (function(){var im=new Image();im.onload=function(){var w=360,h=480,c=document.createElement('canvas');c.width=w;c.height=h;var r=Math.max(w/im.width,h/im.height),dw=im.width*r,dh=im.height*r;c.getContext('2d').drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);try{localStorage.setItem('colorevFoto_v1',c.toDataURL('image/jpeg',.8))}catch(e){}vaiPasso(2)};im.onerror=function(){vaiPasso(2)};im.src=url})();
+ $("#tela").innerHTML=passos(1)+'<h2>A sua foto</h2><p class="dica">Rosto de frente, cabelo à mostra e sem filtro. Pode ser uma que você já tem.</p><div id="stat" class="stat" style="display:none"></div><div class="stack"><button type="button" class="btn pri" id="esc">Escolher ou tirar foto</button><button type="button" class="btn sec" id="cv">Voltar</button></div><button type="button" class="pular" id="pf">Agora não: seguir sem foto</button><input type="file" id="arq" accept="image/*" style="display:none">';
+ $("#cv").onclick=inicio;
+ $("#pf").onclick=function(){A.__pulou=1;save();vaiPasso(2)};
+ $("#esc").onclick=function(){$("#arq").click()};
+ $("#arq").onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+  var u=URL.createObjectURL(f),im=new Image();
+  function erro(){var st=$("#stat");if(st){st.style.display="";st.className="stat no";st.textContent="Não consegui abrir essa foto. Escolha outra."}}
+  im.onload=function(){var w=360,h=480,c=document.createElement("canvas");c.width=w;c.height=h;var r=Math.max(w/im.width,h/im.height),dw=im.width*r,dh=im.height*r;c.getContext("2d").drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);URL.revokeObjectURL(u);
+   try{localStorage.setItem("colorevFoto_v1",c.toDataURL("image/jpeg",.85))}catch(e){erro();return}
+   foto=f;A.__guiaFim=1;A.__foto=1;delete A.__contr;delete A.__fotoTom;try{localStorage.removeItem("colorevAnalise_v1")}catch(e){}save();vaiPasso(2)};
+  im.onerror=erro;im.src=u;
  };
 }
 function texto(){
  var L=["*Teste de cores*"];
  Q.forEach(function(q){var v=A[q.id];if(q.tipo==="chips")v=(v||[]).join(", ");if(v&&String(v).trim())L.push(q.t.replace(/\?$/,"")+": "+v)});
- var C=A.__contr;if(C&&C.pele&&C.cabelo&&C.olhos){var d=Math.max(C.pele,C.cabelo,C.olhos)-Math.min(C.pele,C.cabelo,C.olhos);L.push("Contraste (1 a 10): pele "+C.pele+", cabelo "+C.cabelo+", olhos "+C.olhos+" = "+(d<=1?"baixo":d<=3?"médio/baixo":d<=4?"médio":d<=6?"médio/alto":"alto"))}
+ var C=A.__contr;if(C&&C.pele&&C.cabelo&&C.olhos){var d=Math.max(C.pele,C.cabelo,C.olhos)-Math.min(C.pele,C.cabelo,C.olhos);L.push("Contraste (1 a 10): pele "+C.pele+", cabelo "+C.cabelo+", olhos "+C.olhos+" = "+(d<=1?"baixo":d<=3?"médio/baixo":d<=5?"médio":d<=6?"médio/alto":"alto"))}
  if(C&&C.pele&&C.cabelo&&C.olhos){var tt=tend(C.pele,C.cabelo,C.olhos);L.push("Tendência do app: "+tt.l.join(" ou "))}
  var mx=metalAuto();L.push("Prata ou dourado (app): "+(mx.v?(mx.v==="q"?"dourado":"prateado")+" (confiança "+mx.conf+"; "+mx.pistas.join(", ")+")":"sem certeza"));
  if(A.__fav){var zf=szGet(A.__fav);if(zf)L.push("Cartela que ela escolheu no rosto: "+zf[1])}
