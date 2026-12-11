@@ -1,4 +1,4 @@
-(function(){var K="colorevAcesso",L=["6469800d93d3a3993c8baad947644c7401fb28a1095a63bb011105cad16ad01e","d9ec0fc61ff1ed7388c18505c642692098342317131ed615529ef6eb51631b07","286e95638811c7779bd2589092f27cab3f82385b675c7f27362e897461543682"];var WA="https://wa.me/5511981004617?text="+encodeURIComponent("Oi, Eve! Sou testadora do Colorev e queria te dar a minha opini\u00e3o: ");
+(function(){var K="colorevAcesso",L=["6469800d93d3a3993c8baad947644c7401fb28a1095a63bb011105cad16ad01e","d9ec0fc61ff1ed7388c18505c642692098342317131ed615529ef6eb51631b07","286e95638811c7779bd2589092f27cab3f82385b675c7f27362e897461543682","0a140c950a611368e9412897da2be0770779033bdc08b3cdb38700f6af448bec"];var WA="https://wa.me/5511981004617?text="+encodeURIComponent("Oi, Eve! Sou testadora do Colorev e queria te dar a minha opini\u00e3o: ");
 function btnOp(){if(document.getElementById("opiniao"))return;var a=document.createElement("a");a.id="opiniao";a.href=WA;a.target="_blank";a.textContent="Dar minha opini\u00e3o";a.style.cssText="position:fixed;right:14px;bottom:14px;z-index:9999;background:#7A2E3B;color:#FFF8EE;padding:12px 18px;border-radius:30px;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)";document.body.appendChild(a)}
 function testadora(){btnOp();try{if(localStorage.getItem("colorevBoas"))return}catch(e){}
 var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99999;background:#7A2E3B;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font:18px/1.5 system-ui,sans-serif";
@@ -18,6 +18,7 @@ var a=new Audio("parabens.mp3");function t(){a.currentTime=0;var p=a.play();if(p
 document.body.appendChild(o);t();
 o.querySelector("#nm").onclick=t;
 o.querySelector("#na").onclick=function(){a.pause();try{localStorage.setItem("colorevNiver","1")}catch(e){}o.remove()}}
+try{if(/[?&]acesso=suzana\b/i.test(location.search))localStorage.setItem(K,"0a140c950a611368e9412897da2be0770779033bdc08b3cdb38700f6af448bec")}catch(e){}
 try{if(L.indexOf(localStorage.getItem(K))>-1){if(localStorage.getItem(K)===TH)document.addEventListener("DOMContentLoaded",testadora);if(localStorage.getItem(K)==="d9ec0fc61ff1ed7388c18505c642692098342317131ed615529ef6eb51631b07")document.addEventListener("DOMContentLoaded",niver);return}}catch(e){}
 var st=document.createElement("style");st.textContent="body>*:not(#trava):not(#iasmin){display:none!important}";document.head.appendChild(st);
 function m(){var d=document.createElement("div");d.id="trava";d.style.cssText="max-width:420px;margin:0 auto;padding:32px 20px;font:18px/1.5 system-ui,sans-serif;color:#3B2A22;text-align:center";
