@@ -18,7 +18,7 @@ var a=new Audio("parabens.mp3");function t(){a.currentTime=0;var p=a.play();if(p
 document.body.appendChild(o);t();
 o.querySelector("#nm").onclick=t;
 o.querySelector("#na").onclick=function(){a.pause();try{localStorage.setItem("colorevNiver","1")}catch(e){}o.remove()}}
-try{if(/[?&]acesso=suzana\b/i.test(location.search))localStorage.setItem(K,"0a140c950a611368e9412897da2be0770779033bdc08b3cdb38700f6af448bec")}catch(e){}
+try{if(/[?&]acesso=suzana\b/i.test(location.search)&&/suzanarapassi/i.test(document.referrer))localStorage.setItem(K,"0a140c950a611368e9412897da2be0770779033bdc08b3cdb38700f6af448bec")}catch(e){}
 try{if(L.indexOf(localStorage.getItem(K))>-1){if(localStorage.getItem(K)===TH)document.addEventListener("DOMContentLoaded",testadora);if(localStorage.getItem(K)==="d9ec0fc61ff1ed7388c18505c642692098342317131ed615529ef6eb51631b07")document.addEventListener("DOMContentLoaded",niver);return}}catch(e){}
 var st=document.createElement("style");st.textContent="body>*:not(#trava):not(#iasmin){display:none!important}";document.head.appendChild(st);
 function m(){var d=document.createElement("div");d.id="trava";d.style.cssText="max-width:420px;margin:0 auto;padding:32px 20px;font:18px/1.5 system-ui,sans-serif;color:#3B2A22;text-align:center";
