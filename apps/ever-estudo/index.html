@@ -625,6 +625,49 @@ function renderTrilhas(){
     atualizar();
   });
   v.appendChild(lista);
+  renderPM(v);
+}
+
+/* ---------- plano de Product Management ---------- */
+var PM_CURSOS = [
+  ['Product Management na Prática','Cubos Academy · 6h (19 aulas) · português · certificado grátis e acesso vitalício. PM x PO, rotina e templates (Roadmap, PRD, Mapa de Empatia).','https://cubos.academy/lp/product-management-na-pratica'],
+  ['Gestão de Produtos Digitais','Coursera / UVA Darden · 11h (4 módulos) · português · grátis como ouvinte. Visão de produto, validação e dados.','https://www.coursera.org/learn/uva-darden-digital-product-management-pt'],
+  ['Criação de Novos Produtos','FGV · 5h · português · declaração grátis (nota mínima 7). Ciclo de vida e posicionamento de mercado.','https://cursosgratuitos.fgv.br/curso/criacao-de-novos-produtos'],
+  ['Rápidos em inglês','Certificado grátis: Product Management 101 (Simplilearn, 1h), Product Management Fundamentals (UXCam Academy, 30 min) e Maze University (16 aulas curtas de Discovery).','']
+];
+var PM_SEMANAS = [
+  ['Semana 1','Problema, público e validação',['Assistir aos módulos 1 e 2 de Gestão de Produtos Digitais (como ouvinte)','Preencher um Lean Canvas: problema, solução, proposta de valor e público','Entrevistar 5 pessoas do público com perguntas sem viés (The Mom Test)']],
+  ['Semana 2','Escopo do MVP e documentação',['Concluir Product Management na Prática e baixar os templates de PRD e Roadmap','Fazer a matriz Impacto x Esforço e definir o essencial da versão 1','Escrever um PRD de 1 página com o fluxo principal e as regras básicas']],
+  ['Semana 3','Protótipo e testes',['Fazer aulas da Maze University ou ler o blog da PM3 (Discovery e usabilidade)','Montar um protótipo navegável ou uma landing page de teste','Observar 3 a 5 pessoas usando sem ajuda e anotar as confusões']],
+  ['Semana 4','Métricas, lançamento e melhoria',['Fazer Product Management Fundamentals (UXCam): retenção e funil','Definir a North Star Metric e 3 métricas: ativação, retenção e conversão','Instalar PostHog, Mixpanel ou GA4 e criar uma rotina semanal de análise']]
+];
+function renderPM(v){
+  v.appendChild(h('h2',{text:'Product Management'}));
+  v.appendChild(h('p',{text:'Plano gratuito de 4 semanas, aplicado no seu próprio produto.'}));
+  var lista = h('div');
+  var cursos = h('div');
+  PM_CURSOS.forEach(function(c){
+    cursos.appendChild(h('p',{},[h('strong',{text:c[0]}), h('br'), c[1]]));
+    if(c[2]) cursos.appendChild(h('a',{class:'btn suave',href:c[2],target:'_blank',rel:'noopener',text:'Abrir curso'}));
+  });
+  lista.appendChild(caixa('Cursos gratuitos','Links e detalhes',cursos,false));
+  PM_SEMANAS.forEach(function(s,i){
+    var corpo = h('div');
+    s[2].forEach(function(t,j){
+      var k = 'pm'+i+'-'+j;
+      corpo.appendChild(itemCheck(t, null, !!S.done[k], function(x){ if(x) S.done[k]=true; else delete S.done[k]; salvar(); }));
+    });
+    lista.appendChild(caixa(s[0], s[1], corpo, false));
+  });
+  var notas = h('div');
+  [['apr','Principais aprendizados'],['ide','Ideias para o meu app'],['duv','Dúvidas para pesquisar']].forEach(function(n){
+    var ta = h('textarea',{rows:'4',style:'width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--linha);border-radius:12px;margin:4px 0 12px'});
+    ta.value = (S.pm && S.pm[n[0]]) || '';
+    ta.addEventListener('input', function(){ if(!S.pm) S.pm={}; S.pm[n[0]] = ta.value; salvar(); });
+    notas.appendChild(h('label',{},[n[1], ta]));
+  });
+  lista.appendChild(caixa('Minhas anotações','Salva sozinho',notas,false));
+  v.appendChild(lista);
 }
 
 /* ---------- aba Palavras ---------- */
