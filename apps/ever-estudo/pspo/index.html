@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu PSPO I</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="chip" href="../index.html" aria-label="Voltar ao Ever Estudo">← Ever</a>
+  <strong>PSPO I</strong>
+  <span id="streak" class="chip"></span>
+  <button id="pomoBtn" class="chip" aria-expanded="false">25:00</button>
+  <button id="tema" class="chip" aria-label="Alternar modo claro e escuro">◐</button>
+  <div id="pomo" hidden>
+    <span id="pomoFase">Foco</span>
+    <b id="pomoTempo">25:00</b>
+    <button id="pomoStart" class="btn">Começar</button>
+    <button id="pomoReset" class="btn sec">Zerar</button>
+  </div>
+</header>
+<main id="app"></main>
+<nav id="nav">
+  <button data-t="inicio">Início</button>
+  <button data-t="trilha">Trilha</button>
+  <button data-t="revisar">Revisar</button>
+  <button data-t="erros">Erros</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
