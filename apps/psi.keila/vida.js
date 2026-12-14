@@ -9,7 +9,7 @@ var css=".btn,.opt,.chip,.hm button,.gt button,.sw,summary{position:relative;ove
 +"details[open]>:not(summary){animation:abre .4s ease both}@keyframes abre{from{opacity:0;transform:translateY(-8px)}}"
 +"#hres>*{animation:abre .5s ease both}"
 +"@media (prefers-reduced-motion:no-preference){"
-+".capa .anel{animation:flutua 6s ease-in-out infinite}@keyframes flutua{50%{transform:translateY(-9px)}}"
++""
 +".capa::before{background-size:220% 220%!important;animation:mare 9s ease-in-out infinite alternate}@keyframes mare{to{background-position:100% 100%}}"
 +".capa .btn.dourado,a.btn:not(.sec):not(.ghost):not(.dourado){background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.35) 50%,transparent 62%);background-size:260% 100%;animation:luz 5s ease-in-out infinite}@keyframes luz{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}"
 +"#iasm i{animation:pulsa 2.6s ease-in-out infinite}@keyframes pulsa{50%{transform:scale(1.09)}}"
