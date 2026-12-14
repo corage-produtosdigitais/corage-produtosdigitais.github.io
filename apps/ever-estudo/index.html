@@ -242,6 +242,9 @@ var TRILHAS = [
   {id:'vag', nome:'Construir com IA (vaga-alvo)', quando:'Mar a Ago, aos poucos', foco:'O que a vaga de desenvolvedora com foco em IA pede. Aqui o objetivo é entender e saber conversar, não programar tudo sozinha.',
    busca:'https://www.youtube.com/results?search_query=rag+e+agentes+de+ia+explicado+em+portugu%C3%AAs',
    mods:['Ler código simples: HTML, JavaScript e TypeScript','Git e GitHub: commit, branch e pull request','Banco de dados: o que é PostgreSQL','API: como um app conversa com outro','Agentes e fluxos autônomos: o que são','RAG e busca semântica: explicar com minhas palavras','Evals: testar se a IA acertou','Deploy e nuvem: Netlify, GitHub Pages e noção de AWS','Segurança e privacidade (LGPD)']},
+  {id:'cod', nome:'Programação básica', quando:'15 min por dia, sem maratona', foco:'Ler o código dos meus apps e fazer pequenos ajustes. Uma aula por vez, testando no meu modelo.',
+   busca:'https://www.youtube.com/results?search_query=curso+em+video+html5+e+css3+guanabara',
+   mods:['HTML: o que aparece na tela (texto do botão fica entre > e <)','CSS: a aparência (cor e cantos, dentro de style)','Treino: mudar texto, cor e arredondar um botão','Explicar o que fiz: o que é, o que mudei e pra quê','Guardar meu modelo no GitHub (index.html)','JavaScript: o que acontece quando clica']},
   {id:'can', nome:'Candidaturas', quando:'Set em diante', foco:'Mostrar o que já foi construído.',
    busca:'https://www.linkedin.com/jobs/search/?keywords=produto%20digital',
    mods:['LinkedIn atualizado com foco em produtos com IA','Portfólio com um case de projeto meu','Lista de 20 empresas para acompanhar','5 conversas com mulheres de produto','Primeiras candidaturas enviadas','Ir a um evento de produto por mês']}
@@ -305,6 +308,9 @@ var CURSOS = [
  {id:'c15',nome:'Curso de Product Management (EBAC)',onde:'Curso online',custo:'Pago, cerca de R$ 2.500 a 4.500',trilha:'pro',url:'https://ebaconline.com.br',desc:'Trilha completa com tutoria e projetos aplicados. Valor aproximado: confirme no site.'},
  {id:'c16',nome:'Gestão de Produtos Digitais (Universidade da Virgínia)',onde:'Coursera, em português',custo:'Dá para fazer sem certificado',trilha:'mba',url:'https://www.coursera.org/learn/uva-darden-digital-product-management-pt',desc:'Métodos modernos de gestão de produto, roadmap, testes e crescimento. Procure a opção de curso completo sem certificado.'},
  {id:'c17',nome:'Introdução à Gestão de Produtos de Software (Universidade de Alberta)',onde:'Coursera, em português',custo:'Confirme a opção gratuita',trilha:'mba',url:'https://www.coursera.org/learn/introduction-to-software-product-management-pt',desc:'Primeiro contato com o trabalho de quem cuida de um produto de software.'},
+ {id:'p1',nome:'Curso em Vídeo (Gustavo Guanabara)',onde:'YouTube',custo:'Grátis',trilha:'cod',url:'https://www.youtube.com/results?search_query=curso+em+video+html5+e+css3+guanabara',desc:'Comece por aqui, pelo de HTML e CSS. Em português.'},
+ {id:'p2',nome:'freeCodeCamp em português',onde:'Site e YouTube',custo:'Grátis',trilha:'cod',url:'https://www.freecodecamp.org/portuguese/news/curso-introdutorio-de-html-em-portugues/',desc:'Curso introdutório de HTML.'},
+ {id:'p3',nome:'MDN',onde:'Site',custo:'Grátis',trilha:'cod',url:'https://developer.mozilla.org/pt-BR/docs/Learn_web_development',desc:'Para consultar e se aprofundar.'},
  {id:'c9',nome:'Meu curso principal (faculdade, pós ou outro)',onde:'Meu curso',custo:'O meu',trilha:'ia',url:'',desc:'Cole aqui o link de acesso à sua turma ou plataforma.'}
 ];
 
@@ -474,6 +480,7 @@ function renderHoje(){
     pro:['10 min: uma aula da trilha de produto','5 min: anotar uma ideia no mini case'],
     ia:['10 min: uma aula ou texto sobre IA aplicada','5 min: anotar o que dá para usar num projeto meu'],
     mba:['10 min: um vídeo ou texto da disciplina da vez','5 min: anotar o que aprendi em 3 linhas'],
+    cod:['10 min: uma aula de HTML ou CSS','5 min: testar o que vi no meu modelo'],
     cla:['10 min: uma aula da Anthropic Academy ou um exercício com o Claude','5 min: anotar o que dá para usar num app seu'],
     vag:['10 min: um vídeo ou texto sobre o tema da vez','5 min: explicar o tema com as suas palavras'],
     can:['10 min: ajustar LinkedIn ou portfólio','5 min: uma conversa, mensagem ou candidatura']
