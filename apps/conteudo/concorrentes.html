@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concorrentes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Poppins,system-ui,sans-serif;color:#2B2527;background:transparent;padding:2px}
+p{margin:0 0 10px}.s{color:#756D70;font-size:14.5px}
+.card{background:#FBFAF9;border:1px solid #D9D4D2;border-radius:16px;padding:14px;margin:0 0 12px}
+details summary{cursor:pointer;font-weight:600;color:#7A2E3B;overflow-wrap:anywhere}
+input,textarea{width:100%;font:inherit;border:1.5px solid #D9D4D2;border-radius:12px;padding:12px;background:#fff;color:inherit;margin:0 0 8px}
+.b{display:block;width:100%;text-align:center;text-decoration:none;min-height:48px;border-radius:999px;border:1.5px solid #7A2E3B;background:#7A2E3B;color:#fff;font:600 16px Poppins,system-ui,sans-serif;padding:11px 16px;margin:0 0 10px;cursor:pointer}
+.g{background:#fff;color:#7A2E3B}.x{border:0;background:none;color:#756D70;text-decoration:underline;font:inherit;font-size:14px;padding:8px 0;cursor:pointer}
+.p{font-weight:600;margin:12px 0 6px}.r{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #D9D4D2;border-radius:12px;padding:12px;margin:0 0 8px}
+</style></head><body>
+<div class="card"><p><b>Quem você quer acompanhar?</b></p>
+<p class="s">Escreva o nome da página como aparece no Facebook ou no Instagram.</p>
+<input id="nome" maxlength="60" placeholder="Ex.: nome da página"><button class="b" id="add">Guardar</button></div>
+<div id="lista"></div>
+<p class="s">Use como inspiração. Não copie textos, fotos ou vídeos de outra marca.</p>
+<script>
+var K="cc_concorrentes",L=[],aberto=-1;
+try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+function salva(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function negocio(){try{var e=JSON.parse(localStorage.getItem("cc_state")||"{}").est||{};return{v:e.vende||"",p:e.para||""}}catch(x){return{v:"",p:""}}}
+function comando(c){var n=negocio();return "Você é especialista em conteúdo e anúncios. Abaixo está um anúncio de outra marca.\n\n\"\"\"\n"+c.ad+"\n\"\"\"\n\nEu vendo: "+(n.v||"(me pergunte antes de começar)")+"\nPara quem: "+(n.p||"(me pergunte antes de começar)")+"\n\nExplique em 2 linhas por que esse anúncio chama atenção. Depois crie 3 versões ORIGINAIS para o meu trabalho, sem copiar frases e sem inventar resultados ou depoimentos. Cada uma com: primeira frase, texto curto e chamada final. Português simples."}
+function copia(t){function velho(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}try{navigator.clipboard.writeText(t).catch(velho)}catch(e){velho()}}
+function draw(){var r=document.getElementById("lista");r.textContent="";L.forEach(function(c,i){
+var d=el("details","card");d.name="conc";d.open=i===aberto;d.appendChild(el("summary",null,c.nome));
+d.addEventListener("toggle",function(){if(d.open)aberto=i});
+d.appendChild(el("p","p","1. Veja os anúncios"));
+var a=el("a","b g","Abrir os anúncios");a.href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&search_type=keyword_unordered&q="+encodeURIComponent(c.nome);a.target="_blank";a.rel="noopener";d.appendChild(a);
+d.appendChild(el("p","p","2. Cole aqui o texto que chamou atenção"));
+var t=el("textarea");t.rows=4;t.value=c.ad||"";t.oninput=function(){c.ad=t.value;salva()};d.appendChild(t);
+d.appendChild(el("p","p","3. Peça as suas versões"));
+var g=el("button","b","Copiar comando e abrir o Gemini");g.onclick=function(){if(!(c.ad||"").trim()){g.textContent="Cole o anúncio primeiro";return}copia(comando(c));g.textContent="Copiado! Cole no Gemini";window.open("https://gemini.google.com/app","_blank","noopener")};d.appendChild(g);
+d.appendChild(el("p","p","4. Cole a resposta e guarde"));
+var q=el("textarea");q.rows=4;q.value=c.rasc||"";q.oninput=function(){c.rasc=q.value;salva()};d.appendChild(q);
+var s=el("button","b","Guardar resposta");s.onclick=function(){if(!q.value.trim())return;c.resp=q.value.trim();c.rasc="";salva();aberto=i;draw()};d.appendChild(s);
+if(c.resp){d.appendChild(el("p","p","Suas versões guardadas"));d.appendChild(el("div","r",c.resp));var cp=el("button","b g","Copiar");cp.onclick=function(){copia(c.resp);cp.textContent="Copiado"};d.appendChild(cp)}
+var x=el("button","x","Excluir este concorrente");x.onclick=function(){if(x.dataset.ok){L.splice(i,1);aberto=-1;salva();draw()}else{x.dataset.ok=1;x.textContent="Toque de novo para excluir"}};d.appendChild(x);
+r.appendChild(d)})}
+document.getElementById("add").onclick=function(){var n=document.getElementById("nome"),v=n.value.trim();if(!v)return;L.push({nome:v});aberto=L.length-1;n.value="";salva();draw()};
+draw();
+</script></body></html>
