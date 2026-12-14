@@ -29,7 +29,7 @@ if(hu)hu.addEventListener("click",function(e){if(!e.target.closest("button"))ret
 (function(){
 var K="keila_mudo",mudo=false,AC;
 try{mudo=localStorage.getItem(K)==="1"}catch(e){}
-function toque(){if(mudo)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(520,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.13)}catch(e){}}
+function toque(){try{mudo=localStorage.getItem(K)==="1"}catch(e){}if(mudo)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(520,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.13)}catch(e){}}
 var b=document.createElement("button");b.type="button";b.id="mudo";
 var alvo=document.querySelector("header.topo");
 b.style.cssText=(alvo?"position:absolute;top:10px;right:12px;":"position:fixed;top:10px;right:10px;")+"z-index:9001;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #B8975A;background:#fff;color:#22345C;cursor:pointer;display:flex;align-items:center;justify-content:center";
