@@ -156,3 +156,4 @@ summary{font-size:20px;font-weight:600}
 #iasm small{display:none}
 .capa .anel+div{position:relative}
 @media (min-width:760px){.capa{padding:64px 0}.capa::before{height:100%;right:auto;width:36%}.capa .anel{width:316px;height:400px;margin:0}.capa .anel img{width:300px;height:384px}}
+.grade .serv{border:1px solid #E5D6BC;padding:6px 18px;align-self:start}.grade .serv[open]{border-color:#B8975A;padding-bottom:18px}.grade summary{font-size:23px}.temas .btn{margin:0 0 16px}
