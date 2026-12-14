@@ -21,5 +21,5 @@ o.onclick=function(){on?parar():liga()};
 box.appendChild(a);box.appendChild(o);
 function ini(){document.body.appendChild(box);aplica()}
 if(document.body)ini();else document.addEventListener("DOMContentLoaded",ini);
-window.addEventListener("pagehide",parar);
+window.addEventListener("pagehide",parar);window.addEventListener("calar",parar);
 })();
