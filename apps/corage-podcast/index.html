@@ -150,6 +150,7 @@ body{background:linear-gradient(180deg,#FCF6E9 0,#F8EDD9 100%) no-repeat;backgro
 .mm b{color:#1F4E54}
 footer{background:#6E2539;color:#F6EDE0;margin-top:26px;padding:28px 16px 120px;opacity:1}
 footer,footer a{color:#F6EDE0}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .mg img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
 </style><link rel="canonical" href="https://corageprodutosdigitais.com.br/apps/corage-podcast/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PodcastSeries", "name": "CorAge Podcast", "url": "https://corageprodutosdigitais.com.br/apps/corage-podcast/", "description": "Conversas leves com psicólogas, terapeutas e empreendedoras sobre marca pessoal, presença digital e coragem.", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Eve Cabreira"}, "sameAs": ["https://www.youtube.com/@CorAge.podcast"]}</script>
 <meta property="og:type" content="website">
@@ -202,20 +203,20 @@ CIBELE.bio="Consultora psicanalista financeira: psicanálise e finanças para qu
 // MELHORES MOMENTOS (variável SHORTS): trechos curtos para quem não quer ver o episódio inteiro. Para somar um, copie uma linha e preencha.
 // Exemplo: {titulo:"O que é autoestima de verdade",quem:"Keila Dias Magalhães",ep:1,link:"https://youtube.com/shorts/XXXXXXXXXXX"},
 var SHORTS=[
-{titulo:"Recomeçar sem vergonha: não desista do seu sonho",quem:"Keila Dias Magalhães",ep:1,link:"https://www.instagram.com/reel/DcuFH6lvY2a/"},
-{titulo:"Dores que ainda não encontraram palavras",quem:"Keila Dias Magalhães",ep:7,link:"https://www.instagram.com/reel/DchLtGQhfi6/"},
-{titulo:"A forma muda, mas a sua essência permanece",quem:"",ep:1,link:"https://www.instagram.com/reel/DcUTu-tB720/"},
-{titulo:"A beleza acostuma. E as suas forças e valores?",quem:"Keila Dias Magalhães",ep:1,link:"https://www.instagram.com/reel/DcUTodvpjZh/"},
-{titulo:"O celular virou um refúgio automático?",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DbwQgSnpRQ7/"},
-{titulo:"Culpa materna: cuidar de você também é cuidar",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DbUA48nR5Me/"},
-{titulo:"Ninguém precisa estar 100% o tempo todo",quem:"",ep:2,link:"https://www.instagram.com/reel/Da3pYV-PbH-/"},
-{titulo:"Quem cuida de todo mundo, quem cuida de você?",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DbG868nBvg3/"},
-{titulo:"Você se sabota diante de um grande desafio?",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DZs7-vIJ6ZV/"},
-{titulo:"Caderno da gratidão: reconheça seus pequenos passos",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DZVzAaVxKu_/"},
-{titulo:"Antes de ser mãe, como foi a infância dessa mulher?",quem:"Keila Dias Magalhães",ep:7,link:"https://www.instagram.com/reel/DYrtL_ptVPf/"},
+{titulo:"Recomeçar sem vergonha: não desista do seu sonho",quem:"Keila Dias Magalhães",ep:1,link:"https://www.instagram.com/reel/DcuFH6lvY2a/",capa:"capas-momentos/DcuFH6lvY2a.jpg"},
+{titulo:"Dores que ainda não encontraram palavras",quem:"Keila Dias Magalhães",ep:7,link:"https://www.instagram.com/reel/DchLtGQhfi6/",capa:"capas-momentos/DchLtGQhfi6.jpg"},
+{titulo:"A forma muda, mas a sua essência permanece",quem:"Keila Dias Magalhães",ep:1,link:"https://www.instagram.com/reel/DcUTu-tB720/",capa:"capas-momentos/DcUTu-tB720.jpg"},
+{titulo:"A beleza acostuma. E as suas forças e valores?",quem:"Keila Dias Magalhães",ep:1,link:"https://www.instagram.com/reel/DcUTodvpjZh/",capa:"capas-momentos/DcUTodvpjZh.jpg"},
+{titulo:"O celular virou um refúgio automático?",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DbwQgSnpRQ7/",capa:"capas-momentos/DbwQgSnpRQ7.jpg"},
+{titulo:"Culpa materna: cuidar de você também é cuidar",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DbUA48nR5Me/",capa:"capas-momentos/DbUA48nR5Me.jpg"},
+{titulo:"Ninguém precisa estar 100% o tempo todo",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/Da3pYV-PbH-/",capa:"capas-momentos/Da3pYV-PbH-.jpg"},
+{titulo:"Quem cuida de todo mundo, quem cuida de você?",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DbG868nBvg3/",capa:"capas-momentos/DbG868nBvg3.jpg"},
+{titulo:"Você se sabota diante de um grande desafio?",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DZs7-vIJ6ZV/",capa:"capas-momentos/DZs7-vIJ6ZV.jpg"},
+{titulo:"Caderno da gratidão: reconheça seus pequenos passos",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DZVzAaVxKu_/",capa:"capas-momentos/DZVzAaVxKu_.jpg"},
+{titulo:"Antes de ser mãe, como foi a infância dessa mulher?",quem:"Keila Dias Magalhães",ep:7,link:"https://www.instagram.com/reel/DYrtL_ptVPf/",capa:"capas-momentos/DYrtL_ptVPf.jpg"},
 {titulo:"O cansaço emocional também precisa de cuidado",quem:"Sil Negretti",ep:4,link:"https://www.instagram.com/reel/DV3Z2bVkW8d/"},
 {titulo:"Postar não é a mesma coisa que se posicionar",quem:"Keyce Muskat",ep:3,link:"https://www.instagram.com/reel/DVvrCDpES0-/"},
-{titulo:"Exaustão não é virtude. É condicionamento.",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DVb_sY3iThv/"},
+{titulo:"Exaustão não é virtude. É condicionamento.",quem:"Keila Dias Magalhães",ep:2,link:"https://www.instagram.com/reel/DVb_sY3iThv/",capa:"capas-momentos/DVb_sY3iThv.jpg"},
 {titulo:"Ócio criativo: a importância do hobby para a mulher",quem:"Adilene Carvalho",ep:2,link:"https://www.instagram.com/reel/DVQu0u7FtbR/"},
 ];
 var EPISODIOS=[
@@ -240,7 +241,7 @@ var EPISODIOS=[
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function momEp(n){var l=SHORTS.filter(function(x){return x.ep===n;});if(!l.length)return '';return '<div class="mm"><b>Melhores momentos deste episódio</b>'+l.map(function(x){return '<a class="btn o" href="'+esc(x.link)+'" target="_blank" rel="noopener">▶ '+esc(x.titulo)+(x.quem?' · '+esc(x.quem.split(" ")[0]):'')+'</a>';}).join('')+'</div>';}
+function momEp(n){var l=SHORTS.filter(function(x){return x.ep===n;});if(!l.length)return '';var c=l.filter(function(x){return x.capa;}),o=l.filter(function(x){return !x.capa;});return '<div class="mm"><b>Melhores momentos deste episódio</b>'+(c.length?'<div class="mg">'+c.map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener"><img src="'+esc(x.capa)+'" alt="'+esc(x.titulo)+'" loading="lazy"></a>';}).join('')+'</div>':'')+o.map(function(x){return '<a class="btn o" href="'+esc(x.link)+'" target="_blank" rel="noopener">▶ '+esc(x.titulo)+(x.quem?' · '+esc(x.quem.split(" ")[0]):'')+'</a>';}).join('')+'</div>';}
 var E=document.getElementById("eps"),C=document.getElementById("cvs");
 EPISODIOS.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(e){
  var nomes=e.convidadas.map(function(g){return g.nome;}).join(" e ");
