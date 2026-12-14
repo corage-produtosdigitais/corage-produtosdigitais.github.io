@@ -3,7 +3,7 @@ var KEY="acess_tam",NIV=[1,1.15,1.3,1.5],i=0;
 try{i=parseInt(localStorage.getItem(KEY)||"0",10)||0}catch(e){}
 if(i<0||i>=NIV.length)i=0;
 function aplica(){document.body.style.zoom=NIV[i];}
-function el(t,txt,lb,css){var b=document.createElement(t);b.type="button";b.textContent=txt;b.setAttribute("aria-label",lb);b.style.cssText="min-width:52px;min-height:52px;padding:0 14px;border-radius:99px;border:2px solid #5A3A28;background:#fff;color:#5A3A28;font:600 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(90,58,40,.25)"+(css||"");return b}
+function el(t,txt,lb,css){var b=document.createElement(t);b.type="button";b.textContent=txt;b.setAttribute("aria-label",lb);b.style.cssText="min-width:52px;min-height:52px;padding:0 14px;border-radius:99px;border:2px solid #17357A;background:#fff;color:#17357A;font:600 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(23,53,122,.25)"+(css||"");return b}
 var box=document.createElement("div");
 box.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9000;display:flex;gap:8px";
 var a=el("button","A+","Aumentar as letras");
