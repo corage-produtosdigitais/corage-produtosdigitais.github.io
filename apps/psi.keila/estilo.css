@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 :root{--c:#17357A;--c2:#FFE8D9;--bg:#FFF9F1;--ink:#222A45;--soft:#5A6076;--line:#F1DECB;--deep:#17357A;--navy:#17357A;--navy2:#0F2660;--ouro:#C9A24B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -115,3 +116,43 @@ h3.sep{font-weight:500;font-size:17px;color:var(--navy);margin:28px 0 12px}
 .frase{font-size:21px;line-height:1.45;color:var(--deep);margin:8px 0 0}
 .btn:not(.sec):not(.ghost):not(.dourado){color:#3A1600}.btn.sec{color:#B4480A}.faixa.escura .btn{color:#fff}.marca span{color:#B4480A}.gt button.on{color:#3A1600}
 .capa .btn.dourado{background:#fff;border-color:#fff;color:#3A1600;animation:none}
+
+/* acabamento sofisticado */
+:root{--deep:#22345C;--navy:#22345C;--navy2:#1A2847;--ouro:#B8975A}
+body{background:#FCF8F3}
+h1,h2,.marca,.serv h3,.frase,summary{font-family:'Cormorant Garamond',Georgia,serif!important}
+.faixa h2{font-weight:600;font-size:30px;line-height:1.15}
+.faixa h2::after{width:56px;height:1px;background:var(--ouro);animation:none}
+.frase{font-style:italic;font-size:26px}
+summary{font-size:20px;font-weight:600}
+.marca{font-size:23px;font-weight:600}
+.topo{background:#FCF8F3;border-bottom:1px solid #E5D6BC}
+.capa{background:#FCF8F3;color:var(--deep);padding:28px 0 36px}
+.capa::before{content:"";position:absolute;left:0;right:0;top:0;height:210px;background:linear-gradient(160deg,#FFD2AE,#FFAD6B)}
+.capa .fios{display:none}
+.capa h1{color:var(--deep);font-size:44px;font-weight:500;line-height:1.05}
+.capa .lab{color:#8A6420;font-size:11px}
+.capa p:not(.lab){font:italic 500 23px 'Cormorant Garamond',Georgia,serif;margin-bottom:8px}
+.capa small{color:#5A6076;font-size:12.5px}
+.capa .anel{width:218px;height:270px;margin:0 auto 22px;border:1px solid var(--ouro);border-radius:999px 999px 14px 14px;padding:7px;background:#FCF8F3}
+.anel::before{display:none}
+.capa .anel img{width:202px;height:254px;border-radius:999px 999px 9px 9px;object-fit:cover}
+.btn{min-height:52px;font-weight:500;font-size:15px;letter-spacing:.04em;box-shadow:none}
+.btn:not(.sec):not(.ghost):not(.dourado){background:#FFAD6B;border-color:#FFAD6B;color:#3A1600}
+.btn.sec{background:rgba(255,255,255,.55);border:1px solid var(--ouro);color:var(--deep)}
+.capa .btn.dourado{background:var(--deep);border-color:var(--deep);color:#FFF8EE}
+.faixa{padding:40px 0}
+.faixa.branca{border-color:#EFE3CF}
+.temas details{border:0;border-bottom:1px solid #E5D6BC;border-radius:0;background:transparent;padding:0 4px}
+.temas details[open]{border-color:var(--ouro)}
+.serv{border:1px solid #E5D6BC;border-radius:4px;padding:24px 18px}.serv h3{font-size:23px;font-weight:600}
+.faixa.escura{background:var(--deep)}
+.faixa.escura .btn:not(.sec){background:transparent;border-color:var(--ouro);color:#FFF8EE}
+.hm button{border-radius:99px;padding:11px 0;border-color:#E5D6BC}
+.hm button span{display:none}
+.hm button.on{background:#FFE4CF;border-color:var(--ouro)}
+#iasm{top:auto;bottom:80px;width:52px}
+#iasm i{width:48px;height:48px;box-shadow:0 4px 14px rgba(34,52,92,.25);border:1px solid var(--ouro)}
+#iasm small{display:none}
+.capa .anel+div{position:relative}
+@media (min-width:760px){.capa{padding:64px 0}.capa::before{height:100%;right:auto;width:36%}.capa .anel{width:316px;height:400px;margin:0}.capa .anel img{width:300px;height:384px}}
