@@ -8,22 +8,16 @@ var box=document.createElement("div");
 box.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9000;display:flex;gap:8px";
 var a=el("button","A+","Aumentar as letras");
 a.onclick=function(){i=(i+1)%NIV.length;try{localStorage.setItem(KEY,String(i))}catch(e){}aplica()};
-var o=el("button","Ouvir","Ouvir esta página");
-var falando=false;
-function parar(){try{speechSynthesis.cancel()}catch(e){}falando=false;o.textContent="Ouvir"}
-o.onclick=function(){
- if(!("speechSynthesis" in window)){alert("Seu aparelho não tem leitura em voz alta.");return}
- if(falando){parar();return}
- var m=document.querySelector("main")||document.body;
- var txt=(m.innerText||"").replace(/\s+/g," ").trim();
- if(!txt)return;
- var partes=txt.match(/[^.!?]+[.!?]*/g)||[txt];
- falando=true;o.textContent="Parar";
- var fila=[],atual="";
- partes.forEach(function(p){if((atual+p).length>180){if(atual)fila.push(atual);atual=p}else atual+=p});
- if(atual)fila.push(atual);
- fila.forEach(function(t,k){var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=0.95;if(k===fila.length-1)u.onend=parar;speechSynthesis.speak(u)});
-};
+var o=el("button","\u266A Natureza","Ligar os sons de natureza");
+var AC,M,tm,on=false;
+function ruido(B,tipo,f,q,g,lfo){var s=AC.createBufferSource();s.buffer=B;s.loop=true;var x=AC.createBiquadFilter();x.type=tipo;x.frequency.value=f;x.Q.value=q;var v=AC.createGain();v.gain.value=g;s.connect(x);x.connect(v);v.connect(M);s.start();if(lfo){var l=AC.createOscillator(),d=AC.createGain();l.frequency.value=lfo;d.gain.value=g*.6;l.connect(d);d.connect(v.gain);l.start()}}
+function passaro(){if(!on)return;var t=AC.currentTime,base=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4);for(var k=0;k<n;k++){var os=AC.createOscillator(),g=AC.createGain(),ini=t+k*.16;os.frequency.setValueAtTime(base,ini);os.frequency.exponentialRampToValueAtTime(base*(1.15+Math.random()*.35),ini+.07);os.frequency.exponentialRampToValueAtTime(base*.9,ini+.12);g.gain.setValueAtTime(0,ini);g.gain.linearRampToValueAtTime(.06,ini+.02);g.gain.exponentialRampToValueAtTime(.0001,ini+.13);os.connect(g);g.connect(M);os.start(ini);os.stop(ini+.15)}tm=setTimeout(passaro,1200+Math.random()*3200)}
+function liga(){try{if(navigator.audioSession)navigator.audioSession.type="playback";AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+AC.resume();M=AC.createGain();M.gain.value=0;M.connect(AC.destination);var B=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=B.getChannelData(0);for(var k=0;k<d.length;k++)d[k]=Math.random()*2-1;
+ruido(B,"lowpass",420,1,.22,.09);ruido(B,"bandpass",2400,.4,.07,.13);M.gain.linearRampToValueAtTime(.8,AC.currentTime+1.5);on=true;passaro();pinta()}
+function parar(){on=false;clearTimeout(tm);if(AC){try{AC.close()}catch(e){}AC=null}pinta()}
+function pinta(){o.textContent=on?"\u275A\u275A Pausar":"\u266A Natureza";o.setAttribute("aria-label",on?"Pausar os sons de natureza":"Ligar os sons de natureza")}
+o.onclick=function(){on?parar():liga()};
 box.appendChild(a);box.appendChild(o);
 function ini(){document.body.appendChild(box);aplica()}
 if(document.body)ini();else document.addEventListener("DOMContentLoaded",ini);
