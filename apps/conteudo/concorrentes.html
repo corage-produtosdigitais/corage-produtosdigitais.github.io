@@ -12,6 +12,12 @@ input,textarea{width:100%;font:inherit;border:1.5px solid #D9D4D2;border-radius:
 .g{background:#fff;color:#7A2E3B}.x{border:0;background:none;color:#756D70;text-decoration:underline;font:inherit;font-size:14px;padding:8px 0;cursor:pointer}
 .p{font-weight:600;margin:12px 0 6px}.r{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #D9D4D2;border-radius:12px;padding:12px;margin:0 0 8px}
 </style></head><body>
+<details class="card" id="desc"><summary>Descobrir concorrentes</summary>
+<p class="p">O que você faz?</p><input id="serv" maxlength="60" placeholder="Ex.: consultoria de imagem">
+<p class="p">Seu bairro ou cidade</p><input id="local" maxlength="60" placeholder="Ex.: Pinheiros, São Paulo">
+<a class="b g" id="bAds" target="_blank" rel="noopener">Ver quem anuncia</a>
+<a class="b g" id="bMap" target="_blank" rel="noopener">Ver quem atende perto</a>
+<p class="s">Anotou um nome que interessa? Guarde aqui embaixo.</p></details>
 <div class="card"><p><b>Quem você quer acompanhar?</b></p>
 <p class="s">Escreva o nome da página como aparece no Facebook ou no Instagram.</p>
 <input id="nome" maxlength="60" placeholder="Ex.: nome da página"><button class="b" id="add">Guardar</button></div>
@@ -42,4 +48,10 @@ var x=el("button","x","Excluir este concorrente");x.onclick=function(){if(x.data
 r.appendChild(d)})}
 document.getElementById("add").onclick=function(){var n=document.getElementById("nome"),v=n.value.trim();if(!v)return;L.push({nome:v});aberto=L.length-1;n.value="";salva();draw()};
 draw();
+(function(){var s=document.getElementById("serv"),l=document.getElementById("local"),A=document.getElementById("bAds"),M=document.getElementById("bMap");
+try{var d=JSON.parse(localStorage.getItem("cc_descobrir")||"{}");s.value=d.s||"";l.value=d.l||""}catch(e){}
+function liga(){var v=s.value.trim(),o=l.value.trim();try{localStorage.setItem("cc_descobrir",JSON.stringify({s:v,l:o}))}catch(e){}
+if(v){A.href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&search_type=keyword_unordered&q="+encodeURIComponent(v);M.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((v+" "+o).trim())}else{A.removeAttribute("href");M.removeAttribute("href")}}
+[A,M].forEach(function(b){b.onclick=function(){if(!s.value.trim()){s.focus();s.placeholder="Escreva o que você faz"}}});
+s.oninput=l.oninput=liga;liga()})();
 </script></body></html>
