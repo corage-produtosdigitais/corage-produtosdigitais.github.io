@@ -27,7 +27,14 @@ g.fillStyle=grad(g,330,520,["#e9d7a8","#8a7248"]);g.beginPath();g.moveTo(245,335
 copas(g,50,60,150,110,420,["#2d5a30","#4b7d38","#79a447","#a9c25c"],41);copas(g,480,55,150,115,420,["#2d5a30","#4b7d38","#79a447","#a9c25c"],43);copas(g,40,480,170,75,300,["#1e3f27","#356138","#5d8a3f"],47);copas(g,490,480,170,75,300,["#1e3f27","#356138","#5d8a3f"],53)}
 return o}
 var P=[],r=rnd(99);for(var i=0;i<150;i++)P.push([r(),r(),r()]);
-function quadro(t){t/=1000;x.drawImage(base[cena]||(base[cena]=pintar(cena)),0,0);var i,p,y;
+var FOTOS={off:["Sun_getting_through_fog_in_the_New_Zealand_bush%2C_Bryant_Range.jpg","Michal Klajban"],cachoeira:["Waterfall_in_Russian_Gulch_State_Park.jpg","Frank Schulenburg"],mar:["Sunset%2C_Kuta%2C_Bali%2C_Indonesia%2C_20220825_1755_0879.jpg","Jakub Hałun"],musica:["Water_reflection_of_karst_mountains_at_golden_hour_in_Vang_Vieng_Laos_%28panoramic%29.jpg","Basile Morin"]},fotos={},cred=document.createElement("p");
+cred.style.cssText="font:12px/1.4 Poppins,system-ui,sans-serif;color:#5A6076;text-align:center;margin:-16px 0 16px";c.parentNode.insertBefore(cred,c.nextSibling);
+function carrega(k){if(fotos[k])return;var im=new Image();fotos[k]=im;im.onload=function(){if(k===cena){credito();quadro(performance.now())}};im.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+FOTOS[k][0]+"?width=1280"}
+function pronta(k){var f=fotos[k];return f&&f.complete&&f.naturalWidth>0}
+function credito(){cred.innerHTML=pronta(cena)?'Foto: <a target="_blank" rel="noopener" style="color:inherit" href="https://commons.wikimedia.org/wiki/File:'+FOTOS[cena][0]+'">'+FOTOS[cena][1]+'</a> · <a target="_blank" rel="noopener" style="color:inherit" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recortada':""}
+function quadro(t){t/=1000;
+if(pronta(cena)){var f=fotos[cena],z=1.06+(calmo?0:.06*Math.sin(t/7)),e=Math.max(W/f.naturalWidth,W/f.naturalHeight)*z,w=f.naturalWidth*e,h=f.naturalHeight*e;
+x.drawImage(f,(W-w)/2+(calmo?0:Math.sin(t/11)*(w-W)*.12),(W-h)/2,w,h);return}x.drawImage(base[cena]||(base[cena]=pintar(cena)),0,0);var i,p,y;
 if(cena=="cachoeira"){x.fillStyle=grad(x,125,405,["rgba(235,250,250,.95)","rgba(190,230,230,.9)","rgba(255,255,255,.95)"]);x.beginPath();x.moveTo(210,128);x.lineTo(310,130);x.lineTo(338,405);x.lineTo(184,405);x.fill();
 x.lineCap="round";for(i=0;i<110;i++){p=P[i];var k=(p[1]+t*(.55+p[2]*.45))%1;y=128+k*k*270;var px=260+(p[0]-.5)*(96+k*56);x.strokeStyle=i%3?"rgba(255,255,255,.9)":"rgba(120,185,195,.7)";x.lineWidth=1+p[2]*3;x.beginPath();x.moveTo(px,y);x.lineTo(px,y+8+k*26);x.stroke()}
 for(i=0;i<16;i++){p=P[i+110];bola(x,190+p[0]*145+Math.sin(t*1.3+i)*9,405+Math.sin(t*2+i*2)*6,22+p[2]*22,"rgba(255,255,255,0.55)")}
@@ -41,6 +48,6 @@ for(i=0;i<22;i++){p=P[i];y=(p[1]+t*(.03+p[2]*.03))%1*W;var px=p[0]*W+Math.sin(t*
 }
 var vis=true;function anda(t){if(vis)quadro(t);if(!calmo)requestAnimationFrame(anda)}
 if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
-quadro(1200);if(!calmo)requestAnimationFrame(anda);
-var s=document.getElementById("sons");if(s)s.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cena=b.getAttribute("data-s");quadro(performance.now());c.scrollIntoView({behavior:calmo?"auto":"smooth",block:"center"})});
+Object.keys(FOTOS).forEach(carrega);quadro(1200);if(!calmo)requestAnimationFrame(anda);
+var s=document.getElementById("sons");if(s)s.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cena=b.getAttribute("data-s");carrega(cena);credito();quadro(performance.now());c.scrollIntoView({behavior:calmo?"auto":"smooth",block:"center"})});
 })();
