@@ -151,6 +151,7 @@ body{background:linear-gradient(180deg,#FCF6E9 0,#F8EDD9 100%) no-repeat;backgro
 footer{background:#6E2539;color:#F6EDE0;margin-top:26px;padding:28px 16px 120px;opacity:1}
 footer,footer a{color:#F6EDE0}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .mg img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+details.mm summary{cursor:pointer;font-weight:700;color:#1F4E54;min-height:48px;display:flex;justify-content:space-between;align-items:center;list-style:none}details.mm summary::-webkit-details-marker{display:none}details.mm summary::after{content:"+";font-size:24px}details.mm[open] summary::after{content:"−"}details.mm[open] summary{margin-bottom:8px}
 </style><link rel="canonical" href="https://corageprodutosdigitais.com.br/apps/corage-podcast/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PodcastSeries", "name": "CorAge Podcast", "url": "https://corageprodutosdigitais.com.br/apps/corage-podcast/", "description": "Conversas leves com psicólogas, terapeutas e empreendedoras sobre marca pessoal, presença digital e coragem.", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Eve Cabreira"}, "sameAs": ["https://www.youtube.com/@CorAge.podcast"]}</script>
 <meta property="og:type" content="website">
@@ -241,7 +242,7 @@ var EPISODIOS=[
 ];
 function ini(n){return n.split(" ").filter(function(x){return x.length>2;}).slice(0,2).map(function(x){return x[0];}).join("").toUpperCase();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function momEp(n){var l=SHORTS.filter(function(x){return x.ep===n;});if(!l.length)return '';var c=l.filter(function(x){return x.capa;}),o=l.filter(function(x){return !x.capa;});return '<div class="mm"><b>Melhores momentos deste episódio</b>'+(c.length?'<div class="mg">'+c.map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener"><img src="'+esc(x.capa)+'" alt="'+esc(x.titulo)+'" loading="lazy"></a>';}).join('')+'</div>':'')+o.map(function(x){return '<a class="btn o" href="'+esc(x.link)+'" target="_blank" rel="noopener">▶ '+esc(x.titulo)+(x.quem?' · '+esc(x.quem.split(" ")[0]):'')+'</a>';}).join('')+'</div>';}
+function momEp(n){var l=SHORTS.filter(function(x){return x.ep===n;});if(!l.length)return '';var c=l.filter(function(x){return x.capa;}),o=l.filter(function(x){return !x.capa;});return '<details class="mm" name="mm"><summary>Melhores momentos ('+l.length+')</summary>'+(c.length?'<div class="mg">'+c.map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener"><img src="'+esc(x.capa)+'" alt="'+esc(x.titulo)+'" loading="lazy"></a>';}).join('')+'</div>':'')+o.map(function(x){return '<a class="btn o" href="'+esc(x.link)+'" target="_blank" rel="noopener">▶ '+esc(x.titulo)+(x.quem?' · '+esc(x.quem.split(" ")[0]):'')+'</a>';}).join('')+'</details>';}
 var E=document.getElementById("eps"),C=document.getElementById("cvs");
 EPISODIOS.slice().sort(function(a,b){return b.n-a.n;}).forEach(function(e){
  var nomes=e.convidadas.map(function(g){return g.nome;}).join(" e ");
