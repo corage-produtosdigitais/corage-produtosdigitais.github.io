@@ -99,8 +99,8 @@ h3.sep{font-weight:500;font-size:17px;color:var(--navy);margin:28px 0 12px}
 .temas details[open]{border-color:var(--ouro)}.temas p{margin:0 0 14px}
 
 /* primavera brilhante */
-:root{--laranja:#FF8C3A;--turquesa:#00767A}
-.capa{background:linear-gradient(160deg,#FFA355,#FF8438);color:#3A1600}.capa h1,.capa .lab{color:#3A1600}.capa small{opacity:1}
+:root{--laranja:#FFAD6B;--turquesa:#00767A}
+.capa{background:linear-gradient(160deg,#FFC796,#FFAD6B);color:#3A1600}.capa h1,.capa .lab{color:#3A1600}.capa small{opacity:1}
 .capa .fios path{stroke:#FFE3A1}
 .marca span{color:var(--laranja)}
 .btn{background:var(--laranja);border-color:var(--laranja)}.btn.sec{background:transparent;color:var(--laranja)}
@@ -114,3 +114,4 @@ h3.sep{font-weight:500;font-size:17px;color:var(--navy);margin:28px 0 12px}
 .hm{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.hm button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 0;font:400 12px Poppins,sans-serif;color:var(--deep);cursor:pointer}.hm button span{display:block;font-size:26px}.hm button.on{border-color:var(--laranja);background:#FFE8D9}
 .frase{font-size:21px;line-height:1.45;color:var(--deep);margin:8px 0 0}
 .btn:not(.sec):not(.ghost):not(.dourado){color:#3A1600}.btn.sec{color:#B4480A}.faixa.escura .btn{color:#fff}.marca span{color:#B4480A}.gt button.on{color:#3A1600}
+.capa .btn.dourado{background:#fff;border-color:#fff;color:#3A1600;animation:none}
