@@ -22,9 +22,9 @@
 <g filter="url(#gl)" fill="none" stroke="#ffeec2" stroke-linecap="round">
 <path d="M151 190q15-18 30 0" stroke-width="6.5"/><path d="M219 190q15-18 30 0" stroke-width="6.5"/>
 <path d="M151 189l-7-5M249 189l7-5" stroke-width="3"/><path d="M185 213q15 12 30 0" stroke-width="4.5"/></g>
-<path d="M128 112q72-34 144 0" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M94 170C92 30 308 30 306 170" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round"/><rect x="52" y="140" width="64" height="104" rx="30" fill="url(#v)" stroke="url(#g)" stroke-width="6"/><rect x="284" y="140" width="64" height="104" rx="30" fill="url(#v)" stroke="url(#g)" stroke-width="6"/><path d="M308 232q-8 40-70 42" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><rect x="212" y="262" width="36" height="22" rx="11" fill="url(#g)"/><path d="M128 112q72-34 144 0" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M200 99l7 9-7 9-7-9z" fill="url(#g)"/>
 <g filter="url(#gl)"><path d="M293 62c3 17 10 24 27 27-17 3-24 10-27 27-3-17-10-24-27-27 17-3 24-10 27-27z" fill="url(#g)"/></g>
 
 <path d="M306 224q-8 40-62 46" fill="none" stroke="url(#g)" stroke-width="3.5"/><rect x="228" y="263" width="22" height="13" rx="6.5" fill="url(#g)"/>
-</svg>
+<g filter="url(#ds)"><path d="M108 290h184l-10 82H118z" fill="#d9dde3" stroke="#f4e0ac" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="331" r="17" fill="#7a2e3f"/><path d="M193 331l5 6 10-12" fill="none" stroke="#fff" stroke-width="4"/><rect x="76" y="370" width="248" height="18" rx="9" fill="#aeb4bd"/></g></svg>
