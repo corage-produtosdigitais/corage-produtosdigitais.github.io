@@ -15,4 +15,5 @@ var D=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],h='';D.forEach(fu
 document.getElementById('go').onclick=function(){var nm=document.getElementById('nm').value.trim(),ds=[].slice.call(document.querySelectorAll('#dias input:checked')).map(function(x){return x.value}),fm=document.getElementById('fm').value,pq=document.getElementById('pq').value,pe=document.getElementById('pe').value;
 var t='Oi, Silvana! '+(nm?'Meu nome é '+nm+'. ':'')+'Quero pedir um horário de psicoterapia, '+pq.toLowerCase()+'. Prefiro: '+fm.toLowerCase()+'. Dias que ficam bons: '+(ds.length?ds.join(', '):'qualquer dia')+'. Período: '+pe.toLowerCase()+'.';
 window.location.href='https://wa.me/5511995309275?text='+encodeURIComponent(t)};
-</script></body></html>
+</script><script src="/nav.js" defer></script>
+</body></html>

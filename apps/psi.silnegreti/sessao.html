@@ -37,4 +37,5 @@ function resumo(){var o="Para levar à sessão\n";F.forEach(function(f,i){var v=
 document.getElementById("cp").onclick=function(){var b=this,tx=resumo();function ok(){var o=b.textContent;b.textContent="Copiado!";setTimeout(function(){b.textContent=o},1800)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(ok,function(){prompt("Copie o texto:",tx)})}else{prompt("Copie o texto:",tx)}};
 document.getElementById("sh").onclick=function(){var tx=resumo();if(navigator.share){navigator.share({title:"Para levar à sessão",text:tx}).catch(function(){})}else{prompt("Copie o texto:",tx)}};
-document.getElementById("lp").onclick=function(){if(!confirm("Apagar tudo o que você escreveu aqui?"))return;S={};try{localStorage.removeItem(K)}catch(e){}F.forEach(function(f){document.getElementById(f).value=""});document.getElementById("sv").textContent=""};</script></body></html>
+document.getElementById("lp").onclick=function(){if(!confirm("Apagar tudo o que você escreveu aqui?"))return;S={};try{localStorage.removeItem(K)}catch(e){}F.forEach(function(f){document.getElementById(f).value=""});document.getElementById("sv").textContent=""};</script><script src="/nav.js" defer></script>
+</body></html>

@@ -72,4 +72,5 @@ document.getElementById("un").onclick=function(){if(!H.length)return;cx.putImage
 document.getElementById("lp").onclick=function(){snap();cx.clearRect(0,0,N,N);view()};
 document.getElementById("sa").onclick=function(){view();cv.toBlob(function(b){var f=new File([b],"minha-mandala.png",{type:"image/png"});
 if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Minha mandala"}).catch(function(){})}else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="minha-mandala.png";document.body.appendChild(a);a.click();a.remove()}})};
-modelo();</script></body></html>
+modelo();</script><script src="/nav.js" defer></script>
+</body></html>

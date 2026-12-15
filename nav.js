@@ -1,6 +1,7 @@
 /* Botões de voltar e avançar. No site da CorAge aparecem sempre;
    nos outros apps, só para quem chegou lá pelo site. */
 (function(){
+  if(window.top!==window)return;
   var site=location.pathname==="/"||location.pathname==="/index.html";
   var veio=false;
   try{if(site)sessionStorage.setItem("cg_nav","1");else veio=sessionStorage.getItem("cg_nav")==="1";}catch(e){}

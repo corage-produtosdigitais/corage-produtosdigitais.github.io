@@ -43,4 +43,5 @@ if(b.hasAttribute("data-i")){if(confirm("Apagar este sonho?")){L.splice(+b.getAt
 var x=L[+b.getAttribute("data-c")],tx="Sonho de "+x.d+(x.e?" (acordei "+x.e.toLowerCase()+")":"")+"\n"+x.t+(x.im?"\nChamou a atenção: "+x.im:"");
 function ok(){var o=b.textContent;b.textContent="Copiado!";setTimeout(function(){b.textContent=o},1800)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(ok,function(){prompt("Copie o texto:",tx)})}else{prompt("Copie o texto:",tx)}};
-ch();ls();</script></body></html>
+ch();ls();</script><script src="/nav.js" defer></script>
+</body></html>
