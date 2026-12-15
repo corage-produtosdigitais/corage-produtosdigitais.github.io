@@ -176,16 +176,16 @@ select,textarea{width:100%;border:2px solid var(--line);border-radius:16px;paddi
 .iabox.on{display:flex;animation:up .3s both}
 .iahead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .iahead div:nth-child(2){flex:1}.iahead b{display:block;color:var(--marsala)}.iahead small{color:#6b4a50}
-.iamsgs{flex:1;overflow:auto;padding:14px 16px}
+.iamsgs{flex:1;min-height:90px;overflow:auto;padding:14px 16px}
 .iam{max-width:88%;padding:12px 14px;border-radius:18px;margin-bottom:10px;line-height:1.4}
 .ii{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
 .iu{background:var(--marsala);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
 .iaact{display:block;margin-top:10px;background:var(--rose);color:var(--marsala);border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
-.iaopts{padding:8px 16px;max-height:34%;overflow:auto;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.iachip{display:block;text-align:center;text-decoration:none;background:#fff;color:var(--marsala);border:1.5px solid var(--marsala);border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+.iaopts{flex:none;padding:10px 16px;max-height:40%;overflow:auto;border-top:1px solid var(--line);display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+.iachip{flex:none;display:block;text-align:center;line-height:1.25;font-size:16px;text-decoration:none;background:#fff;color:var(--marsala);border:1.5px solid var(--marsala);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;font-size:16px;line-height:1.25;cursor:pointer}
 .iachip.main{background:var(--marsala);color:#fff}
 .ianame,#iain{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:#fff}
-.iaform{display:flex;gap:8px;padding:8px 16px 16px}
+.iaform{flex:none;display:flex;gap:8px;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
 .iaform button{background:var(--marsala);color:#fff;border:0;border-radius:14px;padding:0 18px;font:inherit;font-weight:700}
 .dwrap{display:grid;grid-template-columns:136px 1fr;gap:14px;align-items:start}
 .dbox{position:sticky;top:76px;z-index:6;width:136px;height:200px;margin:0;border-radius:28px;box-shadow:0 10px 26px rgba(122,46,63,.22);overflow:hidden;background:#fff}
@@ -709,6 +709,16 @@ html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-
 main h2::after{height:1px!important}
 html body main h2.mh::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.hph,.hs{animation:none}.hs:first-child{opacity:1}}
+.hdr{gap:6px}.hdr #cgnav{position:static!important;bottom:auto!important;margin:0 auto 0 4px;gap:5px}.hdr #cgnav button{width:36px;height:36px;box-shadow:none;background:rgba(255,255,255,.45)}.hdr #cgnav svg{width:18px;height:18px}
+.ptg{border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;line-height:1.2}
+.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.pcal b{font-size:13px;color:#6b4a50;padding:2px 0}
+.pcal button{position:relative;background:#fff;border:1px solid #e6d6bf;border-radius:12px;height:42px;padding:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.pcal button.e{visibility:hidden}
+.pcal button.hoje{border:2px solid #7a2e3f}
+.pcal button.sel{background:#7a2e3f;color:#fff}
+.pcal button i{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#b8603e}
+.pcal button.sel i{background:#fff}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a237ea8b496d4c9c8ea8725fd11d5b1a"}'></script>
 <style>
@@ -2255,7 +2265,6 @@ function vLab(){
   var g=LAB.map(function(x,i){return dg((i+1)+". "+x[0],i%2?"#7a2e3f":"#6e2539",'<p class="small">Você recebe: '+x[2]+'</p><div id="labp'+i+'" style="background:#fffdf8;border:1px solid #c9b48e;border-radius:14px;padding:12px;font-size:16px;line-height:1.45;margin:8px 0">'+dEsc(x[1].replace("[N]",nv||"meu negócio"))+'</div><button class="primary" onclick="labCopy('+i+')">Copiar comando</button><p style="margin:12px 0 6px"><b>Passo 2.</b> Abra o assistente, cole e volte aqui.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="ckl" style="--c:#7a2e3f" target="_blank" rel="noopener" href="https://gemini.google.com">Gemini</a><a class="ckl" style="--c:#6e2539" target="_blank" rel="noopener" href="https://claude.ai">Claude</a><a class="ckl" style="--c:#b08a57" target="_blank" rel="noopener" href="https://chatgpt.com">ChatGPT</a></div><p style="margin:12px 0 6px"><b>Passo 3.</b> Cole aqui a melhor resposta. Fica salva no seu celular.</p><textarea rows="4" class="inp" style="'+BI+'" placeholder="Cole aqui a resposta" oninput="labSave('+i+',this.value)">'+dEsc(r[i]||"")+'</textarea>');}).join('');
   app.innerHTML=back("Mensagens com assistente","presente")+'<h2>Mensagens com assistente</h2><p>Teste comandos prontos e guarde o que funcionou. Grátis: crie sua conta com o Gmail.</p><label class="l" for="labn">Qual é o seu negócio?</label><input id="labn" class="inp" style="'+BI+'" placeholder="Ex.: salão de beleza" value="'+dEsc(nv)+'" oninput="labShow()"><div class="grps" style="margin-top:12px">'+g+'</div><p class="small" style="margin-top:12px">Sempre leia e ajuste antes de enviar para a cliente.</p>'+starsBox("lab")+foot();
 }
-var PRS=[["Qualificação","#6e2539"],["Convite","#7a2e3f"],["Agendamento","#b08a57"],["Confirmação","#5a1d2e"],["Reunião","#6e2539"],["Proposta","#7a2e3f"],["Follow-up","#b08a57"],["Fechou","#5a1d2e"]],PRT=0;
 var PRM=[["Convite para conversar","Oi, [nome]! Vi o seu trabalho e achei lindo. Posso te mostrar uma ideia rápida para atrair mais clientes? Uma conversa curta, sem compromisso."],["Confirmar a reunião","Oi, [nome]! Confirmando nossa conversa de [dia] às [hora]. Se tiver algum imprevisto, me avise que combinamos outro horário. Até lá!"],["Enviar a proposta","[nome], como combinado, segue a proposta com o que vou entregar, o prazo e o valor. Fico à disposição para qualquer dúvida. Pode me responder até [dia]?"],["Follow-up","Oi, [nome]! Conseguiu ver a proposta? Se tiver alguma dúvida, me chame que explico rapidinho."],["Retomar conversa","Oi, [nome]! Passando para saber se você viu minha mensagem. Se agora não for um bom momento, sem problema. Posso te chamar mais para a frente?"]];
 var FLX=[["1. Qualificação","Antes de marcar conversa, veja se vale a pena.",["Existe uma necessidade que o seu serviço resolve?","Ela se parece com a sua cliente ideal?","Ela tem condição de investir?","Ela quer mesmo resolver o problema?","Se sim, avance. Se não, agradeça e siga."]],
 ["2. Convite","Chame para uma conversa curta, sem compromisso.",["Diga o benefício em uma frase","Ofereça 2 opções de horário","Seja leve e direta"]],
@@ -2265,20 +2274,75 @@ var FLX=[["1. Qualificação","Antes de marcar conversa, veja se vale a pena.",[
 ["6. Proposta","Simples e rápida.",["Envie no mesmo dia","Diga o que entrega, o prazo e o valor","Dê uma data para a resposta","Facilite o pagamento (Pix ou parcelas)"]],
 ["7. Follow-up","Nenhuma oportunidade fica parada.",["Chame em 2 a 3 dias","Tire dúvidas, sem pressionar","Sem resposta: tente mais 2 vezes e depois pause"]],
 ["8. Fechamento","Feche com cuidado.",["Confirme o combinado e o pagamento","Explique o que acontece agora","Depois da entrega, peça uma indicação"]]];
-function prL(){var r=ls("cg_pr");if(!(r&&typeof r==="object"&&!Array.isArray(r)))return {goal:5,log:{},list:[],v:2};if(!r.v){(r.list||[]).forEach(function(x){if(x.s===3)x.s=7;});r.v=2;}return r;}
+var PTG=[["novo","Novo","#8a6630"],["contato","Em contato","#1f5057"],["pensando","Está pensando","#b8603e"],["novamente","Entrar em contato de novo","#7a2e3f"],["naofechou","Não fechou","#6b5256"],["fechou","Fechou","#2f6f4f"]];
+var PRF=null,PRSEL="all",PRCAL=null,PRTO=-1,PRMES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function ptg(k){for(var i=0;i<PTG.length;i++)if(PTG[i][0]===k)return PTG[i];return PTG[0];}
+function pd2(n){return (n<10?"0":"")+n;}
+function ymd(d){return d.getFullYear()+"-"+pd2(d.getMonth()+1)+"-"+pd2(d.getDate());}
+function brd(s){var a=s.split("-");return a[2]+"/"+a[1];}
+function prL(){var r=ls("cg_pr");if(!(r&&typeof r==="object"&&!Array.isArray(r)))return {goal:5,log:{},list:[],v:3};
+  if(!r.v||r.v<3){(r.list||[]).forEach(function(x){if(!r.v&&x.s===3)x.s=7;if(!x.t)x.t=x.s===7?"fechou":x.s===6?"novamente":x.s===5?"pensando":x.s>=1?"contato":"novo";x.w=x.w||"";x.ag=x.ag||[];});r.v=3;ls("cg_pr",r);}
+  return r;}
 function prWk(){var d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function prWa(n){var d=String(n||"").replace(/\D/g,"");if(!d)return "";if(d.length<=11)d="55"+d;return d;}
+function prUrl(w,m){return "https://wa.me/"+w+(m?"?text="+encodeURIComponent(m):"");}
+function prFirst(n){var a=String(n||"").replace(/^@/,"").split(/[\s._]/)[0]||"";return a.charAt(0).toUpperCase()+a.slice(1);}
 function prGoal(v){var r=prL();r.goal=Math.max(1,parseInt(v)||5);ls("cg_pr",r);prDraw();}
-function prHit(){var r=prL();r.log=r.log||{};var k=prWk();r.log[k]=(r.log[k]||0)+1;ls("cg_pr",r);if(r.log[k]===r.goal){snd("coin");toast("Meta da semana batida! 🤎");}else toast("Contato anotado.");prDraw();}
-function prAdd(){var e=document.getElementById("prn"),v=e.value.trim();if(!v){toast("Escreva o nome ou o @.");return;}var r=prL();r.list.push({n:v,s:0});ls("cg_pr",r);e.value="";PRT=0;prDraw();}
-function prMove(i,to){var r=prL();if(!r.list[i])return;if(to===-1)r.list.splice(i,1);else{r.list[i].s=to;if(to===7){snd("coin");toast("Cliente nova! Comemore. 🤎");}}ls("cg_pr",r);prDraw();}
-function prTab(i){PRT=i;prDraw();}
-function prCopy(i){var e=document.getElementById("prnm"),n=e&&e.value.trim()?e.value.trim():"";var t=PRM[i][1].replace(/\[nome\]/g,n||"[nome]");if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Mensagem copiada!");},function(){toast("Segure o texto e copie.");});else toast("Segure o texto e copie.");}
-function prDraw(){var r=prL(),el=document.getElementById("prl");if(!el)return;var k=r.log&&r.log[prWk()]||0,pc=Math.min(100,Math.round(k/r.goal*100));
-  var cnt=function(c){return r.list.filter(function(x){return x.s===c;}).length;};
-  var pills=PRS.map(function(c,i){return '<button class="dpill'+(PRT===i?' on':'')+'" onclick="prTab('+i+')" style="'+(PRT===i?'border-color:'+c[1]+';color:'+c[1]+';':'')+'">'+c[0]+' '+cnt(i)+'</button>';}).join('');
-  var cards=r.list.map(function(x,i){return {x:x,i:i};}).filter(function(o){return o.x.s===PRT;}).map(function(o){var c=PRS[PRT][1],b='';if(PRT>0)b+='<button class="ckl" style="--c:'+PRS[PRT-1][1]+';margin:0" onclick="prMove('+o.i+','+(PRT-1)+')">Voltar</button>';if(PRT<7)b+='<button class="ckl" style="--c:'+PRS[PRT+1][1]+';margin:0" onclick="prMove('+o.i+','+(PRT+1)+')">Avançar: '+PRS[PRT+1][0]+'</button>';b+='<button class="ckl" style="--c:#6e2539;margin:0" onclick="prMove('+o.i+',-1)">Apagar</button>';return '<div class="ckr" style="--c:'+c+'"><div style="padding:8px 0 6px;font-size:17px">'+dEsc(o.x.n)+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+b+'</div></div>';}).join('');
+function prCount(r){r.log=r.log||{};var k=prWk();r.log[k]=(r.log[k]||0)+1;if(r.log[k]===r.goal){snd("coin");toast("Meta da semana batida! 🤎");}}
+function prHit(){var r=prL();prCount(r);ls("cg_pr",r);toast("Contato anotado.");prDraw();}
+function prAdd(){var e=document.getElementById("prn"),w=document.getElementById("prw"),v=e.value.trim();if(!v){toast("Escreva o nome ou o @.");return;}var r=prL();r.list.push({n:v,w:prWa(w&&w.value),t:"novo",ag:[]});ls("cg_pr",r);PRSEL="all";prDraw();toast("Pessoa adicionada.");}
+function prTagOpen(i){PRTO=PRTO===i?-1:i;prDraw();}
+function prTag(i,k){var r=prL();if(!r.list[i])return;r.list[i].t=k;ls("cg_pr",r);PRTO=-1;if(k==="fechou"){snd("coin");toast("Cliente nova! Comemore. 🤎");}prDraw();}
+function prFil(k){PRSEL=k;prDraw();}
+function prDel(i){if(!confirm("Apagar esta pessoa e os agendamentos dela?"))return;var r=prL();r.list.splice(i,1);ls("cg_pr",r);PRF=null;PRTO=-1;prDraw();}
+function prWset(i){var v=prompt("WhatsApp com DDD. Ex.: 11 98765-4321");if(v===null)return;var w=prWa(v);if(!w){toast("Número inválido.");return;}var r=prL();r.list[i].w=w;ls("cg_pr",r);prDraw();}
+function prChat(i){var c=prL().list[i];if(c&&c.w)window.open(prUrl(c.w,""),"_blank");}
+function prTplFor(c){var m={novo:0,contato:1,pensando:3,novamente:4,naofechou:4,fechou:0}[c.t];return PRM[m===undefined?3:m][1].replace(/\[nome\]/g,prFirst(c.n)||"[nome]");}
+function prSch(i){if(PRF&&PRF.i===i){PRF=null;prDraw();return;}var r=prL(),c=r.list[i],t=new Date();t.setDate(t.getDate()+1);PRF={i:i,d:ymd(t),h:"09:00",m:prTplFor(c)};prDraw();}
+function prTpl(v){if(!PRF)return;var c=prL().list[PRF.i];PRF.m=v===""?"":PRM[+v][1].replace(/\[nome\]/g,prFirst(c.n)||"[nome]");var t=document.getElementById("prfm");if(t)t.value=PRF.m;}
+function prSave(){if(!PRF)return;if(!PRF.d||!PRF.h){toast("Escolha o dia e a hora.");return;}if(!PRF.m.trim()){toast("Escreva a mensagem.");return;}var r=prL(),c=r.list[PRF.i];c.ag=c.ag||[];c.ag.push({id:Date.now(),d:PRF.d,h:PRF.h,m:PRF.m.trim(),done:0});ls("cg_pr",r);var p=PRF.d.split("-");PRCAL={y:+p[0],m:+p[1]-1,sel:PRF.d};toast("Agendado para "+brd(PRF.d)+" às "+PRF.h+".");PRF=null;prDraw();}
+function prSend(ci,ai){var r=prL(),c=r.list[ci],a=c&&c.ag[ai];if(!a)return;if(c.w)window.open(prUrl(c.w,a.m),"_blank");else if(navigator.clipboard)navigator.clipboard.writeText(a.m);a.done=1;if(c.t==="novo")c.t="contato";prCount(r);ls("cg_pr",r);if(!c.w)toast("Sem WhatsApp salvo. Mensagem copiada.");prDraw();}
+function prDone(ci,ai){var r=prL(),a=r.list[ci]&&r.list[ci].ag[ai];if(!a)return;a.done=1;ls("cg_pr",r);prDraw();}
+function prAgDel(ci,ai){var r=prL();if(!r.list[ci])return;r.list[ci].ag.splice(ai,1);ls("cg_pr",r);prDraw();}
+function prDay(k){PRCAL.sel=k;prDraw();}
+function prMon(n){var d=new Date(PRCAL.y,PRCAL.m+n,1);PRCAL.y=d.getFullYear();PRCAL.m=d.getMonth();prDraw();}
+function prIcsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+function prIcs(ci,ai){var r=prL(),c=r.list[ci],a=c&&c.ag[ai];if(!a)return;
+  var s=a.d.replace(/-/g,"")+"T"+a.h.replace(":","")+"00",p=a.d.split("-"),q=a.h.split(":"),e=new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]+15),
+  en=e.getFullYear()+pd2(e.getMonth()+1)+pd2(e.getDate())+"T"+pd2(e.getHours())+pd2(e.getMinutes())+"00",url=c.w?prUrl(c.w,a.m):"";
+  var t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CorAge//Prospeccao//PT","BEGIN:VEVENT","UID:"+a.id+"@corageprodutosdigitais.com.br","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),"DTSTART:"+s,"DTEND:"+en,"SUMMARY:"+prIcsEsc("Mandar mensagem para "+c.n),"DESCRIPTION:"+prIcsEsc((url?"Toque para abrir o WhatsApp: "+url+"\n\n":"")+a.m),"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Hora de mandar a mensagem","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var u=URL.createObjectURL(new Blob([t],{type:"text/calendar;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="lembrete-mensagem.ics";document.body.appendChild(l);l.click();setTimeout(function(){l.remove();URL.revokeObjectURL(u);},4000);toast("Abra o arquivo para salvar o aviso no calendário do celular.");}
+function prAgs(r){var o=[];r.list.forEach(function(c,ci){(c.ag||[]).forEach(function(a,ai){o.push({c:c,ci:ci,a:a,ai:ai});});});o.sort(function(x,y){return (x.a.d+x.a.h)<(y.a.d+y.a.h)?-1:1;});return o;}
+function prItem(o,hoje){var a=o.a,c=o.c,late=!a.done&&a.d<hoje,col=ptg(c.t)[2],sn=a.m.length>90?a.m.slice(0,90)+"…":a.m,b="";
+  if(!a.done){b='<button class="ckl" style="--c:#2f6f4f;margin:0" onclick="prSend('+o.ci+','+o.ai+')">'+(c.w?"Enviar no WhatsApp":"Copiar mensagem")+'</button><button class="ckl" style="--c:#1f5057;margin:0" onclick="prIcs('+o.ci+','+o.ai+')">Avisar no celular</button>';}
+  return '<div class="ckr" style="--c:'+col+';'+(a.done?'opacity:.6':'')+'"><div style="font-size:17px"><b>'+a.h+'</b> · '+dEsc(c.n)+(late?' <span style="color:#b8603e;font-size:14px;font-weight:600">atrasada ('+brd(a.d)+')</span>':'')+(a.done?' <span class="small">✓ enviada</span>':'')+'</div><div class="small" style="margin:4px 0 8px">'+dEsc(sn)+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+b+(a.done?'':'<button class="link" onclick="prDone('+o.ci+','+o.ai+')">Já enviei</button>')+'<button class="link" onclick="prAgDel('+o.ci+','+o.ai+')">Apagar</button></div></div>';}
+function prForm(c){
+  return '<div style="background:#fbf3e4;border:1px solid #c9b48e;border-radius:14px;padding:12px;margin-top:10px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="l">Dia</label><input type="date" class="inp" style="'+BI+';margin-bottom:10px" value="'+PRF.d+'" onchange="PRF.d=this.value"></div><div><label class="l">Hora</label><input type="time" class="inp" style="'+BI+';margin-bottom:10px" value="'+PRF.h+'" onchange="PRF.h=this.value"></div></div>'+
+  '<label class="l">Mensagem pronta</label><select class="inp" style="'+BI+';margin-bottom:10px" onchange="prTpl(this.value)"><option value="">Escrever a minha</option>'+PRM.map(function(m,i){return '<option value="'+i+'">'+dEsc(m[0])+'</option>';}).join('')+'</select><textarea id="prfm" rows="4" class="inp" style="'+BI+';margin-bottom:10px" oninput="PRF.m=this.value">'+dEsc(PRF.m)+'</textarea>'+
+  '<button class="primary" onclick="prSave()">Salvar agendamento</button><p class="small" style="margin:8px 0 0">O WhatsApp não envia sozinho. Na hora, toque em Enviar. Para o celular avisar, use "Avisar no celular".</p></div>';}
+function prCard(c,i,hoje){var g=ptg(c.t),pend=(c.ag||[]).filter(function(a){return !a.done;}).sort(function(x,y){return (x.d+x.h)<(y.d+y.h)?-1:1;})[0],pk="";
+  if(PRTO===i)pk='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px">'+PTG.map(function(t){return '<button class="ptg" style="background:'+t[2]+(t[0]===c.t?';outline:3px solid #2f2024;outline-offset:1px':'')+'" onclick="prTag('+i+',\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
+  return '<div class="ckr" style="--c:'+g[2]+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:18px">'+dEsc(c.n)+'</b><button class="ptg" style="background:'+g[2]+'" onclick="prTagOpen('+i+')">'+g[1]+' ▾</button></div>'+pk+
+  (pend?'<div class="small" style="margin-top:6px">Mensagem agendada: '+brd(pend.d)+' às '+pend.h+'</div>':'')+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">'+(c.w?'<button class="ckl" style="--c:#2f6f4f;margin:0" onclick="prChat('+i+')">Abrir WhatsApp</button>':'<button class="ckl" style="--c:#6b5256;margin:0" onclick="prWset('+i+')">Adicionar WhatsApp</button>')+'<button class="ckl" style="--c:#7a2e3f;margin:0" onclick="prSch('+i+')">'+(PRF&&PRF.i===i?'Fechar':'Agendar mensagem')+'</button><button class="link" onclick="prDel('+i+')">Apagar</button></div>'+(PRF&&PRF.i===i?prForm(c):'')+'</div>';}
+function prCal(r,hoje,dueN){
+  var now=new Date();if(!PRCAL)PRCAL={y:now.getFullYear(),m:now.getMonth(),sel:hoje};
+  var st=new Date(PRCAL.y,PRCAL.m,1).getDay(),nd=new Date(PRCAL.y,PRCAL.m+1,0).getDate(),ags=prAgs(r),cnt={};
+  ags.forEach(function(o){if(!o.a.done)cnt[o.a.d]=1;});
+  var cells="";for(var i=0;i<st;i++)cells+='<button class="e" tabindex="-1" aria-hidden="true"></button>';
+  for(var d=1;d<=nd;d++){var k=PRCAL.y+"-"+pd2(PRCAL.m+1)+"-"+pd2(d);cells+='<button class="'+(k===hoje?'hoje ':'')+(k===PRCAL.sel?'sel':'')+'" onclick="prDay(\''+k+'\')" aria-label="Dia '+d+'">'+d+(cnt[k]?'<i></i>':'')+'</button>';}
+  var day=ags.filter(function(o){return o.a.d===PRCAL.sel;});
+  return '<h3 style="margin:18px 0 8px">Calendário</h3><div style="background:#fffdf8;border:1px solid #c9b48e;border-radius:16px;padding:12px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><button class="dpill" onclick="prMon(-1)" aria-label="Mês anterior">‹</button><b style="font-size:17px;text-transform:capitalize">'+PRMES[PRCAL.m]+' '+PRCAL.y+'</b><button class="dpill" onclick="prMon(1)" aria-label="Próximo mês">›</button></div><div class="pcal"><b>D</b><b>S</b><b>T</b><b>Q</b><b>Q</b><b>S</b><b>S</b>'+cells+'</div><p class="small" style="margin:8px 0 0">O pontinho marca os dias com mensagem para enviar.</p></div>'+
+  '<h3 style="margin:14px 0 8px">'+(PRCAL.sel===hoje?'Hoje':'Dia '+brd(PRCAL.sel))+'</h3>'+(PRCAL.sel===hoje&&dueN?'<p class="small">As mensagens de hoje estão em "Para enviar hoje", lá em cima.</p>':(day.length?day.map(function(o){return prItem(o,hoje);}).join(''):'<p class="small">Nenhuma mensagem neste dia. Toque em "Agendar mensagem" em uma pessoa.</p>'));}
+function prDraw(){var r=prL(),el=document.getElementById("prl");if(!el)return;var hoje=ymd(new Date()),k=r.log&&r.log[prWk()]||0,pc=Math.min(100,Math.round(k/r.goal*100));
+  var ags=prAgs(r),due=ags.filter(function(o){return !o.a.done&&o.a.d<=hoje;});
+  var cnt=function(t){return r.list.filter(function(x){return x.t===t;}).length;};
+  var pills='<button class="dpill'+(PRSEL==="all"?' on':'')+'" onclick="prFil(\'all\')" style="'+(PRSEL==="all"?'border-color:#2f2024;color:#2f2024;':'')+'">Todas '+r.list.length+'</button>'+PTG.map(function(t){return '<button class="dpill'+(PRSEL===t[0]?' on':'')+'" onclick="prFil(\''+t[0]+'\')" style="'+(PRSEL===t[0]?'border-color:'+t[2]+';color:'+t[2]+';':'')+'">'+t[1]+' '+cnt(t[0])+'</button>';}).join('');
+  var cards=r.list.map(function(x,i){return {x:x,i:i};}).filter(function(o){return PRSEL==="all"||o.x.t===PRSEL;}).reverse().map(function(o){return prCard(o.x,o.i,hoje);}).join('');
   el.innerHTML='<div style="background:#fffdf8;border:1px solid #c9b48e;border-radius:16px;padding:14px;margin-bottom:12px"><b style="font-size:17px">Esta semana: '+k+' de '+r.goal+' contatos</b><div style="height:10px;background:#efe4cf;border-radius:8px;margin:10px 0"><div style="height:10px;width:'+pc+'%;background:#7a2e3f;border-radius:8px"></div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="ckl" style="--c:#7a2e3f;margin:0" onclick="prHit()">+1 contato feito</button><label class="small" for="prg">Meta:</label><input id="prg" type="number" min="1" class="inp" style="'+BI+';width:80px;margin:0" value="'+r.goal+'" onchange="prGoal(this.value)"></div></div>'+
-  '<h3 style="margin:14px 0 8px">Seus contatos</h3><div class="drow" style="margin-bottom:8px;flex-wrap:wrap">'+pills+'</div>'+(cards||'<p class="small">Ninguém por aqui ainda.</p>');}
+  (due.length?'<h3 style="margin:14px 0 8px">Para enviar hoje ('+due.length+')</h3>'+due.map(function(o){return prItem(o,hoje);}).join(''):'')+
+  '<h3 style="margin:18px 0 8px">Nova pessoa</h3><input id="prn" class="inp" style="'+BI+';margin-bottom:10px" placeholder="Nome ou @ do Instagram"><input id="prw" type="tel" inputmode="tel" class="inp" style="'+BI+';margin-bottom:10px" placeholder="WhatsApp com DDD (opcional)"><button class="primary" onclick="prAdd()">Adicionar</button>'+
+  '<h3 style="margin:18px 0 8px">Suas pessoas</h3><div class="drow" style="margin-bottom:8px">'+pills+'</div>'+(cards||'<p class="small">Ninguém por aqui ainda.</p>')+prCal(r,hoje,due.length);}
 var PRA=[["Beleza e estética",["Mulheres do bairro que cuidam da aparência","Noivas e convidadas de eventos","Profissionais de salão que querem alugar cadeira ou divulgar"],["Instagram: busque a hashtag do seu bairro + beleza","Grupos de WhatsApp e Facebook do bairro","Parcerias com lojas de roupa e acessórios","Condomínios e academias da região"],"Peça para 3 clientes atuais indicarem uma amiga."],
 ["Alimentação (doces, marmitas, bolos)",["Escritórios e consultórios do bairro","Famílias com festas e aniversários","Empresas que fazem café da manhã ou reuniões"],["Google Maps: busque escritórios e clínicas perto de você","Grupos de moradores e de mães da região","Feiras, bazares e eventos do bairro","Cafés e padarias que aceitem revender"],"Leve uma amostra para um escritório perto de você."],
 ["Moda e acessórios",["Mulheres que compram para presente","Lojistas que revendem","Noivas, formandas e convidadas"],["Instagram: perfis locais que seguem lojas parecidas","Bazares, feiras e lojas colaborativas","Grupos de revendedoras no WhatsApp","Salões e clínicas que podem expor suas peças"],"Procure 3 lojas colaborativas e pergunte como expor."],
@@ -2298,10 +2362,10 @@ var PRA=[["Beleza e estética",["Mulheres do bairro que cuidam da aparência","N
 ["Outra área (qualquer negócio)",["Pense na cliente ideal: quem ela é, onde mora e o que procura","Pessoas que já compram algo parecido","Quem já conhece e confia em você"],["Google Maps: busque o seu tipo de negócio e veja quem está por perto","Instagram: hashtags da sua área + sua cidade","Grupos de WhatsApp e Facebook do bairro","Parcerias com negócios que atendem a mesma cliente","Feiras, eventos e associações comerciais da região"],"Escreva em uma frase quem é a sua cliente e procure 5 pessoas assim."]];
 function prArea(i){var el=document.getElementById("pra");if(!el)return;if(i===""){el.innerHTML="";return;}var a=PRA[i],ul=function(l){return '<ul style="margin:6px 0 12px;padding-left:20px;line-height:1.5;font-size:16px">'+l.map(function(x){return '<li>'+dEsc(x)+'</li>';}).join('')+'</ul>';};ls("cg_pra",i);el.innerHTML='<div style="background:#fffdf8;border:1px solid #c9b48e;border-left:5px solid #7a2e3f;border-radius:14px;padding:14px"><b style="color:#6e2539">Quem pode comprar</b>'+ul(a[1])+'<b style="color:#7a2e3f">Onde procurar</b>'+ul(a[2])+'<b style="color:#8a6630">Comece hoje</b><p style="margin:6px 0 0;font-size:16px">'+dEsc(a[3])+'</p></div>';}
 function vPros(){
-  var mm=PRM.map(function(m,i){return dg(m[0],i%2?"#7a2e3f":"#6e2539",'<div style="background:#fffdf8;border:1px solid #c9b48e;border-radius:14px;padding:12px;font-size:16px;line-height:1.45;margin-bottom:10px">'+dEsc(m[1])+'</div><button class="primary" onclick="prCopy('+i+')">Copiar mensagem</button>');}).join('');
-  app.innerHTML=back("Prospecção","presente")+'<h2>Prospecção</h2><p>Prospectar é procurar novas clientes e puxar conversa. Defina uma meta por semana, anote cada contato e leve cada pessoa até o fechamento.</p><div id="prl"></div>'+'<h3 style="margin:18px 0 8px">Onde procurar clientes</h3><label class="l" for="pras">Qual é a sua área?</label><select id="pras" class="inp" style="'+BI+'" onchange="prArea(this.value)"><option value="">Escolha a sua área</option>'+PRA.map(function(a,i){return '<option value="'+i+'">'+dEsc(a[0])+'</option>';}).join('')+'</select><div id="pra" style="margin-top:12px"></div>'+
-  '<label class="l" for="prn">Nova possível cliente</label><input id="prn" class="inp" style="'+BI+'" placeholder="Nome ou @ do Instagram"><button class="primary" style="margin-top:10px" onclick="prAdd()">Adicionar em Qualificação</button>'+
-  '<h3 style="margin:18px 0 8px">Passo a passo do fechamento</h3><p class="small">Siga em ordem, da qualificação ao fechamento.</p><div class="grps">'+FLX.map(function(f,i){return dg(f[0],i%2?"#7a2e3f":"#6e2539",'<p>'+dEsc(f[1])+'</p><ul style="margin:6px 0;padding-left:20px;line-height:1.5;font-size:16px">'+f[2].map(function(x){return '<li>'+dEsc(x)+'</li>';}).join('')+'</ul>');}).join('')+'</div><h3 style="margin:18px 0 8px">Mensagens prontas</h3><label class="l" for="prnm">Nome da pessoa (opcional)</label><input id="prnm" class="inp" style="'+BI+'" placeholder="Ex.: Ana"><div class="grps" style="margin-top:12px">'+mm+'</div><p class="small" style="margin-top:12px">Ajuste com a sua voz antes de enviar. Salvo só no seu celular.</p>'+starsBox("pros")+foot();
+  var mm=PRM.map(function(m,i){return '<div style="background:#fffdf8;border:1px solid #c9b48e;border-radius:14px;padding:12px;font-size:16px;line-height:1.45;margin-bottom:10px"><b>'+dEsc(m[0])+'</b><br>'+dEsc(m[1])+'</div><button class="primary" style="margin-bottom:14px" onclick="prCopy('+i+')">Copiar mensagem</button>';}).join('');
+  var area='<label class="l" for="pras">Qual é a sua área?</label><select id="pras" class="inp" style="'+BI+'" onchange="prArea(this.value)"><option value="">Escolha a sua área</option>'+PRA.map(function(a,i){return '<option value="'+i+'">'+dEsc(a[0])+'</option>';}).join('')+'</select><div id="pra" style="margin-top:12px"></div>';
+  var fl=FLX.map(function(f){return '<p style="margin:10px 0 2px"><b>'+dEsc(f[0])+'</b>: '+dEsc(f[1])+'</p><ul style="margin:4px 0 8px;padding-left:20px;line-height:1.5;font-size:16px">'+f[2].map(function(x){return '<li>'+dEsc(x)+'</li>';}).join('')+'</ul>';}).join('');
+  app.innerHTML=back("Prospecção","presente")+'<h2>Prospecção</h2><p>Anote quem você quer chamar, marque com etiquetas e agende a mensagem na hora certa.</p><div id="prl"></div><h3 style="margin:22px 0 8px">Para ajudar</h3><div class="grps">'+dg("Onde procurar clientes","#6e2539",area)+dg("Passo a passo do fechamento","#7a2e3f",fl)+dg("Mensagens prontas","#6e2539",'<label class="l" for="prnm">Nome da pessoa (opcional)</label><input id="prnm" class="inp" style="'+BI+';margin-bottom:12px" placeholder="Ex.: Ana">'+mm+'<p class="small">Ajuste com a sua voz antes de enviar.</p>')+'</div><p class="small" style="margin-top:12px">Tudo fica salvo só no seu celular.</p>'+starsBox("pros")+foot();
   prDraw();var sv=ls("cg_pra");if(sv!==null&&sv!==undefined&&PRA[sv]){document.getElementById("pras").value=sv;prArea(sv);}
 }
 var RCT=0,RCN=["Todo dia","Toda semana","Todo mês"],RCI=[
@@ -2785,5 +2849,6 @@ document.addEventListener("touchend",function(e){if(!ok)return;var t=e.changedTo
 var v=(typeof state!=="undefined"&&state.view)||"home",i=ORD.indexOf(v==="home"?"home":v);if(i<0)return;var n=dx<0?i+1:i-1;if(n<0||n>=ORD.length)return;try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}go(ORD[n]);},{passive:true});})();
 </script>
 <script>document.addEventListener("pointerdown",function(e){var b=e.target.closest("button,.nb,summary");if(!b)return;var r=b.getBoundingClientRect(),d=document.createElement("i");d.className="rp";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";if(getComputedStyle(b).position==="static")return;b.appendChild(d);setTimeout(function(){d.remove()},500)},{passive:true});</script><script src="/nav.js" defer></script>
+<script>(function(){var t=0,iv=setInterval(function(){var n=document.getElementById("cgnav"),h=document.querySelector(".hdr");if(n&&h){var b=h.querySelector(".hbtns");if(n.parentNode!==h&&b)h.insertBefore(n,b);clearInterval(iv);}else if(++t>40)clearInterval(iv);},250);})();</script>
 </body>
 </html>
