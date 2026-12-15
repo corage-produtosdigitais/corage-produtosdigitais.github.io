@@ -50,3 +50,9 @@ footer p{margin:0 0 8px}
 .top nav a{color:#fff}
 .top .brand{color:#fff;font-size:15px;letter-spacing:1px;margin:0}
 @media(max-width:480px){.top nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+.capa{height:90px;background:var(--ink)}
+.foto{position:relative;background:#fff}
+.dcard{overflow:hidden;padding-top:0}
+.dcard .capa{margin:0 -22px}
+.dcard .foto{margin-top:-70px}
+.foto.hero-foto{margin:-52px 0 0}
