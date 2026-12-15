@@ -1,4 +1,4 @@
-var CACHE = "franklin-v8";
+var CACHE = "franklin-v9";
 var FILES = ["./", "index.html", "privacidade.html", "cartao.html", "card.js", "franklin-carneiro.vcf", "qr-whatsapp.png", "foto-franklin.jpg", "style.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {

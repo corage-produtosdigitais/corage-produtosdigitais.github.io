@@ -2,7 +2,7 @@
   var btn = document.getElementById("share");
   var msg = document.getElementById("msg");
   btn.addEventListener("click", function () {
-    var data = { title: "Franklin Carneiro | Banker Personnalité", text: "Cartão digital do Franklin Carneiro", url: location.href };
+    var data = { title: "Franklin Carneiro | Banker Personnalité", text: "Contato do Franklin Carneiro", url: location.href };
     if (navigator.share) {
       navigator.share(data).catch(function () {});
     } else if (navigator.clipboard) {
