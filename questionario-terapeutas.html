@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Questionário para terapeutas | CorAge</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6e2539;--p:#1f4e52;--c:#f6f0e4;--s:#c9b48e;--g:#8a6630}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:linear-gradient(160deg,#f6f0e4,#efe4cf 60%,#e4ece9);color:#2f2024;font-size:17px;line-height:1.5;min-height:100vh}
+.w{max-width:640px;margin:0 auto;padding:20px 16px 90px}
+h1{color:var(--m);font-size:26px;line-height:1.2;margin:8px 0}h1:after{content:"";display:block;width:48px;height:4px;background:var(--p);border-radius:4px;margin-top:10px}
+.sub{color:#4a2631}.bar{position:sticky;top:0;background:rgba(246,240,228,.92);backdrop-filter:blur(8px);padding:10px 0;z-index:5}
+.pb{height:10px;background:#efe4cf;border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--p);transition:width .3s}
+.bt{font-size:14px;color:#4a2631;margin-top:4px}
+details{background:rgba(255,253,248,.85);border:1px solid var(--s);border-left:5px solid var(--c1,var(--m));border-radius:16px;margin:12px 0;box-shadow:0 4px 14px rgba(110,37,57,.07)}
+summary{list-style:none;cursor:pointer;padding:16px 54px 16px 16px;font-weight:700;font-size:17px;position:relative;color:var(--c1,var(--m))}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:16px;top:12px;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;text-align:center;line-height:25px}
+details[open] summary:after{content:"–"}.body{padding:0 16px 16px}
+label{display:block;font-weight:500;margin:14px 0 6px}.h{font-size:14px;color:#6b4a36;margin:-2px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--s);border-radius:12px;background:#fffdf8;color:#2f2024}
+textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--p);border-color:var(--p)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{font:inherit;font-size:16px;padding:10px 14px;border-radius:22px;border:1.5px solid var(--s);background:#fffdf8;color:#2f2024;cursor:pointer}
+.ch button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:15px;border-radius:14px;border:0;background:var(--p);color:#fff;margin-top:12px;cursor:pointer;box-shadow:0 6px 16px rgba(31,78,82,.25)}
+.btn.m{background:var(--m)}.btn.o{background:#fffdf8;color:var(--p);border:1.5px solid var(--p);box-shadow:none}
+.note{font-size:14px;background:#fffdf8;border:1px dashed var(--s);border-radius:12px;padding:12px;margin-top:14px;color:#4a2631}
+#out{white-space:pre-wrap;font-size:14px;background:#fffdf8;border:1px solid var(--s);border-radius:12px;padding:12px;max-height:240px;overflow:auto;margin-top:10px;display:none}
+footer{text-align:center;font-size:14px;color:#6b4a36;margin-top:26px}
+</style></head><body><div class="w">
+<h1>Vamos conhecer o seu trabalho</h1>
+<p class="sub">São 15 perguntas rápidas, quase todas de escolher. Pode pular o que não souber. Suas respostas ficam neste aparelho até você enviar.</p>
+<div class="bar"><div class="pb"><i id="pg"></i></div><div class="bt" id="pt">0 de 0 respondidas</div></div>
+<div id="f"></div>
+<details id="fim" style="--c1:#1f4e52" open><summary>Enviar para a CorAge</summary><div class="body">
+<p>Quando terminar, envie pelo WhatsApp. Se preferir, copie as respostas e cole onde quiser.</p>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+<button class="btn o" id="cp">Copiar as respostas</button><button class="btn o" id="lm">Limpar tudo</button>
+<div id="out"></div>
+<div class="note"><b>Importante:</b> não envie senhas aqui. Se for preciso acesso a alguma rede, combinamos um jeito seguro na conversa. Usamos as suas respostas só para entender o seu trabalho e indicar o melhor caminho.</div></div></details>
+<footer>CorAge · Produtos Digitais<br>@eve.imagememarca<br>© 2026 · Todos os direitos reservados</footer></div>
+<script>
+var WA="5511981004617",KEY="cg_brief_terapeutas";
+var S=[
+["1. Sobre você","#6e2539",[
+["t","nome","Seu nome"],["t","insta","Seu @ do Instagram"],
+["s","area","Qual é a sua área de atuação?",["Psicologia","Psicanálise","Terapia integrativa","Arteterapia","Terapia holística","Outra"]]]],
+["2. Seu atendimento","#1f4e52",[
+["s","como","Como você atende?",["Online","Presencial","Online e presencial"]],
+["c","serv","O que você oferece hoje?","Escolha quantas quiser.",["Sessão individual","Pacote de sessões","Grupo","Curso ou workshop","Mentoria","E-book ou material"]],
+["s","novas","Quantas clientes novas chegam por mês?",["Nenhuma","1 a 3","4 a 8","9 ou mais"]]]],
+["3. Seu Instagram","#b08a57",[
+["c","dor","O que mais incomoda no seu perfil hoje?","Escolha até 2.",["Visual sem padrão","Não sei o que postar","Falta de tempo","Pouco retorno","Não me sinto autoridade","Não gero clientes"]],
+["s","tempo","Quanto tempo por semana você tem para o Instagram?",["Menos de 1 hora","1 a 3 horas","3 a 6 horas","Mais de 6 horas"]],
+["s","video","Você grava vídeos?",["Sim, com facilidade","Sim, mas com vergonha","Prefiro não aparecer"]]]],
+["4. Sua marca","#6b4a36",[
+["s","ident","Você já tem identidade visual?",["Tenho completa (cores, fonte e logo)","Tenho só as cores","Tenho só o logo","Ainda não tenho"]],
+["a","ideal","Quem você quer atender primeiro?","Descreva a pessoa: idade, momento de vida, o que ela sente."],
+["t","pal","3 palavras que definem o seu atendimento"]]],
+["5. O que você procura","#6e2539",[
+["s","preciso","O que você mais precisa agora?",["Imagem","Conteúdo","Aplicativo","Mentoria de marca","Guia de marca","Ainda não sei"]],
+["s","meta","Qual é a sua meta para os próximos 3 meses?",["Ter mais clientes","Organizar o perfil","Ser mais conhecida","Lançar um produto digital","Ter mais tempo livre"]],
+["s","invest","Quanto você pode investir?",["Até R$ 300","R$ 300 a R$ 700","R$ 700 a R$ 1.500","Acima de R$ 1.500","Prefiro conversar"]]]]
+];
+
+
+var A={};try{A=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+var tot=0;S.forEach(function(s){tot+=s[2].length});
+function draw(){var h="";S.forEach(function(s,si){h+='<details style="--c1:'+s[1]+'"'+(si===0?" open":"")+'><summary>'+s[0]+'</summary><div class="body">';
+s[2].forEach(function(q){var t=q[0],id=q[1],l=q[2],hint=(t==="t"?"":q[3])||"";if(t==="t")hint="";
+var opts=t==="c"?q[4]:t==="s"?q[3]:null;if(t==="s")hint="";
+h+='<label for="'+id+'">'+esc(l)+'</label>'+(hint?'<div class="h">'+esc(hint)+'</div>':'');
+if(t==="t")h+='<input id="'+id+'" data-k="'+id+'" value="'+esc(A[id]||"")+'">';
+else if(t==="a")h+='<textarea id="'+id+'" data-k="'+id+'">'+esc(A[id]||"")+'</textarea>';
+else if(t==="s")h+='<select id="'+id+'" data-k="'+id+'"><option value="">Escolha</option>'+opts.map(function(o){return '<option'+(A[id]===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>';
+else h+='<div class="ch" data-c="'+id+'">'+opts.map(function(o){return '<button type="button" class="'+((A[id]||[]).indexOf(o)>-1?"on":"")+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';});
+h+='</div></details>';});
+document.getElementById("f").innerHTML=h;
+document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)document.querySelectorAll("details").forEach(function(o){if(o!==d)o.open=false})})});
+document.querySelectorAll("[data-k]").forEach(function(e){e.addEventListener("input",function(){A[e.dataset.k]=e.value;sv();up()})});
+document.querySelectorAll(".ch").forEach(function(c){c.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var id=c.dataset.c,v=b.dataset.v,a=A[id]||[],i=a.indexOf(v);if(i>-1)a.splice(i,1);else{if(id==="dor"&&a.length>=2)a.shift();a.push(v)}A[id]=a;sv();draw2(c,id);up()})});
+up();}
+function draw2(c,id){c.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",(A[id]||[]).indexOf(b.dataset.v)>-1)})}
+function filled(id){var v=A[id];return Array.isArray(v)?v.length>0:!!(v&&String(v).trim())}
+function build(){var o="Questionário para terapeutas\n";S.forEach(function(s){var b="";s[2].forEach(function(q){var v=A[q[1]];if(!filled(q[1]))return;b+="• "+q[2]+"\n  "+(Array.isArray(v)?v.join(", "):v)+"\n"});if(b)o+="\n"+s[0].toUpperCase()+"\n"+b});return o}
+function up(){var n=0;S.forEach(function(s){s[2].forEach(function(q){if(filled(q[1]))n++})});
+document.getElementById("pg").style.width=Math.round(n/tot*100)+"%";document.getElementById("pt").textContent=n+" de "+tot+" respondidas";
+var t=build(),nm=A.nome?A.nome:"";var msg="Oi, Eve! Sou "+(nm||"uma cliente")+". Preenchi o questionário para terapeutas:\n\n"+t;
+document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+var o=document.getElementById("out");o.textContent=t;o.style.display=n?"block":"none";}
+document.getElementById("cp").onclick=function(){var b=this;try{navigator.clipboard.writeText(build()).then(function(){b.textContent="Copiado! ✓";setTimeout(function(){b.textContent="Copiar as respostas"},2000)},function(){b.textContent="Segure o texto abaixo e copie"})}catch(e){b.textContent="Segure o texto abaixo e copie"}};
+document.getElementById("lm").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="Toque de novo para limpar tudo";var b=this;setTimeout(function(){b.dataset.s="";b.textContent="Limpar tudo"},3000);return}A={};sv();draw();this.dataset.s="";this.textContent="Limpar tudo"};
+draw();
+</script></body></html>
