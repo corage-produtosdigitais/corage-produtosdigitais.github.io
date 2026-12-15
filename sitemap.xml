@@ -3,4 +3,7 @@
   <url><loc>https://corageprodutosdigitais.com.br/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://corageprodutosdigitais.com.br/apps/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://corageprodutosdigitais.com.br/apps/corage-podcast/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://corageprodutosdigitais.com.br/franklin/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://corageprodutosdigitais.com.br/franklin/cartao.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://corageprodutosdigitais.com.br/franklin/privacidade.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
