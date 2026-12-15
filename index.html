@@ -2758,8 +2758,8 @@ render();
 if("serviceWorker" in navigator){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadSW&&!window.__rl){window.__rl=1;location.reload();}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 sndIco();
 
-try{history.replaceState({v:"home"},"");history.pushState({v:"home"},"");}catch(e){}
-window.addEventListener("popstate",function(e){var v=(e.state&&e.state.v)||"home";window.__pop=1;try{go(v);}catch(x){}window.__pop=0;if(v==="home"&&state.view==="home"){try{history.pushState({v:"home"},"");}catch(x){}}});
+try{history.replaceState({v:"home",base:1},"");history.pushState({v:"home"},"");}catch(e){}
+window.addEventListener("popstate",function(e){var v=(e.state&&e.state.v)||"home";window.__pop=1;try{go(v);}catch(x){}window.__pop=0;if(v==="home"&&state.view==="home"&&e.state&&e.state.base){try{history.pushState({v:"home"},"");}catch(x){}}});
 </script>
 <script>
 /* Deslizar para os lados troca entre Início, Portfólio e Tenha o seu */
@@ -2769,5 +2769,6 @@ document.addEventListener("touchstart",function(e){var t=e.touches[0];x0=t.clien
 document.addEventListener("touchend",function(e){if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)<70||Math.abs(dy)>45||Date.now()-t0>600)return;
 var v=(typeof state!=="undefined"&&state.view)||"home",i=ORD.indexOf(v==="home"?"home":v);if(i<0)return;var n=dx<0?i+1:i-1;if(n<0||n>=ORD.length)return;try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}go(ORD[n]);},{passive:true});})();
 </script>
-<script>document.addEventListener("pointerdown",function(e){var b=e.target.closest("button,.nb,summary");if(!b)return;var r=b.getBoundingClientRect(),d=document.createElement("i");d.className="rp";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";if(getComputedStyle(b).position==="static")return;b.appendChild(d);setTimeout(function(){d.remove()},500)},{passive:true});</script></body>
+<script>document.addEventListener("pointerdown",function(e){var b=e.target.closest("button,.nb,summary");if(!b)return;var r=b.getBoundingClientRect(),d=document.createElement("i");d.className="rp";d.style.left=(e.clientX-r.left)+"px";d.style.top=(e.clientY-r.top)+"px";if(getComputedStyle(b).position==="static")return;b.appendChild(d);setTimeout(function(){d.remove()},500)},{passive:true});</script><script src="/nav.js" defer></script>
+</body>
 </html>

@@ -131,4 +131,5 @@ var vi=ls("cl-viagem")||{};["vd","vc","vg","vm"].forEach(function(i){$(i).value=
 $("vb").onclick=function(){var c=num($("vc").value),g=num($("vg").value),m=Math.round(num($("vm").value)),r=$("vr");r.style.display="block";if(c<=0||m<1){r.textContent="Preencha o custo e os meses.";return}var falta=Math.max(0,c-g);moeda();r.textContent=falta?($("vd").value||"Sua viagem")+": guarde "+R(falta/m)+" por mês.":"Pode fazer as malas!";$("vp").style.width=Math.min(100,g/c*100)+"%"};
 var mala=ls("cl-mala")||{};["Documentos e passaporte","Seguro viagem","Reserva para imprevistos","Cartão liberado para o exterior","Protetor solar e óculos"].forEach(function(t,i){var l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox">'+t;var c=l.firstChild;c.checked=!!mala[i];c.onchange=function(){mala[i]=c.checked;ls("cl-mala",mala)};$("mala").appendChild(l)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
-</script></body></html>
+</script><script src="/nav.js" defer></script>
+</body></html>

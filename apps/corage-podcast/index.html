@@ -296,4 +296,5 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
 function aba(a){document.getElementById("eps").hidden=a!=1;C.hidden=a!=2;SH.hidden=a!=3;document.getElementById("t1").className=a==1?"on":"";document.getElementById("t2").className=a==2?"on":"";document.getElementById("t3").className=a==3?"on":"";var sc=[document.getElementById("eps"),C,SH][a-1];sc.style.animation="none";void sc.offsetWidth;sc.style.animation="";if(window.scrollY>260)window.scrollTo({top:document.querySelector("main").offsetTop-8,behavior:"smooth"});}
 document.getElementById("t1").onclick=function(){plim();vib();aba(1)};document.getElementById("t2").onclick=function(){plim();vib();aba(2)};document.getElementById("t3").onclick=function(){plim();vib();aba(3)};
 irEp();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-</script></body></html>
+</script><script src="/nav.js" defer></script>
+</body></html>
