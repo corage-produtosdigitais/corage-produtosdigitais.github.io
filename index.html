@@ -719,6 +719,7 @@ html body main h2.mh::after{display:none!important}
 .pcal button.sel{background:#7a2e3f;color:#fff}
 .pcal button i{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#b8603e}
 .pcal button.sel i{background:#fff}
+.teoi{background:#fbf3e4;border:1px solid #e6d6bf;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:16px}.teoi summary{list-style:none;cursor:pointer;font-weight:600;color:#7a2e3f;display:flex;justify-content:space-between}.teoi summary::-webkit-details-marker{display:none}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a237ea8b496d4c9c8ea8725fd11d5b1a"}'></script>
 <style>
@@ -2144,13 +2145,14 @@ var CAL_D=[["2026-11-27", "Black Friday", "Monte a oferta e avise os clientes an
 function calG(d,n,t){var a=d.replace(/-/g,""),x=new Date(d+"T12:00:00");x.setDate(x.getDate()+1);var b=x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(n)+"&dates="+a+"/"+b+"&details="+encodeURIComponent(t+" (CorAge)");}
 function vComercial(){
   var hoje=new Date().toISOString().slice(0,10),M=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],h='';
-  CAL_D.filter(function(x){return x[0]>=hoje;}).forEach(function(x){var p=x[0].split("-");
-    h+='<div class="card" style="display:flex;gap:12px;align-items:center;margin-top:10px"><div style="min-width:58px;text-align:center;line-height:1.1"><b style="font-size:26px;color:#6e2539">'+p[2]+'</b><br><span class="small" style="text-transform:uppercase">'+M[+p[1]-1]+' '+p[0].slice(2)+'</span></div><div style="flex:1"><b>'+dEsc(x[1])+'</b><br><span class="small">'+dEsc(x[2])+'</span><br><a class="link" href="'+calG(x[0],x[1],x[2])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:700;color:#7a2e3f">+ Adicionar ao Google Agenda</a></div></div>';});
+  var fut=CAL_D.filter(function(x){return x[0]>=hoje;}),h2='';
+  fut.forEach(function(x,ix){var p=x[0].split("-"),hh='';
+    hh+='<div class="card" style="display:flex;gap:12px;align-items:center;margin-top:10px"><div style="min-width:58px;text-align:center;line-height:1.1"><b style="font-size:26px;color:#6e2539">'+p[2]+'</b><br><span class="small" style="text-transform:uppercase">'+M[+p[1]-1]+' '+p[0].slice(2)+'</span></div><div style="flex:1"><b>'+dEsc(x[1])+'</b><br><span class="small">'+dEsc(x[2])+'</span><br><a class="link" href="'+calG(x[0],x[1],x[2])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:700;color:#7a2e3f">+ Adicionar ao Google Agenda</a></div></div>';if(ix<3)h+=hh;else h2+=hh;});
   app.innerHTML=back("Calendário comercial","presente")+'<h2>Calendário comercial</h2><p>As datas que mais vendem no ano, na sua agenda. Só datas comerciais, nada de outros eventos.</p>'+
    '<a class="primary" style="display:block;text-align:center;margin-top:6px" href="https://calendar.google.com/calendar/r?cid=webcal://'+CAL_SUB+'" target="_blank" rel="noopener">Assinar no Google Agenda</a>'+
    '<a class="link" style="display:block;text-align:center;margin:12px 0;font-weight:700;color:#7a2e3f" href="webcal://'+CAL_SUB+'">Prefere a Agenda do iPhone? Toque aqui</a>'+
    '<div class="grps">'+dg("Como funciona","#7a2e3f",'<ul class="gain">'+["Toque em Assinar no Google Agenda.","Entre com a sua conta Gmail e confirme em Adicionar.","As datas aparecem sozinhas na sua agenda, com aviso 15 dias antes.","Quando eu acrescentar datas novas, elas chegam sozinhas."].map(function(t,i){return '<li>'+ico("check",19)+'<span><b>'+(i+1)+'.</b> '+t+'</span></li>';}).join('')+'</ul>')+'</div>'+
-   '<h3 style="margin-top:18px">Próximas datas</h3><p class="small">Toque em uma data para adicionar só ela.</p>'+(h||'<p class="small">Nenhuma data pela frente.</p>')+
+   '<h3 style="margin-top:18px">Próximas datas</h3>'+(h||'<p class="small">Nenhuma data pela frente.</p>')+(h2?'<div class="grps" style="margin-top:12px">'+dg("Ver as outras datas ("+(fut.length-3)+")","#6e2539",h2)+'</div>':'')+
    starsBox("comercial")+foot();
 }
 var CKG=[
@@ -2243,9 +2245,11 @@ function swL(){var r=ls("cg_sem");return r&&typeof r==="object"&&!Array.isArray(
 function swSet(d,h,v){var r=swL();r[d+"_"+h]=v;ls("cg_sem",r);}
 function swTab(i){SWT=i;swDraw();}
 function swClear(){var r=swL();for(var h=9;h<=17;h++)delete r[SWT+"_"+h];ls("cg_sem",r);swDraw();toast("Dia limpo.");}
+var SWA=["Atender cliente","Criar conteúdo","Postar e responder","Chamar possíveis clientes","Reunião","Finanças e notas","Estudar","Pausa e descanso","Compromisso pessoal"];
+function swSel(v,h){var o=SWA.slice();if(v&&o.indexOf(v)<0)o.push(v);return '<select class="inp" style="'+BI+';margin:0" aria-label="O que fazer às '+h+'h" onchange="swSet('+SWT+','+h+',this.value)"><option value="">Livre</option>'+o.map(function(x){return '<option'+(x===v?' selected':'')+'>'+dEsc(x)+'</option>';}).join('')+'</select>';}
 function swDraw(){var r=swL(),el=document.getElementById("swl");if(!el)return;
   var pills=SWD.map(function(n,i){var c=0;for(var h=9;h<=17;h++)if(r[i+"_"+h])c++;return '<button class="dpill'+(SWT===i?' on':'')+'" onclick="swTab('+i+')" style="'+(SWT===i?'border-color:#7a2e3f;color:#7a2e3f;':'')+'">'+n.slice(0,3)+(c?' '+c:'')+'</button>';}).join('');
-  var rows='';for(var h=9;h<=17;h++){rows+='<div class="ckr" style="--c:'+(h%2?'#7a2e3f':'#6e2539')+';display:flex;align-items:center;gap:10px"><b style="min-width:56px;font-size:16px">'+(h<10?'0':'')+h+':00</b><input class="inp" style="'+BI+';margin:0" placeholder="O que vai fazer?" value="'+dEsc(r[SWT+"_"+h]||"")+'" oninput="swSet('+SWT+','+h+',this.value)"></div>';}
+  var rows='';for(var h=9;h<=17;h++){rows+='<div class="ckr" style="--c:'+(h%2?'#7a2e3f':'#6e2539')+';display:flex;align-items:center;gap:10px"><b style="min-width:56px;font-size:16px">'+(h<10?'0':'')+h+':00</b>'+swSel(r[SWT+"_"+h]||"",h)+'</div>';}
   el.innerHTML='<div class="drow" style="margin-bottom:10px;flex-wrap:wrap">'+pills+'</div><h3 style="margin:0 0 8px">'+SWD[SWT]+'</h3>'+rows+'<button class="ckl" style="--c:#6e2539;margin-top:10px" onclick="swClear()">Limpar este dia</button>';}
 function vSemana(){
   app.innerHTML=back("Agenda da semana","presente")+'<h2>Agenda da semana</h2><p>Reserve um horário para cada coisa importante. Escolha o dia e escreva. Fica salvo só no seu celular.</p><div id="swl"></div>'+starsBox("semana")+foot();
@@ -2532,7 +2536,8 @@ function vGoogle(){
 function vApoio(){
   var L=[["https://adesampa.com.br","Sampa Empreende (ADE SAMPA)","Cursos gratuitos de gestão e empreendedorismo da Prefeitura de São Paulo, como o Fábrica de Negócios."],["https://prefeitura.sp.gov.br/web/desenvolvimento","Prefeitura de São Paulo","Desenvolvimento Econômico e Trabalho: programas, crédito e serviços para quem empreende na capital."],["https://sebraesp.com.br","Sebrae-SP","Consultorias, cursos e eventos. O programa Sebrae Delas é só para mulheres empreendedoras."],["https://www.sebrae.com.br","Sebrae","Cursos online gratuitos, guias e orientação para abrir e crescer o negócio."],["https://www.bancodopovo.sp.gov.br","Banco do Povo Paulista","Microcrédito para empreendedores, formais ou informais."],["https://www.gov.br/empresas-e-negocios/pt-br/empreendedor","Portal do Empreendedor","MEI: abrir, pagar, declarar e emitir nota."],["https://rme.net.br","Rede Mulher Empreendedora","Rede de apoio, eventos e conteúdos para empreendedoras."]];
   var h=back("Ajuda","presente")+'<h2>Onde buscar ajuda</h2><p>Instituições que apoiam quem empreende. Os links abrem os sites oficiais.</p>';
-  L.forEach(function(x){h+=lk(x[0],x[1],x[2]);});
+  L.slice(0,3).forEach(function(x){h+=lk(x[0],x[1],x[2]);});
+  h+='<div class="grps" style="margin-top:12px">'+dg("Ver mais lugares ("+(L.length-3)+")","#6e2539",L.slice(3).map(function(x){return lk(x[0],x[1],x[2]);}).join(""))+'</div>';
   app.innerHTML=h+starsBox("apoio")+foot();
 }
 var RDATA=ls("cg_rede")||{};
@@ -2563,8 +2568,8 @@ function evDraw(L){var hoje=new Date().toISOString().slice(0,10),h='',n=0;
   L.filter(function(x){return (x.e||x.d)>=hoje;}).sort(function(a,b){return a.d<b.d?-1:1;}).forEach(function(x){n++;var p=x.d.split("-");h+='<a class="card" href="'+x.l+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="small" style="margin:0;color:#6e2539"><b>'+(x.e?p[2]+"–"+x.e.split("-")[2]+"/"+p[1]:p[2]+"/"+p[1])+' · '+dEsc(x.h)+'</b></span><br><b>'+dEsc(x.n)+'</b><span class="small" style="display:block;margin-top:4px">'+dEsc(x.w)+'</span><span class="small" style="display:block;margin-top:6px;color:#7a2e3f"><b>Ver e se inscrever →</b></span></a>';});
   document.getElementById("evl").innerHTML=n?h:'<div class="card"><p style="margin:0">Nenhum evento marcado por enquanto. Veja as opções abaixo.</p></div>';}
 function vEventos(){
-  app.innerHTML=back("Eventos","presente")+'<h2>Eventos gratuitos</h2><p>Empreendedorismo feminino em São Paulo. Confirme data e local no link antes de ir.</p><div id="evl"></div><h3 style="margin:16px 0 6px">Sempre disponíveis</h3>'+
-   lk("https://sebraesp.com.br","Sebrae Delas","Cursos e encontros gratuitos para mulheres empreendedoras. Veja as turmas abertas no Sebrae-SP.")+lk("https://adesampa.com.br","Cursos da Prefeitura (ADE SAMPA)","Fábrica de Negócios e Sampa Empreende: gratuitos, com inscrição por turma.")+lk("https://www.sympla.com.br/eventos?s=empreendedorismo%20feminino","Mais eventos no Sympla","Busca por empreendedorismo feminino. Filtre por gratuitos.")+lk("https://luma.com/saopaulo","Mais eventos no Luma","Encontros e eventos de São Paulo, muitos de tecnologia e negócios.")+
+  app.innerHTML=back("Eventos","presente")+'<h2>Eventos gratuitos</h2><p>Empreendedorismo feminino em São Paulo. Confirme data e local no link antes de ir.</p><div id="evl"></div><div class="grps" style="margin-top:14px">'+dg("Sempre disponíveis","#6e2539",
+   lk("https://sebraesp.com.br","Sebrae Delas","Cursos e encontros gratuitos para mulheres empreendedoras. Veja as turmas abertas no Sebrae-SP.")+lk("https://adesampa.com.br","Cursos da Prefeitura (ADE SAMPA)","Fábrica de Negócios e Sampa Empreende: gratuitos, com inscrição por turma.")+lk("https://www.sympla.com.br/eventos?s=empreendedorismo%20feminino","Mais eventos no Sympla","Busca por empreendedorismo feminino. Filtre por gratuitos.")+lk("https://luma.com/saopaulo","Mais eventos no Luma","Encontros e eventos de São Paulo, muitos de tecnologia e negócios."))+'</div>'+
    '<p class="small">Esta lista é atualizada pela Eve. Falta algum evento? Mande para ela.</p>'+contactBtn("Indicar um evento","Oi, Eve! Quero indicar um evento gratuito para empreendedoras no CorAge: ","ghost")+starsBox("eventos")+foot();
   evDraw(EVD);
   try{fetch("events.json?t="+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.length&&state.view==="eventos")evDraw(j);}).catch(function(){});}catch(e){}
@@ -2681,7 +2686,7 @@ function bzAj(){
   o.innerHTML='<span class="small" style="display:block">Faixa sugerida</span><b style="font-size:22px;color:#6e2539">'+fBR(v*0.95)+' a '+fBR(v*1.05)+'</b><p style="margin:6px 0 0">Ajuste de '+Math.round((f-1)*100)+'% sobre o mercado. Confira se cobre o seu custo e o valor da sua hora.</p>';
 }
 function bzCalcHtml(){
-  var X=function(a,b,c){return '<div class="card" style="margin:0 0 12px;border-left:5px solid #7a2e3f"><b style="color:#7a2e3f">Entenda em 1 minuto</b><p style="margin:6px 0 6px"><b>O que é:</b> '+a+'</p><p style="margin:0 0 6px"><b>Por que importa:</b> '+b+'</p><p style="margin:0"><b>Como usar:</b> '+c+'</p></div>';};
+  var X=function(a,b,c){return '<details class="teoi"><summary>Entenda em 1 minuto <i>+</i></summary><p style="margin:8px 0 6px"><b>O que é:</b> '+a+'</p><p style="margin:0 0 6px"><b>Por que importa:</b> '+b+'</p><p style="margin:0 0 4px"><b>Como usar:</b> '+c+'</p></details>';};
   var N=function(t){return '<p class="small" style="margin:0 0 8px">'+t+'</p>';},R=function(i){return '<div class="card" id="'+i+'" style="margin-top:14px"></div>';};
   return '<div class="grps">'+
   bzBox("Preço de venda",X("O preço que cobre o seu custo e ainda deixa o lucro que você quer.","Muita gente soma só o custo e esquece o lucro. Aí vende muito e não sobra nada.","Coloque quanto você gasta para entregar e a margem que deseja. O resultado é o mínimo que vale cobrar.")+N("Descubra quanto cobrar para ter o lucro que você quer.")+bzInp("p1c","Custo do produto ou serviço (R$)")+bzInp("p1m","Margem de lucro desejada (%)","40","40")+R("r1"))+
@@ -2826,9 +2831,10 @@ mkt:["Marketing e vendas","Os princípios para a sua marca ser valorizada e vend
 games:["Jogos com recompensas","Jogos leves, com pontos de coragem e conquistas.","Pausa também faz parte do trabalho. E, no app de uma marca, o jogo traz a cliente de volta e cria o hábito de abrir.","Use como pausa de 5 minutos. Veja como um jogo pode fidelizar as suas clientes."]};
 function addTeo(id){
   var t=TEO[id];if(!t||!app||app.querySelector("#teo"))return;
-  var d=document.createElement("div");d.id="teo";d.className="card";d.style.cssText="margin:12px 0;border-left:5px solid #7a2e3f";
-  d.innerHTML='<b style="color:#7a2e3f;font-size:18px;display:block;margin-bottom:6px">Entenda em 1 minuto</b><p style="margin:0 0 8px"><b>O que é:</b> '+t[1]+'</p><p style="margin:0 0 8px"><b>Por que importa:</b> '+t[2]+'</p><p style="margin:0"><b>Como usar:</b> '+t[3]+'</p>';
+  var d=document.createElement("div");d.id="teo";d.className="grps";d.style.cssText="margin:10px 0 14px";
+  d.innerHTML=dg("Entenda em 1 minuto","#7a2e3f",'<p style="margin:0 0 8px"><b>O que é:</b> '+t[1]+'</p><p style="margin:0 0 8px"><b>Por que importa:</b> '+t[2]+'</p><p style="margin:0"><b>Como usar:</b> '+t[3]+'</p>');
   var h=app.querySelector("h2"),p=h&&h.nextElementSibling;
+  if(p&&p.tagName==="P"&&!p.children.length){var x=p.textContent.split(/(?<=[.!?])\s+/)[0];if(x&&x.length>8)p.textContent=x;}
   if(p&&p.tagName==="P")p.parentNode.insertBefore(d,p.nextSibling);else if(h)h.parentNode.insertBefore(d,h.nextSibling);
 }
 [["mind","vMind"],["mkt","vMkt"],["mei","vMei"],["kanban","vKanban"],["rotina","vRotina"],["pros","vPros"],["lab","vLab"],["semana","vSemana"],["checklist","vChecklist"],["comercial","vComercial"],["google","vGoogle"],["apoio","vApoio"],["rede","vRede"],["eventos","vEventos"],["crm","vCrm"],["vendas","vVendas"],["wheel","vWheel"],["games","vGames"]].forEach(function(x){var f=window[x[1]];if(typeof f==="function"){window[x[1]]=function(){f.apply(this,arguments);addTeo(x[0]);};}});
