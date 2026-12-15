@@ -288,7 +288,8 @@ var TERMOS = [
  ['human-in-the-loop','uma pessoa revisa antes de seguir','Human-in-the-loop keeps the output safe.','riú-man in dâ lúp'],
  ['deploy','publicar o app no ar','The deploy takes two minutes.','di-plói'],
  ['API','jeito de um app conversar com outro','The app calls the API to get the data.','êi-pi-ái'],
- ['pull request','pedido para juntar uma mudança no código','I opened a pull request with the fix.','pul ri-cuést']
+ ['pull request','pedido para juntar uma mudança no código','I opened a pull request with the fix.','pul ri-cuést'],
+  ['RAG', 'A IA consulta um material antes de responder, como uma prova com consulta.', 'With RAG, the assistant checks our documents before answering.', 'rég']
 ];
 
 var CURSOS = [
@@ -680,7 +681,7 @@ function renderPM(v){
 
 /* ---------- aba Palavras ---------- */
 var idxPalavra = 0, mostrando = false;
-function pendentes(){ var r=[]; TERMOS.forEach(function(t,i){ if(!S.known[i]) r.push(i); }); return r; }
+function pendentes(){ var r=[]; TERMOS.forEach(function(t,i){ if(!S.known[i]) { if(t[0]==='RAG') r.unshift(i); else r.push(i); } }); return r; }
 function renderPalavras(){
   var v = document.getElementById('v-palavras'); v.textContent='';
   v.appendChild(h('h2',{text:'Palavras de produto'}));
