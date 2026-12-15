@@ -72,9 +72,20 @@ details.grp .dgb{padding:0 16px 14px}
 footer{text-align:center;font-size:12px;color:var(--soft);margin-top:26px;line-height:1.6}
 footer a{color:inherit}
 .ok{color:var(--petroleo);font-weight:700}
+.bub{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px}
+.bub .av{flex:0 0 54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#8f3a54,#4a1826);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(122,46,63,.25)}
+.bub .tx{flex:1;background:var(--card);border:1px solid var(--line);border-radius:6px 20px 20px 20px;padding:14px 16px;box-shadow:0 6px 18px rgba(122,46,63,.06)}
+.bub .tx p{font-size:16px}
+.inv{background:linear-gradient(150deg,#7a2e3f,#4b1a27 70%,#1f5057);color:#fbf1e4;border-radius:24px;padding:20px 18px;margin:8px 0 12px;box-shadow:0 10px 26px rgba(122,46,63,.3);border:1px solid rgba(181,131,77,.6)}
+.inv h3{color:#fff;font-size:20px;margin:8px 0 6px}
+.inv p{font-size:15px;color:#f3e3d2;margin:0 0 14px}
+.inv .chip{background:rgba(255,255,255,.14);color:#f3dcc0}
+.inv .cream{background:#fbf6ee;color:var(--marsala);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.lk2{color:#f3dcc0;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="rp" cx=".36" cy=".24" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f6eee6"/><stop offset=".82" stop-color="#d9c6bb"/><stop offset="1" stop-color="#a98d89"/></radialGradient><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset=".35" stop-color="#c9a762"/><stop offset=".6" stop-color="#f4e0ac"/><stop offset="1" stop-color="#8d6c34"/></linearGradient><linearGradient id="rv" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#24545a"/><stop offset=".45" stop-color="#0e2a2e"/><stop offset="1" stop-color="#061416"/></linearGradient><linearGradient id="rsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="rgl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app"></div>
 <nav class="tabbar" id="tabs" aria-label="Menu"></nav>
 <script>
@@ -115,6 +126,7 @@ function opts(arr,sel){return arr.map(function(x){var v=Array.isArray(x)?x[0]:x;
 
 /* ===== ícones de linha ===== */
 var IC={
+ robo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v2.3"/><rect x="4" y="6" width="16" height="12" rx="5"/><path d="M9 11v1.2M15 11v1.2"/><path d="M10 15q2 1.3 4 0"/><path d="M2.5 11v3M21.5 11v3"/></svg>',
  hanger:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f3dcc0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a2.2 2.2 0 1 0-2.2-2.2"/><path d="M12 8.5v2L3.5 16.4a1.4 1.4 0 0 0 .8 2.6h15.4a1.4 1.4 0 0 0 .8-2.6L12 10.5"/></svg>',
  hangerM:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a2e3f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a2.2 2.2 0 1 0-2.2-2.2"/><path d="M12 8.5v2L3.5 16.4a1.4 1.4 0 0 0 .8 2.6h15.4a1.4 1.4 0 0 0 .8-2.6L12 10.5"/></svg>',
  print:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a2e3f" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v16M16 4v16" opacity=".5"/></svg>',
@@ -129,9 +141,9 @@ var V="home",W={};
 function go(v,keep){V=v;if(!keep)W={};try{history.pushState({v:v},"");}catch(e){}draw();window.scrollTo(0,0);}
 window.addEventListener("popstate",function(e){V=(e.state&&e.state.v)||"home";W={};draw();});
 function draw(){
-  var m={home:vHome,tp:vTP,te:vTE,tc:vTC,pecas:vPecas,peca:vPeca,looks:vLooks,look:vLook};
+  var m={home:vHome,tp:vTP,te:vTE,tc:vTC,pecas:vPecas,peca:vPeca,looks:vLooks,look:vLook,ia:vIA};
   $("#app").innerHTML=(m[V]||vHome)();
-  var tabs=[["home","Início",IC.home],["pecas","Peças",IC.shirt],["looks","Looks",IC.looks]];
+  var tabs=[["home","Início",IC.home],["pecas","Peças",IC.shirt],["looks","Looks",IC.looks],["ia","Iasmin",IC.robo]];
   var cur=(V==="peca")?"pecas":(V==="look")?"looks":(V==="tp"||V==="te"||V==="tc")?"home":V;
   $("#tabs").innerHTML=tabs.map(function(t){return '<button class="'+(cur===t[0]?'on':'')+'" onclick="GR.go(\''+t[0]+'\')">'+t[2]+'<span>'+t[1]+'</span></button>';}).join("");
   if(V==="peca")pecaBind();
@@ -146,13 +158,14 @@ function vHome(){
   var t=S.t||{};
   function card(v,ic,q,done){return '<button class="cora'+(done?' done':'')+'" onclick="GR.go(\''+v+'\')"><span class="ic">'+ic+'</span><span><b>'+q+'</b><span class="t">'+(done?'✓ Feito. Teste de novo':'Teste aqui →')+'</span></span></button>';}
   return '<div class="brand"><div class="lg">'+IC.hanger+'</div><div><b>Guarda-roupa Digital</b><span>CorAge · Produtos Digitais</span></div></div>'+
+   '<button class="cora" onclick="GR.go(\'ia\')"><span class="ic" style="background:linear-gradient(135deg,#8f3a54,#4a1826)">'+robo(46)+'</span><span><b>Oi, eu sou a Iasmin</b><span class="t" style="color:var(--soft);font-weight:500">Sua personal stylist digital. Toque para conversar →</span></span></button>'+
    '<h1>Tem coragem?</h1><div class="rule"></div><p>Poucas peças, centenas de looks. Comece pelos testes e depois monte o seu guarda-roupa.</p>'+
    card("tp",IC.print,"Tem coragem de misturar estampas?",t.estampas)+
    card("te",IC.hangerM,"Tem coragem de misturar estilos?",t.estilos)+
    card("tc",IC.color,"Tem coragem de combinar cores?",t.cores)+
    '<div class="sp"></div><button class="primary" onclick="GR.go(\'peca\')">Cadastrar uma peça</button><div class="sp"></div><button class="ghost" onclick="GR.go(\'look\')">Montar um look</button><div class="sp"></div>'+
    '<details class="grp" ontoggle="GR.one(this)"><summary>Como funciona <i>+</i></summary><div class="dgb"><p><b>1.</b> Faça os 3 testes.<br><b>2.</b> Cadastre as peças que você realmente usa.<br><b>3.</b> Monte looks e veja onde você teve coragem.</p><p class="small">Tudo fica só no seu celular, nada vai para a internet.</p></div></details>'+
-   foot();
+   invite()+foot();
 }
 window.GR={};
 GR.one=function(el){if(el.open){document.querySelectorAll("details.grp").forEach(function(d){if(d!==el)d.open=false;});}};
@@ -241,6 +254,7 @@ function vTC(){
     var A=corByName(W.c1),B=corByName(W.c2),r=mixCor(A,B);
     S.t=S.t||{};S.t.cores=A[0]+" + "+B[0];save();
     h+='<div class="card"><span class="chip m">'+r.nivel+'</span><h3 style="margin-top:6px">'+A[0]+' + '+B[0]+'</h3><div class="bar"><div style="flex:'+r.p[0]+';background:'+A[1]+'"></div><div style="flex:'+r.p[1]+';background:'+B[1]+'"></div></div><p class="small" style="margin:0 0 8px">Proporção sugerida: '+r.p[0]+'% e '+r.p[1]+'%</p><p style="margin:0">'+r.txt+'</p></div>';
+    h+=invite();
   }
   h+=navTest(s,n,function(){return s===0?!!W.c1:s===1?!!W.c2:true;});
   return h+foot();
@@ -327,6 +341,7 @@ function vLooks(){
     h+='<div class="card"><b>'+esc(l.nome)+'</b><div class="look" style="margin-top:8px">'+ps.map(function(p){var c=corByName(p.cor);return p.foto?'<img class="thumb" src="'+p.foto+'" alt="">':'<span class="thumb" style="background:'+(c?c[1]:'#eadfcd')+'"></span>';}).join("")+'</div>'+badges(readLook(ps))+'<p class="small" style="margin:6px 0 0">'+ps.map(function(p){return esc(p.nome);}).join(" · ")+'</p><button class="link" style="margin-top:6px" onclick="GR.dl('+i+')">Apagar look</button></div>';
   });
   h+='<div class="sp"></div><button class="primary" onclick="GR.go(\'look\')">Montar um look</button>';
+  if(S.looks.length)h+='<div class="sp"></div>'+invite();
   return h+foot();
 }
 GR.dl=function(i){if(!confirm("Apagar este look?"))return;S.looks.splice(i,1);save();draw();};
@@ -365,6 +380,101 @@ GR.sur=function(){
     if(!existe(ids)){var nw={};SLOTS.forEach(function(s){nw[s[0]]="";});ids.forEach(function(id){var p=byId(id);if(p.tipo==="Blusa"||p.tipo==="Vestido")nw.top=id;else if(p.tipo==="Calça"||p.tipo==="Saia")nw.bot=id;else if(p.tipo==="Sapato")nw.cal=id;else if(p.tipo==="Casaco")nw.cas=id;else nw.ace=id;});W=nw;draw();toast("Look novo! Toque em Salvar se gostar.");return;}
   }
   toast("Não achei um look novo com as suas peças. Cadastre mais uma peça.");
+};
+
+/* ===== Iasmin: personal stylist digital ===== */
+var WA_NUM="5511981004617";
+function waLink(m){return "https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m);}
+function robo(px){return '<svg width="'+px+'" height="'+Math.round(px*.85)+'" viewBox="46 36 308 262" aria-hidden="true"><rect x="74" y="148" width="40" height="84" rx="20" fill="url(#rg)"/><rect x="286" y="148" width="40" height="84" rx="20" fill="url(#rg)"/><path d="M200 78c78 0 108 42 108 112 0 66-36 100-108 100S92 256 92 190c0-70 30-112 108-112z" fill="url(#rp)"/><rect x="116" y="133" width="168" height="112" rx="54" fill="url(#rv)" stroke="url(#rg)" stroke-width="4"/><path d="M128 175c4-24 24-35 54-35h36c30 0 50 11 54 35-40-18-104-18-144 0z" fill="url(#rsh)"/><g filter="url(#rgl)" fill="none" stroke="#ffeec2" stroke-linecap="round"><path d="M151 190q15-18 30 0" stroke-width="6.5"/><path d="M219 190q15-18 30 0" stroke-width="6.5"/><path d="M185 213q15 12 30 0" stroke-width="4.5"/></g><path d="M94 170C92 30 308 30 306 170" fill="none" stroke="url(#rg)" stroke-width="22" stroke-linecap="round"/><rect x="52" y="140" width="64" height="104" rx="30" fill="url(#rv)" stroke="url(#rg)" stroke-width="6"/><rect x="284" y="140" width="64" height="104" rx="30" fill="url(#rv)" stroke="url(#rg)" stroke-width="6"/><path d="M200 99l7 9-7 9-7-9z" fill="url(#rg)"/></svg>';}
+function invite(){
+  var msg="Oi, Eve! Usei o Guarda-roupa Digital da CorAge e quero saber da coloração pessoal.";
+  return '<div class="inv"><span class="chip">Coloração pessoal</span><h3>Agora descubra as cores que valorizam o seu rosto</h3><p>O guarda-roupa fica completo quando você sabe quais cores escolher. Na coloração pessoal você descobre as cores da sua essência e compra só o que combina com você. Online ou presencial.</p><a class="btn cream" href="'+waLink(msg)+'" target="_blank" rel="noopener">Quero a minha coloração pessoal</a><div style="text-align:center;margin-top:12px"><a class="lk2" href="https://corageprodutosdigitais.com.br/colorev/" target="_blank" rel="noopener">Conhecer o Colorev</a></div></div>';
+}
+function bubble(inner){return '<div class="bub"><div class="av">'+robo(54)+'</div><div class="tx">'+inner+'</div></div>';}
+function semPecas(){return '<p style="margin:0 0 10px">Ainda não tenho peças para olhar. Cadastre uma blusa, uma calça ou saia e um sapato, e eu começo.</p><button class="primary" onclick="GR.go(\'peca\')">Cadastrar uma peça</button>';}
+function vIA(){
+  var h='<div class="brand"><div class="lg">'+robo(40)+'</div><div><b>Iasmin</b><span>Sua personal stylist digital</span></div></div>';
+  h+=bubble(W.res||'<p style="margin:0"><b>Oi! Eu sou a Iasmin.</b> Eu olho as peças que você cadastrou e ajudo a montar looks com coragem. Por onde começamos?</p>');
+  function op(fn,ic,t,s){return '<button class="cora" onclick="GR.'+fn+'()"><span class="ic">'+ic+'</span><span><b>'+t+'</b><span class="t">'+s+'</span></span></button>';}
+  h+=op("iaLook",IC.hangerM,"Monte um look pra mim","Com as suas peças, sem repetir")+
+     op("iaRaio",IC.print,"Olhe o meu guarda-roupa","O que sobra, o que falta")+
+     op("iaDesafio",IC.color,"Desafio de coragem de hoje","Uma mistura para testar");
+  return h+'<div class="sp"></div>'+invite()+foot();
+}
+function rnd(ts){var a=ofTypes(ts);return a.length?a[Math.floor(Math.random()*a.length)].id:"";}
+function nBadges(r){return r.filter(function(x){return x.k;}).length;}
+function candidato(vistos){
+  var tops=ofTypes(["Blusa","Vestido"]),best=null,bs=-1;
+  if(!tops.length)return null;
+  for(var i=0;i<80;i++){
+    var t=tops[Math.floor(Math.random()*tops.length)],ids=[t.id];
+    if(t.tipo!=="Vestido"){var b=rnd(["Calça","Saia"]);if(!b)continue;ids.push(b);}
+    var c=rnd(["Sapato"]);if(!c)continue;ids.push(c);
+    if(Math.random()<.5){var k=rnd(["Casaco"]);if(k)ids.push(k);}
+    if(Math.random()<.5){var a=rnd(["Bolsa","Acessório"]);if(a)ids.push(a);}
+    if(existe(ids)||vistos.indexOf(sig(ids))>-1)continue;
+    var sc=nBadges(readLook(ids.map(byId)))+Math.random()*.9;
+    if(sc>bs){bs=sc;best=ids;}
+  }
+  return best;
+}
+function lookHtml(ids){
+  var ps=ids.map(byId),r=readLook(ps);
+  return '<p style="margin:0 0 8px"><b>Separei este look pra você:</b></p><div class="look">'+ps.map(function(p){var c=corByName(p.cor);return p.foto?'<img class="thumb" src="'+p.foto+'" alt="">':'<span class="thumb" style="background:'+(c?c[1]:'#eadfcd')+'"></span>';}).join("")+'</div><div>'+badges(r)+'</div><p class="small" style="margin:6px 0 12px">'+r.map(function(x){return esc(x.t);}).join(" ")+'</p><button class="primary" onclick="GR.iaSave()">Salvar este look</button><div class="sp"></div><button class="ghost" onclick="GR.iaLook()">Outro look</button>';
+}
+function faltas(){
+  var f=[],tops=ofTypes(["Blusa","Vestido"]).length;
+  if(!tops)f.push("algo para cima (blusa ou vestido)");
+  if(!ofTypes(["Calça","Saia"]).length&&(ofTypes(["Blusa"]).length||!tops))f.push("uma calça ou saia");
+  if(!ofTypes(["Sapato"]).length)f.push("um calçado");
+  return f;
+}
+GR.iaLook=function(){
+  if(!S.pecas.length){W.res=semPecas();draw();return;}
+  W.seen=W.seen||[];
+  var ids=candidato(W.seen);
+  if(!ids){
+    var f=faltas();
+    W.res='<p style="margin:0 0 10px">'+(f.length?'Para montar um look completo, ainda falta cadastrar: '+f.join(", ")+'.':'Não achei um look novo com as suas peças. Cadastre mais uma e eu volto a criar.')+'</p><button class="primary" onclick="GR.go(\'peca\')">Cadastrar uma peça</button>';
+  }else{W.cand=ids;W.seen.push(sig(ids));W.res=lookHtml(ids);}
+  draw();window.scrollTo(0,0);
+};
+GR.iaSave=function(){
+  var ids=W.cand;if(!ids||existe(ids)){toast("Esse look já está salvo.");return;}
+  S.looks.push({nome:"Look da Iasmin "+(S.looks.length+1),ids:ids});
+  if(save()){toast("Look salvo.");W.res='<p style="margin:0 0 10px"><b>Look salvo!</b> Quer que eu monte outro?</p><button class="ghost" onclick="GR.iaLook()">Montar outro look</button>';draw();}
+};
+GR.iaRaio=function(){
+  if(!S.pecas.length){W.res=semPecas();draw();return;}
+  var P=S.pecas,L=[];
+  function n(ts){return ofTypes(ts).length;}
+  var tot=(n(["Blusa"])*n(["Calça","Saia"])+n(["Vestido"]))*n(["Sapato"]),f=faltas();
+  L.push(f.length?'Para montar looks completos, falta cadastrar: '+f.join(", ")+'.':'Com '+P.length+' peça'+(P.length>1?'s':'')+' dá para montar até '+tot+' looks.'+(tot>=10?' Poucas peças, muitos looks.':' Cada peça nova multiplica as combinações.'));
+  var nn=P.filter(function(p){var c=corByName(p.cor);return c&&c[2];}).length;
+  L.push(nn===0?'Você ainda não tem peças neutras (bege, off-white, jeans). Elas deixam o look respirar.':nn/P.length>.8?'Seu guarda-roupa é quase todo neutro. Uma peça de cor já muda o look.':'Boa mistura de neutras e coloridas.');
+  var ne=P.filter(function(p){return p.estampa!=="Lisa";}).length;
+  L.push(ne===0?'Nenhuma peça estampada ainda. Uma só já abre muitas combinações.':'Você tem '+ne+' peça'+(ne>1?'s':'')+' estampada'+(ne>1?'s':'')+': ótimo para treinar a coragem de misturar.');
+  var cnt={},top=null;P.forEach(function(p){if(p.estilo&&p.estilo!=="Não sei"){cnt[p.estilo]=(cnt[p.estilo]||0)+1;if(!top||cnt[p.estilo]>cnt[top])top=p.estilo;}});
+  if(top)L.push('O estilo que mais aparece é o '+top+'. Ele comunica: '+ESTILOS[top].msg.replace(/\.$/,"").toLowerCase()+'.');
+  if(S.looks.length){var us={};S.looks.forEach(function(l){l.ids.forEach(function(i){us[i]=1;});});var pa=P.filter(function(p){return !us[p.id];}).slice(0,3).map(function(p){return esc(p.nome);});if(pa.length)L.push('Peças ainda sem look: '+pa.join(", ")+'. Que tal incluir uma no próximo?');}
+  W.res='<p style="margin:0 0 8px"><b>Dei uma olhada no seu guarda-roupa:</b></p>'+L.map(function(x){return '<p style="margin:0 0 8px">• '+x+'</p>';}).join("");
+  draw();window.scrollTo(0,0);
+};
+GR.iaDesafio=function(){
+  var P=S.pecas,op=[];
+  if(P.length<2){W.res='<p style="margin:0 0 10px">Cadastre pelo menos 2 peças e eu invento um desafio para você.</p><button class="primary" onclick="GR.go(\'peca\')">Cadastrar uma peça</button>';draw();return;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  var est=P.filter(function(p){return p.estampa!=="Lisa";});
+  if(est.length>1){var a=pick(est),bb=est.filter(function(p){return p.estampa!==a.estampa&&p.id!==a.id;});if(bb.length){var b=pick(bb);op.push('Misture '+esc(a.nome)+' ('+esc(a.estampa.toLowerCase())+') com '+esc(b.nome)+' ('+esc(b.estampa.toLowerCase())+'). Deixe uma dominar e a outra apoiar, com uma cor em comum.');}}
+  var co=P.filter(function(p){var c=corByName(p.cor);return c&&!c[2];});
+  if(co.length>1){var x=pick(co),ys=co.filter(function(p){return p.id!==x.id&&p.cor!==x.cor&&hdiff(hue(corByName(x.cor)[1]),hue(corByName(p.cor)[1]))>=90;});if(ys.length){var y=pick(ys);op.push('Junte '+esc(x.nome)+' e '+esc(y.nome)+': '+esc(x.cor.toLowerCase())+' com '+esc(y.cor.toLowerCase())+' é contraste vivo. Uma em peça grande e a outra em detalhe.');}}
+  var se=P.filter(function(p){return p.estilo&&p.estilo!=="Não sei";});
+  if(se.length>1){var s1=pick(se),ss=se.filter(function(p){return p.estilo!==s1.estilo;});if(ss.length){var s2=pick(ss);op.push('Misture o estilo '+esc(s1.estilo)+' ('+esc(s1.nome)+') com o '+esc(s2.estilo)+' ('+esc(s2.nome)+'). Use 70% de um e 30% do outro.');}}
+  if(!op.length)op=['Use hoje uma peça estampada com uma lisa da mesma cor da estampa.','Troque o acessório de sempre por um de outra cor e veja o que muda.','Misture uma peça mais séria com uma mais descontraída.'];
+  var t=pick(op);if(op.length>1&&t===W.lastD)t=pick(op.filter(function(o){return o!==W.lastD;}));
+  W.lastD=t;
+  W.res='<p style="margin:0 0 6px"><b>Desafio de hoje</b></p><p style="margin:0 0 12px">'+t+'</p><button class="ghost" onclick="GR.iaDesafio()">Outro desafio</button>';
+  draw();window.scrollTo(0,0);
 };
 
 /* expõe */
