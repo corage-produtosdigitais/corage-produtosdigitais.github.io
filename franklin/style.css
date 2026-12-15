@@ -45,3 +45,7 @@ footer p{margin:0 0 8px}
 .center{text-align:center;margin-top:16px}
 .foto{display:block;width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 6px}
 .foto.hero-foto{width:104px;height:104px;margin:28px 0 0}
+.top{background:var(--ink);border-bottom:0}
+.top .mono{color:#d9bf8c;border-color:#d9bf8c}
+.top nav a{color:#fff}
+.top .brand{color:#fff;font-size:15px;letter-spacing:1px;margin:0}
