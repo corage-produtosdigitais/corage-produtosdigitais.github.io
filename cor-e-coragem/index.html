@@ -76,6 +76,10 @@ nav.menu button.on{color:#fff;background:var(--marsala)}
 .redondo{width:100%;max-width:300px;aspect-ratio:1;border-radius:50%;display:block;margin:10px auto;border:2px solid var(--ouro)}
 .folha{display:block;width:100%;max-width:520px;margin:12px auto;border:2px solid var(--ouro);border-radius:24px;background:#FFFDF8}
 .sug{display:flex;gap:10px;justify-content:center;margin:10px 0 14px}.sug span{width:34px;height:34px;border-radius:50%;border:2px solid var(--ouro)}
+.roda{display:block;width:100%;max-width:300px;margin:0 auto}.roda path{cursor:pointer;outline:none}
+.combo{background:#FFFDF8;border:1px solid var(--ouro);border-radius:16px;padding:10px 14px;margin:8px 0}.combo b{color:var(--petroleo);font-size:14px}.combo small{display:block;color:var(--suave);font-size:13.5px;margin-top:4px}
+.combo div{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.par{display:inline-flex;align-items:center;gap:6px;font-size:14.5px}.par i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ouro);display:inline-block}
+.bola{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;vertical-align:-2px;border:1.5px solid var(--ouro)}
 .quadro{width:100%;max-width:320px;aspect-ratio:1;border-radius:20px;display:block;margin:10px auto;border:2px solid var(--ouro)}
 .num{font-size:36px;font-weight:600;color:var(--laranja);line-height:1}
 .dica{background:#F7DDC6;border-radius:16px;padding:12px 14px;font-size:15.5px;margin:10px 0}
@@ -98,7 +102,7 @@ nav.menu button.on{color:#fff;background:var(--marsala)}
 </g></svg>
 <div id="app"></div>
 <nav class="menu" id="menu"><div class="in">
-<button data-ir="home">Início</button><button data-ir="colorir">Colorir</button><button data-ir="diario">Diário</button><button data-ir="desafios">Desafios</button><button data-ir="sobre">Sobre</button>
+<button data-ir="home">Início</button><button data-ir="colorir">Colorir</button><button data-ir="diario">Diário</button><button data-ir="desafios">Desafios</button><button data-ir="cores">Cores</button><button data-ir="sobre">Sobre</button>
 </div></nav>
 <div id="toast"></div>
 <script>
@@ -415,6 +419,52 @@ h+='<label class="btn" style="display:block;text-align:center;cursor:pointer">J�
 h+='<details name="col" style="margin-top:14px"><summary>Para refletir</summary><div class="corpo">'+il.ref.map(function(q,i){return'<p><b style="color:var(--laranja)">'+(i+1)+'.</b> '+esc(q)+'</p>'}).join("")+'<p class="sub">Responda só para você, no papel ou na cabeça.</p></div></details>';
 h+=(listaCI().length>1?'<button class="link" data-a="outra">Outra frase</button>':'');
 return h}
+var RODA=[["Amarelo","#F5D547"],["Amarelo-laranja","#F2B33D"],["Laranja","#EE8A2E"],["Vermelho-laranja","#E4572E"],["Vermelho","#D32F3C"],["Rosa-roxo","#A82A5C"],["Roxo","#7E3A8C"],["Azul-roxo","#5A4BA0"],["Azul","#3A6FB5"],["Azul-verde","#2A93A0"],["Verde","#4FA35C"],["Verde-limão","#A6C23E"]];
+var PSI=[["Vermelho","Energia, coragem e paixão. Acorda e dá ação. Em excesso, cansa.","Use quando precisar de força para começar."],
+["Laranja","Alegria, criatividade e calor humano. Deixa tudo mais animado.","Use para criar, brincar e socializar."],
+["Amarelo","Luz, otimismo e atenção. Lembra o sol.","Use para ter ideias e levantar o astral."],
+["Verde","Calma, equilíbrio e renovação. É a cor da natureza.","Use para descansar e se acalmar."],
+["Azul","Serenidade, confiança e silêncio. Ajuda a desacelerar.","Use quando a cabeça está agitada."],
+["Roxo e lilás","Intuição, sensibilidade e imaginação.","Use para olhar para dentro e sonhar."],
+["Rosa","Carinho, delicadeza e acolhimento.","Use para se tratar com gentileza."],
+["Marrom","Segurança, raiz e estabilidade. Lembra terra e casa.","Use para se sentir firme e protegida."],
+["Preto","Elegância, força e mistério.","Use para dar destaque e contorno."],
+["Branco","Paz, espaço e recomeço.","Use para dar respiro entre as cores."]];
+var TEC=[["Regra 60-30-10","Use uma cor em 60% do desenho, outra em 30% e uma terceira em 10%, só nos detalhes. Fica bonito e organizado."],
+["Cores vizinhas","Cores lado a lado no círculo, como azul e verde, combinam com facilidade. O resultado é suave."],
+["Cores opostas","Cores em lados opostos, como azul e laranja, dão contraste e vida. Use uma bem grande e a outra pequena."],
+["Uma cor só","Escolha uma cor e pinte com tons claros e escuros dela. É elegante e muito fácil de acertar."],
+["Quentes e frias","Vermelho, laranja e amarelo são quentes e aquecem. Azul, verde e roxo são frios e acalmam. Misture com calma."]];
+var PIN=[["Comece pelo claro","Pinte primeiro as cores claras e depois as escuras. Fica mais fácil e o papel não suja."],
+["Grandes áreas primeiro","Pinte o fundo e as partes grandes antes e deixe os detalhes para o final."],
+["Degradê simples","Pinte duas cores vizinhas e, na divisa, passe uma sobre a outra de leve até misturar."],
+["Sombra bonita","Para a sombra, use a mesma cor mais escura. Evite preto, que deixa a cor suja."],
+["Deixe o branco","Não pinte tudo. O branco do papel vira brilho e dá leveza ao desenho."],
+["Lápis em camadas","Comece com pouca força e vá apertando aos poucos. Duas camadas leves ficam melhores que uma pesada."],
+["Teste antes","Teste a cor num cantinho do papel antes de pintar no desenho."]];
+function rodaSvg(){var s='<svg class="roda" viewBox="0 0 300 300" role="img" aria-label="Círculo cromático">',R=140,r=62,cx=150,cy=150;
+RODA.forEach(function(c,i){var a0=(i*30-105)*Math.PI/180,a1=(i*30-75)*Math.PI/180;
+var P=function(rr,a){return(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)};
+s+='<path data-h="'+i+'" d="M'+P(r,a0)+' L'+P(R,a0)+' A'+R+' '+R+' 0 0 1 '+P(R,a1)+' L'+P(r,a1)+' A'+r+' '+r+' 0 0 0 '+P(r,a0)+'Z" fill="'+c[1]+'" stroke="#FBF4E8" stroke-width="3" tabindex="0" aria-label="'+c[0]+'"/>'});
+return s+'<text x="150" y="146" text-anchor="middle" font-size="13" fill="#7A6A64" font-family="Poppins,sans-serif">Toque em</text><text x="150" y="164" text-anchor="middle" font-size="13" fill="#7A6A64" font-family="Poppins,sans-serif">uma cor</text></svg>'}
+function sw(i){var c=RODA[i%12];return'<span class="par"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>'}
+function rodaInfo(i){var n=RODA[i][0];return'<p style="text-align:center;font-weight:600;color:var(--marsala);margin:10px 0 6px">'+n+'</p>'
++'<div class="combo"><b>Oposta</b><div>'+sw(i+6)+'</div><small>Contraste forte e cheio de vida.</small></div>'
++'<div class="combo"><b>Vizinhas</b><div>'+sw(i+11)+sw(i+1)+'</div><small>Combinação suave e tranquila.</small></div>'
++'<div class="combo"><b>Trio</b><div>'+sw(i+4)+sw(i+8)+'</div><small>Alegre e equilibrado. Use uma como principal.</small></div>'}
+function telaCores(){var i=F.hue==null?0:F.hue;
+var h='<p class="marca">Cores</p><h1>Tudo sobre as cores</h1><p class="sub">Um guia simples para pintar e combinar sem medo.</p>';
+h+='<div class="card t1"><p class="marca" style="margin-top:0">Círculo cromático</p><p class="sub" style="margin:0 0 6px">É o círculo com todas as cores. Toque em uma e veja com quem ela combina.</p><div class="rodabox">'+rodaSvg()+'</div><div id="rodainfo">'+rodaInfo(i)+'</div>';
+h+='<details name="cc" style="margin-top:12px"><summary>Como o círculo funciona</summary><div class="corpo"><p><b>Primárias:</b> amarelo, vermelho e azul. Não se fazem misturando outras.</p><p><b>Secundárias:</b> laranja, roxo e verde. Nascem da mistura de duas primárias.</p><p><b>As outras:</b> são misturas entre vizinhas, como azul-verde.</p></div></details></div>';
+h+='<h2 style="margin:22px 0 8px">Psicologia das cores</h2><p class="sub" style="margin:0 0 8px">Cada cor desperta um sentimento. Toque para ler.</p>';
+PSI.forEach(function(x){var c=(RODA.filter(function(r){return x[0].indexOf(r[0])===0})[0]||["", {"Marrom":"#8A5A3B","Preto":"#2B2B2B","Branco":"#EFE9DF","Rosa":"#E58A9B","Roxo e lilás":"#A98BD6"}[x[0]]||"#999"]);var hex=c[1];
+h+='<details name="cc"><summary><span class="bola" style="background:'+hex+'"></span>'+x[0]+'</summary><div class="corpo"><p>'+esc(x[1])+'</p><p><b>'+esc(x[2])+'</b></p></div></details>'});
+h+='<p class="sub" style="margin-top:8px">Cada pessoa sente as cores de um jeito. Vale o que faz sentido para você.</p>';
+h+='<h2 style="margin:22px 0 8px">Como combinar cores</h2>';
+TEC.forEach(function(x){h+='<details name="cc"><summary>'+x[0]+'</summary><div class="corpo"><p>'+esc(x[1])+'</p></div></details>'});
+h+='<h2 style="margin:22px 0 8px">Técnicas de pintura</h2>';
+PIN.forEach(function(x){h+='<details name="cc"><summary>'+x[0]+'</summary><div class="corpo"><p>'+esc(x[1])+'</p></div></details>'});
+return h+'<button class="btn" style="margin-top:18px" data-a="irColorir">Pintar agora</button>'}
 function telaDiario(){
 var h='<p class="marca">Meu diário</p><h1>Seus dias de cor</h1>';
 if(!S.dias.length)return h+'<div class="card t3"><p>Ainda não tem nenhum dia aqui.</p><button class="btn" data-a="comecar">Fazer o primeiro</button></div>';
@@ -438,7 +488,7 @@ function render(){
 document.querySelectorAll("#menu button").forEach(function(b){var t=F.tela==="fluxo"?"home":F.tela;b.className=b.getAttribute("data-ir")===t?"on":""});
 var h;
 if(F.tela==="fluxo")h=[0,passo1,passo2,passo3,passo4][F.passo]();
-else h={home:telaHome,colorir:telaColorir,diario:telaDiario,desafios:telaDesafios,sobre:telaSobre}[F.tela]();
+else h={home:telaHome,colorir:telaColorir,diario:telaDiario,desafios:telaDesafios,sobre:telaSobre,cores:telaCores}[F.tela]();
 app.innerHTML=h;
 if(F.tela==="fluxo"&&F.passo===2)mostrar();
 if(F.tela==="fluxo"&&F.passo===4)desenharPrevia();
@@ -516,6 +566,7 @@ if(ev.target.id==="pic"){picToque(ev);return}
 if(rg){pintarRegiao(rg);return}
 var s=ev.target.closest&&ev.target.closest("summary");
 if(s){var d=s.parentNode;if(!d.hasAttribute("open")){document.querySelectorAll("details[open]").forEach(function(o){if(o!==d)o.removeAttribute("open")})}return}
+var hh=ev.target.closest&&ev.target.closest("[data-h]");if(hh){F.hue=+hh.getAttribute("data-h");var ri=document.getElementById("rodainfo");if(ri)ri.innerHTML=rodaInfo(F.hue);return}
 var b=ev.target.closest&&ev.target.closest("button");if(!b)return;
 if(b.hasAttribute("data-cor")){F.cor=+b.getAttribute("data-cor");document.querySelectorAll(".cor").forEach(function(x){x.classList.toggle("sel",x===b)});document.getElementById("cornome").textContent=CORES[F.cor][0];return}
 if(b.hasAttribute("data-mini")){F.cor=+b.getAttribute("data-mini");document.querySelectorAll(".minicores .cor").forEach(function(x){x.classList.toggle("sel",x===b)});return}
@@ -535,6 +586,7 @@ else if(a==="limpar"){novoPapel();F.toques=0;mostrar()}
 else if(a==="salvar")salvarDia();
 else if(a==="compartilhar"||a==="baixar"){var cn=F.cor>=0?CORES[F.cor][0]:"";compor(P,textoFinal(),cn,null,function(c){entregar(c,a==="compartilhar"?"share":"baixar")})}
 else if(a==="fim"){F.tela="home";render()}
+else if(a==="irColorir"){F.tela="colorir";render()}
 else if(a==="desfazer"){var u=F.hist.pop();if(!u){toast("Nada para desfazer.");return}var fl=fillsAtual();if(u[1])fl[u[0]]=u[1];else delete fl[u[0]];gravar();render()}
 else if(a==="recomecar"){S.col[F.ci]={};F.hist=[];F.csalvo=false;gravar();render()}
 else if(a==="outra"){var _l=listaCI(),_p=_l.indexOf(F.ci);F.ci=_l[(_p+1)%_l.length];F.hist=[];F.csalvo=false;render()}
