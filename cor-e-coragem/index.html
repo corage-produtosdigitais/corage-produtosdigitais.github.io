@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--marsala:#7B2D3B;--petroleo:#1F5C63;--esmeralda:#0E8A64;--laranja:#C2581F;--bege:#F1E4D0;--off:#FBF4E8;--ouro:#C9A66B;--texto:#3B2A2A;--suave:#7A6A64}
+:root{--marsala:#7B2D3B;--petroleo:#1F5C63;--esmeralda:#4B7F72;--laranja:#C2581F;--bege:#F1E4D0;--off:#FBF4E8;--ouro:#C9A66B;--texto:#3B2A2A;--suave:#7A6A64}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bege);color:var(--texto);font-family:Poppins,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55}
 body{min-height:100vh;min-height:100dvh}
@@ -29,7 +29,7 @@ p{margin:0 0 10px}
 .marca{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--esmeralda);font-weight:600;margin-top:4px}
 .card{background:rgba(251,244,232,.93);border:1px solid var(--ouro);border-radius:24px;padding:18px;margin:14px 0}
 .card.t1{background:#FBE7D6;border-color:#E3A878}
-.card.t2{background:#DDF0E7;border-color:#7CC3A6}
+.card.t2{background:#EEE9D8;border-color:#B7B48F}
 .card.t3{background:#F5DEE2;border-color:#D9A0AB}
 .card.t4{background:#DAEAEB;border-color:#86B4B8}
 .btn{display:block;width:100%;min-height:56px;border-radius:30px;border:1px solid rgba(0,0,0,.08);background:var(--marsala);color:#fff;font:500 17px Poppins,sans-serif;padding:12px 20px;cursor:pointer;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
@@ -93,7 +93,7 @@ nav.menu button.on{color:#fff;background:var(--marsala)}
 <g filter="url(#aqd)" opacity=".5">
 <ellipse cx="360" cy="40" rx="110" ry="80" fill="#C2581F"/><ellipse cx="300" cy="100" rx="60" ry="45" fill="#7B2D3B" opacity=".7"/>
 <ellipse cx="20" cy="140" rx="70" ry="55" fill="#1F5C63" opacity=".6"/>
-<ellipse cx="40" cy="780" rx="120" ry="90" fill="#0E8A64"/><ellipse cx="120" cy="720" rx="55" ry="40" fill="#C2581F" opacity=".6"/>
+<ellipse cx="40" cy="780" rx="120" ry="90" fill="#4B7F72"/><ellipse cx="120" cy="720" rx="55" ry="40" fill="#C2581F" opacity=".6"/>
 <ellipse cx="400" cy="640" rx="60" ry="80" fill="#7B2D3B" opacity=".5"/>
 </g></svg>
 <div id="app"></div>
@@ -104,7 +104,7 @@ nav.menu button.on{color:#fff;background:var(--marsala)}
 <script>
 (function(){
 "use strict";
-var CORES=[["Laranja queimado","#C2581F"],["Esmeralda","#0E8A64"],["Verde petróleo","#1F6F78"],["Marsala","#8B2F45"],["Bege","#E6CFA8"],["Mostarda","#E0B040"],["Rosa","#E58A9B"],["Lilás","#A98BD1"],["Azul céu","#6BB5DE"],["Terracota","#C4694B"],["Verde oliva","#8A9A4B"],["Marrom","#7A5238"]];
+var CORES=[["Laranja queimado","#C2581F"],["Verde sálvia","#4B7F72"],["Verde petróleo","#1F6F78"],["Marsala","#8B2F45"],["Bege","#E6CFA8"],["Mostarda","#E0B040"],["Rosa","#E58A9B"],["Lilás","#A98BD1"],["Azul céu","#6BB5DE"],["Terracota","#C4694B"],["Verde oliva","#8A9A4B"],["Marrom","#7A5238"]];
 var DESAFIOS=[
 ["Pinte sem olhar","Feche os olhos por 1 minuto e deixe o dedo passear. Depois abra e aceite o que saiu."],
 ["Uma cor para o que pesa","Escolha uma cor para o que pesa hoje e outra para o que alivia. Deixe as duas conversarem."],
@@ -310,8 +310,8 @@ function pontos(n){var h='<div class="pontos">';for(var i=1;i<=4;i++)h+='<i clas
 function topoFluxo(){return'<div class="topo"><button class="voltar" data-a="voltar" aria-label="Voltar">←</button>'+pontos(F.passo)+"</div>"}
 function heroSvg(){return'<svg class="hero" viewBox="0 0 360 190" aria-hidden="true"><defs><filter id="aqh" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/><feGaussianBlur stdDeviation=".7"/></filter></defs><g filter="url(#aqh)">'
 +'<ellipse cx="180" cy="120" rx="150" ry="52" fill="#E6CFA8" opacity=".7"/>'
-+'<ellipse cx="96" cy="122" rx="48" ry="16" fill="#0E8A64" opacity=".8" transform="rotate(-24 96 122)"/><ellipse cx="270" cy="118" rx="50" ry="16" fill="#1F6F78" opacity=".8" transform="rotate(22 270 118)"/>'
-+'<ellipse cx="140" cy="140" rx="40" ry="13" fill="#0E8A64" opacity=".7" transform="rotate(14 140 140)"/><ellipse cx="226" cy="140" rx="40" ry="13" fill="#8A9A4B" opacity=".8" transform="rotate(-16 226 140)"/>'
++'<ellipse cx="96" cy="122" rx="48" ry="16" fill="#4B7F72" opacity=".8" transform="rotate(-24 96 122)"/><ellipse cx="270" cy="118" rx="50" ry="16" fill="#1F6F78" opacity=".8" transform="rotate(22 270 118)"/>'
++'<ellipse cx="140" cy="140" rx="40" ry="13" fill="#4B7F72" opacity=".7" transform="rotate(14 140 140)"/><ellipse cx="226" cy="140" rx="40" ry="13" fill="#8A9A4B" opacity=".8" transform="rotate(-16 226 140)"/>'
 +'<circle cx="180" cy="84" r="38" fill="#C2581F" opacity=".85"/><circle cx="150" cy="96" r="30" fill="#8B2F45" opacity=".8"/><circle cx="212" cy="98" r="30" fill="#E0B040" opacity=".85"/>'
 +'<circle cx="112" cy="90" r="22" fill="#1F6F78" opacity=".8"/><circle cx="252" cy="92" r="22" fill="#C4694B" opacity=".85"/>'
 +'<circle cx="180" cy="84" r="11" fill="#FBF4E8" opacity=".9"/><circle cx="150" cy="96" r="8" fill="#FBF4E8" opacity=".8"/><circle cx="212" cy="98" r="8" fill="#FBF4E8" opacity=".8"/>'
@@ -396,7 +396,7 @@ var PAL={"Primavera":[["Rosa","#E58FA3"],["Verde folha","#6FA86B"],["Amarelo","#
 "Inverno":[["Azul profundo","#2F4E7A"],["Verde petróleo","#1F5C63"],["Cinza","#9AA5AD"],["Bordô","#6E2A3A"],["Lavanda","#C7CFE6"]],
 "Paisagens":[["Azul céu","#8CC4E3"],["Verde","#4CA35A"],["Amarelo sol","#F5C518"],["Marrom","#8A5A3B"],["Rosa pôr do sol","#E58FA3"]],
 "Hora do café":[["Marrom café","#6F4A33"],["Creme","#E8D5B5"],["Verde folha","#5E8C61"],["Terracota","#B5532F"],["Dourado","#C9A66B"]]};
-var PAL0=[["Laranja queimado","#C2581F"],["Verde esmeralda","#0E8A64"],["Verde petróleo","#1F5C63"],["Marsala","#7B2D3B"],["Bege","#E8D5B5"]];
+var PAL0=[["Laranja queimado","#C2581F"],["Verde sálvia","#4B7F72"],["Verde petróleo","#1F5C63"],["Marsala","#7B2D3B"],["Bege","#E8D5B5"]];
 function telaColorir(){
 var il=ILUS[F.ci],pl=PAL[il.col]||PAL0;
 var h='<p class="marca">Para colorir</p>'+(IDX.length>1?seletorColecao():'')+'<div class="frase">'+esc(il.frase)+'</div>';
@@ -452,7 +452,7 @@ function fontes(go){if(document.fonts&&document.fonts.load){Promise.all([documen
 function compor(src,linha,corNome,iso,cb,quadro){
 fontes(function(){var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");if(!x){cb(null);return}
 x.fillStyle="#F1E4D0";x.fillRect(0,0,1080,1920);
-x.fillStyle="rgba(194,88,31,.18)";x.beginPath();x.arc(1000,60,260,0,6.283);x.fill();x.fillStyle="rgba(14,138,100,.18)";x.beginPath();x.arc(60,1860,300,0,6.283);x.fill();x.fillStyle="rgba(123,45,59,.14)";x.beginPath();x.arc(1040,1500,200,0,6.283);x.fill();
+x.fillStyle="rgba(194,88,31,.18)";x.beginPath();x.arc(1000,60,260,0,6.283);x.fill();x.fillStyle="rgba(75,127,114,.18)";x.beginPath();x.arc(60,1860,300,0,6.283);x.fill();x.fillStyle="rgba(123,45,59,.14)";x.beginPath();x.arc(1040,1500,200,0,6.283);x.fill();
 x.strokeStyle="#C9A66B";x.lineWidth=3;x.strokeRect(48,48,984,1824);
 x.textAlign="center";x.fillStyle="#1F5C63";x.font="500 34px Poppins,sans-serif";
 try{x.letterSpacing="8px"}catch(e){}
