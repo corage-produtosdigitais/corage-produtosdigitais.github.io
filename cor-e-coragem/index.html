@@ -253,13 +253,23 @@ s:function(){var a=['<path d="M102 300 C82 242 94 202 120 172 L124 150 L178 150 
 {n:"Janela com cachorro",img:"img/aco09.png",col:"Aconchego",frase:"Os dias simples também são bonitos.",ref:["Que pequeno momento de hoje foi bonito?", "O que eu posso agradecer agora?", "O que eu quero guardar deste dia?"]},
 {n:"Quarto com gato",img:"img/aco10.png",col:"Aconchego",frase:"Eu me acolho como acolho quem eu amo.",ref:["Como eu falo comigo quando estou cansada?", "O que eu diria a uma amiga no meu lugar?", "O que eu posso fazer para me acolher hoje?"]},
 {n:"Mesa com chá",img:"img/aco11.png",col:"Aconchego",frase:"Uma pausa com chá pode mudar o meu dia.",ref:["Com quem eu quero dividir um chá?", "O que eu preciso conversar comigo?", "Que sabor tem a minha calma?"]},
-{n:"Fogão a lenha",img:"img/aco12.png",col:"Aconchego",frase:"Eu fico no meu tempo, sem pressa de chegar.",ref:["O que eu estou apressando sem necessidade?", "O que eu posso deixar cozinhar devagar?", "Onde eu encontro calor nos dias frios?"]},];
+{n:"Fogão a lenha",img:"img/aco12.png",col:"Aconchego",frase:"Eu fico no meu tempo, sem pressa de chegar.",ref:["O que eu estou apressando sem necessidade?", "O que eu posso deixar cozinhar devagar?", "Onde eu encontro calor nos dias frios?"]},
+{n:"Tricô com gato",img:"img/hob01.png",col:"Hobbies e autocuidado",frase:"Cada ponto me ensina a ter paciência.",ref:["O que eu estou construindo aos poucos?", "O que me acalma quando as mãos estão ocupadas?", "Onde eu posso ter mais paciência comigo?"]},
+{n:"Jardinagem",img:"img/hob02.png",col:"Hobbies e autocuidado",frase:"Eu cuido, espero e vejo crescer.",ref:["O que eu estou plantando na minha vida?", "O que precisa de mais cuidado agora?", "Que tempo eu me dou para florescer?"]},
+{n:"Fazendo pão",img:"img/hob03.png",col:"Hobbies e autocuidado",frase:"Com as mãos na massa, eu volto para o presente.",ref:["O que eu faço com as mãos que me traz paz?", "Que receita me lembra de casa?", "O que eu quero preparar com carinho hoje?"]},
+{n:"Escrevendo no diário",img:"img/hob04.png",col:"Hobbies e autocuidado",frase:"Quando eu escrevo, eu me escuto melhor.",ref:["O que eu preciso colocar no papel hoje?", "Que pensamento eu quero soltar?", "O que eu descobri sobre mim esta semana?"]},
+{n:"Violão",img:"img/hob05.png",col:"Hobbies e autocuidado",frase:"A música me lembra que eu também tenho voz.",ref:["Que música combina com o meu dia?", "O que eu sinto quando canto ou escuto?", "Que som me faz bem?"]},
+{n:"Máscara e skincare",img:"img/hob06.png",col:"Hobbies e autocuidado",frase:"Cuidar de mim não é luxo, é necessidade.",ref:["Como eu cuido do meu corpo hoje?", "Que pequeno ritual me faz bem?", "O que eu mereço receber de mim mesma?"]},
+{n:"Pés de molho",img:"img/hob07.png",col:"Hobbies e autocuidado",frase:"Parar também é caminhar.",ref:["Onde eu preciso desacelerar?", "O que eu levo nos ombros e posso apoiar?", "Que carinho eu posso fazer em mim hoje?"]},
+{n:"Banho de banheira",img:"img/hob08.png",col:"Hobbies e autocuidado",frase:"Eu me banho de calma e deixo o resto esperar.",ref:["O que eu quero deixar escorrer com a água?", "Que silêncio me faz bem?", "Quanto tempo eu me dou só para mim?"]},
+{n:"Pintando no cavalete",img:"img/hob09.png",col:"Hobbies e autocuidado",frase:"Pintar é conversar comigo sem palavras.",ref:["Que cor representa o meu momento?", "O que eu quero criar sem me cobrar?", "O que a minha arte me diz hoje?"]},
+{n:"Costura e moda",img:"img/hob10.png",col:"Hobbies e autocuidado",frase:"Eu crio o que me veste de alma.",ref:["Que estilo conta quem eu sou?", "O que eu quero criar para mim?", "Que talento meu eu ando esquecendo?"]},];
 var CHAVE="cac_v1";
 var S=carregar();
 var app=document.getElementById("app");
 var P=null;
 var IDX=[];ILUS.forEach(function(x,i){if(x.img)IDX.push(i)});
-var COLSEL="",ORDEM=["Primavera","Verão","Outono","Inverno","Quatro estações","Hora do chá","Livros e estantes","Samambaias","Mulheres e flores","Retratos","Paisagens","Aconchego"];
+var COLSEL="",ORDEM=["Primavera","Verão","Outono","Inverno","Quatro estações","Hora do chá","Livros e estantes","Samambaias","Mulheres e flores","Retratos","Paisagens","Aconchego","Hobbies e autocuidado"];
 function colecaoDe(i){return ILUS[i].col||"Outros"}
 function estacaoHoje(){var d=new Date(),v=(d.getMonth()+1)*100+d.getDate();return(v>=1221||v<=320)?"Verão":v<=620?"Outono":v<=922?"Inverno":"Primavera"}
 function listaCI(){var b=IDX.length?IDX:ILUS.map(function(_,i){return i});if(!COLSEL)return b;var l=b.filter(function(i){return colecaoDe(i)===COLSEL});return l.length?l:b}
