@@ -235,13 +235,19 @@ s:function(){var a=['<path d="M102 300 C82 242 94 202 120 172 L124 150 L178 150 
 {n:"Inverno, azevinho e estrelas",img:"img/es3_08.png",col:"Inverno",frase:"Mesmo no frio, existem estrelas.",ref:["Que estrela me guia agora?", "O que me traz esperança nos dias difíceis?", "Quem acende uma luz na minha noite?"]},
 {n:"Quatro estações em círculo",img:"img/es3_09.png",col:"Quatro estações",frase:"Eu sou todas as estações, e está tudo bem.",ref:["Que estação mora em mim hoje?", "Qual eu gostaria de visitar?", "Como eu acolho cada uma delas?"]},
 {n:"Quatro paisagens",img:"img/es3_10.png",col:"Quatro estações",frase:"Cada paisagem de mim tem o seu lugar.",ref:["Qual paisagem minha eu mostro menos?", "O que cada fase me trouxe?", "Qual eu quero cuidar agora?"]},
+{n:"Folhas e montanha",img:"img/pai01.png",col:"Paisagens",frase:"Um passo de cada vez também chega ao topo.",ref:["Qual é a minha montanha agora?", "Que passo pequeno eu consigo dar hoje?", "Quem ou o que me acompanha na subida?"]},
+{n:"Árvore e pássaros",img:"img/pai02.png",col:"Paisagens",frase:"Eu me sinto livre quando olho para longe.",ref:["O que me faz sentir livre?", "Onde eu quero chegar de olhos abertos?", "O que eu posso soltar para voar mais leve?"]},
+{n:"Sol e montanhas",img:"img/pai03.png",col:"Paisagens",frase:"Depois da subida, a vista é minha.",ref:["O que eu já conquistei e esqueci de celebrar?", "Que vista eu quero ter daqui a um ano?", "Como eu me recompenso depois de um esforço?"]},
+{n:"Folhagem",img:"img/pai04.png",col:"Paisagens",frase:"Eu cresço em direção à luz, mesmo devagar.",ref:["Para onde eu estou crescendo?", "O que me dá luz?", "O que eu preciso para continuar?"]},
+{n:"Arco do sol",img:"img/pai05.png",col:"Paisagens",frase:"Cada dia nasce com uma nova chance.",ref:["O que eu quero fazer diferente hoje?", "O que eu agradeço do dia de ontem?", "Que chance nova eu posso aceitar?"]},
+{n:"Sol, folhas e montanha",img:"img/pai06.png",col:"Paisagens",frase:"Eu respiro fundo e sigo com calma.",ref:["Como está a minha respiração agora?", "O que eu posso fazer com mais calma?", "Que lugar me traz calma por dentro?"]},
 ];
 var CHAVE="cac_v1";
 var S=carregar();
 var app=document.getElementById("app");
 var P=null;
 var IDX=[];ILUS.forEach(function(x,i){if(x.img)IDX.push(i)});
-var COLSEL="",ORDEM=["Primavera","Verão","Outono","Inverno","Quatro estações","Hora do chá","Livros e estantes","Samambaias","Mulheres e flores","Retratos"];
+var COLSEL="",ORDEM=["Primavera","Verão","Outono","Inverno","Quatro estações","Hora do chá","Livros e estantes","Samambaias","Mulheres e flores","Retratos","Paisagens"];
 function colecaoDe(i){return ILUS[i].col||"Outros"}
 function estacaoHoje(){var d=new Date(),v=(d.getMonth()+1)*100+d.getDate();return(v>=1221||v<=320)?"Verão":v<=620?"Outono":v<=922?"Inverno":"Primavera"}
 function listaCI(){var b=IDX.length?IDX:ILUS.map(function(_,i){return i});if(!COLSEL)return b;var l=b.filter(function(i){return colecaoDe(i)===COLSEL});return l.length?l:b}
