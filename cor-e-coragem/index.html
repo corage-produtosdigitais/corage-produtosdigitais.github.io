@@ -81,6 +81,7 @@ nav.menu button.on{color:#fff;background:var(--marsala)}
 .frase{font-size:22px;line-height:1.35;font-weight:600;color:var(--marsala);text-align:center;margin:8px 4px 10px}
 #ilus{display:block;width:100%;border-radius:24px;border:1.5px solid var(--ouro);touch-action:manipulation}
 #ilus [data-r]{cursor:pointer}
+#pic{display:block;width:100%;aspect-ratio:1/1;border-radius:24px;border:1.5px solid var(--ouro);background:#FFFDF8;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -126,7 +127,7 @@ var ILUS=[
 s:function(){return['<path d="M146 190 L154 190 L156 296 L144 296 Z"/>','<ellipse cx="116" cy="242" rx="30" ry="12" transform="rotate(-30 116 242)"/>','<ellipse cx="184" cy="232" rx="30" ry="12" transform="rotate(30 184 232)"/>','<path d="M40 298 Q150 262 260 298 Z"/>'].concat(petalas(8,150,115,50,22,42,0),['<circle cx="150" cy="115" r="25"/>'])}},
 {n:"Mandala",frase:"Eu volto para o meu centro, uma respiração de cada vez.",ref:["Como está o meu corpo agora?","O que me traz de volta para o meu centro?","Qual cor mora no meu centro hoje?"],
 s:function(){return petalas(12,150,150,104,17,34,0).concat(['<circle cx="150" cy="150" r="72"/>'],petalas(8,150,150,46,15,27,22.5),['<circle cx="150" cy="150" r="22"/>'])}},
-{n:"Xícara de chá",frase:"Uma pausa também é um jeito de cuidar.",ref:["Que pausa eu mereço agora?","Quem ou o que me acalma?","O que eu posso entregar junto com esse chá?"],
+{n:"Xícara de chá",img:"img/xicara.png",frase:"Uma pausa também é um jeito de cuidar.",ref:["Que pausa eu mereço agora?","Quem ou o que me acalma?","O que eu posso entregar junto com esse chá?"],
 s:function(){return['<path d="M118 100 C100 80 136 68 118 42 C142 62 132 84 118 100 Z"/>','<path d="M150 96 C132 76 168 64 150 38 C174 58 164 80 150 96 Z"/>','<path d="M182 100 C164 80 200 68 182 42 C206 62 196 84 182 100 Z"/>','<ellipse cx="150" cy="238" rx="108" ry="20"/>','<path d="M70 130 L230 130 C230 200 200 236 150 236 C100 236 70 200 70 130 Z"/>','<path d="M72 160 L228 160 C228 172 226 182 223 192 L77 192 C74 182 72 172 72 160 Z"/>','<path d="M228 148 C276 142 276 208 222 202 C250 192 250 162 228 160 Z"/>','<rect x="150" y="106" width="28" height="22" rx="4"/>']}},
 {n:"Sol e nuvem",frase:"Depois da nuvem, a luz volta. Eu espero com carinho.",ref:["O que está nublado em mim hoje?","Onde eu já sinto um pouco de luz?","O que me aquece quando o dia pesa?"],
 s:function(){var r=[];for(var i=0;i<12;i++)r.push('<path d="M140 64 L160 64 L150 24 Z" transform="rotate('+(i*30)+' 150 120)"/>');return r.concat(['<circle cx="150" cy="120" r="48"/>','<path d="M0 300 L0 262 Q80 232 160 262 Q230 286 300 252 L300 300 Z"/>','<circle cx="150" cy="214" r="26"/>','<circle cx="188" cy="198" r="34"/>','<circle cx="226" cy="214" r="24"/>','<rect x="124" y="214" width="126" height="26" rx="13"/>'])}},
@@ -149,7 +150,10 @@ var CHAVE="cac_v1";
 var S=carregar();
 var app=document.getElementById("app");
 var P=null;
-var F={tela:"home",passo:1,cor:-1,inicio:"",linha:"",desafio:-1,toques:0,salvo:false,det:-1,apagar:-1,ci:diaAno()%ILUS.length,pc:0,hist:[],csalvo:false};
+var IDX=[];ILUS.forEach(function(x,i){if(x.img)IDX.push(i)});
+function listaCI(){return IDX.length?IDX:ILUS.map(function(_,i){return i})}
+function ilusDoDia(){var l=listaCI();return l[diaAno()%l.length]}
+var F={tela:"home",passo:1,cor:-1,inicio:"",linha:"",desafio:-1,toques:0,salvo:false,det:-1,apagar:-1,ci:ilusDoDia(),pc:0,hist:[],csalvo:false};
 function carregar(){try{var x=JSON.parse(localStorage.getItem(CHAVE));if(x&&x.dias){if(!x.col)x.col={};return x}}catch(e){}return{dias:[],col:{}}}
 function gravar(){try{localStorage.setItem(CHAVE,JSON.stringify(S));return true}catch(e){return false}}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -178,9 +182,40 @@ var sh=ILUS[i].s(),fl=fills||{},g="";
 sh.forEach(function(t,k){var f=fl[k];g+=t.replace(/\/>$/,' data-r="'+k+'" fill="'+(f||(modo==="print"?"#ffffff":"#FFFDF8"))+'"'+(f?' fill-opacity=".85"':"")+"/>")});
 var tela=modo==="tela",print=modo==="print";
 return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"'+(tela?' id="ilus"':' width="1000" height="1000"')+'><defs><filter id="aqf" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs><rect width="300" height="300" fill="'+(print?"#ffffff":"#FFFDF8")+'"/><g stroke="#3B2A2A" stroke-width="'+(print?"2.8":"2.2")+'" stroke-linejoin="round" stroke-linecap="round"'+(print?"":' filter="url(#aqf)"')+'>'+g+'</g></svg>'}
+
+var PIC={src:"",lab:null,bb:null,bg:0,W:1024,linha:null,cd:null,cc:null};
+function picCarregar(src,cb){if(PIC.src===src&&PIC.lab){cb(true);return}
+var im=new Image();im.onload=function(){try{var W=PIC.W,c=document.createElement("canvas");c.width=c.height=W;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,W);x.drawImage(im,0,0,W,W);
+var d=x.getImageData(0,0,W,W).data,N=W*W,lab=new Int32Array(N),bb=[null],n=0,st=new Int32Array(N);
+for(var i=0;i<N;i++){if(lab[i]||d[i*4]<170)continue;n++;var a=W,b=0,e=W,f=0,sp=0;st[sp++]=i;lab[i]=n;
+while(sp){var p=st[--sp],px=p%W,py=(p/W)|0;if(px<a)a=px;if(px>b)b=px;if(py<e)e=py;if(py>f)f=py;var q;
+if(px>0){q=p-1;if(!lab[q]&&d[q*4]>=170){lab[q]=n;st[sp++]=q}}
+if(px<W-1){q=p+1;if(!lab[q]&&d[q*4]>=170){lab[q]=n;st[sp++]=q}}
+if(py>0){q=p-W;if(!lab[q]&&d[q*4]>=170){lab[q]=n;st[sp++]=q}}
+if(py<W-1){q=p+W;if(!lab[q]&&d[q*4]>=170){lab[q]=n;st[sp++]=q}}}
+bb[n]=[a,e,b,f]}
+PIC.lab=lab;PIC.bb=bb;PIC.bg=lab[0];PIC.linha=c;PIC.src=src;PIC.cd=null;cb(true)}catch(err){cb(false)}};
+im.onerror=function(){cb(false)};im.src=src}
+function picPreencher(dd,k,hex){var W=PIC.W,lab=PIC.lab,b=PIC.bb[k];if(!b)return;var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,bl=n&255;
+var x0=Math.max(2,b[0]-2),x1=Math.min(W-3,b[2]+2),y0=Math.max(2,b[1]-2),y1=Math.min(W-3,b[3]+2);
+for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var i=y*W+x,l=lab[i],ok=l===k;
+if(!ok&&l===0)ok=lab[i-1]===k||lab[i+1]===k||lab[i-W]===k||lab[i+W]===k||lab[i-2]===k||lab[i+2]===k||lab[i-2*W]===k||lab[i+2*W]===k||lab[i-W-1]===k||lab[i-W+1]===k||lab[i+W-1]===k||lab[i+W+1]===k;
+if(ok){var j=i*4;dd[j]=r;dd[j+1]=g;dd[j+2]=bl;dd[j+3]=232}}}
+function picDados(fl){var W=PIC.W,id=new ImageData(W,W);for(var k in fl){if(fl[k])picPreencher(id.data,+k,fl[k])}return id}
+function picCamada(fl){var W=PIC.W,c=document.createElement("canvas");c.width=c.height=W;c.getContext("2d").putImageData(picDados(fl),0,0);return c}
+function picMostrar(x,tam,fundo,camada){x.fillStyle=fundo;x.fillRect(0,0,tam,tam);if(camada)x.drawImage(camada,0,0,tam,tam);x.globalCompositeOperation="multiply";x.drawImage(PIC.linha,0,0,tam,tam);x.globalCompositeOperation="source-over"}
+function picIniciar(){var il=ILUS[F.ci],v=document.getElementById("pic");if(!v)return;
+picCarregar(il.img,function(ok){var v2=document.getElementById("pic");if(!v2)return;if(!ok){toast("Não consegui abrir o desenho.");return}
+PIC.cd=picDados(fillsAtual());PIC.cc=document.createElement("canvas");PIC.cc.width=PIC.cc.height=PIC.W;PIC.cc.getContext("2d").putImageData(PIC.cd,0,0);
+picMostrar(v2.getContext("2d"),PIC.W,"#FFFDF8",PIC.cc)})}
+function picToque(ev){if(!PIC.lab||!PIC.cd)return;var v=document.getElementById("pic"),r=v.getBoundingClientRect(),W=PIC.W,
+x=Math.floor((ev.clientX-r.left)/r.width*W),y=Math.floor((ev.clientY-r.top)/r.height*W);if(x<0||y<0||x>=W||y>=W)return;
+var l=PIC.lab[y*W+x];if(!l){for(var d=1;d<=10&&!l;d++){for(var dy=-d;dy<=d&&!l;dy++)for(var dx=-d;dx<=d;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==d)continue;var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=W)continue;var t=PIC.lab[yy*W+xx];if(t){l=t;break}}}}
+if(!l||l===PIC.bg)return;var fl=fillsAtual(),cor=CORES[F.pc][1];if(fl[l]===cor)return;F.hist.push([l,fl[l]||""]);fl[l]=cor;
+picPreencher(PIC.cd.data,l,cor);PIC.cc.getContext("2d").putImageData(PIC.cd,0,0);picMostrar(v.getContext("2d"),W,"#FFFDF8",PIC.cc);F.csalvo=false;gravar()}
 function fillsAtual(){return S.col[F.ci]||(S.col[F.ci]={})}
 function telaHome(){
-var il=ILUS[diaAno()%ILUS.length],n=sequencia();
+var il=ILUS[ilusDoDia()],n=sequencia();
 var h='<p class="marca" style="text-align:center;margin-top:18px">Cor e Coragem</p><h1 style="text-align:center">'+saudacao()+'.</h1><p class="sub" style="text-align:center">Um momento de cor por dia. Sem pressa e sem acertar.</p>';
 h+='<button class="btn" data-a="comecar" style="margin-top:14px;min-height:64px;font-size:18px">Começar meu momento de cor</button>';
 h+='<div class="card t2"><p class="marca" style="margin-top:0">Frase de hoje</p><div class="frase" style="margin-top:4px">'+esc(il.frase)+'</div><button class="btn verde" data-a="colorirhoje">Colorir esta frase</button></div>';
@@ -218,14 +253,14 @@ else h+='<button class="link" data-a="fim">Terminar sem salvar</button>';
 return h}
 function telaColorir(){
 var il=ILUS[F.ci],fl=fillsAtual();
-var h='<p class="marca">Para colorir</p><div class="frase">'+esc(il.frase)+'</div>'+svgStr(F.ci,fl,"tela");
+var h='<p class="marca">Para colorir</p><div class="frase">'+esc(il.frase)+'</div>'+(il.img?'<canvas id="pic" width="1024" height="1024" aria-label="Desenho para colorir"></canvas>':svgStr(F.ci,fl,"tela"));
 h+='<p class="sub" style="text-align:center;margin:8px 0 0">Escolha uma cor e toque nas partes do desenho.</p><div class="minicores">';
 CORES.forEach(function(c,i){h+='<button class="cor'+(F.pc===i?" sel":"")+'" data-pc="'+i+'" style="background:'+c[1]+'" aria-label="'+c[0]+'"></button>'});
 h+='</div><div style="display:flex;gap:10px"><button class="btn claro mini" style="flex:1" data-a="desfazer">Desfazer</button><button class="btn claro mini" style="flex:1" data-a="recomecar">Recomeçar</button></div>';
 h+='<details name="col" style="margin-top:14px"><summary>Para refletir</summary><div class="corpo">'+il.ref.map(function(q,i){return'<p><b style="color:var(--laranja)">'+(i+1)+'.</b> '+esc(q)+'</p>'}).join("")+'<p class="sub">Responda só para você, no papel ou na cabeça.</p></div></details>';
 h+='<div style="margin-top:12px">';
 h+=(F.csalvo?'<p style="text-align:center;color:var(--esmeralda);font-weight:600">Salvo no seu diário ✓</p>':'<button class="btn" data-a="csalvar">Salvar no meu diário</button>');
-h+='<button class="btn claro" data-a="ccomp">Compartilhar nos stories</button><button class="btn laranja" data-a="cpdf">Baixar PDF para pintar no papel</button><button class="link" data-a="outra">Outra frase</button></div>';
+h+='<button class="btn claro" data-a="ccomp">Compartilhar nos stories</button><button class="btn laranja" data-a="cpdf">Baixar PDF para pintar no papel</button>'+(listaCI().length>1?'<button class="link" data-a="outra">Outra frase</button>':'')+'</div>';
 return h}
 function telaDiario(){
 var h='<p class="marca">Meu diário</p><h1>Seus dias de cor</h1>';
@@ -254,6 +289,7 @@ else h={home:telaHome,colorir:telaColorir,diario:telaDiario,desafios:telaDesafio
 app.innerHTML=h;
 if(F.tela==="fluxo"&&F.passo===2)mostrar();
 if(F.tela==="fluxo"&&F.passo===4)desenharPrevia();
+if(F.tela==="colorir"&&ILUS[F.ci].img)picIniciar();
 window.scrollTo(0,0)}
 function desenharPrevia(){var v=document.getElementById("previa");if(!v||!P)return;var c=v.getContext("2d");if(!c)return;c.save();c.beginPath();c.arc(300,300,300,0,6.283);c.clip();c.drawImage(P,0,0);c.restore()}
 function comecar(des){novoPapel();F.tela="fluxo";F.passo=1;F.cor=-1;F.inicio="";F.linha="";F.toques=0;F.salvo=false;F.desafio=typeof des==="number"?des:-1;render()}
@@ -288,7 +324,7 @@ if(c){c.drawImage(canvas,0,0,480,480);try{img=p.toDataURL("image/jpeg",.75)}catc
 var e={d:new Date().toISOString(),cor:cor,linha:linha,img:img};if(tipo)e.tipo=tipo;
 S.dias.push(e);if(gravar())return true;S.dias.pop();toast("Sem espaço. Apague dias antigos do diário.");return false}
 function salvarDia(){if(guardar(P,F.cor>=0?CORES[F.cor][0]:"",textoFinal())){F.salvo=true;render();toast("Salvo no seu diário.")}}
-function rasterizar(modo,tam,fundo,cb){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=tam;var x=c.getContext("2d");if(!x){cb(null);return}x.fillStyle=fundo;x.fillRect(0,0,tam,tam);x.drawImage(im,0,0,tam,tam);cb(c,im)};im.onerror=function(){cb(null)};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgStr(F.ci,modo==="print"?{}:fillsAtual(),modo))}
+function rasterizar(modo,tam,fundo,cb){var il=ILUS[F.ci];if(il.img){picCarregar(il.img,function(ok){if(!ok){cb(null);return}try{var c=document.createElement("canvas");c.width=c.height=tam;picMostrar(c.getContext("2d"),tam,fundo,modo==="print"?null:picCamada(fillsAtual()));cb(c,c)}catch(e){cb(null)}});return}var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=tam;var x=c.getContext("2d");if(!x){cb(null);return}x.fillStyle=fundo;x.fillRect(0,0,tam,tam);x.drawImage(im,0,0,tam,tam);cb(c,im)};im.onerror=function(){cb(null)};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgStr(F.ci,modo==="print"?{}:fillsAtual(),modo))}
 function pdfBlob(imgs){
 var enc=new TextEncoder(),chunks=[],off=0,xref=[];
 function put(x){var b=typeof x==="string"?enc.encode(x):x;chunks.push(b);off+=b.length}
@@ -322,6 +358,7 @@ function baixarPdf(){var il=ILUS[F.ci];fontes(function(){rasterizar("print",1000
 function pintarRegiao(el){var k=el.getAttribute("data-r"),fl=fillsAtual(),cor=CORES[F.pc][1];F.hist.push([k,fl[k]||""]);fl[k]=cor;el.setAttribute("fill",cor);el.setAttribute("fill-opacity",".85");F.csalvo=false;gravar()}
 app.addEventListener("click",function(ev){
 var rg=ev.target.closest&&ev.target.closest("[data-r]");
+if(ev.target.id==="pic"){picToque(ev);return}
 if(rg){pintarRegiao(rg);return}
 var s=ev.target.closest&&ev.target.closest("summary");
 if(s){var d=s.parentNode;if(!d.hasAttribute("open")){document.querySelectorAll("details[open]").forEach(function(o){if(o!==d)o.removeAttribute("open")})}return}
@@ -334,7 +371,7 @@ if(b.hasAttribute("data-det")){F.det=+b.getAttribute("data-det");F.apagar=-1;ren
 var a=b.getAttribute("data-a");if(!a)return;
 if(a==="comecar")comecar();
 else if(a==="desafiohoje")comecar(diaAno()%DESAFIOS.length);
-else if(a==="colorirhoje"){F.tela="colorir";F.ci=diaAno()%ILUS.length;F.hist=[];F.csalvo=false;render()}
+else if(a==="colorirhoje"){F.tela="colorir";F.ci=ilusDoDia();F.hist=[];F.csalvo=false;render()}
 else if(a==="voltar"){if(F.passo>1)irPasso(F.passo-1);else{F.tela="home";render()}}
 else if(a==="p2"){if(F.cor<0){toast("Toque em uma cor para continuar.");return}irPasso(2)}
 else if(a==="p3")irPasso(3);
@@ -346,7 +383,7 @@ else if(a==="compartilhar"||a==="baixar"){var cn=F.cor>=0?CORES[F.cor][0]:"";com
 else if(a==="fim"){F.tela="home";render()}
 else if(a==="desfazer"){var u=F.hist.pop();if(!u){toast("Nada para desfazer.");return}var fl=fillsAtual();if(u[1])fl[u[0]]=u[1];else delete fl[u[0]];gravar();render()}
 else if(a==="recomecar"){S.col[F.ci]={};F.hist=[];F.csalvo=false;gravar();render()}
-else if(a==="outra"){F.ci=(F.ci+1)%ILUS.length;F.hist=[];F.csalvo=false;render()}
+else if(a==="outra"){var _l=listaCI(),_p=_l.indexOf(F.ci);F.ci=_l[(_p+1)%_l.length];F.hist=[];F.csalvo=false;render()}
 else if(a==="csalvar"){rasterizar("raster",600,"#FFFDF8",function(c){if(!c){toast("Não consegui salvar.");return}if(guardar(c,"Para colorir",ILUS[F.ci].frase,"col")){F.csalvo=true;render();toast("Salvo no seu diário.")}})}
 else if(a==="ccomp"){rasterizar("raster",600,"#FFFDF8",function(c){if(!c){toast("Não consegui montar a imagem.");return}compor(c,ILUS[F.ci].frase,"Para colorir",null,function(o){entregar(o,"share")},true)})}
 else if(a==="cpdf")baixarPdf();
