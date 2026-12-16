@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cor e Coragem</title>
+<meta name="description" content="Um momento de cor por dia. Arteterapia leve, no seu tempo.">
+<meta name="theme-color" content="#7B2D3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cor e Coragem">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--marsala:#7B2D3B;--petroleo:#1F5C63;--terracota:#C4694B;--marrom:#5B3A2E;--creme:#F6EEE3;--off:#FBF6EE;--ouro:#C9A66B;--texto:#3B2A2A;--suave:#7A6A64}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--creme);color:var(--texto);font-family:Poppins,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55}
+body{min-height:100vh;min-height:100dvh}
+#app{max-width:520px;margin:0 auto;padding:18px 18px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:26px;line-height:1.25;font-weight:600;margin:6px 0 6px;color:var(--marsala)}
+h2{font-size:21px;line-height:1.3;font-weight:600;margin:4px 0 6px;color:var(--marsala)}
+p{margin:0 0 10px}
+.sub{color:var(--suave);font-size:15.5px}
+.marca{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--petroleo);font-weight:500;margin-top:4px}
+.card{background:var(--off);border:1px solid var(--ouro);border-radius:22px;padding:18px;margin:14px 0}
+.btn{display:block;width:100%;min-height:56px;border-radius:30px;border:1px solid var(--ouro);background:var(--marsala);color:#fff;font:500 17px Poppins,sans-serif;padding:12px 20px;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.claro{background:transparent;color:var(--marsala)}
+.btn.verde{background:var(--petroleo)}
+.btn.mini{min-height:44px;font-size:15px;width:auto;display:inline-block;padding:8px 18px}
+.btn+.btn{margin-top:10px}
+.link{background:none;border:0;color:var(--petroleo);font:500 15.5px Poppins,sans-serif;text-decoration:underline;padding:10px;cursor:pointer;display:block;margin:6px auto 0}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.voltar{width:46px;height:46px;border-radius:50%;border:1px solid var(--ouro);background:var(--off);color:var(--marsala);font-size:22px;cursor:pointer;flex:none}
+.pontos{display:flex;gap:8px;flex:1;justify-content:center;margin-right:46px}
+.pontos i{width:10px;height:10px;border-radius:50%;background:#E3D6C4}
+.pontos i.on{background:var(--marsala);width:26px;border-radius:6px}
+.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.cor{aspect-ratio:1;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cor.sel{border-color:var(--texto);transform:scale(1.08)}
+.cornome{text-align:center;font-weight:500;color:var(--marsala);min-height:28px;margin:0 0 6px}
+.tela{width:100%;aspect-ratio:1;display:block;border-radius:28px;border:1px solid var(--ouro);touch-action:none;background:var(--off)}
+.minicores{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.minicores .cor{width:34px;height:34px;aspect-ratio:auto}
+.campo{width:100%;border:1px solid var(--ouro);border-radius:16px;background:var(--off);font:400 17px Poppins,sans-serif;color:var(--texto);padding:12px 14px;margin:6px 0 10px}
+textarea.campo{resize:none}
+.lab{font-weight:500;font-size:15.5px;display:block;margin-top:8px}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini-dia{background:var(--off);border:1px solid var(--ouro);border-radius:20px;padding:10px;text-align:center;cursor:pointer;font:400 14px Poppins,sans-serif;color:var(--texto)}
+.mini-dia img{width:100%;border-radius:50%;display:block;margin-bottom:6px}
+details{border:1px solid var(--ouro);border-radius:18px;background:var(--off);margin:10px 0;padding:0 16px}
+summary{min-height:54px;display:flex;align-items:center;font-weight:500;cursor:pointer;color:var(--marsala);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--ouro)}
+details[open] summary::after{content:"–"}
+details .corpo{padding:0 0 14px}
+nav.menu{position:fixed;left:0;right:0;bottom:0;background:var(--off);border-top:1px solid var(--ouro);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav.menu .in{display:flex;max-width:520px;width:100%;gap:4px}
+nav.menu button{flex:1;border:0;background:none;font:500 13.5px Poppins,sans-serif;color:var(--suave);padding:8px 2px;border-radius:14px;cursor:pointer;min-height:50px}
+nav.menu button.on{color:var(--marsala);background:#EFE2D0}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--texto);color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:88%;text-align:center}
+#toast.on{opacity:1}
+.redondo{width:100%;max-width:300px;aspect-ratio:1;border-radius:50%;display:block;margin:10px auto;border:1px solid var(--ouro)}
+.num{font-size:34px;font-weight:600;color:var(--marsala);line-height:1}
+.dica{background:#EFE2D0;border-radius:16px;padding:12px 14px;font-size:15.5px;margin:10px 0}
+.linha-ouro{height:1px;background:var(--ouro);margin:14px 0;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="menu" id="menu"><div class="in">
+<button data-ir="home">Início</button><button data-ir="diario">Meu diário</button><button data-ir="desafios">Desafios</button><button data-ir="sobre">Sobre</button>
+</div></nav>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+var CORES=[["Marsala","#8B2F45"],["Verde petróleo","#1F6F78"],["Terracota","#C4694B"],["Mostarda","#E0B040"],["Azul céu","#6BB5DE"],["Rosa","#E58A9B"],["Lilás","#A98BD1"],["Verde oliva","#8A9A4B"],["Vermelho","#D12A3A"],["Azul real","#2F5FB5"],["Marrom","#7A5238"],["Pêssego","#F2A98E"]];
+var DESAFIOS=[
+["Pinte sem olhar","Feche os olhos por 1 minuto e deixe o dedo passear. Depois abra e aceite o que saiu."],
+["Uma cor para o que pesa","Escolha uma cor para o que pesa hoje e outra para o que alivia. Deixe as duas conversarem."],
+["Imperfeito de propósito","Faça 5 manchas tortas e goste de todas. Hoje errar é o exercício."],
+["A cor da minha manhã","Pinte como o seu dia começou. Sem explicar, só com cor."],
+["Só duas cores","Escolha duas cores que combinam e brinque só com elas."],
+["Roda de cores","Faça manchas em roda, uma para cada coisa que você sentiu hoje."],
+["A cor da coragem","Qual cor te dá coragem? Pinte ela grande."],
+["Três minutos soltos","Sem tema e sem meta. Solte a mão por 3 minutos."],
+["Pinte um agradecimento","Pense em uma pessoa ou momento bom e pinte a cor dele."],
+["A cor que eu evito","Use hoje uma cor que você costuma evitar. Veja o que muda."],
+["Respire e pinte","Uma mancha a cada respiração profunda. Cinco respirações."],
+["Minha casa em cores","Pinte as cores do lugar onde você se sente bem."],
+["Carta em cor","Pinte uma carta de cores para alguém que você ama."],
+["Devagar","Faça cada mancha bem devagar, como se tivesse todo o tempo do mundo."]
+];
+var INICIOS=["Hoje eu me permito…","Eu posso soltar…","Eu agradeço por…","Hoje eu escolho…","Uma coisa imperfeita que eu aceito…","Minha coragem de hoje é…","Hoje eu descanso de…"];
+var CHAVE="cac_v1";
+var S=carregar();
+var app=document.getElementById("app");
+var P=null;
+var F={tela:"home",passo:1,cor:-1,inicio:"",linha:"",desafio:-1,toques:0,salvo:false,det:-1,apagar:-1};
+function carregar(){try{var x=JSON.parse(localStorage.getItem(CHAVE));if(x&&x.dias)return x}catch(e){}return{dias:[]}}
+function gravar(){try{localStorage.setItem(CHAVE,JSON.stringify(S));return true}catch(e){return false}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.className="on";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=""},2600)}
+function hexRgb(h){var n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255].join(",")}
+function diaAno(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
+function saudacao(){var h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}
+function dataBonita(iso){var d=iso?new Date(iso):new Date();return d.toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}
+function sequencia(){var set={};S.dias.forEach(function(x){set[x.d.slice(0,10)]=1});var n=0,d=new Date();if(!set[ymd(d)])d.setDate(d.getDate()-1);while(set[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function ymd(d){var m=d.getMonth()+1,a=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(a<10?"0":"")+a}
+function novoPapel(){P=document.createElement("canvas");P.width=P.height=600;var c=P.getContext("2d");if(c){c.fillStyle="#FBF6EE";c.fillRect(0,0,600,600)}}
+function mancha(x,y,hex,r){if(!P)return;var c=P.getContext("2d");if(!c)return;var rgb=hexRgb(hex);for(var i=0;i<14;i++){var a=Math.random()*6.283,d=Math.random()*r*.6,px=x+Math.cos(a)*d,py=y+Math.sin(a)*d,rr=r*(.45+Math.random()*.55);var g=c.createRadialGradient(px,py,0,px,py,rr);g.addColorStop(0,"rgba("+rgb+",.20)");g.addColorStop(.7,"rgba("+rgb+",.12)");g.addColorStop(1,"rgba("+rgb+",0)");c.fillStyle=g;c.beginPath();c.arc(px,py,rr,0,6.283);c.fill()}}
+function mostrar(){var v=document.getElementById("tela");if(!v||!P)return;var c=v.getContext("2d");if(!c)return;c.clearRect(0,0,600,600);c.drawImage(P,0,0)}
+function pontos(n){var h='<div class="pontos">';for(var i=1;i<=4;i++)h+='<i class="'+(i===n?"on":"")+'"></i>';return h+"</div>"}
+function topoFluxo(){return'<div class="topo"><button class="voltar" data-a="voltar" aria-label="Voltar">←</button>'+pontos(F.passo)+"</div>"}
+function telaHome(){
+var h='<p class="marca">Cor e Coragem</p><h1>'+saudacao()+'.</h1><p class="sub">Um momento de cor por dia. Sem pressa e sem acertar.</p>';
+var n=sequencia();
+h+='<button class="btn" data-a="comecar" style="margin-top:14px;min-height:64px;font-size:18px">Começar meu momento de cor</button>';
+if(n>0)h+='<div class="card" style="text-align:center"><div class="num">'+n+'</div><div class="sub">'+(n===1?"dia":"dias")+' com cor</div></div>';
+var di=diaAno()%DESAFIOS.length,d=DESAFIOS[di];
+h+='<div class="card"><p class="marca" style="margin-top:0">Desafio de hoje</p><h2>'+esc(d[0])+'</h2><p>'+esc(d[1])+'</p><button class="btn claro" data-a="desafiohoje">Fazer este desafio</button></div>';
+return h}
+function passo1(){
+var h=topoFluxo()+'<h2>Que cor está o seu dia?</h2><p class="sub">Toque na cor que combina com agora. Não precisa pensar muito.</p><div class="cores">';
+CORES.forEach(function(c,i){h+='<button class="cor'+(F.cor===i?" sel":"")+'" data-cor="'+i+'" style="background:'+c[1]+'" aria-label="'+c[0]+'"></button>'});
+h+='</div><p class="cornome" id="cornome">'+(F.cor>=0?esc(CORES[F.cor][0]):"")+'</p><button class="btn" data-a="p2">Próximo</button>';
+return h}
+function passo2(){
+var h=topoFluxo()+'<h2>Deixe a cor sair</h2><p class="sub">Arraste o dedo no papel. Não precisa ficar bonito.</p>';
+if(F.desafio>=0)h+='<div class="dica"><b>'+esc(DESAFIOS[F.desafio][0])+':</b> '+esc(DESAFIOS[F.desafio][1])+"</div>";
+h+='<canvas id="tela" class="tela" width="600" height="600"></canvas><div class="minicores">';
+CORES.forEach(function(c,i){h+='<button class="cor'+(F.cor===i?" sel":"")+'" data-mini="'+i+'" style="background:'+c[1]+'" aria-label="'+c[0]+'"></button>'});
+h+='</div><div style="display:flex;gap:10px"><button class="btn claro mini" style="flex:1" data-a="solta">Soltar uma mancha</button><button class="btn claro mini" style="flex:1" data-a="limpar">Recomeçar</button></div><button class="btn" style="margin-top:14px" data-a="p3">Próximo</button><button class="link" data-a="p3">Pular esta etapa</button>';
+return h}
+function passo3(){
+var h=topoFluxo()+'<h2>Uma linha sobre hoje</h2><p class="sub">Escolha um começo e complete com o que vier. Pode ser curto.</p><label class="lab" for="inicio">Começo da frase</label><select id="inicio" class="campo"><option value="">Escolha um começo</option>';
+INICIOS.forEach(function(t){h+='<option'+(F.inicio===t?" selected":"")+'>'+esc(t)+"</option>"});
+h+='</select><label class="lab" for="linha">Sua linha</label><textarea id="linha" class="campo" rows="3" maxlength="140" placeholder="Escreva aqui">'+esc(F.linha)+'</textarea><button class="btn" data-a="p4">Ver o meu dia</button><button class="link" data-a="p4">Pular esta etapa</button>';
+return h}
+function textoFinal(){var t=(F.inicio&&F.linha?F.inicio+" ":F.inicio&&!F.linha?"":"")+F.linha;return t.trim()}
+function passo4(){
+var h=topoFluxo()+'<h2>Seu momento de cor</h2><canvas id="previa" class="redondo" width="600" height="600"></canvas>';
+var t=textoFinal();
+h+='<p style="text-align:center;font-weight:500;color:var(--marsala);margin-bottom:2px">'+(F.cor>=0?esc(CORES[F.cor][0]):"")+'</p><p style="text-align:center">'+esc(t)+'</p>';
+if(!F.salvo)h+='<button class="btn" data-a="salvar">Salvar no meu diário</button>';
+else h+='<p style="text-align:center;color:var(--petroleo);font-weight:500">Salvo no seu diário ✓</p>';
+h+='<button class="btn claro" data-a="compartilhar">Compartilhar nos stories</button><button class="btn claro" data-a="baixar">Baixar a imagem</button>';
+if(F.salvo)h+='<button class="btn verde" data-a="fim">Voltar ao início</button>';
+else h+='<button class="link" data-a="fim">Terminar sem salvar</button>';
+return h}
+function telaDiario(){
+var h='<p class="marca">Meu diário</p><h1>Seus dias de cor</h1>';
+if(!S.dias.length)return h+'<div class="card"><p>Ainda não tem nenhum dia aqui.</p><button class="btn" data-a="comecar">Fazer o primeiro</button></div>';
+if(F.det>=0&&S.dias[F.det]){var x=S.dias[F.det];h+='<div class="card"><img class="redondo" src="'+x.img+'" alt="">'+'<p style="text-align:center;margin:0" class="sub">'+esc(dataBonita(x.d))+" · "+esc(x.cor)+'</p><p style="text-align:center;font-weight:500;margin-top:8px">'+esc(x.linha)+'</p><button class="btn claro" data-a="compdet">Compartilhar nos stories</button><button class="btn claro" data-a="baixdet">Baixar a imagem</button><button class="btn claro" data-a="apagar">'+(F.apagar===F.det?"Toque de novo para apagar":"Apagar este dia")+'</button><button class="link" data-a="fechadet">Voltar para o diário</button></div>';return h}
+h+='<p class="sub">'+S.dias.length+' '+(S.dias.length===1?"dia":"dias")+' guardados neste aparelho.</p><div class="grade">';
+S.dias.slice().reverse().forEach(function(x){var i=S.dias.indexOf(x);h+='<button class="mini-dia" data-det="'+i+'"><img src="'+x.img+'" alt="">'+esc(dataBonita(x.d))+"</button>"});
+return h+"</div>"}
+function telaDesafios(){
+var h='<p class="marca">Desafios</p><h1>Ideias para pintar</h1><p class="sub">Escolha um e faça no seu tempo.</p>';
+DESAFIOS.forEach(function(d,i){h+='<details name="des"><summary>'+esc(d[0])+'</summary><div class="corpo"><p>'+esc(d[1])+'</p><button class="btn mini" data-des="'+i+'">Fazer este</button></div></details>'});
+return h}
+function telaSobre(){
+return'<p class="marca">Sobre</p><h1>Cor e Coragem</h1><p class="sub">Um app leve para pintar um pouquinho todo dia.</p>'
++'<details name="sob"><summary>O que é arteterapia?</summary><div class="corpo"><p>É usar cor, desenho e escrita para se expressar sem precisar de palavras bonitas. Aqui o objetivo não é fazer arte perfeita, é parar um minuto e olhar para você.</p></div></details>'
++'<details name="sob"><summary>Como usar todo dia</summary><div class="corpo"><p>1. Escolha a cor do dia.<br>2. Pinte com o dedo.<br>3. Escreva uma linha.<br>4. Salve ou compartilhe.</p><p class="sub">Leva uns 5 minutos. No dia corrido, só escolha a cor e pinte uma mancha.</p></div></details>'
++'<details name="sob"><summary>Deixar na tela do celular</summary><div class="corpo"><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque nos 3 pontinhos e em "Instalar app" ou "Adicionar à tela inicial".</p></div></details>'
++'<details name="sob"><summary>Seus dados</summary><div class="corpo"><p>Tudo fica só neste aparelho. Se trocar de celular ou limpar o navegador, o diário some. Baixe as imagens que quiser guardar.</p></div></details>'
++'<details name="sob"><summary>Um aviso importante</summary><div class="corpo"><p>Este app é um momento de cuidado e criatividade. Ele não substitui acompanhamento de psicólogo, terapeuta ou médico. Se estiver difícil, procure ajuda profissional.</p></div></details>'
++'<hr class="linha-ouro"><p class="sub" style="text-align:center">Feito com carinho pela CorAge</p>'}
+function render(){
+document.querySelectorAll("#menu button").forEach(function(b){var t=F.tela==="fluxo"?"home":F.tela;b.className=b.getAttribute("data-ir")===t?"on":""});
+var h;
+if(F.tela==="fluxo")h=[0,passo1,passo2,passo3,passo4][F.passo]();
+else h={home:telaHome,diario:telaDiario,desafios:telaDesafios,sobre:telaSobre}[F.tela]();
+app.innerHTML=h;
+if(F.tela==="fluxo"&&F.passo===2)mostrar();
+if(F.tela==="fluxo"&&F.passo===4)desenharPrevia();
+window.scrollTo(0,0)}
+function desenharPrevia(){var v=document.getElementById("previa");if(!v||!P)return;var c=v.getContext("2d");if(!c)return;c.save();c.beginPath();c.arc(300,300,300,0,6.283);c.clip();c.drawImage(P,0,0);c.restore()}
+function comecar(des){novoPapel();F.tela="fluxo";F.passo=1;F.cor=-1;F.inicio="";F.linha="";F.toques=0;F.salvo=false;F.desafio=typeof des==="number"?des:-1;render()}
+function irPasso(n){F.passo=n;render()}
+function quebra(c,t,max){var p=String(t).split(/\s+/),l="",o=[];p.forEach(function(w){var x=l?l+" "+w:w;if(c.measureText(x).width>max&&l){o.push(l);l=w}else l=x});if(l)o.push(l);return o}
+function compor(src,linha,corNome,iso,cb){
+var go=function(){var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");if(!x){cb(null);return}
+x.fillStyle="#F6EEE3";x.fillRect(0,0,1080,1920);x.strokeStyle="#C9A66B";x.lineWidth=3;x.strokeRect(48,48,984,1824);
+x.textAlign="center";x.fillStyle="#1F5C63";x.font="500 34px Poppins,sans-serif";
+try{x.letterSpacing="8px"}catch(e){}
+x.fillText("COR E CORAGEM",540,170);
+try{x.letterSpacing="0px"}catch(e){}
+x.save();x.beginPath();x.arc(540,720,420,0,6.283);x.clip();x.drawImage(src,120,300,840,840);x.restore();
+x.strokeStyle="#C9A66B";x.lineWidth=4;x.beginPath();x.arc(540,720,424,0,6.283);x.stroke();
+x.fillStyle="#7B2D3B";x.font="600 44px Poppins,sans-serif";x.fillText(corNome||"",540,1250);
+x.fillStyle="#3B2A2A";x.font="400 52px Poppins,sans-serif";var ls=quebra(x,linha||"",820),y=1340;ls.slice(0,5).forEach(function(l){x.fillText(l,540,y);y+=72});
+x.fillStyle="#7A6A64";x.font="400 32px Poppins,sans-serif";x.fillText(dataBonita(iso),540,1790);
+cb(c)};
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load("500 34px Poppins"),document.fonts.load("600 44px Poppins"),document.fonts.load("400 52px Poppins")]).then(go,go)}else go()}
+function entregar(c,modo){if(!c){toast("Não consegui montar a imagem.");return}
+c.toBlob(function(b){if(!b){toast("Não consegui montar a imagem.");return}
+var f;try{f=new File([b],"cor-e-coragem.png",{type:"image/png"})}catch(e){f=null}
+if(modo==="share"&&f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+else{var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="cor-e-coragem.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast(modo==="share"?"Imagem baixada. Poste pelos stories.":"Imagem baixada.")}},"image/png")}
+function imagemDe(dia,cb){var im=new Image();im.onload=function(){cb(im)};im.onerror=function(){cb(null)};im.src=dia.img}
+function salvarDia(){var p=document.createElement("canvas");p.width=p.height=480;var c=p.getContext("2d"),img="";
+if(c){c.drawImage(P,0,0,480,480);try{img=p.toDataURL("image/jpeg",.75)}catch(e){}}
+S.dias.push({d:new Date().toISOString(),cor:F.cor>=0?CORES[F.cor][0]:"",linha:textoFinal(),img:img});
+if(gravar()){F.salvo=true;render();toast("Salvo no seu diário.")}else{S.dias.pop();toast("Sem espaço. Apague dias antigos do diário.")}}
+app.addEventListener("click",function(ev){
+var s=ev.target.closest&&ev.target.closest("summary");
+if(s){var d=s.parentNode;if(!d.hasAttribute("open")){document.querySelectorAll("details[open]").forEach(function(o){if(o!==d)o.removeAttribute("open")})}return}
+var b=ev.target.closest&&ev.target.closest("button");if(!b)return;
+if(b.hasAttribute("data-cor")){F.cor=+b.getAttribute("data-cor");document.querySelectorAll(".cor").forEach(function(x){x.classList.toggle("sel",x===b)});document.getElementById("cornome").textContent=CORES[F.cor][0];return}
+if(b.hasAttribute("data-mini")){F.cor=+b.getAttribute("data-mini");document.querySelectorAll(".minicores .cor").forEach(function(x){x.classList.toggle("sel",x===b)});return}
+if(b.hasAttribute("data-des")){comecar(+b.getAttribute("data-des"));return}
+if(b.hasAttribute("data-det")){F.det=+b.getAttribute("data-det");F.apagar=-1;render();return}
+var a=b.getAttribute("data-a");if(!a)return;
+if(a==="comecar")comecar();
+else if(a==="desafiohoje")comecar(diaAno()%DESAFIOS.length);
+else if(a==="voltar"){if(F.passo>1)irPasso(F.passo-1);else{F.tela="home";render()}}
+else if(a==="p2"){if(F.cor<0){toast("Toque em uma cor para continuar.");return}irPasso(2)}
+else if(a==="p3")irPasso(3);
+else if(a==="p4")irPasso(4);
+else if(a==="solta"){if(F.cor<0)F.cor=0;mancha(120+Math.random()*360,120+Math.random()*360,CORES[F.cor][1],60+Math.random()*40);F.toques++;mostrar()}
+else if(a==="limpar"){novoPapel();F.toques=0;mostrar()}
+else if(a==="salvar")salvarDia();
+else if(a==="compartilhar"||a==="baixar"){var cn=F.cor>=0?CORES[F.cor][0]:"";compor(P,textoFinal(),cn,null,function(c){entregar(c,a==="compartilhar"?"share":"baixar")})}
+else if(a==="fim"){F.tela="home";render()}
+else if(a==="fechadet"){F.det=-1;F.apagar=-1;render()}
+else if(a==="apagar"){if(F.apagar===F.det){S.dias.splice(F.det,1);gravar();F.det=-1;F.apagar=-1;render();toast("Dia apagado.")}else{F.apagar=F.det;render()}}
+else if(a==="compdet"||a==="baixdet"){var x=S.dias[F.det];if(!x)return;imagemDe(x,function(im){if(!im){toast("Não consegui abrir a imagem.");return}compor(im,x.linha,x.cor,x.d,function(c){entregar(c,a==="compdet"?"share":"baixar")})})}
+});
+app.addEventListener("change",function(ev){var t=ev.target;if(t.id==="inicio"){F.inicio=t.value;var l=document.getElementById("linha");if(l)l.focus()}});
+app.addEventListener("input",function(ev){var t=ev.target;if(t.id==="linha")F.linha=t.value});
+var pintando=false,ult=null;
+function pos(ev,v){var r=v.getBoundingClientRect();return[(ev.clientX-r.left)*600/r.width,(ev.clientY-r.top)*600/r.height]}
+app.addEventListener("pointerdown",function(ev){var v=ev.target;if(!v||v.id!=="tela")return;if(F.cor<0)F.cor=0;pintando=true;var p=pos(ev,v);ult=p;mancha(p[0],p[1],CORES[F.cor][1],46);F.toques++;mostrar();try{v.setPointerCapture(ev.pointerId)}catch(e){}ev.preventDefault()});
+app.addEventListener("pointermove",function(ev){if(!pintando)return;var v=document.getElementById("tela");if(!v)return;var p=pos(ev,v);if(ult&&Math.hypot(p[0]-ult[0],p[1]-ult[1])<14)return;ult=p;mancha(p[0],p[1],CORES[F.cor][1],34);mostrar()});
+function parar(){pintando=false;ult=null}
+app.addEventListener("pointerup",parar);app.addEventListener("pointercancel",parar);
+document.getElementById("menu").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;F.tela=b.getAttribute("data-ir");F.det=-1;F.apagar=-1;render()});
+if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+novoPapel();render();
+})();
+</script>
+</body>
+</html>
