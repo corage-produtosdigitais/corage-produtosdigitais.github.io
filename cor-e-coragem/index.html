@@ -74,6 +74,8 @@ nav.menu button.on{color:#fff;background:var(--marsala)}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--texto);color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:88%;text-align:center}
 #toast.on{opacity:1}
 .redondo{width:100%;max-width:300px;aspect-ratio:1;border-radius:50%;display:block;margin:10px auto;border:2px solid var(--ouro)}
+.folha{display:block;width:100%;max-width:520px;margin:12px auto;border:2px solid var(--ouro);border-radius:24px;background:#FFFDF8}
+.sug{display:flex;gap:10px;justify-content:center;margin:10px 0 14px}.sug span{width:34px;height:34px;border-radius:50%;border:2px solid var(--ouro)}
 .quadro{width:100%;max-width:320px;aspect-ratio:1;border-radius:20px;display:block;margin:10px auto;border:2px solid var(--ouro)}
 .num{font-size:36px;font-weight:600;color:var(--laranja);line-height:1}
 .dica{background:#F7DDC6;border-radius:16px;padding:12px 14px;font-size:15.5px;margin:10px 0}
@@ -388,16 +390,30 @@ h+='<button class="btn claro" data-a="compartilhar">Compartilhar nos stories</bu
 if(F.salvo)h+='<button class="btn verde" data-a="fim">Voltar ao início</button>';
 else h+='<button class="link" data-a="fim">Terminar sem salvar</button>';
 return h}
+var PAL={"Primavera":[["Rosa","#E58FA3"],["Verde folha","#6FA86B"],["Amarelo","#F1C84B"],["Lilás","#B49AD6"],["Azul céu","#8CC4E3"]],
+"Verão":[["Laranja","#F08A3C"],["Turquesa","#2BB5B0"],["Amarelo sol","#F5C518"],["Verde","#4CA35A"],["Coral","#F26B5B"]],
+"Outono":[["Terracota","#B5532F"],["Mostarda","#D4A020"],["Marsala","#7B2D3B"],["Verde oliva","#7A8450"],["Marrom","#8A5A3B"]],
+"Inverno":[["Azul profundo","#2F4E7A"],["Verde petróleo","#1F5C63"],["Cinza","#9AA5AD"],["Bordô","#6E2A3A"],["Lavanda","#C7CFE6"]],
+"Paisagens":[["Azul céu","#8CC4E3"],["Verde","#4CA35A"],["Amarelo sol","#F5C518"],["Marrom","#8A5A3B"],["Rosa pôr do sol","#E58FA3"]],
+"Hora do café":[["Marrom café","#6F4A33"],["Creme","#E8D5B5"],["Verde folha","#5E8C61"],["Terracota","#B5532F"],["Dourado","#C9A66B"]]};
+var PAL0=[["Laranja queimado","#C2581F"],["Verde esmeralda","#0E8A64"],["Verde petróleo","#1F5C63"],["Marsala","#7B2D3B"],["Bege","#E8D5B5"]];
 function telaColorir(){
-var il=ILUS[F.ci],fl=fillsAtual();
-var h='<p class="marca">Para colorir</p>'+(IDX.length>1?seletorColecao():'')+'<div class="frase">'+esc(il.frase)+'</div>'+(il.img?'<canvas id="pic" width="1024" height="1024" aria-label="Desenho para colorir"></canvas>':svgStr(F.ci,fl,"tela"));
-h+='<p class="sub" style="text-align:center;margin:8px 0 0">Escolha uma cor e toque nas partes do desenho.</p><div class="minicores">';
-CORES.forEach(function(c,i){h+='<button class="cor'+(F.pc===i?" sel":"")+'" data-pc="'+i+'" style="background:'+c[1]+'" aria-label="'+c[0]+'"></button>'});
-h+='</div><div style="display:flex;gap:10px"><button class="btn claro mini" style="flex:1" data-a="desfazer">Desfazer</button><button class="btn claro mini" style="flex:1" data-a="recomecar">Recomeçar</button></div>';
+var il=ILUS[F.ci],pl=PAL[il.col]||PAL0;
+var h='<p class="marca">Para colorir</p>'+(IDX.length>1?seletorColecao():'')+'<div class="frase">'+esc(il.frase)+'</div>';
+h+=(il.img?'<img class="folha" src="'+il.img+'" alt="Desenho para colorir">':svgStr(F.ci,fillsAtual(),"tela"));
+h+='<p class="sub" style="text-align:center;margin:8px 0 0">Sugestão de cores: '+pl.map(function(c){return c[0].toLowerCase()}).join(", ")+'.</p><div class="sug">'+pl.map(function(c){return'<span style="background:'+c[1]+'" title="'+c[0]+'"></span>'}).join("")+'</div>';
+h+='<button class="btn laranja" data-a="cpdf">Baixar para pintar no papel</button>';
+h+='<p class="sub" style="text-align:center;margin:4px 0 8px">Imprima, pinte do seu jeito e depois mostre aqui.</p>';
+if(F.foto&&F.fotoCi===F.ci){
+h+='<div class="card t3"><p class="marca" style="margin-top:0">Minha pintura</p><img class="quadro" src="'+F.fotoUrl+'" alt="Minha pintura">';
+h+='<button class="btn" data-a="fstory">Compartilhar nos stories</button><button class="btn claro" data-a="ffoto">Enviar a foto (Pinterest, Instagram…)</button>';
+h+=(F.fsalvo?'<p style="text-align:center;color:var(--esmeralda);font-weight:600">Salvo no seu diário ✓</p>':'<button class="btn claro" data-a="fsalvar">Salvar no meu diário</button>');
+h+='<label class="btn claro" style="display:block;text-align:center;cursor:pointer">Trocar a foto<input type="file" id="foto" accept="image/*" hidden></label></div>';
+}else{
+h+='<label class="btn" style="display:block;text-align:center;cursor:pointer">Já pintei! Enviar a foto<input type="file" id="foto" accept="image/*" hidden></label>';
+}
 h+='<details name="col" style="margin-top:14px"><summary>Para refletir</summary><div class="corpo">'+il.ref.map(function(q,i){return'<p><b style="color:var(--laranja)">'+(i+1)+'.</b> '+esc(q)+'</p>'}).join("")+'<p class="sub">Responda só para você, no papel ou na cabeça.</p></div></details>';
-h+='<div style="margin-top:12px">';
-h+=(F.csalvo?'<p style="text-align:center;color:var(--esmeralda);font-weight:600">Salvo no seu diário ✓</p>':'<button class="btn" data-a="csalvar">Salvar no meu diário</button>');
-h+='<button class="btn claro" data-a="ccomp">Compartilhar nos stories</button><button class="btn laranja" data-a="cpdf">Baixar PDF para pintar no papel</button>'+(listaCI().length>1?'<button class="link" data-a="outra">Outra frase</button>':'')+'</div>';
+h+=(listaCI().length>1?'<button class="link" data-a="outra">Outra frase</button>':'');
 return h}
 function telaDiario(){
 var h='<p class="marca">Meu diário</p><h1>Seus dias de cor</h1>';
@@ -413,7 +429,7 @@ return h}
 function telaSobre(){
 return'<p class="marca">Sobre</p><h1>Cor e Coragem</h1><p class="sub">Um app leve para pintar um pouquinho todo dia.</p>'
 +'<details name="sob"><summary>O que é arteterapia?</summary><div class="corpo"><p>É usar cor, desenho e escrita para se expressar sem precisar de palavras bonitas. Aqui o objetivo não é fazer arte perfeita, é parar um minuto e olhar para você.</p></div></details>'
-+'<details name="sob"><summary>Como usar todo dia</summary><div class="corpo"><p><b>Momento de cor:</b> escolha a cor do dia, pinte com o dedo, escreva uma linha e salve.</p><p><b>Colorir:</b> leia a frase do dia, pinte o desenho e reflita. Se quiser, baixe em PDF para pintar no papel.</p><p class="sub">Leva uns 5 minutos. No dia corrido, só escolha uma cor e pinte uma mancha.</p></div></details>'
++'<details name="sob"><summary>Como usar todo dia</summary><div class="corpo"><p><b>Momento de cor:</b> escolha a cor do dia, pinte com o dedo, escreva uma linha e salve.</p><p><b>Colorir:</b> leia a frase do dia, baixe o desenho em PDF e pinte no papel. Depois, envie a foto da sua pintura aqui para guardar no diário ou compartilhar nos stories e no Pinterest.</p><p class="sub">Leva uns 5 minutos. No dia corrido, só escolha uma cor e pinte uma mancha.</p></div></details>'
 +'<details name="sob"><summary>Deixar na tela do celular</summary><div class="corpo"><p><b>iPhone:</b> abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</p><p><b>Android:</b> abra no Chrome, toque nos 3 pontinhos e em "Instalar app" ou "Adicionar à tela inicial".</p></div></details>'
 +'<details name="sob"><summary>Seus dados</summary><div class="corpo"><p>Tudo fica só neste aparelho. Se trocar de celular ou limpar o navegador, o diário some. Baixe as imagens que quiser guardar.</p></div></details>'
 +'<details name="sob"><summary>Um aviso importante</summary><div class="corpo"><p>Este app é um momento de cuidado e criatividade. Ele não substitui acompanhamento de psicólogo, terapeuta ou médico. Se estiver difícil, procure ajuda profissional.</p></div></details>'
@@ -426,7 +442,7 @@ else h={home:telaHome,colorir:telaColorir,diario:telaDiario,desafios:telaDesafio
 app.innerHTML=h;
 if(F.tela==="fluxo"&&F.passo===2)mostrar();
 if(F.tela==="fluxo"&&F.passo===4)desenharPrevia();
-if(F.tela==="colorir"&&ILUS[F.ci].img)picIniciar();
+
 window.scrollTo(0,0)}
 function desenharPrevia(){var v=document.getElementById("previa");if(!v||!P)return;var c=v.getContext("2d");if(!c)return;c.save();c.beginPath();c.arc(300,300,300,0,6.283);c.clip();c.drawImage(P,0,0);c.restore()}
 function comecar(des){novoPapel();F.tela="fluxo";F.passo=1;F.cor=-1;F.inicio="";F.linha="";F.toques=0;F.salvo=false;F.desafio=typeof des==="number"?des:-1;render()}
@@ -525,10 +541,17 @@ else if(a==="outra"){var _l=listaCI(),_p=_l.indexOf(F.ci);F.ci=_l[(_p+1)%_l.leng
 else if(a==="csalvar"){rasterizar("raster",600,"#FFFDF8",function(c){if(!c){toast("Não consegui salvar.");return}if(guardar(c,"Para colorir",ILUS[F.ci].frase,"col")){F.csalvo=true;render();toast("Salvo no seu diário.")}})}
 else if(a==="ccomp"){rasterizar("raster",600,"#FFFDF8",function(c){if(!c){toast("Não consegui montar a imagem.");return}compor(c,ILUS[F.ci].frase,"Para colorir",null,function(o){entregar(o,"share")},true)})}
 else if(a==="cpdf")baixarPdf();
+else if(a==="fsalvar"){if(F.foto&&guardar(F.foto,"Minha pintura",ILUS[F.ci].frase,"col")){F.fsalvo=true;render();toast("Salvo no seu diário.")}}
+else if(a==="fstory"){if(F.foto)compor(F.foto,ILUS[F.ci].frase,"Minha pintura",null,function(o){entregar(o,"share")},true)}
+else if(a==="ffoto"){if(F.foto)F.foto.toBlob(function(b){if(b)baixarBlob(b,"minha-pintura.jpg","share")},"image/jpeg",.9)}
 else if(a==="fechadet"){F.det=-1;F.apagar=-1;render()}
 else if(a==="apagar"){if(F.apagar===F.det){S.dias.splice(F.det,1);gravar();F.det=-1;F.apagar=-1;render();toast("Dia apagado.")}else{F.apagar=F.det;render()}}
 else if(a==="compdet"||a==="baixdet"){var x=S.dias[F.det];if(!x)return;imagemDe(x,function(im){if(!im){toast("Não consegui abrir a imagem.");return}compor(im,x.linha,x.cor,x.d,function(c){entregar(c,a==="compdet"?"share":"baixar")},x.tipo==="col")})}
 });
+app.addEventListener("change",function(ev){var f=ev.target;if(f.id!=="foto"||!f.files||!f.files[0])return;var u=URL.createObjectURL(f.files[0]),im=new Image();
+im.onload=function(){var c=document.createElement("canvas");c.width=c.height=1080;var x=c.getContext("2d"),s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;x.fillStyle="#fff";x.fillRect(0,0,1080,1080);x.drawImage(im,sx,sy,s,s,0,0,1080,1080);URL.revokeObjectURL(u);
+var q=document.createElement("canvas");q.width=q.height=600;q.getContext("2d").drawImage(c,0,0,600,600);F.foto=c;F.fotoUrl=q.toDataURL("image/jpeg",.8);F.fotoCi=F.ci;F.fsalvo=false;render()};
+im.onerror=function(){toast("Não consegui abrir a foto.")};im.src=u});
 app.addEventListener("change",function(ev){var t=ev.target;if(t.id==="inicio"){F.inicio=t.value;var l=document.getElementById("linha");if(l)l.focus()}});
 app.addEventListener("input",function(ev){var t=ev.target;if(t.id==="linha")F.linha=t.value});
 var pintando=false,ult=null;
