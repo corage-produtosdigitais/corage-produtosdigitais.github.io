@@ -1,4 +1,4 @@
-var CACHE = "ever-estudo-v30";
+var CACHE = "ever-estudo-v31";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "pspo/index.html", "pspo/styles.css", "pspo/data.js", "pspo/app.js"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));

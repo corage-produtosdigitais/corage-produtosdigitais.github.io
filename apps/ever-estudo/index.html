@@ -608,6 +608,16 @@ function renderHoje(){
 }
 
 /* ---------- aba Trilhas ---------- */
+function aulasDaTrilha(id){
+  var l=(S.cad||[]).filter(function(n){
+    if(n.trilha===undefined && /\bisa\b/i.test(n.tit||'')){ n.trilha='mkt'; salvar(); }
+    return n.trilha===id;
+  });
+  if(!l.length) return null;
+  var d=h('div',{style:'margin:14px 0'},[h('h3',{text:'Minhas aulas e notas'})]);
+  l.forEach(function(n){ d.appendChild(h('button',{class:'btn suave',type:'button',style:'width:100%;margin-top:8px;text-align:left',text:n.tit||'(sem título)',onclick:function(){ CAD.id=n.id; ir('notas'); }})); });
+  return d;
+}
 function renderTrilhas(){
   var v = document.getElementById('v-trilhas'); v.textContent='';
   v.appendChild(h('h2',{text:'Minhas trilhas'}));
@@ -637,6 +647,7 @@ function renderTrilhas(){
     corpo.appendChild(h('div',{class:'row',style:'margin-top:12px'},[
       h('a',{class:'btn suave',href:t.busca,target:'_blank',rel:'noopener',text:t.id==='can'?'Ver vagas':'Procurar aulas'})
     ]));
+    var minhas = aulasDaTrilha(t.id); if(minhas) corpo.appendChild(minhas);
     var topo = h('div',{style:'margin-top:6px'},[barra, pctEl]);
     var cx = caixa(t.nome, t.quando, corpo, t.id===atual, topo);
     lista.appendChild(cx);
@@ -802,8 +813,10 @@ function renderCursos(){
   var lista = h('div');
   TRILHAS.forEach(function(t){
     var cs = CURSOS.filter(function(c){ return c.trilha===t.id; }).concat(S.extras.filter(function(c){ return c.trilha===t.id; }));
-    if(!cs.length) return;
+    var minhas = aulasDaTrilha(t.id);
+    if(!cs.length && !minhas) return;
     var corpo = h('div');
+    if(minhas) corpo.appendChild(minhas);
     cs.forEach(function(c){ corpo.appendChild(cursoBloco(c)); });
     lista.appendChild(caixa(t.nome, cs.length+(cs.length===1?' curso':' cursos'), corpo, false));
   });
@@ -1331,6 +1344,11 @@ function renderNotaAberta(v, n){
   var tg = h('input',{type:'text',placeholder:'Etiquetas separadas por vírgula (ex.: ia, liderança)',style:'margin-top:8px'}); tg.value=n.tags.join(', ');
   tg.addEventListener('input', function(){ var a=[]; tg.value.split(',').forEach(function(t){ t=norm(t.trim()).replace(/^#/,'').replace(/\s+/g,'-'); if(t && a.indexOf(t)<0) a.push(t); }); n.tags=a; salvar(); });
   v.appendChild(tg);
+  var sTr = h('select',{'aria-label':'Trilha desta nota',style:'width:100%'},[h('option',{value:'',text:'Escolha a trilha'})]);
+  TRILHAS.forEach(function(t){ var o=h('option',{value:t.id,text:t.nome}); if(n.trilha===t.id) o.selected=true; sTr.appendChild(o); });
+  sTr.addEventListener('change', function(){ n.trilha=sTr.value; salvar(); });
+  v.appendChild(h('p',{style:'margin:10px 0 4px;font-weight:600',text:'Guardar em qual trilha?'}));
+  v.appendChild(sTr);
 
   /* links da aula */
   if(n.aula){
