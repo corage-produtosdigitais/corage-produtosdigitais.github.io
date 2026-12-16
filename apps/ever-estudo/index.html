@@ -247,6 +247,9 @@ var TRILHAS = [
   {id:'cod', nome:'Programação básica', quando:'15 min por dia, sem maratona', foco:'Ler o código dos meus apps e fazer pequenos ajustes. Uma aula por vez, testando no meu modelo.',
    busca:'https://www.youtube.com/results?search_query=curso+em+video+html5+e+css3+guanabara',
    mods:['HTML: o que aparece na tela (texto do botão fica entre > e <)','CSS: a aparência (cor e cantos, dentro de style)','Treino: mudar texto, cor e arredondar um botão','Explicar o que fiz: o que é, o que mudei e pra quê','Guardar meu modelo no GitHub (index.html)','JavaScript: o que acontece quando clica']},
+  {id:'mkt', nome:'Marketing, conteúdo e social media', quando:'15 min por dia', foco:'Atualizar o que já sei e transformar estudo em post, roteiro e resultado.',
+   busca:'https://www.youtube.com/results?search_query=marketing+de+conte%C3%BAdo+e+social+media+curso',
+   mods:['Marketing: público, oferta e posicionamento de marca','Conteúdo: pilares, calendário e storytelling','Legenda com gancho, chamada e palavras de busca','Vídeo curto: roteiro, gravação e edição no Edits','Métricas do Instagram: alcance, salvamentos e envios','Anúncios: o básico do Gerenciador de Anúncios','Montar um estudo de caso de social media para o portfólio']},
   {id:'can', nome:'Candidaturas', quando:'Set em diante', foco:'Mostrar o que já foi construído.',
    busca:'https://www.linkedin.com/jobs/search/?keywords=produto%20digital',
    mods:['LinkedIn atualizado com foco em produtos com IA','Portfólio com um case de projeto meu','Lista de 20 empresas para acompanhar','5 conversas com mulheres de produto','Primeiras candidaturas enviadas','Ir a um evento de produto por mês']}
@@ -314,6 +317,9 @@ var CURSOS = [
  {id:'p1',nome:'Curso em Vídeo (Gustavo Guanabara)',onde:'YouTube',custo:'Grátis',trilha:'cod',url:'https://www.youtube.com/results?search_query=curso+em+video+html5+e+css3+guanabara',desc:'Comece por aqui, pelo de HTML e CSS. Em português.'},
  {id:'p2',nome:'freeCodeCamp em português',onde:'Site e YouTube',custo:'Grátis',trilha:'cod',url:'https://www.freecodecamp.org/portuguese/news/curso-introdutorio-de-html-em-portugues/',desc:'Curso introdutório de HTML.'},
  {id:'p3',nome:'MDN',onde:'Site',custo:'Grátis',trilha:'cod',url:'https://developer.mozilla.org/pt-BR/docs/Learn_web_development',desc:'Para consultar e se aprofundar.'},
+ {id:'m1',nome:'HubSpot Academy',onde:'Site',custo:'Grátis',trilha:'mkt',url:'https://br.hubspot.com/academy',desc:'Cursos de marketing de conteúdo e redes sociais.'},
+ {id:'m2',nome:'Meta Blueprint',onde:'Site',custo:'Grátis',trilha:'mkt',url:'https://www.facebook.com/business/learn',desc:'Instagram, Facebook e anúncios, direto da Meta.'},
+ {id:'m3',nome:'Sebrae: cursos online',onde:'Site',custo:'Grátis',trilha:'mkt',url:'https://sebrae.com.br/sites/PortalSebrae/cursosonline',desc:'Marketing para pequenos negócios. Em português.'},
  {id:'c9',nome:'Meu curso principal (faculdade, pós ou outro)',onde:'Meu curso',custo:'O meu',trilha:'ia',url:'',desc:'Cole aqui o link de acesso à sua turma ou plataforma.'}
 ];
 
@@ -484,6 +490,7 @@ function renderHoje(){
     ia:['10 min: uma aula ou texto sobre IA aplicada','5 min: anotar o que dá para usar num projeto meu'],
     mba:['10 min: um vídeo ou texto da disciplina da vez','5 min: anotar o que aprendi em 3 linhas'],
     cod:['10 min: uma aula de HTML ou CSS','5 min: testar o que vi no meu modelo'],
+    mkt:['10 min: uma aula de marketing ou social media','5 min: transformar uma ideia em post ou roteiro'],
     cla:['10 min: uma aula da Anthropic Academy ou um exercício com o Claude','5 min: anotar o que dá para usar num app seu'],
     vag:['10 min: um vídeo ou texto sobre o tema da vez','5 min: explicar o tema com as suas palavras'],
     can:['10 min: ajustar LinkedIn ou portfólio','5 min: uma conversa, mensagem ou candidatura']
