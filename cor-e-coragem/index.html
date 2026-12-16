@@ -181,7 +181,7 @@ return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"'+(tela?' id
 function fillsAtual(){return S.col[F.ci]||(S.col[F.ci]={})}
 function telaHome(){
 var il=ILUS[diaAno()%ILUS.length],n=sequencia();
-var h=heroSvg()+'<p class="marca" style="text-align:center">Cor e Coragem</p><h1 style="text-align:center">'+saudacao()+'.</h1><p class="sub" style="text-align:center">Um momento de cor por dia. Sem pressa e sem acertar.</p>';
+var h='<p class="marca" style="text-align:center;margin-top:18px">Cor e Coragem</p><h1 style="text-align:center">'+saudacao()+'.</h1><p class="sub" style="text-align:center">Um momento de cor por dia. Sem pressa e sem acertar.</p>';
 h+='<button class="btn" data-a="comecar" style="margin-top:14px;min-height:64px;font-size:18px">Começar meu momento de cor</button>';
 h+='<div class="card t2"><p class="marca" style="margin-top:0">Frase de hoje</p><div class="frase" style="margin-top:4px">'+esc(il.frase)+'</div><button class="btn verde" data-a="colorirhoje">Colorir esta frase</button></div>';
 if(n>0)h+='<div class="card t4" style="text-align:center"><div class="num">'+n+'</div><div class="sub">'+(n===1?"dia":"dias")+' com cor</div></div>';
