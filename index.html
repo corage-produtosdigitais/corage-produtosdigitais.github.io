@@ -663,8 +663,7 @@ html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-
 .hdr .hbtns #minha:not([hidden])~#sndh{font-size:0;gap:0;width:44px;min-width:0;padding:0;justify-content:center}
 .hdr .hbtns #minha[hidden]{display:none!important}
 #fixbar{position:fixed;left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:492px;margin:0 auto;z-index:29;display:flex;gap:8px}
-#fixbar a,#fixbar button{flex:1;font:inherit;font-size:14px;font-weight:700;text-align:center;text-decoration:none;padding:11px 6px;border-radius:999px;border:1px solid #d8c29a;box-shadow:0 8px 20px rgba(110,37,57,.22);cursor:pointer}
-#fixbar a{background:#6e2539;color:#fff}
+#fixbar button{margin:0 auto;padding-left:22px!important;padding-right:22px!important;font:inherit;font-size:14px;font-weight:700;text-align:center;text-decoration:none;padding:11px 6px;border-radius:999px;border:1px solid #d8c29a;box-shadow:0 8px 20px rgba(110,37,57,.22);cursor:pointer}
 #fixbar button{background:#fbf8f3;color:#6e2539}
 body main#app{padding-bottom:170px}
 .iatop{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:rgba(255,255,255,.75);border:1px solid #d8c29a;border-radius:20px;padding:12px 14px;margin:0 0 18px;box-shadow:0 10px 24px rgba(110,37,57,.12)}
@@ -781,7 +780,7 @@ button:active,.nb:active,summary:active{transform:scale(.96);box-shadow:0 0 0 2p
   </div>
 </header>
 <main id="app"><h1>Aprenda a criar sua imagem, sua marca e seu produto digital</h1><p>Criamos o app e a marca pessoal de psicólogas, nutricionistas, consultoras de imagem e outras profissionais: guia de marca, posts, vídeos e atendimento em um só lugar.</p></main>
-<div id="fixbar"><a id="fbct" target="_blank" rel="noopener">Falar com a Eve</a><button type="button" onclick="shareApp()">Indicar a uma amiga</button></div>
+<div id="fixbar"><button type="button" onclick="shareApp()">Indicar a uma amiga</button></div>
 <nav class="tabs" id="tabs">
   <button data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-t="portfolio" onclick="go('portfolio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>Portfólio</button>
@@ -2903,8 +2902,7 @@ function addTeo(id){
 [["mind","vMind"],["mkt","vMkt"],["mei","vMei"],["kanban","vKanban"],["rotina","vRotina"],["pros","vPros"],["lab","vLab"],["semana","vSemana"],["checklist","vChecklist"],["comercial","vComercial"],["google","vGoogle"],["apoio","vApoio"],["rede","vRede"],["eventos","vEventos"],["crm","vCrm"],["vendas","vVendas"],["wheel","vWheel"],["games","vGames"]].forEach(function(x){var f=window[x[1]];if(typeof f==="function"){window[x[1]]=function(){f.apply(this,arguments);addTeo(x[0]);};}});
 if(/[?&]eve(=|&|$)/.test(location.search)){state.view="eve";ls("cg_owner",1);}
 (function(){var m=document.getElementById("minha"),n=0,t;function show(){if(ls("cg_owner")||ls("cg_evepin"))m.hidden=false;}show();
-document.querySelector(".hdr .logo").addEventListener("click",function(){n++;clearTimeout(t);t=setTimeout(function(){n=0;},2000);if(n>=5){n=0;ls("cg_owner",1);show();go("eve");}});
-document.getElementById("fbct").href=waUrl("Oi, Eve! Vi o app da CorAge e quero conversar.");})();
+document.querySelector(".hdr .logo").addEventListener("click",function(){n++;clearTimeout(t);t=setTimeout(function(){n=0;},2000);if(n>=5){n=0;ls("cg_owner",1);show();go("eve");}});})();
 render();
 if("serviceWorker" in navigator){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadSW&&!window.__rl){window.__rl=1;location.reload();}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 sndIco();
