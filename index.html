@@ -1780,7 +1780,7 @@ IA_TXT.insta=["Fique com ele! O Instagram é a vitrine, a sua ferramenta é a su
 IA_TXT.faz=["Pode ter assistente virtual própria, agendamento, desafios, jogos, conteúdos e cadastro de quem se interessou. A gente escolhe o que combina com o seu trabalho, sem enfeite sobrando.","Marcar conversa com a especialista","mt"];
 IA_TXT.app=IA_TXT.faz=IA_TXT.porque=["Aqui você aprende a criar a sua imagem, a sua marca e o seu produto digital. Você faz, eu torço (e muito!).","Ver como aprender","plans"];
 IA_TXT.planos=["Tem programa de capacitação e mentoria, cursos, workshops e palestras. O clube no coworking e o curso de app vêm em breve.","Ver como aprender","plans"];
-IA_TXT.valor=["Apps a partir de R$600 e coloração a partir de R$450. Os valores completos estão na página inicial.","Ver valores","home"];
+IA_TXT.valor=["Site e aplicativo por R$2.900 e coloração a partir de R$450. Os valores completos estão na página inicial.","Ver valores","home"];
 IA_TXT.prazo=["As datas das turmas a Eve passa na conversa, sem prometer o que não dá.","Marcar conversa","mt"];
 IA_TXT.autoridade=["Autoridade nasce quando a sua imagem, a sua marca e o seu conteúdo contam a mesma história. Sem precisar fazer dancinha.","Ver como aprender","plans"];
 IA_TXT.reconhece=["Reconhecimento vem de repetir com constância o seu jeito, as suas cores e a sua mensagem.","Ver como aprender","plans"];
@@ -1803,10 +1803,10 @@ function iaAsk(k){
 }
 var IA_KB=[
 ["coloracao cor cores cartela essencia","A Eve é especialista em cores. A coloração pessoal custa R$650 presencial e R$450 online.","mt"],
-["app aplicativo preco valor custa simples completo premium pacote","Os apps: Simples R$600, Completo R$1.400 e Premium R$2.900, com domínio do 1º ano e 30 dias de ajustes.","mt"],
-["guia imagem estilo consultoria","O guia de imagem custa R$600. A Eve é consultora de imagem e estilo.","mt"],
-["guia marca pessoal arquetipo","O guia de marca pessoal custa R$900: essência, cores, arquétipos e mensagem.","mt"],
-["marca completa combo tudo","Marca Completa: R$3.200, com App Completo, coloração presencial, guia de imagem e guia de marca.","mt"],
+["app aplicativo preco valor custa simples completo premium pacote","O site com aplicativo custa R$2.900, com domínio do 1º ano e 30 dias de ajustes.","mt"],
+["guia imagem estilo consultoria","O guia de imagem e o guia de marca são feitos juntos, dentro do aplicativo. O valor é combinado na conversa. A Eve é consultora de imagem e estilo.","mt"],
+["guia marca pessoal arquetipo","O guia de marca vem junto com o guia de imagem: essência, cores, arquétipos, mensagem e estilo. O valor é combinado na conversa.","mt"],
+["marca completa combo tudo","Marca Completa: site e aplicativo, coloração presencial e guias de imagem e marca. O valor é combinado na conversa.","mt"],
 ["pagamento pagar parcela entrada","São 50% para começar e 50% na entrega.","mt"],
 ["diferencial psicanalise arteterapia personalizado escuta","A Eve usa psicanálise e arteterapia na criação de cada app, ouvindo cada cliente. As cores seguem a sua essência.","historia"],
 ["podcast podleve coragem","O Podleve hoje é o CorAge Podcast, porque é preciso muita coragem para continuar empreendendo.","historia"],
@@ -2258,11 +2258,12 @@ function vVitrine(){
   var P=[
    {n:"Guarda-roupa Digital",c:"#7a2e3f",ic:"heart",t:"Para começar",d:"Misture estampas, estilos e cores e monte looks com as peças que você já tem.",pr:"",lk:[["Testar agora","https://corageprodutosdigitais.com.br/guarda-roupa/"]],wa:["Quero saber do guarda-roupa","Oi, Eve! Quero saber mais sobre o Guarda-roupa Digital da CorAge."]},
    {n:"Método EVEC",c:"#8a6630",ic:"camera",t:"Imagem e presença digital",d:"Sua imagem e seus posts, prontos em minutos, no celular.",pr:"",lk:[["Conhecer o Método EVEC","https://metodoevec.com.br"]],wa:null},
-   {n:"Colorev",c:"#1f5057",ic:"wheel",t:"Coloração pessoal",d:"As cores da sua essência comigo, com acesso ao app e ao curso de cores.",pr:"<span>On-line <b>R$497</b></span><span>Presencial <b>R$697</b></span>",nt:"Preço de lançamento.",lk:[["Ver o Colorev","https://corageprodutosdigitais.com.br/colorev/curso.html"]],wa:["Quero o Colorev","Oi, Eve! Quero a Experiência Colorev."]},
+   {n:"Colorev",c:"#1f5057",ic:"wheel",t:"Coloração pessoal",d:"As cores da sua essência comigo, com acesso ao app e ao curso de cores.",pr:"<span>On-line <b>R$450</b></span><span>Presencial <b>R$650</b></span>",lk:[["Ver o Colorev","https://corageprodutosdigitais.com.br/colorev/curso.html"]],wa:["Quero o Colorev","Oi, Eve! Quero a Experiência Colorev."]},
    {n:"CorAge Conteúdo",c:"#6e2539",ic:"pen",t:"Posts e vídeos",d:"Vídeos, legendas, carrosséis, stories e plano de anúncio com a IAsmin Social Media.",pr:"<span>Pagamento único <b>R$600</b></span>",wa:["Quero o CorAge Conteúdo","Oi, Eve! Quero o meu CorAge Conteúdo."]},
-   {n:"Aplicativos",c:"#8a6630",ic:"phone",t:"Com a sua marca",d:"Um app só seu, com as suas cores e o seu jeito.",pr:"<span>Simples <b>R$600</b></span><span>Completo <b>R$1.400</b></span><span>Premium <b>R$2.900</b></span>",nt:"Domínio do 1º ano e 30 dias de ajustes. 50% para começar e 50% na entrega.",wa:["Quero meu aplicativo","Oi, Eve! Quero um aplicativo."]},
-   {n:"Marca Completa",c:"#5a1d2e",ic:"sparkle",t:"Tudo junto",d:"App Completo, coloração presencial e guias.",pr:"<span><b>R$3.200</b></span>",wa:["Quero a Marca Completa","Oi, Eve! Quero a Marca Completa."]},
-   {n:"Guias de imagem e marca",c:"#7a2e3f",ic:"file",t:"Para aplicar sozinha",d:"Um caminho claro para a sua imagem e para a sua marca pessoal.",pr:"<span>Guia de imagem <b>R$600</b></span><span>Guia de marca pessoal <b>R$900</b></span>",wa:["Quero um guia","Oi, Eve! Quero saber dos guias de imagem e de marca pessoal."]}
+   {n:"Aplicativos",c:"#8a6630",ic:"phone",t:"Com a sua marca",d:"Um app só seu, com as suas cores e o seu jeito.",pr:"<span>Site + aplicativo <b>R$2.900</b></span><span>Com podcast e 5 vídeos <b>sob consulta</b></span>",nt:"Domínio do 1º ano e 30 dias de ajustes. Pague em 50% + 50%, 3x ou até 10x com juros da plataforma.",wa:["Quero meu aplicativo","Oi, Eve! Quero um aplicativo."]},
+   {n:"Marca Completa",c:"#5a1d2e",ic:"sparkle",t:"Tudo junto",d:"Site e aplicativo, coloração presencial e guias.",pr:"<span><b>Valor na conversa</b></span>",wa:["Quero a Marca Completa","Oi, Eve! Quero a Marca Completa."]},
+   {n:"Social media",c:"#1f5057",ic:"chat",t:"Comigo",d:"Planejamento e posts para o seu perfil.",pr:"<span>3 primeiros meses <b>R$600/mês</b></span><span>Depois <b>R$800/mês</b></span>",wa:["Quero social media","Oi, Eve! Quero saber da social media."]},
+   {n:"Guias de imagem e marca",c:"#7a2e3f",ic:"file",t:"Para aplicar sozinha",d:"Um caminho claro para a sua imagem e para a sua marca pessoal.",pr:"<span>Guia de marca + imagem <b>valor na conversa</b></span>",wa:["Quero um guia","Oi, Eve! Quero saber dos guias de imagem e de marca pessoal."]}
   ],h='';
   h+=P.map(function(x){return '<div class="vit" style="--c:'+x.c+'"><div class="vh"><span class="vi">'+ico(x.ic,24)+'</span><div><div class="vt">'+x.t+'</div><h3>'+x.n+'</h3></div></div><p>'+x.d+'</p>'+(x.pr?'<div class="vp">'+x.pr+'</div>':'')+(x.nt?'<p class="small" style="margin:0 0 10px">'+x.nt+'</p>':'')+(x.wa?'<a class="primary" href="'+W(x.wa[1])+'" target="_blank" rel="noopener">'+x.wa[0]+'</a>':'')+(x.lk?x.lk.map(function(l){return '<a class="'+(x.wa?'vlk':'primary')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>';}).join(''):'')+'</div>';}).join('');
   h+='<div class="tlab" style="color:#6e2539">Para o seu negócio, em breve</div><div class="tgrid">'+BZL.map(function(t){return '<button class="tile" onclick="state.pl=\''+t[0]+'\';go(\'plock\')" style="--c:#6e2539;position:relative"><span style="position:absolute;top:10px;right:10px;display:flex">'+ico("lock",18)+'</span><span class="ti">'+ico(t[1],26)+'</span><b>'+t[2]+'</b></button>';}).join('')+'</div>';
