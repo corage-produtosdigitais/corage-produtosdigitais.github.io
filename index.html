@@ -657,7 +657,16 @@ h2:after{background:linear-gradient(90deg,#6e2539,#b08a57)!important}
 .jdots{display:flex;justify-content:center;gap:7px;margin-top:22px}.jdots i{width:7px;height:7px;border-radius:99px;background:rgba(110,37,57,.22);transition:all .35s var(--spring)}.jdots i.on{width:22px;background:#6e2539}
 html body #app .jnav button.jnext{background-color:#7a2e3f!important;background-image:linear-gradient(180deg,rgba(138,52,75,.96),rgba(98,28,48,.92))!important;border:1px solid rgba(214,180,120,.85)!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){.ckl:before{animation:none!important;display:none}#app>*,.ckl:after,.tabs:before{animation:none;transition:none}.primary:active,.ghost:active,.ckl:active,.ib:active,.tile:active{transform:none}}
-.hdr .hbtns>*:not(#iafab):not(#sndh){display:none!important}
+.hdr .hbtns>*:not(#iafab):not(#sndh):not(#minha){display:none!important}
+.hdr .hbtns #minha{flex:none}
+.hdr:has(#minha:not([hidden])){padding-left:8px;padding-right:8px}.hdr .hbtns:has(#minha:not([hidden])){gap:4px}.hdr:has(#minha:not([hidden])) .logo{gap:6px}
+.hdr .hbtns #minha:not([hidden])~#sndh{font-size:0;gap:0;width:44px;min-width:0;padding:0;justify-content:center}
+.hdr .hbtns #minha[hidden]{display:none!important}
+#fixbar{position:fixed;left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:492px;margin:0 auto;z-index:29;display:flex;gap:8px}
+#fixbar a,#fixbar button{flex:1;font:inherit;font-size:14px;font-weight:700;text-align:center;text-decoration:none;padding:11px 6px;border-radius:999px;border:1px solid #d8c29a;box-shadow:0 8px 20px rgba(110,37,57,.22);cursor:pointer}
+#fixbar a{background:#6e2539;color:#fff}
+#fixbar button{background:#fbf8f3;color:#6e2539}
+body main#app{padding-bottom:170px}
 .iatop{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:rgba(255,255,255,.75);border:1px solid #d8c29a;border-radius:20px;padding:12px 14px;margin:0 0 18px;box-shadow:0 10px 24px rgba(110,37,57,.12)}
 .iatop s{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#b89657 60%,#6e2539);animation:hgl 2.4s ease-in-out infinite}
 .iatop b{display:block;color:#6e2539}.iatop small{display:block;font-size:14px;line-height:1.35}
@@ -765,12 +774,14 @@ button:active,.nb:active,summary:active{transform:scale(.96);box-shadow:0 0 0 2p
 <header class="hdr">
   <button class="logo" onclick="go('home')" aria-label="Início"><i>C</i>CorAge</button>
   <div class="hbtns">
+    <button class="ib" id="minha" onclick="go('eve')" hidden aria-label="Minha área"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="width:24px;height:24px;stroke:#6e2539"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
     <button class="ib" id="sndh" onclick="sndPop()"></button>
     <button class="ib" onclick="openQR()" aria-label="Mostrar QR Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg></button>
     <button class="ib" id="av" onclick="go('search')" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   </div>
 </header>
 <main id="app"><h1>Aprenda a criar sua imagem, sua marca e seu produto digital</h1><p>Criamos o app e a marca pessoal de psicólogas, nutricionistas, consultoras de imagem e outras profissionais: guia de marca, posts, vídeos e atendimento em um só lugar.</p></main>
+<div id="fixbar"><a id="fbct" target="_blank" rel="noopener">Falar com a Eve</a><button type="button" onclick="shareApp()">Indicar a uma amiga</button></div>
 <nav class="tabs" id="tabs">
   <button data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-t="portfolio" onclick="go('portfolio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>Portfólio</button>
@@ -2130,13 +2141,25 @@ function vEve(){
   var pin=ls("cg_evepin"),ok=window.__eveok;
   if(!ok){
     app.innerHTML=back("Início","home")+'<h2>'+ico("lock",24)+' Só para a Eve</h2><p>'+(pin?"Digite a sua senha.":"Crie uma senha de 4 a 8 números. Ela fica só neste aparelho.")+'</p><input id="evep" type="password" inputmode="numeric" autocomplete="off" style="width:100%;font-size:22px;padding:14px;border-radius:12px;border:1px solid #c9b48e;background:#fffdf8;margin-bottom:10px"><button class="primary" style="width:100%" onclick="eveGo()">Entrar</button>'+foot();return;}
-  var pr=ls("cg_eveprice3")||{},h=back("Início","home")+'<h2>Preços da CorAge</h2><p class="small">Só você vê esta tela. Toque no valor para mudar. Fica salvo no seu aparelho.</p>';
+  var pr=ls("cg_eveprice3")||{},h=back("Início","home")+'<h2>Minha área</h2><h2>Guia de marca</h2>'+gmBox()+'<h2 style="margin-top:22px">Preços da CorAge</h2><p class="small">Só você vê esta tela. Toque no valor para mudar. Fica salvo no seu aparelho.</p>';
   EVEP.forEach(function(r,i){h+='<div class="card"><b>'+r[0]+'</b><p class="small" style="margin:6px 0 8px">'+r[1]+'</p><input value="'+dEsc(pr[i]||r[2])+'" onchange="eveSet('+i+',this.value)" style="width:100%;font-size:20px;font-weight:700;color:#6e2539;padding:10px;border-radius:10px;border:1px solid #c9b48e;background:#fffdf8"></div>';});
   h+='<p class="small">Pontos de partida pelas regras de precificação: mercado, experiência, autoridade e demanda. Teste com as primeiras clientes e ajuste. Confira se cada valor cobre o seu custo e o valor da sua hora.</p>';
   h+='<h2 style="margin-top:22px">Questionário de social media</h2><p class="small">Briefing completo para uma cliente nova: 5 seções, 15 perguntas rápidas. Ela responde e envia para o seu WhatsApp.</p><a class="primary" style="display:block;text-align:center" href="questionario-social.html" target="_blank" rel="noopener">Abrir o questionário</a><button class="ckl" style="--c:#7a2e3f;margin-top:10px" onclick="eveCopyQ()">Copiar link para a cliente</button><h2 style="margin-top:22px">Briefing para criar o seu app</h2><p class="small">6 seções, perguntas rápidas. A cliente responde e envia para o seu WhatsApp.</p><a class="primary" style="display:block;text-align:center" href="briefing-app.html" target="_blank" rel="noopener">Abrir o briefing</a><button class="ckl" style="--c:#7a2e3f;margin-top:10px" onclick="eveCopyQ(\'briefing-app.html\')">Copiar link para a cliente</button>';
   h+='<h2 style="margin-top:22px">Tráfego pago guiado</h2><p class="small">Passo a passo para a cliente montar o primeiro anúncio, com textos prontos e orientação do Gerenciador de Anúncios.</p><a class="primary" style="display:block;text-align:center" href="trafego.html" target="_blank" rel="noopener">Abrir o tráfego pago</a><button class="ckl" style="--c:#7a2e3f;margin-top:10px" onclick="eveCopyT()">Copiar link para a cliente</button>';
   app.innerHTML=h+foot();
 }
+var GF=[["nome","Nome da cliente ou da marca"],["area","Área de atuação"],["ess","Essência"],["pro","Propósito"],["pub","Para quem ela fala"],["sen","Como a cliente dela deve se sentir"],["arq","Três arquétipos"],["msg","Mensagem principal"],["sim","Palavras que são dela"],["nao","Palavras para evitar"],["bio","Bio pronta"]];
+function gmD(){var d=ls("cg_guia")||{};if(!d.c)d.c=["#6e2539","#b08a57","#f1e3df","#ffffff","#2f2024"];return d;}
+function gmSet(k,v){var d=gmD();d[k]=v;ls("cg_guia",d);}
+function gmCor(i,v){var d=gmD();d.c[i]=v;ls("cg_guia",d);}
+function gmUrl(){var d=gmD();if(!(d.nome||"").trim()){toast("Escreva o nome primeiro.");return "";}return new URL("guia.html",location.href.split(/[?#]/)[0]).href+"#"+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function gmVer(){var u=gmUrl();if(u)location.href=u;}
+function gmCopy(){var u=gmUrl();if(!u)return;if(navigator.share)navigator.share({title:"Seu guia de marca",url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("Link copiado!");});else prompt("Copie o link",u);}
+function gmNovo(){if(!confirm("Apagar o que está preenchido e começar outro guia?"))return;ls("cg_guia",{});vEve();}
+function gmBox(){var d=gmD(),h='<div class="card"><p class="small" style="margin:0 0 10px">Preencha, confira e envie o link para a cliente que fechou. O rascunho fica salvo neste aparelho. Quem tiver o link consegue ver o guia.</p>';
+  GF.forEach(function(f){h+='<label class="l" for="gm_'+f[0]+'">'+f[1]+'</label><textarea id="gm_'+f[0]+'" rows="'+(f[0]==="nome"||f[0]==="area"?1:3)+'" oninput="gmSet(\''+f[0]+'\',this.value)">'+dEsc(d[f[0]]||"")+'</textarea>';});
+  h+='<label class="l">Cores (toque para trocar)</label><div style="display:flex;gap:8px;margin-bottom:14px">'+d.c.map(function(c,i){return '<input type="color" aria-label="Cor '+(i+1)+'" value="'+dEsc(c)+'" onchange="gmCor('+i+',this.value)" style="flex:1;min-width:0;height:48px;border:0;background:none">';}).join('')+'</div>';
+  return h+'<button class="primary" style="width:100%" onclick="gmCopy()">Enviar o link para a cliente</button><button class="ckl" style="--c:#7a2e3f;margin-top:10px" onclick="gmVer()">Ver o guia</button><button class="link" onclick="gmNovo()">Começar outro</button></div>';}
 function eveGo(){var v=(document.getElementById("evep").value||"").trim(),pin=ls("cg_evepin");
   if(!pin){if(!/^\d{4,8}$/.test(v)){toast("Use de 4 a 8 números.");return;}ls("cg_evepin",eveH(v));window.__eveok=1;vEve();return;}
   if(eveH(v)===pin){window.__eveok=1;vEve();}else{toast("Senha incorreta.");}}
@@ -2878,7 +2901,10 @@ function addTeo(id){
   if(p&&p.tagName==="P")p.parentNode.insertBefore(d,p.nextSibling);else if(h)h.parentNode.insertBefore(d,h.nextSibling);
 }
 [["mind","vMind"],["mkt","vMkt"],["mei","vMei"],["kanban","vKanban"],["rotina","vRotina"],["pros","vPros"],["lab","vLab"],["semana","vSemana"],["checklist","vChecklist"],["comercial","vComercial"],["google","vGoogle"],["apoio","vApoio"],["rede","vRede"],["eventos","vEventos"],["crm","vCrm"],["vendas","vVendas"],["wheel","vWheel"],["games","vGames"]].forEach(function(x){var f=window[x[1]];if(typeof f==="function"){window[x[1]]=function(){f.apply(this,arguments);addTeo(x[0]);};}});
-if(/[?&]eve(=|&|$)/.test(location.search))state.view="eve";
+if(/[?&]eve(=|&|$)/.test(location.search)){state.view="eve";ls("cg_owner",1);}
+(function(){var m=document.getElementById("minha"),n=0,t;function show(){if(ls("cg_owner")||ls("cg_evepin"))m.hidden=false;}show();
+document.querySelector(".hdr .logo").addEventListener("click",function(){n++;clearTimeout(t);t=setTimeout(function(){n=0;},2000);if(n>=5){n=0;ls("cg_owner",1);show();go("eve");}});
+document.getElementById("fbct").href=waUrl("Oi, Eve! Vi o app da CorAge e quero conversar.");})();
 render();
 if("serviceWorker" in navigator){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadSW&&!window.__rl){window.__rl=1;location.reload();}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 sndIco();

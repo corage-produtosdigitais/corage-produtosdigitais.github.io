@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Guia de marca | CorAge</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Poppins,system-ui,sans-serif;font-weight:300;background:#faf6f1;color:#2b2226;line-height:1.6;padding-bottom:110px}
+main{max-width:640px;margin:0 auto;padding:16px}
+header{background:var(--a,#6e2539);color:#fff;border-radius:24px;padding:48px 24px;text-align:center}
+h1{font-size:34px;line-height:1.2;font-weight:600}
+section{background:#fff;border:1px solid #eadfd3;border-radius:20px;padding:20px;margin-top:14px;break-inside:avoid}
+h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--a,#6e2539);margin-bottom:8px;font-weight:600}
+p{white-space:pre-line;overflow-wrap:anywhere}
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.cores div{height:96px;border-radius:14px;border:1px solid #ddd;display:flex;align-items:flex-end;justify-content:center;padding:6px}
+.cores span{background:#fff;border-radius:8px;font-size:12px;padding:1px 7px;color:#222}
+footer{text-align:center;font-size:13px;margin-top:20px;opacity:.75}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;display:flex;gap:8px}
+.bar a,.bar button{flex:1;font:inherit;font-weight:600;font-size:14px;text-align:center;text-decoration:none;padding:13px 6px;border-radius:999px;border:1px solid #b08a57;background:#fff;color:#6e2539;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.bar a{background:#6e2539;color:#fff}
+@media print{.bar{display:none}body{padding:0;background:#fff}}
+</style></head><body><main id="g"></main>
+<div class="bar"><button onclick="window.print()">Salvar em PDF</button><a id="ct" target="_blank" rel="noopener">Falar com a Eve</a><button onclick="share()">Indicar amiga</button></div>
+<script>
+var S="https://corageprodutosdigitais.com.br/";
+document.getElementById("ct").href="https://wa.me/5511981004617?text="+encodeURIComponent("Oi, Eve! Estou vendo o meu guia de marca e quero falar com você.");
+function share(){if(navigator.share)navigator.share({title:"CorAge",text:"Conheça a CorAge",url:S}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent("Conheça a CorAge: "+S),"_blank");}
+function el(t,x,p){var e=document.createElement(t);if(x)e.textContent=x;(p||document.getElementById("g")).appendChild(e);return e;}
+(function(){var d;try{d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/")))));}catch(e){}
+if(!d){el("section","Este link está incompleto. Peça um novo para a Eve.");return;}
+var cs=(d.c||[]).filter(function(c){return /^#[0-9a-f]{6}$/i.test(c);});
+if(cs[0])document.body.style.setProperty("--a",cs[0]);
+var h=el("header");el("p","Guia de marca",h);el("h1",d.nome||"",h);el("p",d.area||"",h);
+function sec(t,v){if(!v)return;var s=el("section");el("h2",t,s);el("p",v,s);}
+sec("Essência",d.ess);sec("Propósito",d.pro);sec("Para quem você fala",d.pub);sec("Como ela deve se sentir",d.sen);sec("Arquétipos",d.arq);sec("Mensagem principal",d.msg);
+if(cs.length){var s=el("section");el("h2","Cores da sua marca",s);var g=el("div","",s);g.className="cores";cs.forEach(function(c){var b=el("div","",g);b.style.background=c;el("span",c.toUpperCase(),b);});el("p","Use os tons claros no fundo e os fortes nos detalhes.",s);}
+sec("Palavras que são suas",d.sim);sec("Palavras para evitar",d.nao);sec("Bio pronta",d.bio);
+var f=el("footer","Criado por CorAge · @corage.produtosdigitais");})();
+</script></body></html>
