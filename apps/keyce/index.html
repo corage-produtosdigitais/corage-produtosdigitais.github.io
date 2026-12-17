@@ -21,7 +21,7 @@ footer{text-align:center;font-size:14px;font-weight:300;padding:22px}
 <h2>Como está sua presença digital?</h2><p class="s">4 perguntas, 1 minuto.</p><div class="card"><div id="qz"></div><p id="res" role="status"></p></div>
 <h2>Método VECC</h2><p class="s">Quatro pilares. Toque em um e responda. Fica salvo só no seu aparelho.</p><div id="pil"></div>
 <h2>Sua semana possível</h2><p class="s">Ritmo que cabe na vida real.</p><div class="card"><label for="nd">Quantos posts você consegue por semana?</label><select id="nd"><option value="2">2 posts</option><option value="3" selected>3 posts</option><option value="4">4 posts</option></select><button id="mon" type="button">Montar minha semana</button><button id="out" type="button" class="g" hidden>Outras ideias</button><div id="sem"></div></div>
-<h2>Sobre a Keyce</h2><div class="card"><div style="margin-bottom:16px"><iframe src="https://www.youtube-nocookie.com/embed/BZ2VjHlPQgs?rel=0" title="Vídeo" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><p style="margin-top:10px;text-align:center"><a href="https://youtu.be/BZ2VjHlPQgs" target="_blank" rel="noopener" style="color:inherit">Abrir no YouTube</a></p></div><p>Pós-graduada em Marketing e especialista pelo O Novo Mercado.</p><p style="margin-top:10px">Porque a trajetória de uma mulher é profunda demais para se perder em conteúdos genéricos.</p>
+<h2>Sobre a Keyce</h2><div class="card"><div id="vid" style="margin-bottom:16px"><iframe src="https://www.youtube-nocookie.com/embed/BZ2VjHlPQgs?rel=0" title="Vídeo" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><p style="margin-top:10px;text-align:center"><a href="https://youtu.be/BZ2VjHlPQgs" target="_blank" rel="noopener" style="color:inherit">Abrir no YouTube</a></p></div><p>Pós-graduada em Marketing e especialista pelo O Novo Mercado.</p><p style="margin-top:10px">Porque a trajetória de uma mulher é profunda demais para se perder em conteúdos genéricos.</p>
 <a class="b" href="https://wa.me/5511982851293?text=Oi%2C%20Keyce!%20Vim%20pelo%20app%20do%20M%C3%A9todo%20VECC." target="_blank" rel="noopener">Falar com a Keyce no WhatsApp</a><a class="b g" href="https://www.instagram.com/keycemuskat/" target="_blank" rel="noopener">@keycemuskat</a></div>
 <div class="selo">Não é só<em>postar</em>e sair<em>correndo</em></div>
 <details style="margin-top:28px"><summary>Deixe o app no seu celular</summary><div class="in"><p><b>iPhone:</b> no Safari, toque em Compartilhar e em Adicionar à Tela de Início.</p><p><b>Android:</b> no Chrome, abra o menu e toque em Instalar aplicativo.</p></div></details>
@@ -39,6 +39,31 @@ Q.forEach(function(q,i){var d=document.createElement("div");d.className="q";d.in
 function res(){if(R.filter(function(v){return v!==undefined}).length<4)return;var m=Math.min.apply(null,R),i=R.indexOf(m);$("res").innerHTML=m===2?"<b>Sua base está firme.</b> Agora é manter o ritmo.":"<b>Comece por: "+P[i][1]+".</b> Abra esse pilar aqui embaixo e responda a pergunta."}
 var volta=0;function semana(){var n=+$("nd").value,dias={2:["Ter","Qui"],3:["Seg","Qua","Sex"],4:["Seg","Ter","Qui","Sex"]}[n];$("sem").innerHTML=dias.map(function(d,k){var p=P[(k+(n<4?volta:0))%4],id=p[4][(volta+k)%4];return'<div class="dia"><b>'+d+'</b><span><strong>'+p[1]+':</strong> '+id+'</span></div>'}).join("");$("out").hidden=false}
 $("mon").onclick=semana;$("out").onclick=function(){volta++;semana()};$("nd").onchange=function(){if($("sem").innerHTML)semana()};
-if(/[?&]oi(&|=|$)/.test(location.search)){var nv=$("niver");nv.style.display="flex";["#CDC2D5","#BBA6A0","#F4F1F1","#8a5bc0"].forEach(function(c){for(var i=0;i<10;i++){var e=document.createElement("i");e.style.cssText="background:"+c+";left:"+Math.random()*100+"%;animation-delay:-"+Math.random()*4+"s";nv.appendChild(e)}});$("abrir").onclick=function(){nv.style.display="none"}}
+if(Date.now()<new Date(2026,11,22).getTime()&&/[?&]oi(&|=|$)/.test(location.search)){var nv=$("niver");nv.style.display="flex";["#CDC2D5","#BBA6A0","#F4F1F1","#8a5bc0"].forEach(function(c){for(var i=0;i<10;i++){var e=document.createElement("i");e.style.cssText="background:"+c+";left:"+Math.random()*100+"%;animation-delay:-"+Math.random()*4+"s";nv.appendChild(e)}});$("abrir").onclick=function(){nv.style.display="none"}}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
-</script></body></html>
+</script><button id="mudo" type="button" aria-label="Ligar ou desligar os sons" style="position:fixed;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;border:1px solid #CDC2D5;background:#fff;font-size:20px;padding:0;margin:0;z-index:5;cursor:pointer">🔊</button>
+<script>
+(function(){
+var ac,mudo=false,m=document.getElementById('mudo'),fim=new Date(2026,11,22).getTime(),festa=Date.now()<fim,tocando=0;
+try{mudo=localStorage.getItem('veccMudo')==='1'}catch(e){}
+function icone(){m.textContent=mudo?'🔇':'🔊'}icone();
+function ctx(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=ac||new C();if(ac.state==='suspended')ac.resume();return ac}
+function nota(f,t,d,v){var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+var notas=[],timers=0;
+function parabens(){if(mudo||!ctx()||Date.now()<tocando)return;var G=392,A=440,B=493.9,C=523.3,D=587.3,E=659.3,F=698.5,G2=784,t=ac.currentTime+.05,i=0;
+[[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],[G,.75],[G,.25],[G2,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,2]].forEach(function(n){var d=n[1]*.48;nota(n[0],t,d*.95,.22);t+=d});
+tocando=Date.now()+(t-ac.currentTime)*1000}
+function calar(){if(ac){ac.close();ac=null}tocando=0}
+document.addEventListener('click',function(e){
+var el=e.target.closest('button,summary,a,select');if(!el)return;
+if(el===m){mudo=!mudo;try{localStorage.setItem('veccMudo',mudo?'1':'0')}catch(x){}icone();if(mudo){calar();return}}
+if(mudo)return;
+if(el.id==='abrir'&&festa){parabens();return}
+if(el.id==='musica'){parabens();return}
+if(ctx())nota(660,ac.currentTime,.09,.08)},true);
+var v=document.getElementById('vid');
+if(!festa){if(v)v.remove();return}
+if(v)v.insertAdjacentHTML('beforeend','<p style="text-align:center;margin-top:8px"><button id="musica" class="b" type="button">🎵 Tocar parabéns</button></p>');
+})();
+</script>
+</body></html>
