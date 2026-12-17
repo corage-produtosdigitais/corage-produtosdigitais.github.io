@@ -32,6 +32,6 @@ var h=el("header");el("p","Guia de marca",h);el("h1",d.nome||"",h);el("p",d.area
 function sec(t,v){if(!v)return;var s=el("section");el("h2",t,s);el("p",v,s);}
 sec("Essência",d.ess);sec("Propósito",d.pro);sec("Para quem você fala",d.pub);sec("Como ela deve se sentir",d.sen);sec("Arquétipos",d.arq);sec("Mensagem principal",d.msg);
 if(cs.length){var s=el("section");el("h2","Cores da sua marca",s);var g=el("div","",s);g.className="cores";cs.forEach(function(c){var b=el("div","",g);b.style.background=c;el("span",c.toUpperCase(),b);});el("p","Use os tons claros no fundo e os fortes nos detalhes.",s);}
-sec("Palavras que são suas",d.sim);sec("Palavras para evitar",d.nao);sec("Bio pronta",d.bio);
+sec("Palavras que são suas",d.sim);sec("Palavras para evitar",d.nao);sec("Bio pronta",d.bio);sec("Sua imagem: estilo",d.est);sec("Cores da sua essência",d.cor);sec("Peças-chave",d.pec);sec("Cabelo, make e acessórios",d.det);
 var f=el("footer","Criado por CorAge · @corage.produtosdigitais");})();
 </script></body></html>
