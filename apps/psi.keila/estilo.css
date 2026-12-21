@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
-:root{--c:#0F4C54;--c2:#F4F2EF;--bg:#FFFDFB;--ink:#22383C;--soft:#5A6076;--line:#ECE8E3;--deep:#0F4C54;--navy:#0F4C54;--navy2:#0A373D;--ouro:#C9A24B}
+:root{--c:#8A5524;--c2:#F4F2EF;--bg:#FFFDFB;--ink:#3F3128;--soft:#5A6076;--line:#ECE8E3;--deep:#8A5524;--navy:#8A5524;--navy2:#6B401A;--ouro:#C9A24B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Poppins,system-ui,-apple-system,sans-serif}
@@ -13,7 +13,7 @@ p{margin:0 0 12px}.sub{color:var(--soft)}b,strong{font-weight:500}
 .hero .ph{width:148px;height:148px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 16px;border:2px solid var(--ouro);padding:5px}
 .lab{letter-spacing:.2em;font-size:11.5px;color:var(--ouro);margin:0 0 4px}
 .hero small{display:block;font-size:13px;opacity:.75;margin:0 0 12px}
-.card{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ouro);border-radius:20px;padding:20px 18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(15,76,84,.06)}
+.card{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ouro);border-radius:20px;padding:20px 18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(138,85,36,.06)}
 .btn{display:block;width:100%;min-height:54px;border-radius:99px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:500 16px Poppins,system-ui,sans-serif;text-align:center;text-decoration:none;padding:14px 16px;margin-top:10px;cursor:pointer;transition:transform .15s,box-shadow .2s}
 .btn.sec{background:transparent;color:var(--navy)}
 .btn.ouro{background:transparent;border-color:var(--ouro);color:#fff}
@@ -34,7 +34,7 @@ textarea{width:100%;font:inherit;padding:14px;border:1px solid var(--line);borde
 .back{display:inline-block;color:var(--soft);font-size:15px;text-decoration:none;padding:8px 0}
 .aviso{font-size:13.5px;color:var(--soft);margin-top:14px;text-align:center}
 footer{text-align:center;font-size:13px;color:var(--soft);padding-top:20px}
-#som{position:fixed;top:12px;right:12px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--ouro);background:rgba(10,55,61,.82);color:#fff;font-size:17px;cursor:pointer}
+#som{position:fixed;top:12px;right:12px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--ouro);background:rgba(107,64,26,.82);color:#fff;font-size:17px;cursor:pointer}
 main>*{animation:sobe .5s ease both}
 @keyframes sobe{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){main>*{animation:none}html{scroll-behavior:auto}}
@@ -82,7 +82,7 @@ h3.sep{font-weight:500;font-size:17px;color:var(--navy);margin:28px 0 12px}
 .faixa h2::after{width:90px;background:linear-gradient(90deg,transparent,var(--ouro),#F3E3B8,var(--ouro),transparent);background-size:200% 100%}
 .serv{position:relative;transition:transform .25s,box-shadow .25s}
 .btn.dourado{background:linear-gradient(110deg,var(--ouro) 35%,#EBD9AE 50%,var(--ouro) 65%);background-size:250% 100%}
-@media (hover:hover){.serv:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,76,84,.1)}.btn:hover{box-shadow:0 0 0 1px var(--ouro)}}
+@media (hover:hover){.serv:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(138,85,36,.1)}.btn:hover{box-shadow:0 0 0 1px var(--ouro)}}
 @media (prefers-reduced-motion:no-preference){
 .fios path{stroke-dasharray:1;animation:traco 7s ease-in-out infinite alternate}.fios path:nth-child(2){animation-delay:.8s;opacity:.3}.fios path:nth-child(3){animation-delay:1.6s}
 .anel::before{animation:gira 9s linear infinite}
@@ -110,15 +110,15 @@ h3.sep{font-weight:500;font-size:17px;color:var(--navy);margin:28px 0 12px}
 .faixa.escura h2{color:#fff}
 .chips a.chip{text-decoration:none}
 #iasm{position:fixed;right:12px;top:96px;z-index:50;text-align:center;text-decoration:none;width:96px}
-#iasm i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 4px;border-radius:50%;background:#0F4C54;border:2px solid #FFD76A;box-shadow:0 0 16px rgba(255,215,106,.85)}
-#iasm small{display:block;background:rgba(10,55,61,.88);color:#fff;border-radius:10px;font:400 11px/1.3 Poppins,sans-serif;padding:3px 4px}
+#iasm i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 4px;border-radius:50%;background:#8A5524;border:2px solid #FFD76A;box-shadow:0 0 16px rgba(255,215,106,.85)}
+#iasm small{display:block;background:rgba(107,64,26,.88);color:#fff;border-radius:10px;font:400 11px/1.3 Poppins,sans-serif;padding:3px 4px}
 .hm{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.hm button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 0;font:400 12px Poppins,sans-serif;color:var(--deep);cursor:pointer}.hm button span{display:block;font-size:26px}.hm button.on{border-color:var(--laranja);background:#F4F2EF}
 .frase{font-size:21px;line-height:1.45;color:var(--deep);margin:8px 0 0}
-.btn:not(.sec):not(.ghost):not(.dourado){color:#3A1600}.btn.sec{color:#0F4C54}.faixa.escura .btn{color:#fff}.marca span{color:#0F4C54}.gt button.on{color:#3A1600}
+.btn:not(.sec):not(.ghost):not(.dourado){color:#3A1600}.btn.sec{color:#8A5524}.faixa.escura .btn{color:#fff}.marca span{color:#8A5524}.gt button.on{color:#3A1600}
 .capa .btn.dourado{background:#fff;border-color:#fff;color:#3A1600;animation:none}
 
 /* acabamento sofisticado */
-:root{--deep:#12454D;--navy:#12454D;--navy2:#0C343A;--ouro:#B8975A}
+:root{--deep:#7A4A1F;--navy:#7A4A1F;--navy2:#5E3814;--ouro:#B8975A}
 body{background:#FFFDFB}
 h1,h2,.marca,.serv h3,.frase,summary{font-family:'Cormorant Garamond',Georgia,serif!important}
 .faixa h2{font-weight:600;font-size:30px;line-height:1.15}
@@ -152,14 +152,14 @@ summary{font-size:20px;font-weight:600}
 .hm button span{display:none}
 .hm button.on{background:#FFE4CF;border-color:var(--ouro)}
 #iasm{top:auto;bottom:80px;width:52px}
-#iasm i{width:48px;height:48px;box-shadow:0 4px 14px rgba(18,69,77,.25);border:1px solid var(--ouro)}
+#iasm i{width:48px;height:48px;box-shadow:0 4px 14px rgba(122,74,31,.25);border:1px solid var(--ouro)}
 #iasm small{display:none}
 .capa .anel+div{position:relative}
 @media (min-width:760px){.capa{padding:64px 0}.capa::before{height:100%;right:auto;width:36%}.capa .anel{width:316px;height:400px;margin:0}.capa .anel img{width:300px;height:384px}}
 .grade .serv{border:1px solid #E5D6BC;padding:6px 18px;align-self:start}.grade .serv[open]{border-color:#B8975A;padding-bottom:18px}.grade summary{font-size:23px}.temas .btn{margin:0 0 16px}
 .capa .anel{border:0;padding:4px;background:linear-gradient(135deg,#8A6420,#EBD59C 28%,#B8975A 50%,#F6E7BC 72%,#94712C);background-size:220% 220%;box-shadow:0 14px 32px rgba(138,100,32,.22)}.capa .anel img{border:6px solid #FFFDFB;outline:1px solid #B8975A;outline-offset:-10px;width:210px;height:262px}@media (min-width:760px){.capa .anel img{width:308px;height:392px}}@media (prefers-reduced-motion:no-preference){.capa .anel{animation:ouro 5s ease-in-out infinite alternate}}@keyframes ouro{to{background-position:100% 100%}}
 
-.iatopo{display:flex;align-items:center;gap:12px;margin:12px auto;width:calc(100% - 28px);max-width:560px;padding:12px 14px;background:#fff;border:1px solid #B8975A;border-radius:18px;text-decoration:none;color:#12454D}.iatopo i{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#12454D}.iatopo span{flex:1}.iatopo b{display:block;font:600 21px/1.2 "Cormorant Garamond",Georgia,serif}.iatopo small{display:block;font-size:14px;line-height:1.4}.iatopo em{font-style:normal;font-size:28px;color:#B8975A}
+.iatopo{display:flex;align-items:center;gap:12px;margin:12px auto;width:calc(100% - 28px);max-width:560px;padding:12px 14px;background:#fff;border:1px solid #B8975A;border-radius:18px;text-decoration:none;color:#7A4A1F}.iatopo i{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#7A4A1F}.iatopo span{flex:1}.iatopo b{display:block;font:600 21px/1.2 "Cormorant Garamond",Georgia,serif}.iatopo small{display:block;font-size:14px;line-height:1.4}.iatopo em{font-style:normal;font-size:28px;color:#B8975A}
 
 /* fundo limpo, laranja só nos botões, foto redonda */
 body,.topo,.capa{background:#FFFDFB}
