@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Autorização de imagem | CorAge</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Poppins,system-ui,sans-serif;background:#faf6f1;color:#2b2226;line-height:1.6;padding:16px}
+main{max-width:560px;margin:0 auto}
+h1{font-size:24px;color:#6e2539;line-height:1.3;margin:12px 0}
+.box{background:#fff;border:1px solid #eadfd3;border-radius:18px;padding:18px;margin-bottom:12px}
+input:not([type=checkbox]){width:100%;font:inherit;padding:12px;border:1px solid #d9cabb;border-radius:12px;margin-bottom:10px}
+label{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#6e2539}
+button{width:100%;font:inherit;font-weight:600;padding:14px;border-radius:999px;border:1px solid #6e2539;background:#6e2539;color:#fff;margin-top:10px}
+button.g{background:#fff;color:#6e2539}
+#e{color:#b3261e;font-weight:600}
+pre{white-space:pre-wrap;font:inherit;font-size:14px}
+[hidden]{display:none!important}
+@media print{button,.no{display:none}}
+</style></head><body><main>
+<h1>Autorização de uso de imagem e voz</h1>
+<form id="f" novalidate>
+<div class="box"><p id="t">Autorizo a CorAge Produtos Digitais (Evelin Cabreira) a gravar, editar e usar minha imagem e voz no vídeo contratado, somente nos usos marcados abaixo, por 2 anos, sem pagamento pelo uso da imagem. Posso pedir a retirada a qualquer momento pelo e-mail corage.produtosdigitais@gmail.com. Meus dados serão usados só para registrar esta autorização.</p>
+<label><input type="checkbox" name="u" value="Meu site e minhas redes">Meu site e minhas redes</label>
+<label><input type="checkbox" name="u" value="Portfólio e redes da CorAge">Portfólio e redes da CorAge</label>
+<label><input type="checkbox" name="u" value="Anúncios pagos">Anúncios pagos</label></div>
+<div class="box">
+<input id="n" placeholder="Nome completo" autocomplete="name">
+<input id="c" placeholder="CPF" inputmode="numeric" maxlength="14">
+<input id="m" placeholder="E-mail" type="email" autocomplete="email">
+<input id="w" placeholder="WhatsApp com DDD" inputmode="tel">
+<label><input type="checkbox" id="ok">Tenho 18 anos ou mais, li e autorizo.</label>
+<p id="e" role="alert"></p><button>Enviar autorização</button></div>
+</form>
+<div id="r" hidden><div class="box"><pre id="p"></pre></div>
+<p class="no">Guarde a sua cópia:</p>
+<button onclick="window.print()">Salvar em PDF</button>
+<button class="g" id="wa">Enviar cópia para a CorAge no WhatsApp</button></div>
+</main><script>
+var U="https://docs.google.com/forms/d/e/1FAIpQLScyT9ZNA5gfp2EYh7K2-wV5sPnzooNaoH9LEU_owIrUt0Vyag/formResponse";
+function $(i){return document.getElementById(i)}
+function cpf(v){v=v.replace(/\D/g,"");if(v.length!=11||/^(\d)\1+$/.test(v))return false;for(var t=9;t<11;t++){for(var s=0,i=0;i<t;i++)s+=v[i]*(t+1-i);if((s*10%11)%10!=v[t])return false}return true}
+$("f").onsubmit=function(ev){ev.preventDefault();
+var n=$("n").value.trim(),c=$("c").value.trim(),m=$("m").value.trim(),w=$("w").value.replace(/\D/g,"");
+var u=[].map.call(document.querySelectorAll("[name=u]:checked"),function(x){return x.value});
+var er=!u.length?"Marque pelo menos um uso.":n.split(" ").length<2?"Escreva o nome completo.":!cpf(c)?"Confira o CPF.":!/^\S+@\S+\.\S+$/.test(m)?"Confira o e-mail.":w.length<10?"Confira o WhatsApp.":!$("ok").checked?"Marque a caixinha para autorizar.":"";
+$("e").textContent=er;if(er)return;
+var reg="AUTORIZAÇÃO DE IMAGEM E VOZ (versão 1, 22/12/2026)\n\n"+$("t").textContent+"\n\nUsos autorizados: "+u.join(", ")+"\nNome: "+n+"\nCPF: "+c+"\nE-mail: "+m+"\nWhatsApp: "+w+"\nAceite: tenho 18 anos ou mais, li e autorizo.\nData e hora: "+new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" (Brasília)";
+var fr=document.createElement("iframe");fr.name="g";fr.hidden=true;document.body.appendChild(fr);
+var h=document.createElement("form");h.method="POST";h.action=U;h.target="g";h.acceptCharset="UTF-8";h.hidden=true;
+var o={"entry.1493487418":n,"entry.132726636":w,"entry.976519288":"Autorização de imagem","entry.1445957721":"Usos: "+u.join(", "),"entry.572195859":reg};
+for(var k in o){var i=document.createElement("textarea");i.name=k;i.value=o[k];h.appendChild(i)}
+document.body.appendChild(h);h.submit();
+$("p").textContent=reg;$("f").hidden=true;$("r").hidden=false;scrollTo(0,0);
+$("wa").onclick=function(){open("https://wa.me/5511981004617?text="+encodeURIComponent(reg))};
+};
+</script></body></html>
