@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2a3ae"/><stop offset="1" stop-color="#c9788a"/></linearGradient></defs>
+<circle cx="200" cy="200" r="196" fill="#fff"/>
+<circle cx="200" cy="200" r="184" fill="none" stroke="url(#g)" stroke-width="14"/>
+<circle cx="200" cy="200" r="164" fill="none" stroke="#ecd0d6" stroke-width="3"/>
+<g transform="translate(200 128)">
+<path d="M-44 14c-16-4-22-22-10-32 2-16 22-24 34-14 6-14 26-14 32 0 12-10 32 0 30 16 12 6 12 26-2 30 0 14-18 22-30 14-8 10-28 10-34 0-12 6-26 0-30-14z" fill="#fbe7ea" stroke="#c9788a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-36 2c10 6 18 10 26 4 4 6 14 6 18 0 8 6 18 4 22-4" fill="none" stroke="#c9788a" stroke-width="3" stroke-linecap="round"/>
+<path d="M-18 14l38 0 0 14-38 0z" fill="#c9788a" transform="rotate(-18 0 21)"/>
+</g>
+<text x="200" y="250" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="600" font-size="62" fill="#5a3320">Doceluz</text>
+<path d="M140 280h120" stroke="#c9a24a" stroke-width="1.6"/>
+<text x="200" y="306" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="13" letter-spacing="3" fill="#8a5a50">DOCES ARTESANAIS</text>
+</svg>
