@@ -11,9 +11,9 @@ var topo=document.querySelector("header"),cv=document.createElement("canvas"),x=
 cv.setAttribute("aria-hidden","true");cv.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0";topo.prepend(cv);
 function mede(){var k=Math.min(devicePixelRatio||1,2);W=topo.clientWidth;H=topo.clientHeight;cv.width=W*k;cv.height=H*k;x.setTransform(k,0,0,k,0,0);L=[];
 // poeira de estrelas em onda
-[[.04,30],[.52,34]].forEach(function(o){for(var i=0;i<o[1];i++){var px=i/o[1]+Math.random()*.03;L.push({x:px*W,y:H*o[0]+Math.sin(px*7+o[0]*9)*18+(Math.random()-.5)*24,r:1.5+Math.pow(Math.random(),2)*5,f:Math.random()*6.3,v:1.4+Math.random()*2,g:0})}});
+[[.035,16],[.56,14]].forEach(function(o){for(var i=0;i<o[1];i++){var px=i/o[1]+Math.random()*.03;L.push({x:px*W,y:H*o[0]+Math.sin(px*7+o[0]*9)*18+(Math.random()-.5)*24,r:1+Math.pow(Math.random(),2)*3.5,f:Math.random()*6.3,v:1.4+Math.random()*2,g:0})}});
 // brilhos grandes com raios, nas laterais
-[[.1,.12,15],[.88,.08,19],[.93,.34,11],[.07,.4,10]].forEach(function(p,i){L.push({x:p[0]*W,y:p[1]*H,r:p[2],f:i*1.7,v:1.1,g:1})})}
+[[.14,.13,11],[.86,.09,14],[.89,.4,8]].forEach(function(p,i){L.push({x:p[0]*W,y:p[1]*H,r:p[2],f:i*1.7,v:1.1,g:1})})}
 function estrela(s,a){x.globalAlpha=a;var r=s.r*(.6+.4*a),c=r*.16;x.beginPath();x.moveTo(s.x,s.y-r);x.quadraticCurveTo(s.x+c,s.y-c,s.x+r,s.y);x.quadraticCurveTo(s.x+c,s.y+c,s.x,s.y+r);x.quadraticCurveTo(s.x-c,s.y+c,s.x-r,s.y);x.quadraticCurveTo(s.x-c,s.y-c,s.x,s.y-r);x.fill();
 if(s.g){var R=r*2.6,h=x.createRadialGradient(s.x,s.y,0,s.x,s.y,R);h.addColorStop(0,"rgba(255,255,255,.9)");h.addColorStop(.25,"rgba(255,246,232,.35)");h.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=h;x.beginPath();x.arc(s.x,s.y,R,0,7);x.fill();x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=.8;x.beginPath();[[1,1],[1,-1]].forEach(function(d){x.moveTo(s.x-d[0]*R*.8,s.y-d[1]*R*.8);x.lineTo(s.x+d[0]*R*.8,s.y+d[1]*R*.8)});x.stroke();x.fillStyle="#fff"}}
 function quadro(t){x.clearRect(0,0,W,H);x.fillStyle="#fff";x.shadowColor="#fff";x.shadowBlur=6;L.forEach(function(s){estrela(s,Math.pow((Math.sin(t/1000*s.v+s.f)+1)/2,2))});if(!calma)requestAnimationFrame(quadro)}
@@ -21,11 +21,11 @@ new ResizeObserver(function(){mede();if(calma)quadro(1500)}).observe(topo);if(!c
 if(!calma){document.addEventListener("click",function(e){if(!e.clientX&&!e.clientY)return;for(var k=0;k<5;k++){var f=document.createElement("span"),g=k*72*Math.PI/180;f.className="faisca";f.textContent="✦";f.style.cssText="font-size:10px;left:"+(e.clientX-7)+"px;top:"+(e.clientY-10)+"px";f.style.setProperty("--x",Math.cos(g)*30+"px");f.style.setProperty("--y",Math.sin(g)*30+"px");document.body.appendChild(f);setTimeout(f.remove.bind(f),750)}})}
 var sec=document.getElementById("app"),inst=document.getElementById("inst"),dentro=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 function baixar(){sec.scrollIntoView({behavior:"smooth",block:"center"});inst.click()}
-if(!dentro){var h=document.createElement("button");h.type="button";h.className="btn baixa";h.textContent="📲 Baixe o aplicativo";h.onclick=baixar;document.querySelector("header").appendChild(h);
+if(!dentro){var h=document.createElement("button");h.type="button";h.className="btn baixa";h.textContent="Baixe o aplicativo";h.onclick=baixar;document.querySelector("header").appendChild(h);
 var c=document.createElement("div");c.id="convite";c.innerHTML='<img src="logo.jpg" alt=""><span><b>Baixe o app da Doceluz</b><br>Os docinhos sempre à mão</span><button type="button" class="btn">Baixar</button><button type="button" class="x" aria-label="Fechar">×</button>';c.hidden=true;document.body.appendChild(c);
 var fechado=false;c.querySelector(".btn").onclick=function(){fechado=true;c.hidden=true;baixar()};c.querySelector(".x").onclick=function(){fechado=true;c.hidden=true};
 addEventListener("scroll",function(){if(!fechado)c.hidden=scrollY<500},{passive:true})}
-var z=document.createElement("div");z.id="zoom";z.hidden=true;z.setAttribute("role","dialog");z.innerHTML='<img alt=""><button type="button" class="btn">✨ Quero um assim</button><button type="button" class="fecha">Fechar</button>';document.body.appendChild(z);
+var z=document.createElement("div");z.id="zoom";z.hidden=true;z.setAttribute("role","dialog");z.innerHTML='<img alt=""><button type="button" class="btn">Quero um assim</button><button type="button" class="fecha">Fechar</button>';document.body.appendChild(z);
 var zi=z.querySelector("img"),nome="";
 document.querySelectorAll("#bolos img,#doces img").forEach(function(im){im.onclick=function(){zi.src=im.src;zi.alt=im.alt;var fg=im.parentElement.textContent.trim();nome=fg||im.alt;z.hidden=false}});
 z.querySelector(".fecha").onclick=function(){z.hidden=true};z.onclick=function(e){if(e.target===z)z.hidden=true};
