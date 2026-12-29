@@ -2926,6 +2926,9 @@ nav.tabs,#fixbar{display:none!important}
 #cgm{position:fixed;top:0;bottom:0;left:0;width:264px;z-index:9501;background:#fffdf9;border-right:1px solid #e3d3b8;padding:20px 12px;transform:translateX(-105%);transition:transform .2s;overflow:auto}
 #cgm button{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 10px;border-radius:12px;font:600 15px Poppins,system-ui,sans-serif;color:#4a2430;cursor:pointer}
 #cgm button:active{background:#f4e9da}
+#cgm{visibility:hidden}body.cgm-on #cgm{visibility:visible}
+#cgm #cgm-x{width:48px;height:48px;margin:0 0 6px auto;text-align:center;font-size:20px}
+#cgm .cgm-sep{border-top:1px solid #e3d3b8;border-radius:0;margin-top:10px;padding-top:18px}
 #cgv{position:fixed;inset:0;z-index:9500;background:rgba(40,20,20,.4);display:none}
 body.cgm-on #cgm{transform:none}body.cgm-on #cgv{display:block}
 .cg-oi{background:#7a2e3f;color:#fbf6ee;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center;margin:4px 0 14px}
@@ -2950,7 +2953,8 @@ window.vHome=function(){
 };
 function fecha(){d.body.classList.remove("cgm-on")}
 var m=d.createElement("nav");m.id="cgm";var v=d.createElement("div");v.id="cgv";v.onclick=fecha;
-[["Início",function(){sobre=false;go("home")}],["Portfólio",function(){go("portfolio")}],["Vitrine",function(){go("vitrine")}],["Mentoria",function(){go("mentoria")}],["Ferramentas grátis",function(){go("presente")}],["Sobre a CorAge",function(){sobre=true;go("home")}],["Buscar",function(){go("search")}],["QR Code",openQR],["Indicar a uma amiga",shareApp],["Minha área",function(){go("eve")}]].forEach(function(x){var b=d.createElement("button");b.type="button";b.textContent=x[0];b.onclick=function(){fecha();if(x[0]!=="Sobre a CorAge")sobre=false;x[1]();scrollTo(0,0)};m.appendChild(b)});
+[["Início",function(){sobre=false;go("home")}],["Sobre a CorAge",function(){sobre=true;go("home")}],["Portfólio",function(){go("portfolio")}],["Vitrine",function(){go("vitrine")}],["Mentoria",function(){go("mentoria")}],["Ferramentas grátis",function(){go("presente")}],["Buscar",function(){go("search")}],["Indicar a uma amiga",shareApp],["QR Code",openQR],["Minha área",function(){go("eve")}]].forEach(function(x){var b=d.createElement("button");b.type="button";b.textContent=x[0];if(x[0]==="Buscar")b.className="cgm-sep";b.onclick=function(){fecha();if(x[0]!=="Sobre a CorAge")sobre=false;x[1]();scrollTo(0,0)};m.appendChild(b)});
+var f=d.createElement("button");f.type="button";f.id="cgm-x";f.textContent="✕";f.setAttribute("aria-label","Fechar menu");f.onclick=fecha;m.insertBefore(f,m.firstChild);m.setAttribute("aria-label","Menu principal");d.addEventListener("keydown",function(e){if(e.key==="Escape")fecha()});
 d.body.appendChild(v);d.body.appendChild(m);
 var t=d.createElement("button");t.id="cgm-b";t.type="button";t.textContent="☰";t.setAttribute("aria-label","Menu");t.onclick=function(){d.body.classList.add("cgm-on")};
 var hd=d.querySelector(".hdr");hd.insertBefore(t,hd.firstChild);
